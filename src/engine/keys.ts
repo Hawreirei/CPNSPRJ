@@ -4,6 +4,8 @@ import { uid } from '../lib/id';
 import type { ApiKeyRecord, KeyLimits, ModelInfo, ProviderId } from '../domain/types';
 import { listModelInfo, pickRecommendedModel } from '../providers';
 import type { ProviderConfig } from '../providers';
+import { CLOUD_KEY_ID, cloudKeyRecord } from '../auth/cloudKey';
+import { SAAS } from '../lib/supabase';
 
 /**
  * Session-only keys: the record (provider, model, limits) is stored like any other so quotas and
@@ -91,6 +93,8 @@ export async function deleteKey(id: string) {
 }
 
 export async function resolveKey(keyId?: string): Promise<ApiKeyRecord | undefined> {
+  // SaaS: every AI request goes through the server; a learner's own keys from before are not used.
+  if (SAAS) return (await db.keys.get(CLOUD_KEY_ID)) ?? cloudKeyRecord();
   if (keyId) {
     const k = await db.keys.get(keyId);
     if (k) return k;
@@ -99,6 +103,8 @@ export async function resolveKey(keyId?: string): Promise<ApiKeyRecord | undefin
 }
 
 async function secretOf(rec: ApiKeyRecord): Promise<string> {
+  // The server key's secret is the login session, read when the request is sent.
+  if (rec.provider === 'cloud') return '';
   if (rec.sessionOnly) {
     const secret = sessionSecret(rec.id);
     if (secret === null) throw new SessionKeyMissingError(rec.label);

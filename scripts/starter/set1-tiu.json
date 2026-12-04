@@ -1,0 +1,231 @@
+[
+  {
+    "t": "Analogi Verbal",
+    "d": "mudah",
+    "q": "PETANI : CANGKUL = … : …",
+    "o": ["GURU : MURID", "DOKTER : PASIEN", "PENJAHIT : JARUM", "NELAYAN : IKAN", "PILOT : BANDARA"],
+    "a": "C",
+    "e": "Hubungannya adalah profesi dan alat kerjanya: petani bekerja dengan cangkul, penjahit bekerja dengan jarum. Pasangan lain berupa profesi dengan orang yang dilayani, hasil kerja, atau tempat kerja."
+  },
+  {
+    "t": "Analogi Verbal",
+    "d": "sedang",
+    "q": "AIR : HAUS = MAKANAN : …",
+    "o": ["KENYANG", "LAPAR", "NASI", "GIZI", "DAPUR"],
+    "a": "B",
+    "e": "Air menghilangkan rasa haus; makanan menghilangkan rasa lapar. \"Kenyang\" adalah keadaan setelahnya, bukan hal yang dihilangkan."
+  },
+  {
+    "t": "Analogi Verbal",
+    "d": "sedang",
+    "q": "BENIH : POHON = … : …",
+    "o": ["KAYU : MEJA", "TEPUNG : ROTI", "KEPOMPONG : KUPU-KUPU", "AYAH : ANAK", "SUNGAI : LAUT"],
+    "a": "C",
+    "e": "Benih tumbuh secara alami menjadi pohon; kepompong berkembang secara alami menjadi kupu-kupu. Kayu menjadi meja dan tepung menjadi roti karena diolah manusia, bukan tumbuh."
+  },
+  {
+    "t": "Analogi Verbal",
+    "d": "sulit",
+    "q": "SEMUT : SERANGGA = … : …",
+    "o": ["KELELAWAR : BURUNG", "PAUS : MAMALIA", "IKAN : AIR", "BURUNG : SAYAP", "KATAK : KECEBONG"],
+    "a": "B",
+    "e": "Semut termasuk golongan serangga; paus termasuk golongan mamalia. Kelelawar bukan burung, melainkan mamalia, sehingga pasangan itu salah."
+  },
+  {
+    "t": "Analogi Verbal",
+    "d": "sedang",
+    "q": "TERMOMETER : SUHU = BAROMETER : …",
+    "o": ["KELEMBAPAN", "TEKANAN UDARA", "KECEPATAN ANGIN", "CURAH HUJAN", "KETINGGIAN"],
+    "a": "B",
+    "e": "Termometer mengukur suhu, barometer mengukur tekanan udara. Kelembapan diukur higrometer, kecepatan angin dengan anemometer, curah hujan dengan ombrometer, ketinggian dengan altimeter."
+  },
+  {
+    "t": "Silogisme",
+    "d": "mudah",
+    "q": "Semua pegawai yang disiplin mendapat tunjangan kinerja penuh. Sebagian pegawai bagian keuangan disiplin. Kesimpulan yang tepat adalah ….",
+    "o": [
+      "Semua pegawai bagian keuangan mendapat tunjangan kinerja penuh.",
+      "Sebagian pegawai bagian keuangan mendapat tunjangan kinerja penuh.",
+      "Sebagian pegawai bagian keuangan tidak disiplin.",
+      "Semua yang mendapat tunjangan kinerja penuh adalah pegawai bagian keuangan.",
+      "Tidak ada pegawai bagian keuangan yang mendapat tunjangan kinerja penuh."
+    ],
+    "a": "B",
+    "e": "Pegawai keuangan yang disiplin termasuk \"semua pegawai yang disiplin\", sehingga mereka pasti mendapat tunjangan penuh. Yang bisa disimpulkan hanya \"sebagian\", bukan \"semua\"."
+  },
+  {
+    "t": "Silogisme",
+    "d": "mudah",
+    "q": "Jika hujan turun, jalan di depan kantor licin. Hari ini jalan di depan kantor tidak licin. Kesimpulan yang tepat adalah ….",
+    "o": ["Hari ini hujan turun.", "Hari ini hujan tidak turun.", "Jalan licin karena hal lain.", "Besok hujan akan turun.", "Tidak dapat disimpulkan."],
+    "a": "B",
+    "e": "Pola modus tollens: jika p maka q; tidak q; jadi tidak p. Karena jalan tidak licin, hujan tidak turun."
+  },
+  {
+    "t": "Silogisme",
+    "d": "sedang",
+    "q": "Semua peserta yang lulus SKD mengikuti SKB. Tidak ada peserta SKB yang tidak membawa kartu peserta. Rina lulus SKD. Kesimpulan yang tepat adalah ….",
+    "o": [
+      "Rina tidak mengikuti SKB.",
+      "Rina mungkin membawa kartu peserta.",
+      "Rina membawa kartu peserta.",
+      "Semua yang membawa kartu peserta lulus SKD.",
+      "Rina belum tentu mengikuti SKB."
+    ],
+    "a": "C",
+    "e": "Rina lulus SKD sehingga mengikuti SKB. \"Tidak ada peserta SKB yang tidak membawa kartu\" berarti semua peserta SKB membawa kartu. Jadi Rina pasti membawa kartu peserta."
+  },
+  {
+    "t": "Silogisme",
+    "d": "sulit",
+    "q": "Jika Andi rajin belajar, ia lulus ujian. Jika Andi lulus ujian, ia diterima bekerja. Kesimpulan yang sah adalah ….",
+    "o": [
+      "Jika Andi diterima bekerja, ia rajin belajar.",
+      "Jika Andi tidak rajin belajar, ia tidak diterima bekerja.",
+      "Jika Andi rajin belajar, ia diterima bekerja.",
+      "Andi rajin belajar dan diterima bekerja.",
+      "Andi tidak lulus ujian."
+    ],
+    "a": "C",
+    "e": "Silogisme hipotetis: jika p maka q, jika q maka r, jadi jika p maka r. Kebalikan (jika r maka p) dan inversnya (jika bukan p maka bukan r) tidak sah."
+  },
+  {
+    "t": "Penalaran Analitis",
+    "d": "sedang",
+    "q": "Lima peserta P, Q, R, S, dan T mengantre. R paling depan. Q tepat di belakang P. T tidak paling belakang dan tidak tepat di belakang R. S berada di belakang T. Siapa yang berada di urutan keempat?",
+    "o": ["P", "Q", "R", "S", "T"],
+    "a": "E",
+    "e": "R di urutan 1. T tidak di urutan 2 atau 5, jadi T di urutan 3 atau 4. Jika T di urutan 3, sisa tempat untuk P–Q tidak pernah berurutan. Maka T di urutan 4, S di urutan 5, P di urutan 2, dan Q di urutan 3: R, P, Q, T, S."
+  },
+  {
+    "t": "Penalaran Analitis",
+    "d": "mudah",
+    "q": "Hari ini hari Senin. Seratus hari lagi adalah hari ….",
+    "o": ["Jumat", "Kamis", "Rabu", "Selasa", "Senin"],
+    "a": "C",
+    "e": "100 dibagi 7 sisa 2. Dua hari setelah Senin adalah Rabu."
+  },
+  {
+    "t": "Penalaran Analitis",
+    "d": "sedang",
+    "q": "Ani lebih tinggi daripada Budi. Citra lebih pendek daripada Budi. Dodi lebih tinggi daripada Ani. Eka lebih tinggi daripada Citra, tetapi lebih pendek daripada Budi. Siapa yang tertinggi kedua?",
+    "o": ["Ani", "Budi", "Citra", "Dodi", "Eka"],
+    "a": "A",
+    "e": "Urutan dari yang tertinggi: Dodi, Ani, Budi, Eka, Citra. Tertinggi kedua adalah Ani."
+  },
+  {
+    "t": "Penalaran Analitis",
+    "d": "sedang",
+    "q": "Rapat tim diadakan setiap 4 hari sekali, sedangkan piket kebersihan setiap 6 hari sekali. Keduanya jatuh bersamaan pada 1 Maret. Kapan keduanya jatuh bersamaan lagi untuk pertama kalinya?",
+    "o": ["7 Maret", "10 Maret", "13 Maret", "19 Maret", "25 Maret"],
+    "a": "C",
+    "e": "KPK dari 4 dan 6 adalah 12. Dua belas hari setelah 1 Maret adalah 13 Maret."
+  },
+  {
+    "t": "Aritmetika",
+    "d": "mudah",
+    "q": "25% × 480 + 3/4 × 120 = ….",
+    "o": ["180", "195", "210", "225", "240"],
+    "a": "C",
+    "e": "25% × 480 = 120 dan 3/4 × 120 = 90, sehingga hasilnya 120 + 90 = 210.",
+    "m": "0.25*480+3/4*120"
+  },
+  {
+    "t": "Aritmetika",
+    "d": "mudah",
+    "q": "√144 + 2⁵ − 15 = ….",
+    "o": ["27", "29", "31", "33", "35"],
+    "a": "B",
+    "e": "√144 = 12 dan 2⁵ = 32, jadi 12 + 32 − 15 = 29.",
+    "m": "sqrt(144)+2^5-15"
+  },
+  { "t": "Aritmetika", "d": "sedang", "q": "0,125 × 64 : 0,5 = ….", "o": ["4", "8", "12", "16", "32"], "a": "D", "e": "0,125 × 64 = 8, lalu 8 : 0,5 = 16.", "m": "0.125*64/0.5" },
+  {
+    "t": "Deret Angka",
+    "d": "mudah",
+    "q": "3, 6, 11, 18, 27, …",
+    "o": ["34", "35", "36", "37", "38"],
+    "a": "E",
+    "e": "Selisihnya bertambah 2: +3, +5, +7, +9, lalu +11. Jadi 27 + 11 = 38.",
+    "m": "27+11"
+  },
+  { "t": "Deret Angka", "d": "mudah", "q": "2, 6, 18, 54, …", "o": ["162", "168", "180", "216", "240"], "a": "A", "e": "Setiap suku dikali 3. Jadi 54 × 3 = 162.", "m": "54*3" },
+  {
+    "t": "Deret Angka",
+    "d": "sedang",
+    "q": "4, 10, 7, 13, 10, 16, …",
+    "o": ["9", "13", "19", "22", "25"],
+    "a": "B",
+    "e": "Polanya bergantian +6 dan −3: 4, 10, 7, 13, 10, 16, lalu 16 − 3 = 13.",
+    "m": "16-3"
+  },
+  {
+    "t": "Deret Angka",
+    "d": "sulit",
+    "q": "1, 2, 6, 24, 120, …",
+    "o": ["240", "360", "600", "720", "840"],
+    "a": "D",
+    "e": "Pengalinya naik satu-satu: ×2, ×3, ×4, ×5, lalu ×6. Jadi 120 × 6 = 720.",
+    "m": "120*6"
+  },
+  {
+    "t": "Perbandingan Kuantitatif",
+    "d": "mudah",
+    "q": "P = 30% dari 70\nQ = 70% dari 30\nHubungan P dan Q adalah ….",
+    "o": ["P > Q", "P < Q", "P = Q", "P = 2Q", "Hubungan P dan Q tidak dapat ditentukan"],
+    "a": "C",
+    "e": "P = 0,3 × 70 = 21 dan Q = 0,7 × 30 = 21, sehingga P = Q."
+  },
+  {
+    "t": "Perbandingan Kuantitatif",
+    "d": "sedang",
+    "q": "x² = 49\nP = x\nQ = 7\nHubungan P dan Q adalah ….",
+    "o": ["P > Q", "P < Q", "P = Q", "P = 2Q", "Hubungan P dan Q tidak dapat ditentukan"],
+    "a": "E",
+    "e": "x bisa 7 atau −7. Bila x = 7 maka P = Q, bila x = −7 maka P < Q. Karena tidak pasti, hubungannya tidak dapat ditentukan."
+  },
+  {
+    "t": "Perbandingan Kuantitatif",
+    "d": "sedang",
+    "q": "P = 2/3 + 3/4\nQ = 1,4\nHubungan P dan Q adalah ….",
+    "o": ["P > Q", "P < Q", "P = Q", "P = 2Q", "Hubungan P dan Q tidak dapat ditentukan"],
+    "a": "A",
+    "e": "P = 8/12 + 9/12 = 17/12 ≈ 1,417, lebih besar daripada 1,4. Jadi P > Q."
+  },
+  {
+    "t": "Soal Cerita",
+    "d": "mudah",
+    "q": "Budi mengendarai motor dengan kecepatan 60 km per jam selama 2,5 jam, lalu 40 km per jam selama 1,5 jam. Jarak total yang ditempuh Budi adalah ….",
+    "o": ["200 km", "210 km", "220 km", "230 km", "250 km"],
+    "a": "B",
+    "e": "Jarak = kecepatan × waktu: 60 × 2,5 = 150 km dan 40 × 1,5 = 60 km. Totalnya 210 km.",
+    "m": "60*2.5+40*1.5"
+  },
+  {
+    "t": "Soal Cerita",
+    "d": "sedang",
+    "q": "Sebuah pekerjaan dapat diselesaikan Dina dalam 6 hari dan oleh Eko dalam 12 hari. Jika dikerjakan bersama-sama, pekerjaan itu selesai dalam ….",
+    "o": ["2 hari", "3 hari", "3,5 hari", "4 hari", "9 hari"],
+    "a": "D",
+    "e": "Dalam sehari mereka menyelesaikan 1/6 + 1/12 = 3/12 = 1/4 pekerjaan, sehingga seluruhnya selesai dalam 4 hari.",
+    "m": "1/(1/6+1/12)"
+  },
+  {
+    "t": "Soal Cerita",
+    "d": "sedang",
+    "q": "Harga sebuah tas Rp240.000. Toko memberi diskon 25%, lalu diskon tambahan 10% dari harga setelah diskon pertama. Harga yang harus dibayar adalah ….",
+    "o": ["Rp144.000", "Rp150.000", "Rp156.000", "Rp160.000", "Rp162.000"],
+    "a": "E",
+    "e": "Setelah diskon 25%: 240.000 × 0,75 = 180.000. Setelah diskon 10%: 180.000 × 0,9 = 162.000. Diskon bertingkat tidak sama dengan diskon 35%.",
+    "m": "240000*0.75*0.9"
+  },
+  {
+    "t": "Soal Cerita",
+    "d": "sulit",
+    "q": "Umur ayah sekarang empat kali umur anaknya. Lima tahun lagi, umur ayah tiga kali umur anaknya. Umur anak sekarang adalah ….",
+    "o": ["5 tahun", "8 tahun", "10 tahun", "12 tahun", "15 tahun"],
+    "a": "C",
+    "e": "Misalkan umur anak x, maka 4x + 5 = 3(x + 5), sehingga 4x + 5 = 3x + 15 dan x = 10.",
+    "m": "(15-5)/(4-3)"
+  }
+]

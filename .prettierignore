@@ -2,5 +2,7 @@
 # Generated: npm and scripts/extract-uud.mjs write these.
 package-lock.json
 src/data/uud1945.json
+# The starter SKD sets, built by scripts/starter/build.ts and loaded into Supabase.
+scripts/starter/out/
 # Prose is wrapped by hand.
 *.md

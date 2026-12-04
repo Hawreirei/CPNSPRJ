@@ -16,6 +16,9 @@ import { keyUsage, limitsOf } from '../engine/quota';
 import { ModelSelect } from '../components/ModelSelect';
 import { SubtestBadge } from '../components/ui';
 import { fmtUsd } from '../lib/format';
+import { useAuth } from '../auth/context';
+import { Paywall } from '../components/Paywall';
+import { SAAS } from '../lib/supabase';
 
 const DIFFICULTIES: { id: DifficultyChoice; label: string; hint: string }[] = [
   { id: 'campuran', label: 'Campuran', hint: 'Mudah sampai sulit, seperti ujian asli (disarankan)' },
@@ -29,7 +32,14 @@ const fmtReset = (t: number) => new Date(t).toLocaleString('id-ID', { weekday: '
 /** Today's date for a set's default name, read when the set is created. */
 const today = () => new Date().toLocaleDateString('id-ID');
 
+/** SaaS: creating sets needs a subscription; trial accounts see what they get instead of the form. */
 export default function NewSet() {
+  const { paid } = useAuth();
+  if (SAAS && !paid) return <Paywall reason="Membuat set soal baru dengan AI" />;
+  return <NewSetForm />;
+}
+
+function NewSetForm() {
   const settings = useSettings();
   const nav = useNavigate();
   const keys = useLiveQuery(() => db.keys.toArray(), []);
@@ -410,7 +420,7 @@ export default function NewSet() {
                 </div>
               )}
 
-              {keys && keys.length > 0 && (
+              {!SAAS && keys && keys.length > 0 && (
                 <div className="grid gap-3 sm:grid-cols-2">
                   {keys.length > 1 && (
                     <div>
@@ -452,7 +462,9 @@ export default function NewSet() {
               )}
               {est.requests > 0 && (
                 <p className="muted text-xs">
-                  Perkiraan biaya jika memakai akun berbayar: {fmtUsd(est.costUsd[0])}–{fmtUsd(est.costUsd[1])}. Akun gratis tidak dikenai biaya.
+                  {SAAS
+                    ? 'Sudah termasuk langganan Anda, tanpa biaya tambahan.'
+                    : `Perkiraan biaya jika memakai akun berbayar: ${fmtUsd(est.costUsd[0])}–${fmtUsd(est.costUsd[1])}. Akun gratis tidak dikenai biaya.`}
                 </p>
               )}
             </div>

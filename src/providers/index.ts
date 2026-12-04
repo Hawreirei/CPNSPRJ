@@ -166,6 +166,8 @@ async function completeOther(cfg: ProviderConfig, req: LlmRequest): Promise<LlmR
       return completeOpenAiLike(OPENAI_BASE, cfg, req, true);
     case 'anthropic':
       return (await anthropic()).completeAnthropic(cfg, req);
+    case 'cloud':
+      return (await import('./cloud')).completeCloud(req);
     case 'compat':
       if (!cfg.baseUrl) throw new ProviderError('Base URL wajib diisi untuk penyedia OpenAI-compatible.');
       return completeOpenAiLike(trimSlash(cfg.baseUrl), cfg, req, false);
@@ -200,6 +202,8 @@ export async function listModelInfo(cfg: ProviderConfig): Promise<ModelInfo[]> {
     }
     case 'anthropic':
       return (await anthropic()).listAnthropicModels(cfg);
+    case 'cloud':
+      return [{ id: 'server', label: 'AI server (termasuk langganan)' }];
   }
 }
 

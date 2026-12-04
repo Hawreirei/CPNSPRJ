@@ -458,7 +458,8 @@ export interface CardState {
   lastGrade?: Grade;
 }
 
-export type ProviderId = 'gemini' | 'openai' | 'anthropic' | 'compat';
+/** `cloud`: the app's own server (SaaS mode), which holds the AI key and checks the subscription. */
+export type ProviderId = 'gemini' | 'openai' | 'anthropic' | 'compat' | 'cloud';
 
 export interface ApiKeyRecord {
   id: string;

@@ -2,6 +2,12 @@
 
 Perubahan yang terasa bagi pengguna, per versi. Berkas ini dibuat dari `src/data/changelog.ts` dengan `npm run changelog`; jangan diedit langsung.
 
+## 1.12.0 (2026-12-04)
+
+- Akun: masuk dengan Google atau email dan kata sandi. Akun baru langsung mendapat trial berupa 2 set SKD lengkap (TWK 30, TIU 35, TKP 45) beserta kunci dan pembahasan, siap untuk ujian simulasi CAT dan latihan.
+- Berlangganan bulanan atau sekali bayar untuk akses selamanya membuka pembuatan set soal baru dengan AI tanpa perlu API key sendiri. Pembayaran lewat Mayar (QRIS, e-wallet, transfer bank), dan akses aktif otomatis setelah lunas.
+- Menu API Key berganti menjadi Akun: status langganan, riwayat pembayaran, pemakaian AI bulan ini, dan ganti kata sandi.
+
 ## 1.11.0 (2026-10-16)
 
 - Soal TIU gambar jauh lebih beragam: deret orbit (panah dan segitiga mengelilingi persegi), deret ruang, deret estafet, juring berputar, garis dan titik, matriks letak, putar dan cermin gambar, kertas dilipat lalu dilubangi, serta "bukan hasil putaran". Ada dua topik baru: Ruang dan Kubus (jaring-jaring kubus, sisi berhadapan) dan Gabungan Gambar.

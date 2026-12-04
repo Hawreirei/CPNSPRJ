@@ -1,0 +1,235 @@
+[
+  {
+    "t": "Analogi Verbal",
+    "d": "mudah",
+    "q": "PENA : MENULIS = GUNTING : …",
+    "o": ["KERTAS", "MEMOTONG", "TAJAM", "KAIN", "PENJAHIT"],
+    "a": "B",
+    "e": "Pena adalah alat untuk menulis; gunting adalah alat untuk memotong."
+  },
+  {
+    "t": "Analogi Verbal",
+    "d": "mudah",
+    "q": "MATA : MELIHAT = TELINGA : …",
+    "o": ["SUARA", "BUNYI", "MENDENGAR", "DAUN TELINGA", "MUSIK"],
+    "a": "C",
+    "e": "Mata adalah indra untuk melihat; telinga adalah indra untuk mendengar. Suara dan bunyi adalah objeknya, bukan fungsinya."
+  },
+  {
+    "t": "Analogi Verbal",
+    "d": "sedang",
+    "q": "GELAP : TERANG = … : …",
+    "o": ["DINGIN : SEJUK", "PASANG : SURUT", "TERBIT : PAGI", "BESAR : RAKSASA", "TINGGI : MENJULANG"],
+    "a": "B",
+    "e": "Gelap dan terang berlawanan makna, demikian pula pasang dan surut. Pasangan lain berupa makna yang mirip atau berurutan."
+  },
+  {
+    "t": "Analogi Verbal",
+    "d": "sedang",
+    "q": "KAMUS : KATA = ATLAS : …",
+    "o": ["BUKU", "GLOBE", "PETA", "NEGARA", "JALAN"],
+    "a": "C",
+    "e": "Kamus adalah kumpulan kata beserta maknanya; atlas adalah kumpulan peta."
+  },
+  {
+    "t": "Analogi Verbal",
+    "d": "sulit",
+    "q": "KALORI : ENERGI = … : …",
+    "o": ["TIMBANGAN : BERAT", "JAM : WAKTU", "METER : PANJANG", "LITER : AIR", "DETIK : MENIT"],
+    "a": "C",
+    "e": "Kalori adalah satuan energi; meter adalah satuan panjang. Timbangan dan jam adalah alat ukur, liter bukan satuan bagi air saja, dan detik-menit adalah dua satuan."
+  },
+  {
+    "t": "Silogisme",
+    "d": "mudah",
+    "q": "Tidak ada ikan yang bernapas dengan paru-paru. Lumba-lumba bernapas dengan paru-paru. Kesimpulan yang tepat adalah ….",
+    "o": ["Lumba-lumba adalah ikan.", "Lumba-lumba bukan ikan.", "Sebagian ikan adalah lumba-lumba.", "Lumba-lumba bernapas dengan insang.", "Tidak dapat disimpulkan."],
+    "a": "B",
+    "e": "Semua ikan tidak bernapas dengan paru-paru, sedangkan lumba-lumba bernapas dengan paru-paru, sehingga lumba-lumba pasti bukan ikan."
+  },
+  {
+    "t": "Silogisme",
+    "d": "mudah",
+    "q": "Rapat koordinasi diadakan di aula atau di ruang rapat lantai 2. Aula sedang direnovasi sehingga tidak dapat digunakan. Kesimpulan yang tepat adalah ….",
+    "o": ["Rapat ditunda.", "Rapat diadakan di aula.", "Rapat diadakan di ruang rapat lantai 2.", "Rapat diadakan secara daring.", "Tidak dapat disimpulkan."],
+    "a": "C",
+    "e": "Silogisme disjungtif: p atau q; bukan p; jadi q. Karena aula tidak dapat digunakan, rapat diadakan di ruang rapat lantai 2."
+  },
+  {
+    "t": "Silogisme",
+    "d": "sedang",
+    "q": "Sebagian peserta pelatihan berasal dari kawasan timur Indonesia. Semua peserta pelatihan menerima sertifikat. Kesimpulan yang tepat adalah ….",
+    "o": [
+      "Semua yang berasal dari kawasan timur menerima sertifikat.",
+      "Sebagian peserta pelatihan tidak menerima sertifikat.",
+      "Sebagian penerima sertifikat berasal dari kawasan timur Indonesia.",
+      "Semua penerima sertifikat berasal dari kawasan timur Indonesia.",
+      "Tidak ada penerima sertifikat yang berasal dari kawasan timur."
+    ],
+    "a": "C",
+    "e": "Peserta dari kawasan timur pasti menerima sertifikat karena semua peserta menerimanya. Jadi sebagian penerima sertifikat berasal dari kawasan timur. Tidak bisa disimpulkan tentang semua orang dari kawasan timur."
+  },
+  {
+    "t": "Silogisme",
+    "d": "sulit",
+    "q": "Semua ASN wajib menjunjung kode etik. Sebagian pegawai kontrak bukan ASN. Kesimpulan yang tepat adalah ….",
+    "o": [
+      "Sebagian pegawai kontrak tidak wajib menjunjung kode etik.",
+      "Semua pegawai kontrak wajib menjunjung kode etik.",
+      "Sebagian pegawai kontrak adalah ASN.",
+      "Tidak ada pegawai kontrak yang wajib menjunjung kode etik.",
+      "Tidak dapat ditarik kesimpulan yang pasti."
+    ],
+    "a": "E",
+    "e": "Premis hanya mengatur ASN. Bagi yang bukan ASN, premis tidak menyatakan apa pun, sehingga \"tidak wajib\" tidak bisa disimpulkan. \"Sebagian bukan\" juga tidak menjamin \"sebagian adalah\". Maka tidak ada kesimpulan pasti."
+  },
+  {
+    "t": "Penalaran Analitis",
+    "d": "sedang",
+    "q": "Lima buku (Agama, Bahasa, Matematika, Sains, Sejarah) disusun pada rak bertingkat 1 (paling bawah) sampai 5, satu buku per tingkat. Sains di tingkat 1. Buku Bahasa tepat di bawah buku Agama. Matematika berada di atas Sejarah. Sejarah tidak bersebelahan dengan Sains. Buku apa yang berada di tingkat 3?",
+    "o": ["Agama", "Bahasa", "Matematika", "Sains", "Sejarah"],
+    "a": "A",
+    "e": "Sejarah tidak di tingkat 2. Jika pasangan Bahasa–Agama di tingkat 3–4 atau 4–5, Sejarah harus di atas Matematika, bertentangan. Jadi Bahasa di 2, Agama di 3, Sejarah di 4, Matematika di 5."
+  },
+  {
+    "t": "Penalaran Analitis",
+    "d": "mudah",
+    "q": "Jika KAMI disandikan menjadi LBNJ, maka KITA disandikan menjadi ….",
+    "o": ["LJUB", "LIUB", "JHSZ", "LJUC", "MKVC"],
+    "a": "A",
+    "e": "Setiap huruf digeser satu ke huruf berikutnya: K→L, I→J, T→U, A→B, sehingga KITA menjadi LJUB."
+  },
+  {
+    "t": "Penalaran Analitis",
+    "d": "sedang",
+    "q": "Dari 40 pegawai, 25 orang mahir mengolah lembar kerja, 18 orang mahir desain grafis, dan 8 orang mahir keduanya. Berapa pegawai yang tidak mahir keduanya?",
+    "o": ["3", "5", "7", "8", "13"],
+    "a": "B",
+    "e": "Yang mahir salah satu atau keduanya: 25 + 18 − 8 = 35. Yang tidak mahir keduanya: 40 − 35 = 5.",
+    "m": "40-(25+18-8)"
+  },
+  {
+    "t": "Penalaran Analitis",
+    "d": "sulit",
+    "q": "Sudut terkecil yang dibentuk jarum jam dan jarum menit pada pukul 03.30 adalah ….",
+    "o": ["60 derajat", "75 derajat", "90 derajat", "105 derajat", "120 derajat"],
+    "a": "B",
+    "e": "Jarum menit di angka 6 (180°). Jarum jam bergerak 30° per jam dan 0,5° per menit: 3 × 30 + 30 × 0,5 = 105°. Selisihnya 180 − 105 = 75°.",
+    "m": "180-(3*30+30*0.5)"
+  },
+  {
+    "t": "Aritmetika",
+    "d": "mudah",
+    "q": "3/8 + 5/12 = ….",
+    "o": ["17/24", "19/24", "5/6", "7/8", "23/24"],
+    "a": "B",
+    "e": "Samakan penyebut menjadi 24: 9/24 + 10/24 = 19/24.",
+    "m": "3/8+5/12"
+  },
+  {
+    "t": "Aritmetika",
+    "d": "sedang",
+    "q": "15% dari 360 dikurangi 12,5% dari 160 adalah ….",
+    "o": ["20", "26", "28", "30", "34"],
+    "a": "E",
+    "e": "15% × 360 = 54 dan 12,5% × 160 = 20, sehingga 54 − 20 = 34.",
+    "m": "0.15*360-0.125*160"
+  },
+  {
+    "t": "Aritmetika",
+    "d": "sedang",
+    "q": "(2,4 × 1,5) + (6,3 : 0,9) = ….",
+    "o": ["10,6", "11,4", "12,2", "13,6", "14,0"],
+    "a": "A",
+    "e": "2,4 × 1,5 = 3,6 dan 6,3 : 0,9 = 7, sehingga 3,6 + 7 = 10,6.",
+    "m": "2.4*1.5+6.3/0.9"
+  },
+  {
+    "t": "Deret Angka",
+    "d": "sedang",
+    "q": "5, 9, 17, 33, 65, …",
+    "o": ["97", "113", "121", "129", "131"],
+    "a": "D",
+    "e": "Setiap suku dikali 2 lalu dikurangi 1: 65 × 2 − 1 = 129.",
+    "m": "65*2-1"
+  },
+  { "t": "Deret Angka", "d": "mudah", "q": "81, 27, 9, 3, …", "o": ["0", "1", "2", "3", "6"], "a": "B", "e": "Setiap suku dibagi 3, sehingga 3 : 3 = 1.", "m": "3/3" },
+  {
+    "t": "Deret Angka",
+    "d": "mudah",
+    "q": "2, 3, 5, 8, 13, 21, …",
+    "o": ["29", "31", "34", "36", "42"],
+    "a": "C",
+    "e": "Setiap suku adalah jumlah dua suku sebelumnya: 13 + 21 = 34.",
+    "m": "13+21"
+  },
+  {
+    "t": "Deret Angka",
+    "d": "sulit",
+    "q": "3, 4, 8, 17, 33, …",
+    "o": ["49", "52", "56", "58", "66"],
+    "a": "D",
+    "e": "Selisihnya adalah bilangan kuadrat: +1, +4, +9, +16, lalu +25. Jadi 33 + 25 = 58.",
+    "m": "33+25"
+  },
+  {
+    "t": "Perbandingan Kuantitatif",
+    "d": "mudah",
+    "q": "P = 3/5 dari 85\nQ = 5/8 dari 80\nHubungan P dan Q adalah ….",
+    "o": ["P > Q", "P < Q", "P = Q", "P = 2Q", "Hubungan P dan Q tidak dapat ditentukan"],
+    "a": "A",
+    "e": "P = 3/5 × 85 = 51 dan Q = 5/8 × 80 = 50, sehingga P > Q."
+  },
+  {
+    "t": "Perbandingan Kuantitatif",
+    "d": "sedang",
+    "q": "P = jumlah sudut dalam segi lima\nQ = 3 × 180°\nHubungan P dan Q adalah ….",
+    "o": ["P > Q", "P < Q", "P = Q", "P = 2Q", "Hubungan P dan Q tidak dapat ditentukan"],
+    "a": "C",
+    "e": "Jumlah sudut dalam segi-n adalah (n − 2) × 180°. Untuk segi lima: 3 × 180° = 540°, sama dengan Q."
+  },
+  {
+    "t": "Perbandingan Kuantitatif",
+    "d": "sulit",
+    "q": "a dan b bilangan bulat positif dengan a + b = 10\nP = a × b\nQ = 25\nHubungan P dan Q adalah ….",
+    "o": ["P > Q", "P < Q", "P = Q", "P = 2Q", "Hubungan P dan Q tidak dapat ditentukan"],
+    "a": "E",
+    "e": "Hasil kali terbesar 5 × 5 = 25 (P = Q), tetapi untuk pasangan lain, misalnya 1 dan 9, P = 9 < Q. Karena bisa sama atau lebih kecil, hubungannya tidak dapat ditentukan."
+  },
+  {
+    "t": "Soal Cerita",
+    "d": "sedang",
+    "q": "Perbandingan uang Ani dan Budi adalah 3 : 5. Selisih uang mereka Rp60.000. Jumlah uang mereka adalah ….",
+    "o": ["Rp160.000", "Rp200.000", "Rp220.000", "Rp240.000", "Rp320.000"],
+    "a": "D",
+    "e": "Selisih 5 − 3 = 2 bagian senilai Rp60.000, jadi 1 bagian Rp30.000. Jumlahnya 8 bagian = Rp240.000.",
+    "m": "60000/2*8"
+  },
+  {
+    "t": "Soal Cerita",
+    "d": "sulit",
+    "q": "Seorang pegawai pergi ke kantor cabang dengan kecepatan rata-rata 60 km per jam dan pulang melalui jalan yang sama dengan kecepatan rata-rata 40 km per jam. Kecepatan rata-rata untuk perjalanan pergi-pulang adalah ….",
+    "o": ["45 km per jam", "48 km per jam", "50 km per jam", "52 km per jam", "55 km per jam"],
+    "a": "B",
+    "e": "Untuk jarak yang sama, kecepatan rata-rata = 2 × 60 × 40 / (60 + 40) = 4.800 / 100 = 48 km per jam, bukan rata-rata biasa (50).",
+    "m": "2*60*40/(60+40)"
+  },
+  {
+    "t": "Soal Cerita",
+    "d": "sedang",
+    "q": "Rina menabung Rp2.000.000 dengan bunga tunggal 6% per tahun. Bunga yang diperoleh setelah 8 bulan adalah ….",
+    "o": ["Rp40.000", "Rp48.000", "Rp60.000", "Rp72.000", "Rp80.000"],
+    "a": "E",
+    "e": "Bunga = 2.000.000 × 6% × 8/12 = 120.000 × 2/3 = Rp80.000.",
+    "m": "2000000*0.06*8/12"
+  },
+  {
+    "t": "Soal Cerita",
+    "d": "sedang",
+    "q": "Rata-rata nilai 8 peserta adalah 75. Jika satu peserta dengan nilai 96 tidak dihitung, rata-rata nilai 7 peserta lainnya adalah ….",
+    "o": ["72", "73", "74", "75", "76"],
+    "a": "A",
+    "e": "Jumlah nilai 8 peserta = 8 × 75 = 600. Tanpa nilai 96: 600 − 96 = 504, lalu 504 : 7 = 72.",
+    "m": "(8*75-96)/7"
+  }
+]
