@@ -28,8 +28,12 @@ test('Lab Pola makes a question of the chosen kind, traces its rules, and turns 
   await expect(page.getByRole('img', { name: /^Gambar 1: Kubus/ })).toBeVisible();
 
   // Number tables: a 3 × 3 table read by rows or columns, with plain number options.
+  // Still at sulit, where the "?" may be a starting number (any cell of the last row or column)
+  // instead of the result in the corner: three rows of numbers, one cell of them the "?".
   await page.getByRole('button', { name: 'Tabel Angka', exact: true }).click();
-  await expect(page.getByRole('img', { name: /^Baris 1: \d+; \d+; \d+\. Baris 2: .*tanda tanya$/ })).toBeVisible();
+  const row = String.raw`(?:\d+|tanda tanya); (?:\d+|tanda tanya); (?:\d+|tanda tanya)`;
+  const table = new RegExp(String.raw`^(?=.*tanda tanya)(?!.*tanda tanya.*tanda tanya)Baris 1: ${row}\. Baris 2: ${row}\. Baris 3: ${row}$`);
+  await expect(page.getByRole('img', { name: table })).toBeVisible();
   await page.getByRole('button', { name: /^A \d+$/ }).click();
   await expect(page.getByText(/^Aturan setiap (baris|kolom):/)).toBeVisible();
 
