@@ -11,7 +11,9 @@ import { downloadBlob } from '../lib/download';
 /** Plan settings: every field optional; changes save immediately like the rest of Settings. */
 export function StudyPlanEditor({ settings }: { settings: Settings }) {
   const plan = settings.studyPlan;
-  const save = (patch: Partial<StudyPlan>) => saveSettings({ studyPlan: { ...plan, ...patch } });
+  // Merged into the stored plan, not this render's copy: a field changed right after another
+  // (before the page re-renders) would otherwise undo the first change.
+  const save = (patch: Partial<StudyPlan>) => saveSettings((cur) => ({ studyPlan: { ...cur.studyPlan, ...patch } }));
 
   if (!plan) {
     return (
