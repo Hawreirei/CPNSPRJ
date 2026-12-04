@@ -103,6 +103,14 @@ export const PROVIDERS: Record<ProviderId, ProviderInfo> = {
     limitHelp: { text: 'bila penyedia Anda mendukung, pasang batas kredit per key (misalnya di OpenRouter)', url: 'https://openrouter.ai/docs/api-reference/limits' },
     needsBaseUrl: true,
   },
+  cloud: {
+    name: 'AI CASN Set Builder',
+    defaultModel: 'server',
+    suggestedModels: ['server'],
+    keyUrl: '',
+    keyHint: '',
+    limitHelp: { text: 'termasuk langganan, tanpa API key', url: '' },
+  },
 };
 
 /** Estimated USD per 1M tokens. Editable in Settings because prices change. */
@@ -113,5 +121,7 @@ export const DEFAULT_PRICES: Record<string, { input: number; output: number }> =
   'claude-haiku-4-5': { input: 1, output: 5 },
   'claude-sonnet-5-5': { input: 2, output: 10 },
   'claude-opus-5-5': { input: 4, output: 20 },
+  // SaaS: the subscription pays for it.
+  server: { input: 0, output: 0 },
 };
 export const FALLBACK_PRICE = { input: 1, output: 4 };

@@ -8,6 +8,7 @@ import { useStudyReminder } from '../lib/reminder';
 import { db, useSettings } from '../db';
 import { isQuotaError, QUOTA_MESSAGE } from '../engine/storage';
 import { dueQueue } from '../engine/srs';
+import { SAAS } from '../lib/supabase';
 
 interface NavItem {
   to: string;
@@ -48,7 +49,7 @@ const NAV: { group?: string; items: NavItem[] }[] = [
   {
     group: 'Sistem',
     items: [
-      { to: '/keys', label: 'API Key', icon: 'key' },
+      SAAS ? { to: '/akun', label: 'Akun', icon: 'user' } : { to: '/keys', label: 'API Key', icon: 'key' },
       { to: '/settings', label: 'Pengaturan', icon: 'settings' },
       { to: '/help', label: 'Bantuan', icon: 'help' },
     ],

@@ -1,5 +1,8 @@
 import { lazy, Suspense, type ReactNode } from 'react';
-import { HashRouter, Route, Routes } from 'react-router-dom';
+import { HashRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { AuthProvider } from './auth/AuthProvider';
+import { useAuth } from './auth/context';
+import { SAAS } from './lib/supabase';
 import Layout from './components/Layout';
 import Dashboard from './pages/Dashboard';
 
@@ -24,11 +27,32 @@ const ImportPhoto = lazy(() => import('./pages/ImportPhoto'));
 const Kamus = lazy(() => import('./pages/Kamus'));
 const Kartu = lazy(() => import('./pages/Kartu'));
 const Lab = lazy(() => import('./pages/Lab'));
+const Login = lazy(() => import('./pages/Login'));
+const Account = lazy(() => import('./pages/Account'));
 
 /** Full-screen pages (exam, practice, print) wait for their code on their own; the rest under the layout's menu. */
 const page = (el: ReactNode) => <Suspense fallback={null}>{el}</Suspense>;
 
 export default function App() {
+  return (
+    <AuthProvider>
+      <Gate>
+        <AppRoutes />
+      </Gate>
+    </AuthProvider>
+  );
+}
+
+/** SaaS mode: nothing but the login page until the learner is signed in. */
+function Gate({ children }: { children: ReactNode }) {
+  const { ready, session } = useAuth();
+  if (!SAAS) return children;
+  if (!ready) return null;
+  if (!session) return page(<Login />);
+  return children;
+}
+
+function AppRoutes() {
   return (
     <HashRouter>
       <Routes>
@@ -46,7 +70,8 @@ export default function App() {
           <Route path="results/:attemptId" element={<ScoreReport />} />
           <Route path="review" element={<Review />} />
           <Route path="progress" element={<Progress />} />
-          <Route path="keys" element={<ApiKeys />} />
+          <Route path="keys" element={SAAS ? <Navigate to="/akun" replace /> : <ApiKeys />} />
+          <Route path="akun" element={SAAS ? <Account /> : <Navigate to="/keys" replace />} />
           <Route path="settings" element={<SettingsPage />} />
           <Route path="kamus" element={<Kamus />} />
           <Route path="kartu" element={<Kartu />} />

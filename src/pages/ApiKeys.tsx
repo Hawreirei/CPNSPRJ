@@ -21,7 +21,9 @@ import { complete, isModelUnavailable, listModelInfo, pickRecommendedModel, Prov
 import type { ProviderConfig } from '../providers';
 import { Badge, ProgressBar } from '../components/ui';
 
-const SHORT_NAME: Record<ProviderId, string> = { gemini: 'Gemini', openai: 'OpenAI', anthropic: 'Claude', compat: 'Lainnya' };
+const SHORT_NAME: Record<ProviderId, string> = { gemini: 'Gemini', openai: 'OpenAI', anthropic: 'Claude', compat: 'Lainnya', cloud: 'Server' };
+/** Providers a learner can add a key for; the server one is added by the app itself. */
+const OWN_PROVIDERS = (Object.keys(PROVIDERS) as ProviderId[]).filter((p) => p !== 'cloud');
 
 async function testConnection(cfg: ProviderConfig): Promise<string> {
   const t = Date.now();
@@ -101,7 +103,7 @@ function ExtensionWarning() {
         <li>
           Batasi apa yang bisa dilakukan key bila sampai bocor:
           <ul className="mt-1 list-disc space-y-0.5 pl-5">
-            {(Object.keys(PROVIDERS) as ProviderId[]).map((p) => (
+            {OWN_PROVIDERS.map((p) => (
               <li key={p}>
                 {SHORT_NAME[p]}: {PROVIDERS[p].limitHelp.text} (
                 <a className="text-brand-600 dark:text-brand-300 underline" href={PROVIDERS[p].limitHelp.url} target="_blank" rel="noreferrer">
@@ -180,7 +182,7 @@ function AddKeyForm({ onDone, onCancel }: { onDone: () => void; onCancel?: () =>
       <div>
         <div className="label">1. Pilih penyedia</div>
         <div className="flex flex-wrap gap-2">
-          {(Object.keys(PROVIDERS) as ProviderId[]).map((p) => (
+          {OWN_PROVIDERS.map((p) => (
             <button
               key={p}
               onClick={() => pickProvider(p)}

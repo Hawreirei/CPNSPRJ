@@ -17,6 +17,15 @@ export interface Release {
 
 export const CHANGELOG: Release[] = [
   {
+    version: '1.12.0',
+    date: '2026-12-04',
+    items: [
+      'Akun: masuk dengan Google atau email dan kata sandi. Akun baru langsung mendapat trial berupa 2 set SKD lengkap (TWK 30, TIU 35, TKP 45) beserta kunci dan pembahasan, siap untuk ujian simulasi CAT dan latihan.',
+      'Berlangganan bulanan atau sekali bayar untuk akses selamanya membuka pembuatan set soal baru dengan AI tanpa perlu API key sendiri. Pembayaran lewat Mayar (QRIS, e-wallet, transfer bank), dan akses aktif otomatis setelah lunas.',
+      'Menu API Key berganti menjadi Akun: status langganan, riwayat pembayaran, pemakaian AI bulan ini, dan ganti kata sandi.',
+    ],
+  },
+  {
     version: '1.11.0',
     date: '2026-10-16',
     items: [

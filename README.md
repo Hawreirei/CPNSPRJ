@@ -52,6 +52,12 @@ Setiap set terdiri dari tiga keluaran yang saling terhubung:
 | PWA | Bisa dipasang; set tersimpan dan simulasi berjalan offline |
 | Apa yang baru | Nomor versi di Pengaturan dan log galat; setelah pembaruan, Beranda menampilkan perubahan sejak versi terakhir yang dilihat. Riwayat lengkap di Bantuan dan [CHANGELOG.md](CHANGELOG.md) |
 
+## Akun dan langganan
+
+Versi yang di-deploy ke GitHub Pages meminta login (Google atau email). Akun baru mendapat trial berupa 2 set SKD lengkap. Berlangganan bulanan atau sekali bayar selamanya (lewat Mayar) membuka pembuatan set baru dengan AI milik aplikasi, tanpa API key sendiri. Backend-nya Supabase: tabel dan Edge Function ada di `supabase/`. Pengaturan Google, Mayar, harga, dan paket soal dijelaskan di [docs/saas-setup.md](docs/saas-setup.md).
+
+Build tanpa `VITE_SUPABASE_URL` dan `VITE_SUPABASE_PUBLISHABLE_KEY` (lihat `.env.example`) tetap berjalan tanpa login dengan API key milik pengguna seperti dijelaskan di bawah.
+
 ## Penyedia AI
 
 Gemini, OpenAI, Anthropic Claude, dan endpoint OpenAI-compatible (misal OpenRouter). Permintaan dikirim langsung dari browser ke penyedia.
