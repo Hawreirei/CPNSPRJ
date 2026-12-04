@@ -53,11 +53,20 @@ export async function getSettings(): Promise<Settings> {
   return settings;
 }
 
-export async function saveSettings(patch: Partial<Settings>): Promise<void> {
-  const cur = await getSettings();
-  const next = { ...cur, ...patch };
-  await db.meta.put({ key: 'settings', value: next });
-  if ('examPackages' in patch) setCustomPackages(next.examPackages);
+/**
+ * Merge a change into the stored settings. Read and write share one transaction, so two quick
+ * saves cannot overwrite each other; pass a function to build the change from the stored
+ * settings rather than from a render's copy that may be out of date.
+ */
+export async function saveSettings(patch: Partial<Settings> | ((cur: Settings) => Partial<Settings>)): Promise<void> {
+  const [change, next] = await db.transaction('rw', db.meta, async () => {
+    const cur = await getSettings();
+    const change = typeof patch === 'function' ? patch(cur) : patch;
+    const next = { ...cur, ...change };
+    await db.meta.put({ key: 'settings', value: next });
+    return [change, next] as const;
+  });
+  if ('examPackages' in change) setCustomPackages(next.examPackages);
 }
 
 export function useSettings(): Settings {
