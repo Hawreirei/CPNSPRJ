@@ -27,9 +27,11 @@ test('Lab Pola makes a question of the chosen kind, traces its rules, and turns 
   await page.getByRole('button', { name: /^Sisi berhadapan/ }).click();
   await expect(page.getByRole('img', { name: /^Gambar 1: Kubus/ })).toBeVisible();
 
-  // Number tables: a 3 × 3 table read by rows or columns, with plain number options.
+  // Number tables: a 3 × 3 table read by rows or columns, with plain number options. The level is
+  // still sulit, where the "?" may be any cell, not only the last one.
   await page.getByRole('button', { name: 'Tabel Angka', exact: true }).click();
-  await expect(page.getByRole('img', { name: /^Baris 1: \d+; \d+; \d+\. Baris 2: .*tanda tanya$/ })).toBeVisible();
+  const row = '(?:\\d+|tanda tanya); (?:\\d+|tanda tanya); (?:\\d+|tanda tanya)';
+  await expect(page.getByRole('img', { name: new RegExp(`^(?=.*tanda tanya)Baris 1: ${row}\\. Baris 2: ${row}\\. Baris 3: ${row}$`) })).toBeVisible();
   await page.getByRole('button', { name: /^A \d+$/ }).click();
   await expect(page.getByText(/^Aturan setiap (baris|kolom):/)).toBeVisible();
 
