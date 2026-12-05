@@ -1,7 +1,6 @@
 import { useEffect, useState, Suspense } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { NavLink, Outlet } from 'react-router-dom';
-import { Disclaimer } from './Disclaimer';
 import { Icon, type IconName } from './icons';
 import { useUpdateWaiting } from '../lib/pwa';
 import { useStudyReminder } from '../lib/reminder';
@@ -139,7 +138,6 @@ export default function Layout() {
             </button>
           </div>
         )}
-        <Disclaimer />
         <div className="mx-auto max-w-[1400px] p-4 md:px-6 md:py-5 xl:px-8">
           {/* Pages load on first visit; the menu stays put meanwhile. */}
           <Suspense fallback={null}>

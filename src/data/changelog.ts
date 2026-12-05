@@ -21,6 +21,7 @@ export const CHANGELOG: Release[] = [
     date: '2026-12-05',
     items: [
       'Aplikasi kini bernama SKORIN. Satu web, semua latihan: logo, ikon aplikasi di layar utama, warna, dan huruf (Plus Jakarta Sans) mengikuti tampilan SKORIN. Data, cadangan, dan set bersama lama tetap terbaca seperti biasa.',
+      'Pita kuning pemberitahuan di atas setiap halaman sudah dihapus, sehingga ruang layar lebih lega.',
     ],
   },
   {

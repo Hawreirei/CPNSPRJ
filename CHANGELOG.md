@@ -5,6 +5,7 @@ Perubahan yang terasa bagi pengguna, per versi. Berkas ini dibuat dari `src/data
 ## 1.13.0 (2026-12-05)
 
 - Aplikasi kini bernama SKORIN. Satu web, semua latihan: logo, ikon aplikasi di layar utama, warna, dan huruf (Plus Jakarta Sans) mengikuti tampilan SKORIN. Data, cadangan, dan set bersama lama tetap terbaca seperti biasa.
+- Pita kuning pemberitahuan di atas setiap halaman sudah dihapus, sehingga ruang layar lebih lega.
 
 ## 1.12.0 (2026-12-04)
 
