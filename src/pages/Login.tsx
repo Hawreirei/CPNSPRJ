@@ -66,7 +66,7 @@ export default function Login() {
       <div className="w-full max-w-sm space-y-5">
         <div className="space-y-2">
           <h1>
-            <Logo className="h-9" />
+            <Logo className="h-10" />
           </h1>
           <p className="muted">Satu web, semua latihan. Latihan SKD CPNS dan PPPK dengan simulasi CAT.</p>
         </div>

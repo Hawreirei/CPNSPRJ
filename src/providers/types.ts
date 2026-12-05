@@ -104,7 +104,7 @@ export const PROVIDERS: Record<ProviderId, ProviderInfo> = {
     needsBaseUrl: true,
   },
   cloud: {
-    name: 'AI SKORIN CASN',
+    name: 'AI SKORIN',
     defaultModel: 'server',
     suggestedModels: ['server'],
     keyUrl: '',

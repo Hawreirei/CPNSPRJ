@@ -187,7 +187,7 @@ export async function exportDocx(meta: ExportMeta, questions: Question[], pack: 
   }
 
   const doc = new Document({
-    creator: settings.brandName || 'SKORIN CASN',
+    creator: settings.brandName || 'SKORIN',
     title: `${PACK_TITLES[pack]} - ${meta.name}`,
     styles: { default: { document: { run: { font: 'Calibri', size: 22 } } } },
     sections: [

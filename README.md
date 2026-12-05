@@ -1,6 +1,6 @@
-# SKORIN CASN
+# SKORIN
 
-_Satu web, semua latihan._ Lini CASN dari SKORIN.
+_Satu web, semua latihan._
 
 Aplikasi web untuk membuat set latihan seleksi **CASN** (calon ASN) dengan AI, untuk dua jalurnya: **CPNS** (SKD: TWK, TIU, TKP) dan **PPPK**. Buat Soal dimulai dengan memilih salah satunya. Set dibuat memakai **API key milik pengguna sendiri**. Ujian lain bisa ditambahkan lewat berkas paket ujian. Tanpa server dan tanpa login: semua data tersimpan di browser.
 
@@ -121,7 +121,7 @@ Tampilan mengikuti [Panduan brand SKORIN](docs/brand/panduan-brand-skorin.pdf): 
 
 | Berkas | Dipakai untuk |
 |---|---|
-| `logo-skorin-casn.svg`, `logo-skorin-casn-putih.svg` | Logo di menu dan halaman masuk (biru untuk tema terang, putih untuk tema gelap) |
+| `logo-skorin.svg`, `logo-skorin-putih.svg` | Logo di menu dan halaman masuk (biru untuk tema terang, putih untuk tema gelap) |
 | `favicon.svg`, `favicon.ico`, `apple-touch-icon.png` | Ikon tab browser dan iOS |
 | `icon-192.png`, `icon-512.png`, `icon-maskable-512.png` | Ikon aplikasi PWA dan notifikasi pengingat |
 | `og-image.png` | Gambar pratinjau saat tautan dibagikan |

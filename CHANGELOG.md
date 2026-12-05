@@ -4,7 +4,7 @@ Perubahan yang terasa bagi pengguna, per versi. Berkas ini dibuat dari `src/data
 
 ## 1.13.0 (2026-12-05)
 
-- Aplikasi kini bernama SKORIN CASN. Satu web, semua latihan: logo, ikon aplikasi di layar utama, warna, dan huruf (Plus Jakarta Sans) mengikuti tampilan SKORIN. Data, cadangan, dan set bersama lama tetap terbaca seperti biasa.
+- Aplikasi kini bernama SKORIN. Satu web, semua latihan: logo, ikon aplikasi di layar utama, warna, dan huruf (Plus Jakarta Sans) mengikuti tampilan SKORIN. Data, cadangan, dan set bersama lama tetap terbaca seperti biasa.
 
 ## 1.12.0 (2026-12-04)
 

@@ -151,13 +151,13 @@ export default function Layout() {
   );
 }
 
-/** The SKORIN CASN logo; on the icon-only rail (tablets, small laptops) just the square mark. */
+/** The SKORIN logo; on the icon-only rail (tablets, small laptops) just the square mark. */
 function Brand({ compact }: { compact?: boolean }) {
   return (
     <div className="flex flex-col gap-1 md:max-xl:items-center">
-      {compact && <img src={`${import.meta.env.BASE_URL}favicon.svg`} alt="SKORIN CASN" className="hidden h-9 w-9 md:max-xl:block" />}
+      {compact && <img src={`${import.meta.env.BASE_URL}favicon.svg`} alt="SKORIN" className="hidden h-9 w-9 md:max-xl:block" />}
       <div className={compact ? 'md:max-xl:hidden' : ''}>
-        <Logo className="h-6 xl:h-7" />
+        <Logo className="h-7 xl:h-8" />
         <div className="mt-1 text-[11px] font-medium text-slate-600 dark:text-slate-400">Satu web, semua latihan.</div>
       </div>
     </div>

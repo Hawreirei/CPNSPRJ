@@ -49,7 +49,7 @@ Deno.serve(async (req) => {
         email: user.email ?? '',
         mobile,
         amount: plan.price,
-        description: `SKORIN CASN: ${plan.name}`,
+        description: `SKORIN: ${plan.name}`,
         redirectUrl: `${returnUrl}${sep}payment=${pay.id}`,
         expiredAt: new Date(Date.now() + 24 * 3600_000).toISOString(),
       });

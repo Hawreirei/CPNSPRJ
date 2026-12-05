@@ -9,7 +9,7 @@ export const CLOUD_MODEL = 'server';
 export const cloudKeyRecord = (): ApiKeyRecord => ({
   id: CLOUD_KEY_ID,
   provider: 'cloud',
-  label: 'AI SKORIN CASN',
+  label: 'AI SKORIN',
   model: CLOUD_MODEL,
   isDefault: true,
   createdAt: Date.now(),

@@ -255,9 +255,7 @@ export function parseShared(raw: unknown): SharedSet {
   const kind = (raw as { kind?: unknown } | null)?.kind;
   if (!raw || typeof raw !== 'object' || (raw as { app?: unknown }).app !== 'cpns-skd-builder' || kind !== 'set') {
     throw new Error(
-      kind === undefined && (raw as { sets?: unknown } | null)?.sets
-        ? 'Ini berkas cadangan, bukan set bersama. Pulihkan lewat Pengaturan.'
-        : 'Berkas bukan set bersama SKORIN CASN.',
+      kind === undefined && (raw as { sets?: unknown } | null)?.sets ? 'Ini berkas cadangan, bukan set bersama. Pulihkan lewat Pengaturan.' : 'Berkas bukan set bersama SKORIN.',
     );
   }
   const version = (raw as { version?: unknown }).version;

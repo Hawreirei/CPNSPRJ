@@ -69,7 +69,7 @@ export default defineConfig({
       injectRegister: false,
       includeAssets: ['favicon.svg', 'favicon.ico', 'apple-touch-icon.png'],
       manifest: {
-        name: 'SKORIN CASN',
+        name: 'SKORIN',
         short_name: 'SKORIN',
         description: 'Satu web, semua latihan. Latihan CPNS (SKD: TWK, TIU, TKP) dan PPPK, simulasi CAT, dan laporan skor.',
         lang: 'id',

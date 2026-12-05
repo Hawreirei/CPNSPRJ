@@ -20,7 +20,7 @@ export const CHANGELOG: Release[] = [
     version: '1.13.0',
     date: '2026-12-05',
     items: [
-      'Aplikasi kini bernama SKORIN CASN. Satu web, semua latihan: logo, ikon aplikasi di layar utama, warna, dan huruf (Plus Jakarta Sans) mengikuti tampilan SKORIN. Data, cadangan, dan set bersama lama tetap terbaca seperti biasa.',
+      'Aplikasi kini bernama SKORIN. Satu web, semua latihan: logo, ikon aplikasi di layar utama, warna, dan huruf (Plus Jakarta Sans) mengikuti tampilan SKORIN. Data, cadangan, dan set bersama lama tetap terbaca seperti biasa.',
     ],
   },
   {
