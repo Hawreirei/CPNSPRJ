@@ -9,6 +9,7 @@ import { db, useSettings } from '../db';
 import { isQuotaError, QUOTA_MESSAGE } from '../engine/storage';
 import { dueQueue } from '../engine/srs';
 import { SAAS } from '../lib/supabase';
+import { Logo } from './Logo';
 
 interface NavItem {
   to: string;
@@ -150,13 +151,14 @@ export default function Layout() {
   );
 }
 
+/** The SKORIN CASN logo; on the icon-only rail (tablets, small laptops) just the square mark. */
 function Brand({ compact }: { compact?: boolean }) {
   return (
-    <div className="flex items-center gap-2.5 md:max-xl:justify-center">
-      <img src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" className="h-8 w-8" />
-      <div className={`leading-tight ${compact ? 'md:max-xl:sr-only' : ''}`}>
-        <div className="text-sm font-bold">CASN Set Builder</div>
-        <div className="text-[11px] text-slate-500 dark:text-slate-400">Latihan CPNS dan PPPK</div>
+    <div className="flex flex-col gap-1 md:max-xl:items-center">
+      {compact && <img src={`${import.meta.env.BASE_URL}favicon.svg`} alt="SKORIN CASN" className="hidden h-9 w-9 md:max-xl:block" />}
+      <div className={compact ? 'md:max-xl:hidden' : ''}>
+        <Logo className="h-6 xl:h-7" />
+        <div className="mt-1 text-[11px] font-medium text-slate-600 dark:text-slate-400">Satu web, semua latihan.</div>
       </div>
     </div>
   );

@@ -1,4 +1,6 @@
-# CASN Set Builder
+# SKORIN CASN
+
+_Satu web, semua latihan._ Lini CASN dari SKORIN.
 
 Aplikasi web untuk membuat set latihan seleksi **CASN** (calon ASN) dengan AI, untuk dua jalurnya: **CPNS** (SKD: TWK, TIU, TKP) dan **PPPK**. Buat Soal dimulai dengan memilih salah satunya. Set dibuat memakai **API key milik pengguna sendiri**. Ujian lain bisa ditambahkan lewat berkas paket ujian. Tanpa server dan tanpa login: semua data tersimpan di browser.
 
@@ -112,6 +114,17 @@ Durasi default 100 menit. Angka-angka SKD ini adalah bawaan aplikasi ("Bawaan ap
 **Sumber angka tidak ditampilkan di aplikasi.** Pengguna hanya melihat nama seperti "CPNS" dan "PPPK", tanpa nomor keputusan atau tahun (keputusan pemilik produk, 10 Oktober 2026). Sumbernya dicatat di kode dan di `docs/`, dan diperbarui pemilik produk secara berkala.
 
 Angka paket **PPPK** (145 soal, nilai tertinggi 670, 120 + 10 menit, tanpa ambang batas) berasal dari **Keputusan MenPAN-RB Nomor 347 Tahun 2024** tentang Mekanisme Seleksi PPPK Tahun Anggaran 2024. Rincian per diktum ada di [docs/paket-ujian.md](docs/paket-ujian.md#paket-pppk-2024-dan-rujukannya).
+
+## Brand
+
+Tampilan mengikuti [Panduan brand SKORIN](docs/brand/panduan-brand-skorin.pdf): biru `#2259BD` sebagai warna utama, kuning `#FFC93C` sebagai aksen (bukan untuk teks di atas putih), navy `#0B1B45` untuk teks, dan huruf Plus Jakarta Sans (disajikan bersama aplikasi, tanpa Google Fonts). Warna ada di `src/index.css` (`brand-*`, `navy`, `kuning`, `canvas`). Berkas di `public/`:
+
+| Berkas | Dipakai untuk |
+|---|---|
+| `logo-skorin-casn.svg`, `logo-skorin-casn-putih.svg` | Logo di menu dan halaman masuk (biru untuk tema terang, putih untuk tema gelap) |
+| `favicon.svg`, `favicon.ico`, `apple-touch-icon.png` | Ikon tab browser dan iOS |
+| `icon-192.png`, `icon-512.png`, `icon-maskable-512.png` | Ikon aplikasi PWA dan notifikasi pengingat |
+| `og-image.png` | Gambar pratinjau saat tautan dibagikan |
 
 ## Pengembangan
 

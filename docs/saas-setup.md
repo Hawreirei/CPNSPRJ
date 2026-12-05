@@ -1,4 +1,4 @@
-# Menjalankan CASN Set Builder sebagai SaaS
+# Menjalankan SKORIN CASN sebagai SaaS
 
 Mode akun aktif bila aplikasi dibangun dengan `VITE_SUPABASE_URL` dan `VITE_SUPABASE_PUBLISHABLE_KEY` (sudah diisi di `.github/workflows/deploy-pages.yml`). Tanpa keduanya, aplikasi berjalan seperti dulu: tanpa login, memakai API key milik pengguna. Uji e2e memakai mode ini.
 

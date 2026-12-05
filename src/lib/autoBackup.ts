@@ -60,7 +60,7 @@ export async function shareBackup(): Promise<boolean> {
   const file = shareableFile(await exportBackup());
   if (!file) throw new Error('Browser ini tidak bisa membagikan berkas. Pakai "Unduh cadangan".');
   try {
-    await navigator.share({ files: [file], title: 'Cadangan CASN Set Builder', text: 'Cadangan data latihan. Pulihkan lewat Pengaturan → Pulihkan dari file.' });
+    await navigator.share({ files: [file], title: 'Cadangan SKORIN CASN', text: 'Cadangan data latihan. Pulihkan lewat Pengaturan → Pulihkan dari file.' });
   } catch (e) {
     if ((e as { name?: string })?.name === 'AbortError') return false;
     throw e;

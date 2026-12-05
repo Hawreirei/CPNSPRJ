@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from 'react';
+import { Logo } from '../components/Logo';
 import { getSupabase } from '../lib/supabase';
 
 type Mode = 'masuk' | 'daftar' | 'lupa';
@@ -61,14 +62,13 @@ export default function Login() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-slate-50 p-4 dark:bg-slate-950">
+    <div className="flex min-h-screen items-center justify-center bg-canvas p-4 dark:bg-slate-950">
       <div className="w-full max-w-sm space-y-5">
-        <div className="flex items-center gap-3">
-          <img src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" className="h-10 w-10" />
-          <div>
-            <h1 className="text-lg font-bold">CASN Set Builder</h1>
-            <p className="muted text-xs">Latihan SKD CPNS dan PPPK dengan simulasi CAT</p>
-          </div>
+        <div className="space-y-2">
+          <h1>
+            <Logo className="h-9" />
+          </h1>
+          <p className="muted">Satu web, semua latihan. Latihan SKD CPNS dan PPPK dengan simulasi CAT.</p>
         </div>
 
         <div className="card space-y-4">

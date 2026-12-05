@@ -60,7 +60,7 @@ export function PatternTrace({ q }: { q: Question }) {
                   return (
                     <td
                       key={i}
-                      className={`px-2 py-0.5 ${i === step ? 'rounded bg-brand-50 dark:bg-slate-800' : ''} ${isGap(v) && shown ? 'font-semibold text-green-700 dark:text-green-400' : ''}`}
+                      className={`px-2 py-0.5 ${i === step ? 'rounded bg-brand-50 dark:bg-slate-800' : ''} ${isGap(v) && shown ? 'font-semibold text-green-800 dark:text-green-400' : ''}`}
                     >
                       {shown ? (isGap(v) ? v.slice(4) : v) : '·'}
                     </td>
