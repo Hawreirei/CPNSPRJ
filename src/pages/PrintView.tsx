@@ -7,6 +7,7 @@ import type { Question } from '../domain/types';
 import { KeyLine, QuestionCard } from '../components/QuestionCard';
 import { PACK_TITLES, type PackKind } from '../lib/exportDocx';
 import { scoringRulesText, specOf, subtestsIn } from '../domain/examPackage';
+import { sourceLine } from '../lib/source';
 
 export default function PrintView() {
   const { setId = '' } = useParams();
@@ -120,9 +121,7 @@ export default function PrintView() {
           {soal(true)}
         </>
       )}
-      <footer className="mt-8 border-t pt-2 text-center text-[10px] text-slate-500">
-        Materi latihan buatan AI, bukan produk resmi BKN. Periksa materi TWK ke sumber resmi; skor TKP adalah rasional, bukan kunci resmi.
-      </footer>
+      <footer className="mt-8 border-t pt-2 text-center text-[10px] text-slate-500">{sourceLine()}</footer>
     </div>
   );
 }

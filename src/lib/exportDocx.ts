@@ -7,6 +7,7 @@ import { cellSvg, figureSvg, hasStemFigure, optionSize, svgToPng } from './figur
 import { isImageSrc, printSize } from '../domain/questionImage';
 import { isGraded, scoringRulesText, specOf, subtestsIn } from '../domain/examPackage';
 import { toPlain } from './richText';
+import { sourceLine } from './source';
 
 export type PackKind = 'soal' | 'soal-kunci' | 'lengkap' | 'kunci' | 'pembahasan';
 
@@ -199,7 +200,7 @@ export async function exportDocx(meta: ExportMeta, questions: Question[], pack: 
                 alignment: AlignmentType.CENTER,
                 children: [
                   new TextRun({
-                    text: 'Materi latihan buatan AI, bukan produk resmi BKN. Periksa materi TWK ke sumber resmi; skor TKP adalah rasional, bukan kunci resmi.',
+                    text: sourceLine(),
                     size: 14,
                     color: '777777',
                   }),
