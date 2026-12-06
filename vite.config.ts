@@ -67,25 +67,27 @@ export default defineConfig({
       registerType: 'autoUpdate',
       // Registered from src/lib/pwa.ts so updates apply without a manual hard refresh.
       injectRegister: false,
-      includeAssets: ['favicon.svg'],
+      includeAssets: ['favicon.svg', 'favicon.ico', 'apple-touch-icon.png'],
       manifest: {
-        name: 'CASN Set Builder',
-        short_name: 'CASN Builder',
-        description: 'Buat set latihan CPNS (SKD: TWK, TIU, TKP) dan PPPK dengan AI, simulasi CAT, dan laporan skor.',
+        name: 'SKORIN',
+        short_name: 'SKORIN',
+        description: 'Satu web, semua latihan. Latihan CPNS (SKD: TWK, TIU, TKP) dan PPPK, simulasi CAT, dan laporan skor.',
         lang: 'id',
         start_url: './',
         scope: './',
         display: 'standalone',
-        background_color: '#f8fafc',
-        theme_color: '#2259bd',
+        background_color: '#FFFFFF',
+        theme_color: '#2259BD',
         icons: [
-          { src: 'pwa-192.png', sizes: '192x192', type: 'image/png' },
-          { src: 'pwa-512.png', sizes: '512x512', type: 'image/png' },
-          { src: 'pwa-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+          { src: 'icon-192.png', sizes: '192x192', type: 'image/png' },
+          { src: 'icon-512.png', sizes: '512x512', type: 'image/png' },
+          { src: 'icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
         ],
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
+        // The link-preview picture is for other sites, not for the app offline.
+        globIgnores: ['og-image.png'],
         maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
         navigateFallback: 'index.html',
         // Public pages Google's sign-in screen links to; open them as they are, never as the app.

@@ -2,6 +2,12 @@
 
 Perubahan yang terasa bagi pengguna, per versi. Berkas ini dibuat dari `src/data/changelog.ts` dengan `npm run changelog`; jangan diedit langsung.
 
+## 1.13.0 (2026-12-05)
+
+- Aplikasi kini bernama SKORIN. Satu web, semua latihan: logo, ikon aplikasi di layar utama, warna, dan huruf (Plus Jakarta Sans) mengikuti tampilan SKORIN. Data, cadangan, dan set bersama lama tetap terbaca seperti biasa.
+- Pita kuning pemberitahuan di atas setiap halaman sudah dihapus, sehingga ruang layar lebih lega.
+- Catatan kaki berkas PDF, Word, dan cetakan kini berbunyi "Dibuat dengan SKORIN" beserta alamat webnya.
+
 ## 1.12.0 (2026-12-04)
 
 - Akun: masuk dengan Google atau email dan kata sandi. Akun baru langsung mendapat trial berupa 2 set SKD lengkap (TWK 30, TIU 35, TKP 45) beserta kunci dan pembahasan, siap untuk ujian simulasi CAT dan latihan.

@@ -45,7 +45,7 @@ async function claimToday(time: string, now: number): Promise<boolean> {
 }
 
 function show(c: ReminderContent, reg: ServiceWorkerRegistration | undefined) {
-  const options: NotificationOptions = { body: c.body, tag: 'study-reminder', icon: new URL('pwa-192.png', document.baseURI).href, data: { hash: c.hash } };
+  const options: NotificationOptions = { body: c.body, tag: 'study-reminder', icon: new URL('icon-192.png', document.baseURI).href, data: { hash: c.hash } };
   // Through the service worker where one is active: its notifications work on phones and handle clicks there.
   if (reg?.active) return reg.showNotification(c.title, options);
   const n = new Notification(c.title, options);

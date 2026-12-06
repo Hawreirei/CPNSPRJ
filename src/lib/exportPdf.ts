@@ -9,6 +9,7 @@ import { cellSvg, figureSvg, hasStemFigure, optionSize, svgToPng } from './figur
 import { hasStudentHeader, keyText, PACK_TITLES, type ExportMeta, type PackKind } from './exportDocx';
 import { isGraded, isTopOption, scoringRulesText, specOf, subtestsIn } from '../domain/examPackage';
 import { toPlain } from './richText';
+import { appAddress } from './source';
 
 function toBase64(bytes: Uint8Array): string {
   let bin = '';
@@ -121,7 +122,7 @@ export async function exportPdf(meta: ExportMeta, questions: Question[], pack: P
   }
 
   const doc: TDocumentDefinitions = {
-    info: { title: `${PACK_TITLES[pack]} - ${meta.name}`, creator: settings.brandName || 'CASN Set Builder' },
+    info: { title: `${PACK_TITLES[pack]} - ${meta.name}`, creator: settings.brandName || 'SKORIN' },
     pageSize: 'A4',
     pageMargins: [40, 40, 40, 50],
     defaultStyle: { fontSize: 10.5, lineHeight: 1.2 },
@@ -133,7 +134,7 @@ export async function exportPdf(meta: ExportMeta, questions: Question[], pack: P
     footer: (page, pages) => ({
       margin: [40, 10, 40, 0],
       columns: [
-        { text: 'Latihan buatan AI, bukan produk resmi BKN. Periksa materi TWK ke sumber resmi.', fontSize: 7, color: '#777777' },
+        { text: ['Dibuat dengan SKORIN · ', { text: appAddress(), link: location.origin + location.pathname }], fontSize: 7, color: '#777777' },
         { text: `${page} / ${pages}`, alignment: 'right', fontSize: 8, color: '#777777', width: 40 },
       ],
     }),

@@ -207,7 +207,6 @@ export default function Help() {
       <section className="card space-y-2 border-amber-300 dark:border-amber-800">
         <h2>Penting</h2>
         <ul className="list-disc space-y-1 pl-5">
-          <li>Aplikasi ini untuk latihan dan bukan produk resmi BKN.</li>
           <li>Konten TWK buatan AI bisa keliru. Periksa ke sumber resmi (teks UUD 1945, peraturan perundang-undangan, buku sejarah resmi).</li>
           <li>Skor TKP adalah rasional berbasis nilai pelayanan publik, bukan kunci resmi.</li>
           <li>Jumlah soal, waktu, dan ambang batas dapat berubah. Sesuaikan di Pengaturan sesuai pengumuman resmi terbaru.</li>

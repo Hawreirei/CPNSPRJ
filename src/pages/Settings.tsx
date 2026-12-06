@@ -68,7 +68,7 @@ export default function SettingsPage() {
         <div className="max-w-4xl space-y-4">
           <section id="atur-tampilan" className="card space-y-3 scroll-mt-4">
             <h2>Tampilan & kop dokumen</h2>
-            <div className="grid gap-3 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div>
                 <label className="label" htmlFor="brand-name">
                   Nama lembaga/bimbel (tampil di file unduhan)
@@ -85,7 +85,7 @@ export default function SettingsPage() {
                     id="brand-logo"
                     type="file"
                     accept="image/png,image/jpeg"
-                    className="text-sm"
+                    className="min-w-0 text-sm"
                     onChange={(e) => {
                       const f = e.target.files?.[0];
                       if (!f) return;
