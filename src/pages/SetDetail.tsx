@@ -114,11 +114,12 @@ export default function SetDetail() {
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-start justify-between gap-3">
-        <div className="min-w-0 flex-1">
+        {/* At least 20rem for the name: on a tablet the buttons go under it instead of cutting it off. */}
+        <div className="min-w-0 flex-1 basis-80">
           {/* The visible name is an editable field; the page still needs a heading. */}
           <h1 className="sr-only">{set.name}</h1>
           <input
-            className="w-full bg-transparent text-2xl font-semibold tracking-tight outline-none focus:underline"
+            className="w-full bg-transparent text-2xl font-extrabold tracking-tight outline-none focus:underline"
             defaultValue={set.name}
             onBlur={(e) => e.target.value.trim() && db.sets.update(set.id, { name: e.target.value.trim() })}
             aria-label="Nama set (klik untuk mengganti)"
