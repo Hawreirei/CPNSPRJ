@@ -2,6 +2,12 @@
 
 Perubahan yang terasa bagi pengguna, per versi. Berkas ini dibuat dari `src/data/changelog.ts` dengan `npm run changelog`; jangan diedit langsung.
 
+## 1.15.0 (2026-12-06)
+
+- Soal SKD buatan AI kini mengikuti kisi-kisi SKD terbaru (2026). TKP memakai enam aspek terbaru, termasuk aspek baru Anti Radikalisme. Lima aspek TKP lama serta Sinonim dan Antonim di TIU tidak dibuat lagi; soal lama bertopik itu tetap ada di Bank Soal.
+- Setiap topik kini disertai tujuan dan bentuk soalnya. TWK lebih banyak memuat studi kasus penerapan nilai. Bahasa Indonesia diuji sebagai bahasa negara dan bahasa persatuan.
+- Perbandingan Kuantitatif kini berbentuk soal P dan Q ("Hubungan P dan Q yang tepat adalah ..."). Kuncinya diperiksa ulang otomatis dari selisih P dan Q.
+
 ## 1.14.0 (2026-12-06)
 
 - Akun baru kini mendapat trial 2 hari dengan semua fitur terbuka: 2 set SKD lengkap, simulasi CAT, latihan, fitur AI, dan pembuatan 1 set soal baru dengan AI. Sisa masa trial terlihat di halaman Akun.

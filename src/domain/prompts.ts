@@ -1,5 +1,6 @@
-import { NUMERIC_TOPICS } from './blueprint';
+import { NUMERIC_TOPICS, QUANT_COMPARISON } from './blueprint';
 import { isGraded, isSkd, packageOf, scoringOf, specOf } from './examPackage';
+import { topicAims } from './materi';
 import type { BatchItem, Difficulty, Question, Subtest } from './types';
 
 export const SYSTEM_PROMPT = `Anda adalah penyusun soal latihan SKD CPNS (Seleksi Kompetensi Dasar) yang teliti.
@@ -38,16 +39,22 @@ ${scoring}`;
 
 function subtestGuide(subtest: Subtest, topics: string[]): string {
   if (!isSkd(packageOf(subtest))) return packageGuide(subtest, topics);
+  const aims = topicAims(subtest, topics);
+  return aims ? `${skdGuide(subtest, topics)}\n${aims}` : skdGuide(subtest, topics);
+}
+
+function skdGuide(subtest: Subtest, topics: string[]): string {
   const list = topics.map((t) => `"${t}"`).join(', ');
   if (subtest === 'TWK') {
     return `Sub-tes: TWK (Tes Wawasan Kebangsaan). Topik: ${list}.
-Variasikan jenis: ingatan konsep, studi kasus "nilai apa yang tercermin", dan dasar hukum.
+SKD menilai pengetahuan DAN kemampuan menerapkannya: variasikan antara studi kasus penerapan nilai ("sikap yang mencerminkan ..."), pemahaman konsep, dan dasar hukum, dengan studi kasus paling sedikit separuh soal.
 Hanya satu opsi benar; pengecoh harus masuk akal.
 WAJIB isi "reference" dengan rujukan spesifik (contoh: "Sila ke-3 Pancasila", "UUD 1945 Pasal 27 ayat (3)", "Sumpah Pemuda 28 Oktober 1928").
 Jika Anda tidak yakin fakta atau nomor pasal benar, isi "confidence": "low". Jangan mengarang nomor pasal.`;
   }
   if (subtest === 'TIU') {
-    const numeric = topics.filter((t) => NUMERIC_TOPICS.has(t));
+    // Quantitative comparison has its own expression (P - Q), given with its aims.
+    const numeric = topics.filter((t) => NUMERIC_TOPICS.has(t) && t !== QUANT_COMPARISON);
     return `Sub-tes: TIU (Tes Intelegensia Umum). Topik: ${list}.
 Hanya satu opsi benar.${
       numeric.length

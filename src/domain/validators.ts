@@ -113,12 +113,17 @@ export function checkMath(q: Question): { question: Question; flags: Flag[] } {
     flags.push({ kind: 'math-mismatch', severity: 'warn', message: 'Jawaban hitungan tidak bisa diperiksa otomatis. Cek manual.' });
     return { question: q, flags };
   }
+  // "P > Q" style options: the expression is P - Q and its sign picks the relation.
+  const comparing = q.options.some((o) => relationOf(o.text));
+  const sign = approxEqual(value, 0) ? '=' : value > 0 ? '>' : '<';
   const matches: OptionLabel[] = q.options
     .filter((o) => {
+      if (comparing) return relationOf(o.text) === sign;
       const n = parseNumeric(o.text);
       return n !== null && approxEqual(n, value);
     })
     .map((o) => o.label);
+  const formatNum = (n: number) => (comparing ? `P − Q = ${formatNumber(n)}, jadi P ${sign} Q` : formatNumber(n));
 
   if (matches.length === 1 && matches[0] === q.answer) return { question: q, flags };
 
@@ -183,7 +188,22 @@ export function explainedOption(q: Question): OptionLabel | undefined {
   return hits.length === 1 ? hits[0].label : undefined;
 }
 
-function formatNum(n: number): string {
+/** "P > Q", "$Q < P$", "P = Q" as the relation of P to Q; undefined for any other option. */
+export function relationOf(text: string): '>' | '<' | '=' | undefined {
+  const t = text
+    .replace(/\$|\s/g, '')
+    .replace(/\\gt|&gt;/g, '>')
+    .replace(/\\lt|&lt;/g, '<')
+    .replace(/[.。]$/, '')
+    .toUpperCase();
+  const m = t.match(/^([PQ])([<>=])([PQ])$/);
+  if (!m || m[1] === m[3]) return undefined;
+  const op = m[2] as '>' | '<' | '=';
+  if (m[1] === 'P' || op === '=') return op;
+  return op === '>' ? '<' : '>';
+}
+
+function formatNumber(n: number): string {
   return Number.isInteger(n) ? n.toLocaleString('id-ID') : n.toLocaleString('id-ID', { maximumFractionDigits: 4 });
 }
 
