@@ -18,6 +18,7 @@ const message = (e: unknown) => {
 
 export default function Login() {
   const [mode, setMode] = useState<Mode>('masuk');
+  const [withEmail, setWithEmail] = useState(false);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [busy, setBusy] = useState(false);
@@ -72,71 +73,91 @@ export default function Login() {
         </div>
 
         <div className="card space-y-4">
-          <h2 className="text-base">{mode === 'masuk' ? 'Masuk' : mode === 'daftar' ? 'Daftar akun baru' : 'Lupa kata sandi'}</h2>
-          {mode !== 'lupa' && (
-            <>
-              <button type="button" className="btn w-full justify-center" onClick={google}>
-                <GoogleMark /> Lanjutkan dengan Google
-              </button>
-              <div className="flex items-center gap-2 text-xs text-slate-500">
-                <span className="h-px flex-1 bg-slate-200 dark:bg-slate-700" /> atau dengan email <span className="h-px flex-1 bg-slate-200 dark:bg-slate-700" />
-              </div>
-            </>
+          <h2 className="text-base">{!withEmail || mode === 'masuk' ? 'Masuk' : mode === 'daftar' ? 'Daftar akun baru' : 'Lupa kata sandi'}</h2>
+          <button type="button" className="btn btn-primary w-full justify-center py-3 text-base" onClick={google}>
+            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white">
+              <GoogleMark />
+            </span>
+            Masuk dengan Google
+          </button>
+          <p className="muted text-center text-xs">Akun baru otomatis dibuat saat pertama kali masuk.</p>
+          {error && !withEmail && (
+            <p role="alert" className="text-sm text-red-700 dark:text-red-300">
+              {error}
+            </p>
           )}
-          <form className="space-y-3" onSubmit={submit}>
-            <div>
-              <label className="label" htmlFor="login-email">
-                Email
-              </label>
-              <input id="login-email" className="input" type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} />
-            </div>
-            {mode !== 'lupa' && (
-              <div>
-                <label className="label" htmlFor="login-password">
-                  Kata sandi
-                </label>
-                <input
-                  id="login-password"
-                  className="input"
-                  type="password"
-                  autoComplete={mode === 'daftar' ? 'new-password' : 'current-password'}
-                  minLength={mode === 'daftar' ? 8 : undefined}
-                  required
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                />
-              </div>
-            )}
-            {error && (
-              <p role="alert" className="text-sm text-red-700 dark:text-red-300">
-                {error}
-              </p>
-            )}
-            {info && (
-              <p role="status" className="text-sm text-green-700 dark:text-green-300">
-                {info}
-              </p>
-            )}
-            <button className="btn btn-primary w-full justify-center" disabled={busy}>
-              {busy ? 'Memproses…' : mode === 'masuk' ? 'Masuk' : mode === 'daftar' ? 'Daftar' : 'Kirim tautan'}
-            </button>
-          </form>
-          <div className="flex flex-wrap justify-between gap-2 text-sm">
-            {mode === 'masuk' ? (
-              <>
-                <button type="button" className="text-brand-600 underline dark:text-brand-300" onClick={() => setMode('daftar')}>
-                  Belum punya akun? Daftar
-                </button>
-                <button type="button" className="text-brand-600 underline dark:text-brand-300" onClick={() => setMode('lupa')}>
-                  Lupa kata sandi
-                </button>
-              </>
-            ) : (
-              <button type="button" className="text-brand-600 underline dark:text-brand-300" onClick={() => setMode('masuk')}>
-                Sudah punya akun? Masuk
+
+          {!withEmail ? (
+            <div className="border-t border-slate-200 pt-3 text-center dark:border-slate-700">
+              <button
+                type="button"
+                className="text-sm text-slate-600 underline dark:text-slate-300"
+                onClick={() => {
+                  setWithEmail(true);
+                  setError(null);
+                }}
+              >
+                Masuk dengan email dan kata sandi
               </button>
-            )}
-          </div>
+            </div>
+          ) : (
+            <div className="space-y-3 border-t border-slate-200 pt-3 dark:border-slate-700">
+              <form className="space-y-3" onSubmit={submit}>
+                <div>
+                  <label className="label" htmlFor="login-email">
+                    Email
+                  </label>
+                  <input id="login-email" className="input" type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} />
+                </div>
+                {mode !== 'lupa' && (
+                  <div>
+                    <label className="label" htmlFor="login-password">
+                      Kata sandi
+                    </label>
+                    <input
+                      id="login-password"
+                      className="input"
+                      type="password"
+                      autoComplete={mode === 'daftar' ? 'new-password' : 'current-password'}
+                      minLength={mode === 'daftar' ? 8 : undefined}
+                      required
+                      value={password}
+                      onChange={(e) => setPassword(e.target.value)}
+                    />
+                  </div>
+                )}
+                {error && (
+                  <p role="alert" className="text-sm text-red-700 dark:text-red-300">
+                    {error}
+                  </p>
+                )}
+                {info && (
+                  <p role="status" className="text-sm text-green-700 dark:text-green-300">
+                    {info}
+                  </p>
+                )}
+                <button className="btn w-full justify-center" disabled={busy}>
+                  {busy ? 'Memproses…' : mode === 'masuk' ? 'Masuk dengan email' : mode === 'daftar' ? 'Daftar' : 'Kirim tautan'}
+                </button>
+              </form>
+              <div className="flex flex-wrap justify-between gap-2 text-sm">
+                {mode === 'masuk' ? (
+                  <>
+                    <button type="button" className="text-brand-600 underline dark:text-brand-300" onClick={() => setMode('daftar')}>
+                      Daftar dengan email
+                    </button>
+                    <button type="button" className="text-brand-600 underline dark:text-brand-300" onClick={() => setMode('lupa')}>
+                      Lupa kata sandi
+                    </button>
+                  </>
+                ) : (
+                  <button type="button" className="text-brand-600 underline dark:text-brand-300" onClick={() => setMode('masuk')}>
+                    Sudah punya akun? Masuk
+                  </button>
+                )}
+              </div>
+            </div>
+          )}
         </div>
         <p className="muted text-center text-xs">Akun baru langsung mendapat trial: 2 set SKD lengkap dengan kunci dan pembahasan.</p>
         <p className="muted text-center text-xs">
