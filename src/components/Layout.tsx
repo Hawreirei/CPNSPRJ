@@ -107,9 +107,11 @@ export default function Layout() {
                   <Icon name={n.icon} />
                   <span className="md:max-xl:sr-only">{n.label}</span>
                   {n.due && due > 0 && (
-                    <span className="ml-auto rounded-full bg-brand-600 px-1.5 text-[11px] leading-[18px] font-bold text-white tabular-nums md:max-xl:absolute md:max-xl:top-0.5 md:max-xl:right-0.5">
-                      {due}
-                      <span className="sr-only"> soal untuk diulang hari ini</span>
+                    // On the icon rail (tablets, small laptops): a small badge on the icon's top-right
+                    // corner, ringed in the menu's colour, so it does not cover the icon.
+                    <span className="ml-auto rounded-full bg-brand-600 px-1.5 text-[11px] leading-[18px] font-bold text-white tabular-nums md:max-xl:absolute md:max-xl:top-0.5 md:max-xl:left-[calc(50%+5px)] md:max-xl:ml-0 md:max-xl:min-w-4 md:max-xl:px-1 md:max-xl:text-center md:max-xl:text-[10px] md:max-xl:leading-4 md:max-xl:ring-2 md:max-xl:ring-white dark:md:max-xl:ring-slate-900">
+                      <span aria-hidden>{due > 99 ? '99+' : due}</span>
+                      <span className="sr-only">{due} soal untuk diulang hari ini</span>
                     </span>
                   )}
                 </NavLink>
