@@ -32,14 +32,6 @@
     "e": "Semut termasuk golongan serangga; paus termasuk golongan mamalia. Kelelawar bukan burung, melainkan mamalia, sehingga pasangan itu salah."
   },
   {
-    "t": "Analogi Verbal",
-    "d": "sedang",
-    "q": "TERMOMETER : SUHU = BAROMETER : …",
-    "o": ["KELEMBAPAN", "TEKANAN UDARA", "KECEPATAN ANGIN", "CURAH HUJAN", "KETINGGIAN"],
-    "a": "B",
-    "e": "Termometer mengukur suhu, barometer mengukur tekanan udara. Kelembapan diukur higrometer, kecepatan angin dengan anemometer, curah hujan dengan ombrometer, ketinggian dengan altimeter."
-  },
-  {
     "t": "Silogisme",
     "d": "mudah",
     "q": "Semua pegawai yang disiplin mendapat tunjangan kinerja penuh. Sebagian pegawai bagian keuangan disiplin. Kesimpulan yang tepat adalah ….",
@@ -64,16 +56,16 @@
   {
     "t": "Silogisme",
     "d": "sedang",
-    "q": "Semua peserta yang lulus SKD mengikuti SKB. Tidak ada peserta SKB yang tidak membawa kartu peserta. Rina lulus SKD. Kesimpulan yang tepat adalah ….",
+    "q": "Semua atlet nasional menjalani tes kebugaran. Semua yang menjalani tes kebugaran memiliki stamina baik. Budi tidak memiliki stamina baik. Kesimpulan yang tepat adalah ….",
     "o": [
-      "Rina tidak mengikuti SKB.",
-      "Rina mungkin membawa kartu peserta.",
-      "Rina membawa kartu peserta.",
-      "Semua yang membawa kartu peserta lulus SKD.",
-      "Rina belum tentu mengikuti SKB."
+      "Budi atlet nasional yang belum menjalani tes kebugaran.",
+      "Budi menjalani tes kebugaran.",
+      "Budi bukan atlet nasional.",
+      "Budi mungkin atlet nasional.",
+      "Tidak dapat disimpulkan."
     ],
     "a": "C",
-    "e": "Rina lulus SKD sehingga mengikuti SKB. \"Tidak ada peserta SKB yang tidak membawa kartu\" berarti semua peserta SKB membawa kartu. Jadi Rina pasti membawa kartu peserta."
+    "e": "Rantainya: atlet nasional → tes kebugaran → stamina baik. Budi tidak memiliki stamina baik, sehingga (modus tollens) Budi tidak menjalani tes kebugaran, dan karena itu Budi bukan atlet nasional. Kesimpulan yang menyatakan Budi menjalani tes atau mungkin atlet nasional bertentangan dengan rantai tersebut."
   },
   {
     "t": "Silogisme",
@@ -140,13 +132,30 @@
     "m": "sqrt(144)+2^5-15"
   },
   {
-    "t": "Aritmetika",
+    "t": "Pasangan Bernilai Sama",
     "d": "sedang",
-    "q": "0,125 × 64 : 0,5 = ….",
-    "o": ["4", "8", "12", "16", "32"],
-    "a": "D",
-    "e": "0,125 × 64 = 8, lalu 8 : 0,5 = 16.",
-    "m": "0.125*64/0.5"
+    "q": "Panitia menyusun kursi aula dalam beberapa susunan baris. Pasangan perkalian yang bernilai sama adalah ….",
+    "o": ["26 × 36 = 24 × 38", "18 × 54 = 27 × 35", "26 × 36 = 24 × 39", "28 × 15 = 14 × 31", "42 × 12 = 21 × 25"],
+    "a": "C",
+    "e": "Bandingkan faktor primanya, tanpa menghitung hasil kali penuh. 26 × 36 = (2 × 13) × (2² × 3²) = 2³ × 3² × 13 dan 24 × 39 = (2³ × 3) × (3 × 13) = 2³ × 3² × 13, sama-sama 936. Pasangan lain tidak sama: 24 × 38 memuat faktor 19 yang tidak ada di 26 × 36; 27 × 35 memuat faktor 5 dan 7 yang tidak ada di 18 × 54; 14 × 31 memuat faktor 31; 21 × 25 memuat 5²."
+  },
+  {
+    "t": "Nilai Paling Mendekati",
+    "d": "sedang",
+    "q": "Nilai yang paling mendekati 717 × 32 : 38 adalah ….",
+    "o": ["500", "550", "600", "650", "700"],
+    "a": "C",
+    "e": "Cara cepat: 38 × 19 = 722, jadi 717 : 38 sedikit di bawah 19 (sekitar 18,9). Lalu 18,9 × 32 ≈ 604. Nilai sebenarnya 22.944 : 38 ≈ 603,8, paling dekat dengan 600.",
+    "m": "717*32/38"
+  },
+  {
+    "t": "Selisih Kuadrat & Aljabar",
+    "d": "sulit",
+    "q": "65432² − 65431 × 65433 = ….",
+    "o": ["0", "1", "2", "65432", "130865"],
+    "a": "B",
+    "e": "Misalkan a = 65432. Maka 65431 × 65433 = (a − 1)(a + 1) = a² − 1, sehingga a² − (a² − 1) = 1. Tidak perlu menghitung kuadrat bilangan lima digit.",
+    "m": "65432^2-65431*65433"
   },
   {
     "t": "Deret Angka",
@@ -165,15 +174,6 @@
     "a": "A",
     "e": "Setiap suku dikali 3. Jadi 54 × 3 = 162.",
     "m": "54*3"
-  },
-  {
-    "t": "Deret Angka",
-    "d": "sedang",
-    "q": "4, 10, 7, 13, 10, 16, …",
-    "o": ["9", "13", "19", "22", "25"],
-    "a": "B",
-    "e": "Polanya bergantian +6 dan −3: 4, 10, 7, 13, 10, 16, lalu 16 − 3 = 13.",
-    "m": "16-3"
   },
   {
     "t": "Deret Angka",
@@ -210,24 +210,6 @@
   },
   {
     "t": "Soal Cerita",
-    "d": "mudah",
-    "q": "Budi mengendarai motor dengan kecepatan 60 km per jam selama 2,5 jam, lalu 40 km per jam selama 1,5 jam. Jarak total yang ditempuh Budi adalah ….",
-    "o": ["200 km", "210 km", "220 km", "230 km", "250 km"],
-    "a": "B",
-    "e": "Jarak = kecepatan × waktu: 60 × 2,5 = 150 km dan 40 × 1,5 = 60 km. Totalnya 210 km.",
-    "m": "60*2.5+40*1.5"
-  },
-  {
-    "t": "Soal Cerita",
-    "d": "sedang",
-    "q": "Sebuah pekerjaan dapat diselesaikan Dina dalam 6 hari dan oleh Eko dalam 12 hari. Jika dikerjakan bersama-sama, pekerjaan itu selesai dalam ….",
-    "o": ["2 hari", "3 hari", "3,5 hari", "4 hari", "9 hari"],
-    "a": "D",
-    "e": "Dalam sehari mereka menyelesaikan 1/6 + 1/12 = 3/12 = 1/4 pekerjaan, sehingga seluruhnya selesai dalam 4 hari.",
-    "m": "1/(1/6+1/12)"
-  },
-  {
-    "t": "Soal Cerita",
     "d": "sedang",
     "q": "Harga sebuah tas Rp240.000. Toko memberi diskon 25%, lalu diskon tambahan 10% dari harga setelah diskon pertama. Harga yang harus dibayar adalah ….",
     "o": ["Rp144.000", "Rp150.000", "Rp156.000", "Rp160.000", "Rp162.000"],
@@ -243,5 +225,23 @@
     "a": "C",
     "e": "Misalkan umur anak x, maka 4x + 5 = 3(x + 5), sehingga 4x + 5 = 3x + 15 dan x = 10.",
     "m": "(15-5)/(4-3)"
+  },
+  {
+    "t": "Pekerjaan & Kran",
+    "d": "sedang",
+    "q": "Sebuah bak air dapat diisi penuh oleh kran A dalam 4 jam, sedangkan saluran pembuang B dapat mengosongkan bak yang penuh dalam 6 jam. Jika bak kosong lalu kran A dan saluran B dibuka bersamaan, bak akan penuh dalam ….",
+    "o": ["2,4 jam", "5 jam", "10 jam", "12 jam", "24 jam"],
+    "a": "D",
+    "e": "Ambil isi bak = KPK(4, 6) = 12 bagian. Kran A mengisi 12 : 4 = 3 bagian per jam, saluran B membuang 12 : 6 = 2 bagian per jam, sehingga isi bak bertambah 3 − 2 = 1 bagian per jam. Bak penuh dalam 12 : 1 = 12 jam. Jawaban 2,4 jam keliru karena kecepatan saluran pembuang dijumlahkan, padahal harus dikurangkan.",
+    "m": "1/(1/4-1/6)"
+  },
+  {
+    "t": "Jarak, Waktu, Kecepatan",
+    "d": "sedang",
+    "q": "Sebuah kereta api sepanjang 200 m melaju dengan kecepatan tetap 72 km per jam dan melewati terowongan sepanjang 400 m. Waktu sejak ujung depan kereta masuk terowongan sampai ujung belakangnya keluar adalah ….",
+    "o": ["10 detik", "20 detik", "30 detik", "40 detik", "60 detik"],
+    "a": "C",
+    "e": "72 km per jam = 72.000 m : 3.600 detik = 20 m per detik. Jarak yang ditempuh adalah panjang terowongan ditambah panjang kereta: 400 + 200 = 600 m. Waktunya 600 : 20 = 30 detik. Jawaban 20 detik lupa memasukkan panjang kereta.",
+    "m": "(200+400)/(72*1000/3600)"
   }
 ]
