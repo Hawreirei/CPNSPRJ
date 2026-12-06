@@ -114,8 +114,8 @@ export const MATERI_SKD: SubMateri[] = [
     group: 'Kemampuan numerik',
     name: 'Berhitung',
     aim: 'Mengukur kemampuan hitung sederhana.',
-    topics: ['Aritmetika', 'Tabel Angka'],
-    links: { kamus: ['Aritmetika'], lab: true },
+    topics: ['Aritmetika', 'Pasangan Bernilai Sama', 'Nilai Paling Mendekati', 'Selisih Kuadrat & Aljabar', 'Tabel Angka'],
+    links: { kamus: ['Aritmetika', 'Pasangan Bernilai Sama', 'Nilai Paling Mendekati', 'Selisih Kuadrat & Aljabar'], lab: true },
   },
   {
     id: 'tiu-deret-angka',
@@ -141,8 +141,8 @@ export const MATERI_SKD: SubMateri[] = [
     group: 'Kemampuan numerik',
     name: 'Soal cerita',
     aim: 'Mengukur kemampuan individu untuk melakukan analisis kuantitatif dari informasi yang diberikan.',
-    topics: ['Soal Cerita', 'Analisis Data'],
-    links: { kamus: ['Soal Cerita'] },
+    topics: ['Soal Cerita', 'Pekerjaan & Kran', 'Jarak, Waktu, Kecepatan', 'Analisis Data'],
+    links: { kamus: ['Soal Cerita', 'Pekerjaan & Kran', 'Jarak, Waktu, Kecepatan'] },
   },
   // Angka 3.
   {

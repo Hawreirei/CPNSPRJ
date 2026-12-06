@@ -14,7 +14,17 @@ import { test as base, expect, type Page } from '@playwright/test';
 const GEMINI_HOST = 'generativelanguage.googleapis.com';
 export const FAKE_MODEL = 'gemini-3.5-flash';
 /** Same set the app checks with mathjs; these topics get a `mathExpression`. */
-const NUMERIC_TOPICS = new Set(['Aritmetika', 'Deret Angka', 'Soal Cerita', 'Perbandingan Kuantitatif']);
+const NUMERIC_TOPICS = new Set([
+  'Aritmetika',
+  'Pasangan Bernilai Sama',
+  'Nilai Paling Mendekati',
+  'Selisih Kuadrat & Aljabar',
+  'Deret Angka',
+  'Soal Cerita',
+  'Pekerjaan & Kran',
+  'Jarak, Waktu, Kecepatan',
+  'Perbandingan Kuantitatif',
+]);
 const LABELS = ['A', 'B', 'C', 'D', 'E'] as const;
 
 export interface GeminiMock {
@@ -61,7 +71,7 @@ export function fakeQuestions(prompt: string, pinKey = true) {
   if (!subtest) throw new Error(`Unexpected prompt: ${prompt.slice(0, 200)}`);
   // Graded sub-tests of other exam packages say their range, e.g. '"score" 1 sampai 4'.
   const graded = subtest === 'TKP' ? null : /"score" (\d+) sampai (\d+)/.exec(prompt);
-  const slots = [...prompt.matchAll(/^\d+\. topik "([^"]+)", kesulitan (\w+)/gm)].map((m) => ({ topic: m[1], hard: m[2] === 'sulit' }));
+  const slots = [...prompt.matchAll(/^\d+\. topik "([^"]+)"(?:, model "[^"]+")?, kesulitan (\w+)/gm)].map((m) => ({ topic: m[1], hard: m[2] === 'sulit' }));
   const questions = slots.map(({ topic, hard }) => {
     const n = ++serial;
     if (subtest === 'TKP') {

@@ -1,4 +1,4 @@
-import { NUMERIC_TOPICS } from './blueprint';
+import { NEAREST_VALUE, NUMERIC_TOPICS } from './blueprint';
 import { approxEqual, evaluateExpression, parseNumeric } from './numeric';
 import { reportFlag } from './quality';
 import type { Flag, OptionLabel, Question } from './types';
@@ -79,7 +79,7 @@ const GIVEAWAY_MIN_LENGTH = 25;
  */
 export function checkGiveaway(q: Question): Flag[] {
   if (q.source === 'import' || q.source === 'procedural' || q.options.length !== 5) return [];
-  if (q.options.some((o) => o.figure || parseNumeric(o.text) !== null || relationOf(o.text))) return [];
+  if (q.options.some((o) => o.figure || parseNumeric(o.text) !== null || relationOf(o.text) || equationHolds(o.text) !== undefined)) return [];
   const best = keyIndex(q);
   if (best < 0) return [];
   const len = q.options.map((o) => o.text.replace(/\s+/g, ' ').trim().length);
@@ -133,28 +133,70 @@ export function checkTkp(q: Question): Flag[] {
 
 /** Recompute the numerical answer with mathjs and compare it to the key. */
 export function checkMath(q: Question): { question: Question; flags: Flag[] } {
-  const flags: Flag[] = [];
+  // "26 × 36 = 24 × 39": each option is an equation, and only the key holds. No expression needed.
+  if (q.options.length && q.options.every((o) => equationHolds(o.text) !== undefined)) {
+    const matches = q.options.filter((o) => equationHolds(o.text)).map((o) => o.label);
+    return settle(q, matches, {
+      result: matches.length === 1 ? `hanya persamaan opsi ${matches[0]} yang benar` : '',
+      many: 'Lebih dari satu persamaan di pilihan jawaban yang benar.',
+      none: 'Tidak ada persamaan yang benar di pilihan jawaban. Cek soal ini.',
+    });
+  }
   if (!q.mathExpression) {
-    flags.push({ kind: 'math-mismatch', severity: 'info', message: 'Jawaban hitungan belum diperiksa otomatis.' });
-    return { question: q, flags };
+    return { question: q, flags: [{ kind: 'math-mismatch', severity: 'info', message: 'Jawaban hitungan belum diperiksa otomatis.' }] };
   }
   const value = evaluateExpression(q.mathExpression);
   if (value === null) {
-    flags.push({ kind: 'math-mismatch', severity: 'warn', message: 'Jawaban hitungan tidak bisa diperiksa otomatis. Cek manual.' });
-    return { question: q, flags };
+    return { question: q, flags: [{ kind: 'math-mismatch', severity: 'warn', message: 'Jawaban hitungan tidak bisa diperiksa otomatis. Cek manual.' }] };
   }
   // "P > Q" style options: the expression is P - Q and its sign picks the relation.
-  const comparing = q.options.some((o) => relationOf(o.text));
-  const sign = approxEqual(value, 0) ? '=' : value > 0 ? '>' : '<';
-  const matches: OptionLabel[] = q.options
+  if (q.options.some((o) => relationOf(o.text))) {
+    const sign = approxEqual(value, 0) ? '=' : value > 0 ? '>' : '<';
+    const result = `P − Q = ${formatNumber(value)}, jadi P ${sign} Q`;
+    const matches = q.options.filter((o) => relationOf(o.text) === sign).map((o) => o.label);
+    return settle(q, matches, {
+      result,
+      many: `Lebih dari satu pilihan jawaban berbunyi P ${sign} Q.`,
+      none: `Hasil hitungan ulang (${result}) tidak ada di pilihan jawaban. Cek soal ini.`,
+      helperOnly: true,
+    });
+  }
+  // "Nilai yang paling mendekati …": the expression is the exact value, the key the nearest option.
+  if (isNearest(q)) {
+    const near = q.options
+      .flatMap((o) => {
+        const n = parseNumeric(o.text);
+        return n === null ? [] : [{ label: o.label, d: Math.abs(n - value) }];
+      })
+      .sort((a, b) => a.d - b.d);
+    const matches = near.filter((x) => near.length && approxEqual(x.d, near[0].d)).map((x) => x.label);
+    return settle(q, matches, {
+      result: `${formatNumber(value)}, paling dekat opsi ${matches[0] ?? '-'}`,
+      many: `Lebih dari satu pilihan jawaban sama dekatnya dengan hasil hitung (${formatNumber(value)}).`,
+      none: 'Pilihan jawaban bukan angka, jadi nilai terdekat tidak bisa diperiksa. Cek soal ini.',
+    });
+  }
+  const matches = q.options
     .filter((o) => {
-      if (comparing) return relationOf(o.text) === sign;
       const n = parseNumeric(o.text);
       return n !== null && approxEqual(n, value);
     })
     .map((o) => o.label);
-  const formatNum = (n: number) => (comparing ? `P − Q = ${formatNumber(n)}, jadi P ${sign} Q` : formatNumber(n));
+  return settle(q, matches, {
+    result: formatNumber(value),
+    many: `Lebih dari satu pilihan jawaban bernilai ${formatNumber(value)}.`,
+    none: `Hasil hitungan ulang (${formatNumber(value)}) tidak ada di pilihan jawaban. Cek soal ini.`,
+    helperOnly: true,
+  });
+}
 
+/**
+ * Keeps, corrects or flags the key given the options the recomputation picks (`matches`).
+ * `helperOnly`: with no match, an explanation that backs the key means only the AI's helper
+ * expression is off.
+ */
+function settle(q: Question, matches: OptionLabel[], text: { result: string; many: string; none: string; helperOnly?: boolean }): { question: Question; flags: Flag[] } {
+  const flags: Flag[] = [];
   if (matches.length === 1 && matches[0] === q.answer) return { question: q, flags };
 
   // The explanation is the model's own step-by-step working: when it backs the key,
@@ -165,7 +207,7 @@ export function checkMath(q: Question): { question: Question; flags: Flag[] } {
     flags.push({
       kind: 'math-mismatch',
       severity: 'warn',
-      message: `Kunci jawaban ${q.answer} dan pembahasan berbeda dengan hitungan ulang otomatis (${formatNum(value)}, opsi ${matches[0]}). Cek soal ini.`,
+      message: `Kunci jawaban ${q.answer} dan pembahasan berbeda dengan hitungan ulang otomatis (${text.result}${text.result.includes('opsi') ? '' : `, opsi ${matches[0]}`}). Cek soal ini.`,
     });
     return { question: q, flags };
   }
@@ -174,7 +216,7 @@ export function checkMath(q: Question): { question: Question; flags: Flag[] } {
     flags.push({
       kind: 'math-corrected',
       severity: 'info',
-      message: `Kunci jawaban diperbaiki otomatis dari ${q.answer ?? '-'} ke ${answer} (hasil hitung: ${formatNum(value)}).`,
+      message: `Kunci jawaban diperbaiki otomatis dari ${q.answer ?? '-'} ke ${answer} (hasil hitung: ${text.result}).`,
     });
     return {
       question: { ...q, answer, options: q.options.map((o) => ({ ...o, score: o.label === answer ? 5 : 0 })) },
@@ -182,15 +224,26 @@ export function checkMath(q: Question): { question: Question; flags: Flag[] } {
     };
   }
   if (matches.length > 1) {
-    flags.push({ kind: 'math-mismatch', severity: 'warn', message: `Lebih dari satu pilihan jawaban bernilai ${formatNum(value)}.` });
-  } else if (backsKey) {
+    flags.push({ kind: 'math-mismatch', severity: 'warn', message: text.many });
+  } else if (backsKey && text.helperOnly) {
     // Only the helper formula is off; the key and the worked explanation agree.
     flags.push({ kind: 'math-mismatch', severity: 'info', message: 'Rumus bantu dari AI tidak cocok, tetapi kunci jawaban dan pembahasan sudah sesuai.' });
   } else {
-    flags.push({ kind: 'math-mismatch', severity: 'warn', message: `Hasil hitungan ulang (${formatNum(value)}) tidak ada di pilihan jawaban. Cek soal ini.` });
+    flags.push({ kind: 'math-mismatch', severity: 'warn', message: text.none });
   }
   return { question: q, flags };
 }
+
+/** "26 × 36 = 24 × 39" as whether it holds; undefined when the text is not an equation of two numbers. */
+export function equationHolds(text: string): boolean | undefined {
+  const sides = text.replace(/\$/g, '').split('=');
+  if (sides.length !== 2) return undefined;
+  const [a, b] = sides.map((x) => parseNumeric(x));
+  return a === null || b === null ? undefined : approxEqual(a, b);
+}
+
+/** An estimation question: its key is the option nearest to the exact value. */
+const isNearest = (q: Question) => q.topic === NEAREST_VALUE || /paling\s+mendekati/i.test(q.stem);
 
 /**
  * The option the explanation concludes with ("Jawaban: C", "jawaban yang benar

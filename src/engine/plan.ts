@@ -1,5 +1,6 @@
 import { PASSAGE_TOPIC, PROCEDURAL_TOPICS } from '../domain/blueprint';
 import { isGraded } from '../domain/examPackage';
+import { withModels } from '../domain/questionModels';
 import { DEFAULT_PRICES, FALLBACK_PRICE } from '../providers/types';
 import { familyPrice } from '../providers/models';
 import { uid } from '../lib/id';
@@ -34,8 +35,10 @@ export function chunkItems(subtest: Subtest, items: BatchItem[], batchSize: numb
   const groups = new Map<string, BatchItem[]>();
   for (const it of procedural) groups.set(`${it.topic}|${it.difficulty}`, [...(groups.get(`${it.topic}|${it.difficulty}`) ?? []), it]);
   for (const g of groups.values()) batches.push({ id: uid(), subtest, items: g, count: g.length, status: 'pending' });
+  // Each question of a topic gets the next model in turn, unless it imitates an existing question.
+  const modelled = basedOn ? items : withModels(subtest, items);
   // Keep each AI item paired with the question it imitates (variant sets) while splitting.
-  const ai = items.flatMap((it, k) => (PROCEDURAL_TOPICS.has(it.topic) ? [] : [{ it, based: basedOn?.[k] }]));
+  const ai = modelled.flatMap((it, k) => (PROCEDURAL_TOPICS.has(it.topic) ? [] : [{ it, based: basedOn?.[k] }]));
   const reading = ai.filter((x) => x.it.topic === PASSAGE_TOPIC);
   const passages = reading.length >= 2 ? reading : [];
   const rest = ai.filter((x) => !passages.includes(x));

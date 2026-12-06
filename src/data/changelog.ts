@@ -17,6 +17,17 @@ export interface Release {
 
 export const CHANGELOG: Release[] = [
   {
+    version: '1.17.0',
+    date: '2026-12-06',
+    items: [
+      'TIU kini memuat model soal yang sering muncul di SKD terbaru: Pasangan Bernilai Sama (a × b = c × d), Nilai Paling Mendekati, Selisih Kuadrat & Aljabar, Pekerjaan & Kran (termasuk kran dengan saluran buang), serta Jarak, Waktu, Kecepatan (kecepatan rata-rata, berpapasan, menyusul, kereta melewati terowongan). Setiap set SKD lengkap memuat semuanya.',
+      'Dalam satu topik, bentuk soal kini bergiliran: Soal Cerita, Silogisme, dan topik-topik baru tidak lagi mengulang model yang sama. Silogisme kini juga memuat bentuk "semua dan sebagian" dan "Budi bukan guru".',
+      'Kunci soal pasangan bernilai sama dan nilai paling mendekati diperiksa ulang otomatis: hanya satu persamaan yang boleh benar, dan kunci perkiraan harus opsi yang paling dekat dengan hasil persisnya.',
+      'Kamus Rumus TIU punya topik baru dengan trik utamanya: faktor prima dan banding silang, pembulatan ke kelipatan pembagi, selisih kuadrat, KPK waktu untuk kran, kecepatan rata-rata, dan kereta melewati terowongan.',
+      'Dua paket Tryout Perdana untuk akun baru kini juga memuat model-model ini: pasangan perkalian dan pembagian yang bernilai sama, nilai paling mendekati, selisih kuadrat dan bentuk aljabar, kran dengan saluran buang, tambahan pekerja, kereta melewati terowongan, serta silogisme "Budi bukan atlet".',
+    ],
+  },
+  {
     version: '1.16.0',
     date: '2026-12-06',
     items: [

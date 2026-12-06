@@ -25,14 +25,6 @@
   },
   {
     "t": "Analogi Verbal",
-    "d": "sedang",
-    "q": "KAMUS : KATA = ATLAS : …",
-    "o": ["BUKU", "GLOBE", "PETA", "NEGARA", "JALAN"],
-    "a": "C",
-    "e": "Kamus adalah kumpulan kata beserta maknanya; atlas adalah kumpulan peta."
-  },
-  {
-    "t": "Analogi Verbal",
     "d": "sulit",
     "q": "KALORI : ENERGI = … : …",
     "o": ["TIMBANGAN : BERAT", "JAM : WAKTU", "METER : PANJANG", "LITER : AIR", "DETIK : MENIT"],
@@ -142,13 +134,30 @@
     "m": "0.15*360-0.125*160"
   },
   {
-    "t": "Aritmetika",
+    "t": "Pasangan Bernilai Sama",
     "d": "sedang",
-    "q": "(2,4 × 1,5) + (6,3 : 0,9) = ….",
-    "o": ["10,6", "11,4", "12,2", "13,6", "14,0"],
-    "a": "A",
-    "e": "2,4 × 1,5 = 3,6 dan 6,3 : 0,9 = 7, sehingga 3,6 + 7 = 10,6.",
-    "m": "2.4*1.5+6.3/0.9"
+    "q": "Beberapa jenis bahan dibagi rata ke dalam karung. Pasangan pembagian yang bernilai sama adalah ….",
+    "o": ["72 ÷ 8 = 63 ÷ 9", "84 ÷ 14 = 48 ÷ 6", "96 ÷ 16 = 54 ÷ 9", "75 ÷ 15 = 36 ÷ 6", "91 ÷ 13 = 54 ÷ 8"],
+    "a": "C",
+    "e": "Gunakan banding silang: a ÷ b = c ÷ d jika a × d = b × c. 96 × 9 = 864 dan 16 × 54 = 864, jadi 96 ÷ 16 = 54 ÷ 9 = 6. Pasangan lain: 72 × 9 = 648 tidak sama dengan 8 × 63 = 504; 84 × 6 = 504 tidak sama dengan 14 × 48 = 672; 75 × 6 = 450 tidak sama dengan 15 × 36 = 540; 91 × 8 = 728 tidak sama dengan 13 × 54 = 702."
+  },
+  {
+    "t": "Nilai Paling Mendekati",
+    "d": "sedang",
+    "q": "Nilai yang paling mendekati 0,49 × 2.004 + 20,3% × 497 adalah ….",
+    "o": ["900", "1.000", "1.100", "1.200", "1.300"],
+    "a": "C",
+    "e": "Bulatkan setiap bilangan: 0,49 ≈ 0,5, 2.004 ≈ 2.000, 20,3% ≈ 20%, dan 497 ≈ 500. Hasilnya 0,5 × 2.000 + 20% × 500 = 1.000 + 100 = 1.100. Nilai sebenarnya 981,96 + 100,89 ≈ 1.082,9, paling dekat dengan 1.100.",
+    "m": "0.49*2004+0.203*497"
+  },
+  {
+    "t": "Selisih Kuadrat & Aljabar",
+    "d": "sedang",
+    "q": "Jika x + y = 12 dan x − y = 4, maka nilai x² − y² adalah ….",
+    "o": ["16", "32", "48", "64", "144"],
+    "a": "C",
+    "e": "x² − y² = (x + y)(x − y) = 12 × 4 = 48. Tidak perlu mencari x dan y lebih dulu (x = 8, y = 4, dan 64 − 16 = 48).",
+    "m": "12*4"
   },
   {
     "t": "Deret Angka",
@@ -158,15 +167,6 @@
     "a": "D",
     "e": "Setiap suku dikali 2 lalu dikurangi 1: 65 × 2 − 1 = 129.",
     "m": "65*2-1"
-  },
-  {
-    "t": "Deret Angka",
-    "d": "mudah",
-    "q": "81, 27, 9, 3, …",
-    "o": ["0", "1", "2", "3", "6"],
-    "a": "B",
-    "e": "Setiap suku dibagi 3, sehingga 3 : 3 = 1.",
-    "m": "3/3"
   },
   {
     "t": "Deret Angka",
@@ -221,15 +221,6 @@
   },
   {
     "t": "Soal Cerita",
-    "d": "sulit",
-    "q": "Seorang pegawai pergi ke kantor cabang dengan kecepatan rata-rata 60 km per jam dan pulang melalui jalan yang sama dengan kecepatan rata-rata 40 km per jam. Kecepatan rata-rata untuk perjalanan pergi-pulang adalah ….",
-    "o": ["45 km per jam", "48 km per jam", "50 km per jam", "52 km per jam", "55 km per jam"],
-    "a": "B",
-    "e": "Untuk jarak yang sama, kecepatan rata-rata = 2 × 60 × 40 / (60 + 40) = 4.800 / 100 = 48 km per jam, bukan rata-rata biasa (50).",
-    "m": "2*60*40/(60+40)"
-  },
-  {
-    "t": "Soal Cerita",
     "d": "sedang",
     "q": "Rina menabung Rp2.000.000 dengan bunga tunggal 6% per tahun. Bunga yang diperoleh setelah 8 bulan adalah ….",
     "o": ["Rp40.000", "Rp48.000", "Rp60.000", "Rp72.000", "Rp80.000"],
@@ -238,12 +229,21 @@
     "m": "2000000*0.06*8/12"
   },
   {
-    "t": "Soal Cerita",
-    "d": "sedang",
-    "q": "Rata-rata nilai 8 peserta adalah 75. Jika satu peserta dengan nilai 96 tidak dihitung, rata-rata nilai 7 peserta lainnya adalah ….",
-    "o": ["72", "73", "74", "75", "76"],
-    "a": "A",
-    "e": "Jumlah nilai 8 peserta = 8 × 75 = 600. Tanpa nilai 96: 600 − 96 = 504, lalu 504 : 7 = 72.",
-    "m": "(8*75-96)/7"
+    "t": "Pekerjaan & Kran",
+    "d": "sulit",
+    "q": "Sebuah proyek direncanakan selesai dalam 30 hari oleh 12 pekerja. Setelah 10 hari bekerja, proyek terhenti selama 5 hari. Agar proyek tetap selesai tepat waktu, banyak pekerja tambahan yang diperlukan adalah ….",
+    "o": ["2 orang", "3 orang", "4 orang", "6 orang", "16 orang"],
+    "a": "C",
+    "e": "Sisa pekerjaan setelah 10 hari = 12 pekerja × 20 hari = 240 hari-orang. Waktu yang tersisa tinggal 30 − 10 − 5 = 15 hari, sehingga diperlukan 240 : 15 = 16 pekerja. Tambahannya 16 − 12 = 4 orang. Jawaban 16 orang adalah jumlah seluruh pekerja, bukan tambahannya.",
+    "m": "12*20/15-12"
+  },
+  {
+    "t": "Jarak, Waktu, Kecepatan",
+    "d": "sulit",
+    "q": "Seorang pegawai pergi ke kantor cabang dengan kecepatan rata-rata 60 km per jam dan pulang melalui jalan yang sama dengan kecepatan rata-rata 40 km per jam. Kecepatan rata-rata untuk perjalanan pergi-pulang adalah ….",
+    "o": ["45 km per jam", "48 km per jam", "50 km per jam", "52 km per jam", "55 km per jam"],
+    "a": "B",
+    "e": "Untuk jarak yang sama, kecepatan rata-rata = 2 × 60 × 40 / (60 + 40) = 4.800 / 100 = 48 km per jam, bukan rata-rata biasa (50).",
+    "m": "2*60*40/(60+40)"
   }
 ]
