@@ -124,7 +124,7 @@ Tampilan mengikuti [Panduan brand SKORIN](docs/brand/panduan-brand-skorin.pdf): 
 | `logo-skorin.svg`, `logo-skorin-putih.svg` | Logo di menu dan halaman masuk (biru untuk tema terang, putih untuk tema gelap) |
 | `favicon.svg`, `favicon.ico`, `apple-touch-icon.png` | Ikon tab browser dan iOS |
 | `icon-192.png`, `icon-512.png`, `icon-maskable-512.png` | Ikon aplikasi PWA dan notifikasi pengingat |
-| `og-image.png` | Gambar pratinjau saat tautan dibagikan |
+| `og-image.png` | Gambar pratinjau saat tautan dibagikan (`og:image` di `index.html` menunjuk ke https://skorin.pages.dev) |
 
 ## Pengembangan
 
