@@ -20,6 +20,8 @@ export interface ModelSession {
   swapped?: Promise<void>;
   onSwap?: (from: string, to: string) => void;
   onWait?: (ms: number, reason: string) => void;
+  /** Set while generating a set: its id, sent with every request (see LlmRequest.newSet). */
+  newSet?: string;
 }
 
 export async function openSession(keyId?: string, modelOverride?: string): Promise<ModelSession> {
@@ -79,7 +81,7 @@ export async function callModel<T>(
     // Throws QuotaExhaustedError when today's quota is used up; waits for the minute window otherwise.
     const slot = await reserveRequest(session.key, est, { signal, onWait: session.onWait });
     try {
-      const res = await complete(session.cfg, { system: req.system, prompt: req.prompt, images: req.images, signal, onText: req.onText });
+      const res = await complete(session.cfg, { system: req.system, prompt: req.prompt, images: req.images, signal, onText: req.onText, newSet: session.newSet });
       await onUsage(res.inputTokens, res.outputTokens);
       return await parse(res.text);
     } catch (e) {

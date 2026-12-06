@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useAuth } from '../auth/context';
-import { planLabel, rupiah, type PlanOffer } from '../auth/plan';
+import { inTrial, planLabel, rupiah, type PlanOffer } from '../auth/plan';
 import { fetchPlans } from '../auth/offers';
 import { importStarterBundles } from '../auth/starter';
 import { PageHeader } from '../components/ui';
@@ -48,7 +48,8 @@ const checkPayments = () => callFunction<{ activated: number }>('billing', { act
 const returnUrl = () => `${location.origin}${location.pathname}#/akun`;
 
 export default function Account() {
-  const { session, profile, paid, refreshProfile, signOut } = useAuth();
+  const { session, profile, paid, access, refreshProfile, signOut } = useAuth();
+  const trial = inTrial(profile);
   const [params, setParams] = useSearchParams();
   // undefined: loading; null: could not be read; []: none on sale yet.
   const [plans, setPlans] = useState<PlanOffer[] | null | undefined>(undefined);
@@ -135,10 +136,14 @@ export default function Account() {
             Anda bisa membuat set baru dan memakai semua fitur AI tanpa API key.
             {usage !== null && ` Pemakaian AI bulan ini: ${Math.round(usage / 1000).toLocaleString('id-ID')} ribu token (sekitar ${Math.round(usage / 50_000)} set SKD lengkap).`}
           </p>
-        ) : (
+        ) : trial ? (
           <p className="muted text-sm">
-            Akun trial berisi 2 set SKD lengkap yang bisa dikerjakan kapan saja. Untuk membuat set soal baru dan memakai fitur AI, pilih salah satu paket di bawah.
+            Selama trial Anda bisa memakai semua fitur, termasuk 2 set SKD lengkap dan{' '}
+            {profile?.trial_set_id ? 'satu set baru buatan AI (sudah Anda buat).' : 'membuat 1 set soal baru dengan AI.'} Setelah trial berakhir, semua fitur terkunci sampai Anda
+            berlangganan atau membeli akses selamanya.
           </p>
+        ) : (
+          <p className="muted text-sm">Semua fitur terkunci. Pilih salah satu paket untuk kembali memakai aplikasi.</p>
         )}
       </section>
 
@@ -146,8 +151,8 @@ export default function Account() {
         <section className="card space-y-2">
           <h2>Langganan segera dibuka</h2>
           <p className="muted text-sm">
-            Pembelian langganan bulanan dan akses selamanya sedang kami siapkan dan akan dibuka dalam waktu dekat. Sementara itu, akun Anda tetap bisa mengerjakan set yang sudah
-            ada sebagai simulasi CAT atau latihan.
+            Pembelian langganan bulanan dan akses selamanya sedang kami siapkan dan akan dibuka dalam waktu dekat.
+            {access && ' Sementara itu, akun Anda tetap bisa mengerjakan set yang sudah ada sebagai simulasi CAT atau latihan.'}
           </p>
         </section>
       )}
@@ -224,7 +229,10 @@ export default function Account() {
       <PasswordCard highlight={params.get('sandi') === 'baru'} />
 
       <section className="card flex flex-wrap items-center justify-between gap-3">
-        <p className="muted text-sm">Data latihan (set, riwayat ujian, Buku Kesalahan) tersimpan di browser ini. Unduh cadangan di Pengaturan sebelum pindah perangkat.</p>
+        <p className="muted text-sm">
+          Data latihan (set, riwayat ujian, Buku Kesalahan) tersimpan di browser ini.{' '}
+          {access ? 'Unduh cadangan di Pengaturan sebelum pindah perangkat.' : 'Data itu tidak dihapus dan bisa dipakai lagi setelah akses aktif.'}
+        </p>
         <button className="btn" onClick={() => void signOut()}>
           Keluar
         </button>

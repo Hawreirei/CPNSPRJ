@@ -29,6 +29,7 @@ const Kartu = lazy(() => import('./pages/Kartu'));
 const Lab = lazy(() => import('./pages/Lab'));
 const Login = lazy(() => import('./pages/Login'));
 const Account = lazy(() => import('./pages/Account'));
+const Locked = lazy(() => import('./pages/Locked'));
 
 /** Full-screen pages (exam, practice, print) wait for their code on their own; the rest under the layout's menu. */
 const page = (el: ReactNode) => <Suspense fallback={null}>{el}</Suspense>;
@@ -43,12 +44,13 @@ export default function App() {
   );
 }
 
-/** SaaS mode: nothing but the login page until the learner is signed in. */
+/** SaaS mode: nothing but the login page until the learner is signed in, and the account page once the trial or plan is over. */
 function Gate({ children }: { children: ReactNode }) {
-  const { ready, session } = useAuth();
+  const { ready, session, access } = useAuth();
   if (!SAAS) return children;
   if (!ready) return null;
   if (!session) return page(<Login />);
+  if (!access) return page(<Locked />);
   return children;
 }
 

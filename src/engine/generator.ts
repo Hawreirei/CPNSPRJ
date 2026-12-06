@@ -332,6 +332,7 @@ export async function startGeneration(setId: string): Promise<void> {
   if (todo.some((b) => !isProcedural(b))) {
     try {
       session = await openSession(set.keyId, set.model);
+      session.newSet = setId;
       session.onSwap = (from, to) => log(setId, 'info', `Model ${from} tidak tersedia lagi; otomatis beralih ke ${to}.`);
       session.onWait = (ms, reason) => {
         update(setId, { waitUntil: Date.now() + ms, waitReason: reason });
@@ -409,8 +410,8 @@ export async function startGeneration(setId: string): Promise<void> {
         const msg = errorText(e);
         for (const batch of group) await setBatch(setId, batch.id, { status: 'failed', error: msg }).catch(() => {});
         log(setId, 'error', `${name}: ${msg}`);
-        // Stop early on auth errors and a full disk: every other batch would fail the same way.
-        if ((e instanceof ProviderError && (e.status === 401 || e.status === 403)) || isQuotaError(e)) ctrl.abort();
+        // Stop early on auth, plan (402) and full-disk errors: every other batch would fail the same way.
+        if ((e instanceof ProviderError && (e.status === 401 || e.status === 402 || e.status === 403)) || isQuotaError(e)) ctrl.abort();
       } finally {
         update(setId, { current: (progress.get(setId)?.current ?? []).filter((c) => c !== name) });
       }

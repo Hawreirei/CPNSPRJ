@@ -1,8 +1,9 @@
-import { admin, caller, cors, env, fail, isPaid, json, profileOf } from '../_shared/common.ts';
+import { admin, caller, cors, env, fail, inTrial, isPaid, json, profileOf } from '../_shared/common.ts';
 
 /**
- * AI for subscribers, with the owner's key kept here: the app sends the prompt, this checks the
- * plan and the month's fair-use limit, calls Gemini, and records the tokens used.
+ * AI for subscribers and trial accounts, with the owner's key kept here: the app sends the prompt,
+ * this checks the plan (a trial: its 2 days, its one new set and its token cap) and the month's
+ * fair-use limit, calls Gemini, and records the tokens used.
  */
 
 const GEMINI_BASE = 'https://generativelanguage.googleapis.com/v1beta';
@@ -15,6 +16,8 @@ interface Body {
   prompt?: string;
   images?: { mimeType: string; data: string }[];
   maxTokens?: number;
+  /** Set when the request writes questions for a new set: the set's id. Trial accounts may fill one. */
+  newSet?: string;
 }
 
 function thinkingFor(model: string): Record<string, unknown> | undefined {
@@ -49,20 +52,47 @@ Deno.serve(async (req) => {
     if (!user) return fail(401, 'Sesi login berakhir. Masuk lagi untuk memakai AI.');
     const db = admin();
     const profile = await profileOf(db, user.id);
-    if (!isPaid(profile))
-      return fail(402, 'Membuat soal baru dan fitur AI hanya untuk pelanggan. Buka halaman Akun untuk berlangganan atau membeli akses selamanya.', { code: 'needs_plan' });
+    const paid = isPaid(profile);
+    const trial = !paid && inTrial(profile);
+    if (!paid && !trial)
+      return fail(
+        402,
+        profile?.plan === 'trial'
+          ? 'Masa trial 2 hari sudah berakhir. Buka halaman Akun untuk berlangganan atau membeli akses selamanya.'
+          : 'Fitur AI hanya untuk pelanggan. Buka halaman Akun untuk berlangganan atau membeli akses selamanya.',
+        { code: 'needs_plan' },
+      );
+    const b = (await req.json()) as Body;
 
-    // Fair use per calendar month (Asia/Jakarta is close enough to UTC for a monthly cap).
-    const { data: plan } = await db.from('plans').select('monthly_output_tokens').eq('id', profile!.plan).maybeSingle();
-    const cap = plan?.monthly_output_tokens ?? 1_500_000;
+    // Trial: one new set. The first set that asks for questions is the trial's set; another is refused.
+    if (trial && b.newSet) {
+      const setId = String(b.newSet).slice(0, 100);
+      if (!profile!.trial_set_id) {
+        await db.from('profiles').update({ trial_set_id: setId }).eq('id', user.id).is('trial_set_id', null);
+        profile!.trial_set_id = (await profileOf(db, user.id))?.trial_set_id ?? setId;
+      }
+      if (profile!.trial_set_id !== setId) return fail(402, 'Akun trial hanya bisa membuat 1 set soal baru. Berlangganan untuk membuat set lainnya.', { code: 'trial_set_used' });
+    }
+
+    // Fair use: per calendar month for subscribers (Asia/Jakarta is close enough to UTC), the whole trial for trial accounts.
+    let cap: number;
     const start = new Date();
-    start.setUTCDate(1);
-    start.setUTCHours(0, 0, 0, 0);
+    if (trial) {
+      cap = Number(env('TRIAL_OUTPUT_TOKENS', '150000'));
+      start.setTime(0);
+    } else {
+      const { data: plan } = await db.from('plans').select('monthly_output_tokens').eq('id', profile!.plan).maybeSingle();
+      cap = plan?.monthly_output_tokens ?? 1_500_000;
+      start.setUTCDate(1);
+      start.setUTCHours(0, 0, 0, 0);
+    }
     const { data: rows } = await db.from('ai_usage').select('output_tokens').eq('user_id', user.id).gte('at', start.toISOString());
     const used = (rows ?? []).reduce((n: number, r: { output_tokens: number }) => n + (r.output_tokens ?? 0), 0);
-    if (used >= cap) return fail(429, 'Batas wajar pemakaian AI bulan ini sudah habis. Kuota kembali penuh tanggal 1 bulan depan.', { code: 'monthly_cap', used, cap });
+    if (used >= cap)
+      return trial
+        ? fail(429, 'Kuota AI untuk masa trial sudah habis. Berlangganan untuk memakai AI lagi.', { code: 'trial_cap', used, cap })
+        : fail(429, 'Batas wajar pemakaian AI bulan ini sudah habis. Kuota kembali penuh tanggal 1 bulan depan.', { code: 'monthly_cap', used, cap });
 
-    const b = (await req.json()) as Body;
     if (typeof b.prompt !== 'string' || !b.prompt) return fail(400, 'Prompt kosong.');
     if (b.prompt.length + (b.system?.length ?? 0) > MAX_PROMPT_CHARS) return fail(413, 'Permintaan terlalu panjang.');
     if ((b.images?.length ?? 0) > MAX_IMAGES || b.images?.some((i) => !/^image\/(jpeg|png|webp)$/.test(i.mimeType) || i.data.length > MAX_IMAGE_CHARS))

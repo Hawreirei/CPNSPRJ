@@ -36,12 +36,17 @@ export interface Profile {
   email: string | null;
   plan: 'trial' | 'monthly' | 'lifetime';
   plan_expires_at: string | null;
+  trial_ends_at: string | null;
+  trial_set_id: string | null;
 }
 
 export const isPaid = (p: Pick<Profile, 'plan' | 'plan_expires_at'> | null) =>
   !!p && (p.plan === 'lifetime' || (p.plan === 'monthly' && !!p.plan_expires_at && new Date(p.plan_expires_at).getTime() > Date.now()));
 
+/** A trial account still inside its 2 days. */
+export const inTrial = (p: Pick<Profile, 'plan' | 'trial_ends_at'> | null) => !!p && p.plan === 'trial' && !!p.trial_ends_at && new Date(p.trial_ends_at).getTime() > Date.now();
+
 export async function profileOf(db: SupabaseClient, userId: string): Promise<Profile | null> {
-  const { data } = await db.from('profiles').select('id, email, plan, plan_expires_at').eq('id', userId).maybeSingle();
+  const { data } = await db.from('profiles').select('id, email, plan, plan_expires_at, trial_ends_at, trial_set_id').eq('id', userId).maybeSingle();
   return (data as Profile | null) ?? null;
 }

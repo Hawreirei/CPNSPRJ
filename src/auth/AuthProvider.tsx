@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState, type ReactNode } from 'react';
 import type { Session } from '@supabase/supabase-js';
 import { getSupabase, SAAS } from '../lib/supabase';
-import { hasPaidAccess, type Profile } from './plan';
+import { hasAccess, hasPaidAccess, type Profile } from './plan';
 import { ensureCloudKey } from './cloudKey';
 import { importStarterBundles } from './starter';
 import { AuthContext } from './context';
@@ -10,7 +10,7 @@ import { AuthContext } from './context';
 async function fetchProfile(): Promise<Profile | null> {
   const supabase = await getSupabase();
   if (!supabase) return null;
-  const { data } = await supabase.from('profiles').select('id, email, plan, plan_expires_at').maybeSingle();
+  const { data } = await supabase.from('profiles').select('id, email, plan, plan_expires_at, trial_ends_at, trial_set_id').maybeSingle();
   return (data as Profile | null) ?? null;
 }
 
@@ -73,10 +73,22 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (userId) void importStarterBundles().catch((e) => console.warn('Paket soal belum bisa dimuat:', e));
   }, [userId, paid]);
 
+  // Lock the app the moment the trial or a monthly plan runs out, without waiting for a reload.
+  const [, setTick] = useState(0);
+  const endsAt = own ? new Date((own.plan === 'trial' ? own.trial_ends_at : own.plan === 'monthly' ? own.plan_expires_at : null) ?? 0).getTime() : 0;
+  useEffect(() => {
+    const ms = endsAt - Date.now();
+    if (ms <= 0 || ms > 2 ** 31 - 1) return;
+    const t = setTimeout(() => setTick((n) => n + 1), ms + 1000);
+    return () => clearTimeout(t);
+  }, [endsAt]);
+  // Until the profile is read (or while offline) nothing is locked.
+  const access = !own || hasAccess(own);
+
   const signOut = useCallback(async () => {
     await (await getSupabase())?.auth.signOut();
     setProfile(null);
   }, []);
 
-  return <AuthContext.Provider value={{ ready, session, profile: own, paid, refreshProfile, signOut }}>{children}</AuthContext.Provider>;
+  return <AuthContext.Provider value={{ ready, session, profile: own, paid, access, refreshProfile, signOut }}>{children}</AuthContext.Provider>;
 }

@@ -11,7 +11,7 @@ export async function completeCloud(req: LlmRequest): Promise<LlmResponse> {
     res = await fetch(functionsUrl('ai'), {
       method: 'POST',
       headers: { 'content-type': 'application/json', authorization: `Bearer ${await accessToken()}` },
-      body: JSON.stringify({ system: req.system, prompt: req.prompt, images: req.images, maxTokens: req.maxTokens }),
+      body: JSON.stringify({ system: req.system, prompt: req.prompt, images: req.images, maxTokens: req.maxTokens, newSet: req.newSet }),
       signal: req.signal,
     });
   } catch (e) {
@@ -20,7 +20,7 @@ export async function completeCloud(req: LlmRequest): Promise<LlmResponse> {
   }
   const data = (await res.json().catch(() => ({}))) as { text?: string; inputTokens?: number; outputTokens?: number; error?: string; retryable?: boolean; retryAfterMs?: number };
   if (!res.ok) {
-    // 402: no subscription, 429: the month's fair-use limit. Neither gets better by retrying.
+    // 402: no subscription (or the trial's one set is used), 429: the fair-use limit. Neither gets better by retrying.
     throw new ProviderError(data.error ?? `Server error ${res.status}`, {
       status: res.status === 429 ? 402 : res.status,
       retryable: !!data.retryable,
