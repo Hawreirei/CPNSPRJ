@@ -16,6 +16,11 @@ import type { Blueprint, Difficulty, OptionLabel, Question, Subtest } from '../.
 
 const LABELS: OptionLabel[] = ['A', 'B', 'C', 'D', 'E'];
 const DIR = 'scripts/starter';
+/**
+ * Raise it whenever the questions change. Accounts that already have the sets get the new edition
+ * beside the old one (src/auth/starter.ts), so its name has to tell them apart.
+ */
+const EDITION = 2;
 
 /** Hand-written choice question (TWK, TIU). */
 interface Choice {
@@ -121,7 +126,7 @@ function buildSet(k: 1 | 2): { name: string; blueprint: Blueprint; questions: Qu
   const blueprint = buildPreset('full', DEFAULT_SETTINGS);
   // Topics as they appear in the set (TKP includes Anti Radikalisme, part of the current SKD grid).
   blueprint.sections = blueprint.sections.map((s) => ({ ...s, topics: [...new Set(questions.filter((q) => q.subtest === s.subtest).map((q) => q.topic))] }));
-  return { name: `SKD Lengkap ${k}: Tryout Perdana`, blueprint, questions };
+  return { name: `SKD Lengkap ${k}: Tryout Perdana${EDITION > 1 ? ` (Edisi ${EDITION})` : ''}`, blueprint, questions };
 }
 
 it('builds the starter bundle', async () => {
