@@ -91,7 +91,7 @@ export function StorageWarningCard() {
   if (!s?.warn) return null;
   return (
     <div className="strip">
-      <div className="min-w-0 flex-1">
+      <div className="min-w-0 flex-1 basis-64">
         <b>Penyimpanan hampir penuh ({Math.round(s.ratio * 100)}%).</b> Bila penuh, soal dan jawaban baru tidak bisa disimpan. Unduh cadangan, lalu bersihkan data lama.
       </div>
       <Link className="btn btn-sm" to="/settings">

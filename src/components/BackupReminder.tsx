@@ -50,7 +50,7 @@ export function BackupReminderCard() {
         : { label: err.kind === 'permission' ? 'Izinkan lagi' : 'Coba lagi', run: () => autoBackupNow({ request: true }) };
     return (
       <div className="strip">
-        <div className="min-w-0 flex-1">
+        <div className="min-w-0 flex-1 basis-64">
           <b>Cadangan otomatis tertunda.</b> <span>{err.message}</span>
           {msg && <div className="mt-1 text-red-700 dark:text-red-300">{msg}</div>}
         </div>
@@ -80,7 +80,7 @@ export function BackupReminderCard() {
           : 'Data Anda belum pernah dicadangkan';
   return (
     <div className="strip">
-      <div className="min-w-0 flex-1">
+      <div className="min-w-0 flex-1 basis-64">
         <b>{title}.</b>{' '}
         <span>
           Set, bank soal, riwayat, dan Buku Kesalahan hanya tersimpan di browser ini dan bisa hilang bila data situs dibersihkan.
