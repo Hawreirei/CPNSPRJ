@@ -94,6 +94,16 @@ test('every main page fits a 360 px phone screen and has no serious WCAG violati
     }
   }
   expect(found, found.join('\n')).toEqual([]);
+
+  // A notice strip on the dashboard (here: the backup reminder after the exam) puts its buttons
+  // under the text on a phone, instead of squeezing the text into a narrow column beside them.
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.goto('#/');
+  const strip = page.locator('.strip').filter({ hasText: 'belum dicadangkan' });
+  await expect(strip).toBeVisible();
+  const [text, buttons] = await Promise.all([strip.locator('> div').first().boundingBox(), strip.locator('> div').last().boundingBox()]);
+  expect(text!.width).toBeGreaterThan(250);
+  expect(buttons!.y).toBeGreaterThanOrEqual(text!.y + text!.height - 1);
 });
 
 /** Smallest width and height among these elements, in CSS pixels. */
