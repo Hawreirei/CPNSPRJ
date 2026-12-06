@@ -26,6 +26,8 @@ export interface LlmRequest {
    * with the complete reply.
    */
   onText?: (textSoFar: string) => void;
+  /** The new set these questions are for. Only the app's own server reads it (a trial makes one set). */
+  newSet?: string;
 }
 
 export interface LlmResponse {

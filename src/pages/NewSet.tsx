@@ -17,6 +17,7 @@ import { ModelSelect } from '../components/ModelSelect';
 import { SubtestBadge } from '../components/ui';
 import { fmtUsd } from '../lib/format';
 import { useAuth } from '../auth/context';
+import { canCreateSet, inTrial } from '../auth/plan';
 import { Paywall } from '../components/Paywall';
 import { SAAS } from '../lib/supabase';
 
@@ -32,11 +33,24 @@ const fmtReset = (t: number) => new Date(t).toLocaleString('id-ID', { weekday: '
 /** Today's date for a set's default name, read when the set is created. */
 const today = () => new Date().toLocaleDateString('id-ID');
 
-/** SaaS: creating sets needs a subscription; trial accounts see what they get instead of the form. */
+/** SaaS: subscribers create sets freely; a trial account makes one, then sees what a plan adds. */
 export default function NewSet() {
-  const { paid } = useAuth();
-  if (SAAS && !paid) return <Paywall reason="Membuat set soal baru dengan AI" />;
-  return <NewSetForm />;
+  const { profile, refreshProfile } = useAuth();
+  // The server marks the trial's set when it starts, so read the profile afresh.
+  useEffect(() => {
+    if (SAAS) void refreshProfile();
+  }, [refreshProfile]);
+  if (SAAS && !canCreateSet(profile)) return <Paywall reason="Membuat set soal baru" trialSetUsed={inTrial(profile) && !!profile?.trial_set_id} />;
+  return (
+    <>
+      {SAAS && inTrial(profile) && (
+        <p className="card mb-4 max-w-3xl border-amber-300 bg-amber-50 text-sm dark:border-amber-700 dark:bg-amber-950/40">
+          Masa trial: Anda bisa membuat <b>1 set soal baru</b> dengan AI. Pilih isinya dengan cermat; set berikutnya memerlukan langganan.
+        </p>
+      )}
+      <NewSetForm />
+    </>
+  );
 }
 
 function NewSetForm() {

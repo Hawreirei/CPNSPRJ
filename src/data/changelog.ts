@@ -17,6 +17,14 @@ export interface Release {
 
 export const CHANGELOG: Release[] = [
   {
+    version: '1.14.0',
+    date: '2026-12-06',
+    items: [
+      'Akun baru kini mendapat trial 2 hari dengan semua fitur terbuka: 2 set SKD lengkap, simulasi CAT, latihan, fitur AI, dan pembuatan 1 set soal baru dengan AI. Sisa masa trial terlihat di halaman Akun.',
+      'Setelah masa trial berakhir, aplikasi hanya menampilkan halaman Akun sampai Anda berlangganan bulanan atau membeli akses selamanya. Set dan riwayat latihan tetap tersimpan di perangkat dan bisa dipakai lagi setelah akses aktif.',
+    ],
+  },
+  {
     version: '1.13.0',
     date: '2026-12-05',
     items: [

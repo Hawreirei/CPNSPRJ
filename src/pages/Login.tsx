@@ -159,7 +159,7 @@ export default function Login() {
             </div>
           )}
         </div>
-        <p className="muted text-center text-xs">Akun baru langsung mendapat trial: 2 set SKD lengkap dengan kunci dan pembahasan.</p>
+        <p className="muted text-center text-xs">Akun baru mendapat trial 2 hari: semua fitur, 2 set SKD lengkap, dan 1 set soal baru buatan AI.</p>
         <p className="muted text-center text-xs">
           Dengan masuk, Anda menyetujui{' '}
           <a className="underline" href={`${import.meta.env.BASE_URL}syarat.html`}>

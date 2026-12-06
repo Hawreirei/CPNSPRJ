@@ -17,7 +17,10 @@ Pengguna hanya bisa membaca datanya sendiri (row-level security). Status langgan
 
 Alur pengguna:
 
-1. Daftar atau masuk (Google atau email). Akun baru berstatus `trial` dan langsung mendapat paket `skd-trial-1` dan `skd-trial-2`: dua set SKD lengkap, siap untuk ujian dan latihan. Trial tidak bisa membuat set baru.
+1. Daftar atau masuk (Google atau email). Akun baru berstatus `trial` selama 2 hari (`profiles.trial_ends_at`) dan langsung mendapat paket `skd-trial-1` dan `skd-trial-2`: dua set SKD lengkap, siap untuk ujian dan latihan.
+   - Selama trial semua fitur terbuka, tetapi hanya **1 set baru** yang boleh dibuat dengan AI. Server mencatat set itu di `profiles.trial_set_id` saat set mulai dibuat dan menolak set lain.
+   - Pemakaian AI selama trial dibatasi `TRIAL_OUTPUT_TOKENS` token keluaran (bawaan 150.000, cukup untuk sekitar 3 set SKD lengkap; ubah lewat secret dengan nama itu).
+   - Setelah 2 hari, aplikasi hanya menampilkan halaman Akun sampai pengguna berlangganan atau membeli akses selamanya. Server juga menolak permintaan AI.
 2. Di menu **Akun**, pengguna memilih paket, mengisi nomor HP, lalu diarahkan ke halaman bayar Mayar.
 3. Setelah bayar, Mayar mengembalikan pengguna ke `#/akun?payment=…`. Aplikasi meminta server mengecek tagihan itu, dan webhook Mayar melakukan hal yang sama di belakang. Mana pun yang lebih dulu akan mengaktifkan langganan.
 4. Bulanan: setiap pembayaran menambah 30 hari (sisa hari tidak hilang). Selamanya: tanpa batas waktu.
@@ -81,4 +84,4 @@ Bila pembayaran sudah lunas tetapi akses belum aktif, pengguna bisa menekan **Sa
 ## Yang belum ada
 
 - Data latihan, riwayat, dan set buatan pengguna masih tersimpan di browser masing-masing. Pindah perangkat memakai fitur cadangan (Pengaturan → Cadangan).
-- Trial tidak dibatasi waktu: akun trial bisa terus berlatih dengan dua set bawaan, tetapi tidak bisa membuat set baru.
+- Kunci setelah masa trial dijalankan di aplikasi (browser). Set yang sudah tersimpan di perangkat tidak dihapus, dan pengguna yang mengakali aplikasinya tetap tidak bisa memakai AI karena server ikut menolak.

@@ -7,11 +7,22 @@ export interface AuthState {
   ready: boolean;
   session: Session | null;
   profile: Profile | null;
+  /** A subscription that is active now. */
   paid: boolean;
+  /** The app may be used: a subscription or a trial not yet over. False only once the profile says so. */
+  access: boolean;
   refreshProfile: () => Promise<Profile | null>;
   signOut: () => Promise<void>;
 }
 
-export const AuthContext = createContext<AuthState>({ ready: true, session: null, profile: null, paid: false, refreshProfile: async () => null, signOut: async () => undefined });
+export const AuthContext = createContext<AuthState>({
+  ready: true,
+  session: null,
+  profile: null,
+  paid: false,
+  access: true,
+  refreshProfile: async () => null,
+  signOut: async () => undefined,
+});
 
 export const useAuth = () => useContext(AuthContext);

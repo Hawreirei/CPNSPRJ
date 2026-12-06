@@ -2,6 +2,11 @@
 
 Perubahan yang terasa bagi pengguna, per versi. Berkas ini dibuat dari `src/data/changelog.ts` dengan `npm run changelog`; jangan diedit langsung.
 
+## 1.14.0 (2026-12-06)
+
+- Akun baru kini mendapat trial 2 hari dengan semua fitur terbuka: 2 set SKD lengkap, simulasi CAT, latihan, fitur AI, dan pembuatan 1 set soal baru dengan AI. Sisa masa trial terlihat di halaman Akun.
+- Setelah masa trial berakhir, aplikasi hanya menampilkan halaman Akun sampai Anda berlangganan bulanan atau membeli akses selamanya. Set dan riwayat latihan tetap tersimpan di perangkat dan bisa dipakai lagi setelah akses aktif.
+
 ## 1.13.0 (2026-12-05)
 
 - Aplikasi kini bernama SKORIN. Satu web, semua latihan: logo, ikon aplikasi di layar utama, warna, dan huruf (Plus Jakarta Sans) mengikuti tampilan SKORIN. Data, cadangan, dan set bersama lama tetap terbaca seperti biasa.
