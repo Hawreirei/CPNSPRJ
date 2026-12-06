@@ -8,7 +8,7 @@ import { CellView } from './FigureView';
 import { RichText } from './RichText';
 import { Badge, FlagList, SubtestBadge } from './ui';
 import { isGraded, isTopOption } from '../domain/examPackage';
-import { hasKamus, kamusPath } from '../domain/kamus';
+import { hasKamus, KAMUS_LOGIC, kamusPath } from '../domain/kamus';
 import { uudRefs } from '../domain/cards';
 import { FIGURAL_RECIPES } from '../domain/figuralNames';
 import { PatternTrace } from './PatternTrace';
@@ -154,7 +154,7 @@ export function Explanation({
         <p className="mt-2 text-xs">
           {/* A new tab, so a practice or review in progress stays where it is. */}
           <a className="text-brand-600 dark:text-brand-300 underline" href={`#${kamusPath(q.topic)}`} target="_blank" rel="noreferrer">
-            Rumus {q.topic} di Kamus Rumus TIU (tab baru)
+            {KAMUS_LOGIC.has(q.topic) ? 'Pola' : 'Rumus'} {q.topic} di Kamus Rumus TIU (tab baru)
           </a>
         </p>
       )}

@@ -41,7 +41,7 @@ describe('SKD Sekolah Kedinasan 2026 data (Keputusan MenPAN-RB Nomor 406 Tahun 2
     for (const t of tiu) expect(TOPICS.TIU).toContain(t);
     expect(tiu.filter((t) => NUMERIC_TOPICS.has(t))).toEqual(['Aritmetika', 'Deret Angka', 'Perbandingan Kuantitatif', 'Soal Cerita']);
     expect(tiu.filter((t) => PROCEDURAL_TOPICS.has(t))).toEqual(['Analogi Figural', 'Figural Berbeda', 'Deret Figural']);
-    expect(tiu.filter((t) => hasKamus('TIU', t))).toHaveLength(5);
+    expect(tiu.filter((t) => hasKamus('TIU', t))).toHaveLength(7);
     // Spread evenly: the decree gives no weights.
     for (const s of ['TWK', 'TIU', 'TKP'] as const) expect(P.topics[s].every((t) => t.weight === undefined)).toBe(true);
   });

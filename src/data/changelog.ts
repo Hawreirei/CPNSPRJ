@@ -20,9 +20,12 @@ export const CHANGELOG: Release[] = [
     version: '1.15.0',
     date: '2026-12-06',
     items: [
-      'Soal SKD buatan AI kini mengikuti kisi-kisi SKD terbaru (2026). TKP memakai enam aspek terbaru, termasuk aspek baru Anti Radikalisme. Lima aspek TKP lama serta Sinonim dan Antonim di TIU tidak dibuat lagi; soal lama bertopik itu tetap ada di Bank Soal.',
+      'Soal SKD buatan AI kini mengikuti kisi-kisi SKD terbaru. TKP memakai enam aspek terbaru, termasuk aspek baru Anti Radikalisme. Lima aspek TKP lama serta Sinonim dan Antonim di TIU tidak dibuat lagi; soal lama bertopik itu tetap ada di Bank Soal.',
       'Setiap topik kini disertai tujuan dan bentuk soalnya. TWK lebih banyak memuat studi kasus penerapan nilai. Bahasa Indonesia diuji sebagai bahasa negara dan bahasa persatuan.',
       'Perbandingan Kuantitatif kini berbentuk soal P dan Q ("Hubungan P dan Q yang tepat adalah ..."). Kuncinya diperiksa ulang otomatis dari selisih P dan Q.',
+      'Halaman baru Kisi-kisi SKD di menu Materi: semua materi TWK, TIU (verbal, numerik, figural), dan TKP beserta tujuannya, topik latihannya, dan penguasaan Anda. Setiap materi punya tombol Latihan 10 soal dan tautan ke Kartu Hafalan, Kamus, atau Lab Pola.',
+      'Kartu Hafalan TWK punya dek Materi TWK: pasal UUD 1945 tentang bela negara, NKRI, serta bahasa negara, bendera, lambang, dan lagu kebangsaan.',
+      'Kamus Rumus TIU kini juga membahas Analogi Verbal (kalimat penghubung, jenis dan arah hubungan) dan Penalaran Analitis (syarat pasti, "pasti benar" dan "mungkin benar", kontraposisi).',
     ],
   },
   {

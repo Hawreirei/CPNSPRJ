@@ -414,3 +414,34 @@ export function recommendations(a: Attempt, questions: Question[], limit = 3): R
 
   return out.slice(0, limit);
 }
+
+export interface TopicMastery {
+  subtest: Subtest;
+  topic: string;
+  /** Recency-weighted share of the maximum score, 0 to 1. */
+  pct: number;
+  /** Questions answered in it, all attempts together. */
+  n: number;
+}
+
+/**
+ * Topic mastery across attempts (oldest first): each attempt's share of the maximum, the newest
+ * weighing most (×0.7 per attempt back). Practice counts too: each answer is given before its
+ * explanation is shown. Weakest first.
+ */
+export function topicMastery(attempts: Pick<Attempt, 'result'>[]): TopicMastery[] {
+  const done = attempts.filter((a) => a.result);
+  const by = new Map<string, { subtest: Subtest; topic: string; w: number; ws: number; n: number }>();
+  done.forEach((a, idx) => {
+    const weight = 0.7 ** (done.length - 1 - idx);
+    for (const t of a.result!.topics) {
+      const k = `${t.subtest}|${t.topic}`;
+      const m = by.get(k) ?? { subtest: t.subtest, topic: t.topic, w: 0, ws: 0, n: 0 };
+      m.w += weight * t.max;
+      m.ws += weight * t.score;
+      m.n += t.total;
+      by.set(k, m);
+    }
+  });
+  return [...by.values()].map(({ subtest, topic, w, ws, n }) => ({ subtest, topic, n, pct: w ? ws / w : 0 })).sort((a, b) => a.pct - b.pct);
+}

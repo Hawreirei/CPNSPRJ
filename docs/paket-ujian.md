@@ -125,7 +125,9 @@ Profil Sekolah Kedinasan tetap di luar aplikasi, tetapi **materi** SKD-nya kini 
   - Soal lama dengan topik yang dikeluarkan tetap sah di Bank Soal.
 - **Tujuan per topik** (`src/domain/materi.ts`): tujuan setiap sub-materi dikutip dari Diktum KEDUA dan dikirim ke AI bersama permintaan soal, disertai bentuk soal yang biasa dipakai. Bentuk soal itu rumusan aplikasi sendiri, bukan isi keputusan. Topik "Bahasa Indonesia" memakai tujuan "bahasa negara". Pancasila, UUD 1945, NKRI, dan Bhinneka Tunggal Ika memakai tujuan "pilar negara".
 - **Perbandingan Kuantitatif** ("menarik kesimpulan berdasarkan dua data kuantitatif") diminta dalam format P dan Q. Opsinya "P > Q", "P < Q", "P = Q", dan "tidak dapat ditentukan", ditambah satu hubungan yang salah. `mathExpression` berisi P − Q, dan validator memilih opsi menurut tanda hasilnya (`relationOf` di `src/domain/validators.ts`).
-- Diperiksa oleh `src/__tests__/materi.test.ts`.
+- **Halaman Kisi-kisi SKD** (`src/pages/Kisi.tsx`, data `src/data/materiSkd.ts`): 20 sub-materi Diktum KEDUA dengan tujuannya dikutip apa adanya, topik aplikasi yang melatihnya, penguasaan dari riwayat ujian dan latihan, serta tombol latihan 10 soal. Nomor dan tahun keputusan tidak tampil di layar. Ruang dan Kubus dan Gabungan Gambar tidak cocok dengan satu sub-materi figural tertentu, jadi tampil sebagai pelengkap figural.
+- **Materi pendukung**: dek Kartu Hafalan "Materi TWK" (`src/data/materiTwk.ts`, pasal UUD tentang bela negara, NKRI, bahasa dan identitas nasional, dikutip dari `uud1945.json`), serta Kamus Rumus TIU untuk Analogi Verbal dan Penalaran Analitis.
+- Diperiksa oleh `src/__tests__/materi.test.ts` dan `src/__tests__/materiSkd.test.ts`, serta e2e `e2e/kisiSkd.e2e.ts`.
 
 ## SKD Sekolah Kedinasan 2026 (dikeluarkan dari aplikasi di 1.4.0)
 

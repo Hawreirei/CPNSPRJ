@@ -1,7 +1,7 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import { SEKOLAH_KEDINASAN_2026 } from '../data/kisiSekolahKedinasan2026';
 import { BUILTIN_PROFILE, PROCEDURAL_TOPICS, QUANT_COMPARISON, TOPICS } from '../domain/blueprint';
-import { TOPIC_AIMS, topicAims } from '../domain/materi';
+import { topicAim, topicAims } from '../domain/materi';
 import { loadMath } from '../domain/numeric';
 import { buildMultiPrompt, buildPrompt } from '../domain/prompts';
 import type { OptionLabel, Question } from '../domain/types';
@@ -28,12 +28,11 @@ describe('built-in SKD topics follow the newest decree', () => {
     for (const t of ['Integritas Diri', 'Semangat Berprestasi', 'Kreativitas & Inovasi', 'Orientasi pada Orang Lain', 'Pengendalian Diri']) expect(TOPICS.TKP).not.toContain(t);
   });
 
-  it('gives the AI an aim for every decree sub-material it writes (figural ones are drawn by the app)', () => {
+  it('gives the AI an aim for every topic it writes (drawn topics never reach it)', () => {
     for (const s of ['TWK', 'TIU', 'TKP'] as const) {
-      for (const t of DECREE[s].filter((x) => !PROCEDURAL_TOPICS.has(x.name))) expect(TOPIC_AIMS[s]?.[t.name], `${s} ${t.name}`).toBeTruthy();
+      for (const t of TOPICS[s].filter((x) => !PROCEDURAL_TOPICS.has(x))) expect(topicAim(s, t), `${s} ${t}`).toBeTruthy();
     }
-    for (const t of TOPICS.TWK) expect(TOPIC_AIMS.TWK?.[t], t).toBeTruthy();
-    for (const t of TOPICS.TKP) expect(TOPIC_AIMS.TKP?.[t], t).toBeTruthy();
+    expect(topicAim('TWK', 'Bahasa Negara')).toBe(topicAim('TWK', 'Bahasa Indonesia'));
   });
 });
 
@@ -72,7 +71,7 @@ describe('prompts carry the aims', () => {
   });
 
   it('adds nothing for topics without an aim', () => {
-    expect(topicAims('TIU', ['Deret Figural'])).toBe('');
+    expect(topicAims('TIU', ['Ruang dan Kubus'])).toBe('');
   });
 });
 

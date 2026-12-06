@@ -1,7 +1,7 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import { KAMUS_TIU } from '../data/kamusTiu';
 import { TOPICS } from '../domain/blueprint';
-import { hasKamus, KAMUS_TOPICS } from '../domain/kamus';
+import { hasKamus, KAMUS_LOGIC, KAMUS_TOPICS } from '../domain/kamus';
 import { approxEqual, evaluateExpression, loadMath } from '../domain/numeric';
 
 beforeAll(loadMath);
@@ -19,7 +19,7 @@ describe('Kamus Rumus TIU (#47)', () => {
 
   it('logic entries have no arithmetic, and every other entry has an answer', () => {
     for (const e of KAMUS_TIU) {
-      if (e.topic === 'Silogisme') expect(e.example.expression, e.id).toBeUndefined();
+      if (KAMUS_LOGIC.has(e.topic)) expect(e.example.expression, e.id).toBeUndefined();
       else expect(typeof e.example.answer, e.id).toBe('number');
     }
   });

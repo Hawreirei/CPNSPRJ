@@ -4,6 +4,7 @@ import { useSearchParams } from 'react-router-dom';
 import uudJson from '../data/uud1945.json';
 import { db } from '../db';
 import { LEMBAGA_NEGARA } from '../data/lembagaNegara';
+import { MATERI_TWK } from '../data/materiTwk';
 import { babLabel, buildDecks, buildLembagaDecks, cardQueue, findPasal, originOf, pasalLabel, type Card, type Deck, type UudData } from '../domain/cards';
 import { GRADES, type Grade } from '../domain/types';
 import { gradeCard, startCards, stopCards } from '../engine/cards';
@@ -12,7 +13,8 @@ import { Badge, PageHeader } from '../components/ui';
 const uud = uudJson as UudData;
 const UUD_DECKS = buildDecks(uud);
 const LEMBAGA_DECKS = buildLembagaDecks(uud, LEMBAGA_NEGARA);
-const DECKS = [...UUD_DECKS, ...LEMBAGA_DECKS];
+const MATERI_DECKS = buildLembagaDecks(uud, MATERI_TWK, { prefix: 'materi', label: 'Materi TWK' });
+const DECKS = [...UUD_DECKS, ...LEMBAGA_DECKS, ...MATERI_DECKS];
 const CARDS = new Map(DECKS.flatMap((d) => d.cards.map((c) => [c.id, c] as const)));
 const ORDER = DECKS.flatMap((d) => d.cards.map((c) => c.id));
 const GRADE_LABEL: Record<Grade, string> = { lupa: 'Lupa', sulit: 'Sulit', baik: 'Baik', mudah: 'Mudah' };
@@ -121,6 +123,11 @@ function Session({ queue, onDone }: { queue: Card[]; onDone: () => void }) {
 export default function Kartu() {
   const [params, setParams] = useSearchParams();
   const pasal = params.get('pasal');
+  // Opened from Kisi-kisi SKD: show that deck.
+  const wantedDeck = params.get('dek') ?? '';
+  useEffect(() => {
+    if (wantedDeck) document.getElementById(`dek-${wantedDeck}`)?.scrollIntoView({ block: 'center' });
+  }, [wantedDeck]);
   const [pasalQuery, setPasalQuery] = useState('');
   const states = useLiveQuery(() => db.cards.toArray(), []);
   const [session, setSession] = useState<Card[] | null>(null);
@@ -138,7 +145,7 @@ export default function Kartu() {
     <div className="space-y-4">
       <PageHeader
         title="Kartu Hafalan TWK"
-        description="Hafalkan Pancasila, Pembukaan, pasal-pasal UUD 1945, dan lembaga negara dari teks resminya, dengan jadwal ulangan seperti Buku Kesalahan: kartu yang mudah diingat makin jarang muncul, yang terlupa muncul lagi besok."
+        description="Hafalkan Pancasila, Pembukaan, pasal-pasal UUD 1945, materi TWK, dan lembaga negara dari teks resminya, dengan jadwal ulangan seperti Buku Kesalahan: kartu yang mudah diingat makin jarang muncul, yang terlupa muncul lagi besok."
         actions={
           // Look up one article of the Constitution, e.g. "28I" or "Pasal 33".
           <form
@@ -196,7 +203,9 @@ export default function Kartu() {
               ) : (
                 <p className="text-sm">
                   {done ? 'Selesai untuk hari ini. ' : ''}
-                  {learning.size ? 'Tidak ada kartu yang jatuh tempo. Kembali besok.' : 'Pilih materi di daftar Pancasila dan UUD 1945 atau Lembaga negara untuk mulai menghafal.'}
+                  {learning.size
+                    ? 'Tidak ada kartu yang jatuh tempo. Kembali besok.'
+                    : 'Pilih materi di daftar Materi TWK, Pancasila dan UUD 1945, atau Lembaga negara untuk mulai menghafal.'}
                 </p>
               )}
             </section>
@@ -209,7 +218,15 @@ export default function Kartu() {
         </div>
 
         <div className="min-w-0 space-y-4 lg:col-span-5">
-          <DeckList id="decks-title" title="Pancasila dan UUD 1945" decks={UUD_DECKS} learning={learning} />
+          <DeckList
+            id="materi-title"
+            title="Materi TWK"
+            note="Pasal UUD 1945 untuk materi bela negara, pilar negara (NKRI), dan bahasa negara, dikutip apa adanya. Setiap kartu menyebut pasal dan ayatnya."
+            decks={MATERI_DECKS}
+            learning={learning}
+            highlight={wantedDeck}
+          />
+          <DeckList id="decks-title" title="Pancasila dan UUD 1945" decks={UUD_DECKS} learning={learning} highlight={wantedDeck} />
           <DeckList
             id="lembaga-title"
             title="Lembaga negara"
@@ -224,7 +241,7 @@ export default function Kartu() {
 }
 
 /** Decks to start or stop learning, one row each. */
-function DeckList({ id, title, note, decks, learning }: { id: string; title: string; note?: string; decks: Deck[]; learning: Set<string> }) {
+function DeckList({ id, title, note, decks, learning, highlight }: { id: string; title: string; note?: string; decks: Deck[]; learning: Set<string>; highlight?: string }) {
   return (
     <section className="card space-y-2" aria-labelledby={id}>
       <h2 id={id} className="text-[15px]">
@@ -235,7 +252,11 @@ function DeckList({ id, title, note, decks, learning }: { id: string; title: str
         {decks.map((d) => {
           const on = d.cards.filter((c) => learning.has(c.id)).length;
           return (
-            <li key={d.id} className="flex flex-wrap items-center justify-between gap-2 px-4 py-2 text-sm">
+            <li
+              key={d.id}
+              id={`dek-${d.id}`}
+              className={`flex flex-wrap items-center justify-between gap-2 px-4 py-2 text-sm ${d.id === highlight ? 'bg-brand-50 dark:bg-slate-800' : ''}`}
+            >
               <span>
                 {d.title}{' '}
                 <span className="muted text-xs">
