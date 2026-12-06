@@ -7,6 +7,7 @@ import { importStarterBundles } from '../auth/starter';
 import { PageHeader } from '../components/ui';
 import { callFunction, getSupabase } from '../lib/supabase';
 import { fmtAgo } from '../domain/backupReminder';
+import { isWeakPasswordError, PASSWORD_RULE, passwordProblem } from '../auth/password';
 import { getSyncStatus, subscribeSyncStatus, syncNow, type SyncStatus } from '../sync/cloudSync';
 
 interface Payment {
@@ -302,9 +303,10 @@ function PasswordCard({ highlight }: { highlight: boolean }) {
     e.preventDefault();
     const supabase = await getSupabase();
     if (!supabase) return;
-    if (password.length < 8) return setState('Kata sandi minimal 8 karakter.');
+    const problem = passwordProblem(password);
+    if (problem) return setState(problem);
     const { error } = await supabase.auth.updateUser({ password });
-    setState(error ? error.message : 'Kata sandi baru tersimpan.');
+    setState(error ? (isWeakPasswordError(error.message) ? `Kata sandi terlalu lemah. ${PASSWORD_RULE}` : error.message) : 'Kata sandi baru tersimpan.');
     if (!error) setPassword('');
   }
   return (
@@ -315,7 +317,16 @@ function PasswordCard({ highlight }: { highlight: boolean }) {
           <label className="label" htmlFor="acc-pass">
             Kata sandi baru
           </label>
-          <input id="acc-pass" className="input" type="password" autoComplete="new-password" minLength={8} value={password} onChange={(e) => setPassword(e.target.value)} />
+          <input
+            id="acc-pass"
+            className="input"
+            type="password"
+            autoComplete="new-password"
+            minLength={8}
+            aria-describedby="acc-pass-rule"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+          />
         </div>
         <button className="btn">Simpan</button>
       </form>
@@ -324,6 +335,9 @@ function PasswordCard({ highlight }: { highlight: boolean }) {
           {state}
         </p>
       )}
+      <p id="acc-pass-rule" className="muted text-xs">
+        {PASSWORD_RULE}
+      </p>
       <p className="muted text-xs">Akun yang masuk dengan Google juga bisa menambahkan kata sandi di sini, lalu masuk dengan email.</p>
     </section>
   );

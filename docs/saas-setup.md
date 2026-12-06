@@ -48,6 +48,13 @@ Tanpa langkah ini, tautan konfirmasi email dan login Google akan kembali ke alam
 
 Email konfirmasi bawaan Supabase dibatasi beberapa email per jam. Bila pendaftar mulai banyak, sambungkan SMTP sendiri di **Authentication → Emails → SMTP Settings** (misalnya Brevo atau Resend versi gratis).
 
+Aturan kata sandi, di **Authentication → Sign In / Providers → Email**:
+
+- **Minimum password length**: 8
+- **Password requirements**: *Lowercase, uppercase letters and digits*
+
+Aplikasi memeriksa aturan yang sama sebelum mendaftar atau mengganti kata sandi (`src/auth/password.ts`), jadi ubah keduanya bersamaan. Pemeriksaan kata sandi bocor (*Prevent use of leaked passwords*) baru tersedia di paket Pro.
+
 ### 3. Secret Edge Function
 
 Supabase Dashboard → **Edge Functions → Secrets**:
