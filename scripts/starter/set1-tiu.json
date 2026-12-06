@@ -19,7 +19,7 @@
     "t": "Analogi Verbal",
     "d": "sedang",
     "q": "BENIH : POHON = … : …",
-    "o": ["KAYU : MEJA", "TEPUNG : ROTI", "KEPOMPONG : KUPU-KUPU", "AYAH : ANAK", "SUNGAI : LAUT"],
+    "o": ["BATANG KAYU : MEJA", "TEPUNG TERIGU : ROTI", "KEPOMPONG : KUPU-KUPU", "AYAH : ANAK", "SUNGAI : LAUT"],
     "a": "C",
     "e": "Benih tumbuh secara alami menjadi pohon; kepompong berkembang secara alami menjadi kupu-kupu. Kayu menjadi meja dan tepung menjadi roti karena diolah manusia, bukan tumbuh."
   },
@@ -139,7 +139,15 @@
     "e": "√144 = 12 dan 2⁵ = 32, jadi 12 + 32 − 15 = 29.",
     "m": "sqrt(144)+2^5-15"
   },
-  { "t": "Aritmetika", "d": "sedang", "q": "0,125 × 64 : 0,5 = ….", "o": ["4", "8", "12", "16", "32"], "a": "D", "e": "0,125 × 64 = 8, lalu 8 : 0,5 = 16.", "m": "0.125*64/0.5" },
+  {
+    "t": "Aritmetika",
+    "d": "sedang",
+    "q": "0,125 × 64 : 0,5 = ….",
+    "o": ["4", "8", "12", "16", "32"],
+    "a": "D",
+    "e": "0,125 × 64 = 8, lalu 8 : 0,5 = 16.",
+    "m": "0.125*64/0.5"
+  },
   {
     "t": "Deret Angka",
     "d": "mudah",
@@ -149,7 +157,15 @@
     "e": "Selisihnya bertambah 2: +3, +5, +7, +9, lalu +11. Jadi 27 + 11 = 38.",
     "m": "27+11"
   },
-  { "t": "Deret Angka", "d": "mudah", "q": "2, 6, 18, 54, …", "o": ["162", "168", "180", "216", "240"], "a": "A", "e": "Setiap suku dikali 3. Jadi 54 × 3 = 162.", "m": "54*3" },
+  {
+    "t": "Deret Angka",
+    "d": "mudah",
+    "q": "2, 6, 18, 54, …",
+    "o": ["162", "168", "180", "216", "240"],
+    "a": "A",
+    "e": "Setiap suku dikali 3. Jadi 54 × 3 = 162.",
+    "m": "54*3"
+  },
   {
     "t": "Deret Angka",
     "d": "sedang",

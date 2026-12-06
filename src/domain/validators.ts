@@ -3,6 +3,7 @@ import { approxEqual, evaluateExpression, parseNumeric } from './numeric';
 import { reportFlag } from './quality';
 import type { Flag, OptionLabel, Question } from './types';
 import { isGraded, scoringOf } from './examPackage';
+import { keyIndex } from './shuffle';
 
 export { loadMath } from './numeric';
 
@@ -31,6 +32,7 @@ export function validateQuestion(q: Question, knownHashes?: Set<string>): Questi
     next = m.question;
     flags.push(...m.flags);
   }
+  flags.push(...checkGiveaway(next));
 
   if (!isGraded(next.subtest) && next.answer) {
     const said = explainedOption(next);
@@ -62,6 +64,34 @@ export function validateQuestion(q: Question, knownHashes?: Set<string>): Questi
   if (next.report) flags.push(reportFlag(next.report));
 
   return { ...next, flags };
+}
+
+/** The answer longer than every other option by more than this share gives itself away. */
+export const GIVEAWAY_RATIO = 1.15;
+/** Below this many characters a longer answer is a word or two, not a giveaway. */
+const GIVEAWAY_MIN_LENGTH = 25;
+
+/**
+ * The answer (or a graded question's single best option) clearly longer than every other option:
+ * a learner who picks the longest wins without reading the question (#user feedback: "jawaban TKP
+ * yang benar pasti yang paling panjang"). Options with numbers, relations or figures are skipped,
+ * and so are copies from a photo, which are someone else's questions.
+ */
+export function checkGiveaway(q: Question): Flag[] {
+  if (q.source === 'import' || q.source === 'procedural' || q.options.length !== 5) return [];
+  if (q.options.some((o) => o.figure || parseNumeric(o.text) !== null || relationOf(o.text))) return [];
+  const best = keyIndex(q);
+  if (best < 0) return [];
+  const len = q.options.map((o) => o.text.replace(/\s+/g, ' ').trim().length);
+  const next = Math.max(...len.filter((_, i) => i !== best));
+  if (len[best] < GIVEAWAY_MIN_LENGTH || len[best] <= next * GIVEAWAY_RATIO) return [];
+  return [
+    {
+      kind: 'option-giveaway',
+      severity: 'warn',
+      message: `${isGraded(q.subtest) ? 'Jawaban terbaik' : 'Jawaban benar'} jauh lebih panjang dari pilihan lain (${len[best]} huruf, pilihan lain paling panjang ${next}), sehingga bisa ditebak tanpa membaca soal.`,
+    },
+  ];
 }
 
 /** TWK/TIU: exactly one option scores 5 and it matches `answer`. */

@@ -37,11 +37,11 @@
     "d": "sulit",
     "q": "Rapat warga membahas penggunaan dana desa. Setelah musyawarah panjang belum tercapai mufakat, sehingga keputusan diambil melalui pemungutan suara. Usulan Pak Darto kalah suara. Sikap Pak Darto yang paling mencerminkan nilai sila keempat Pancasila adalah ….",
     "o": [
-      "menolak hasil rapat karena usulannya lebih rasional",
-      "meminta rapat diulang sampai usulannya diterima",
-      "menerima keputusan dengan ikhlas dan ikut melaksanakannya secara bertanggung jawab",
-      "menerima keputusan, tetapi tidak mau terlibat dalam pelaksanaannya",
-      "melaporkan hasil rapat kepada camat agar dibatalkan"
+      "menerima keputusan, tetapi menunggu hasil pelaksanaan untuk membuktikan usulannya lebih baik",
+      "meminta musyawarah dilanjutkan sampai mufakat karena pemungutan suara kurang sesuai sila keempat",
+      "menerima keputusan dengan ikhlas dan ikut melaksanakannya dengan penuh tanggung jawab",
+      "menerima keputusan, tetapi memilih tidak terlibat dalam pelaksanaan karena usulannya kalah",
+      "mengajukan keberatan kepada camat agar keputusan rapat ditinjau ulang sesuai aturan"
     ],
     "a": "C",
     "e": "Sila keempat mengutamakan musyawarah untuk mufakat; bila tidak tercapai, keputusan suara terbanyak diterima dan dilaksanakan dengan iktikad baik serta rasa tanggung jawab.",
@@ -93,7 +93,13 @@
     "t": "NKRI",
     "d": "sedang",
     "q": "UUD NRI Tahun 1945 memuat ketentuan bahwa terdapat satu hal yang tidak dapat dilakukan perubahan, yaitu ….",
-    "o": ["Pembukaan UUD 1945", "bentuk Negara Kesatuan Republik Indonesia", "sistem pemerintahan presidensial", "jumlah provinsi di Indonesia", "lambang negara Garuda Pancasila"],
+    "o": [
+      "Pembukaan UUD 1945 yang memuat dasar negara",
+      "bentuk Negara Kesatuan Republik Indonesia",
+      "sistem pemerintahan presidensial Indonesia",
+      "dasar negara Pancasila dalam UUD 1945",
+      "lambang negara Garuda Pancasila dan semboyannya"
+    ],
     "a": "B",
     "e": "Pasal 37 ayat (5) menyatakan: \"Khusus mengenai bentuk Negara Kesatuan Republik Indonesia tidak dapat dilakukan perubahan.\" Pembukaan tidak diubah berdasarkan kesepakatan MPR, tetapi yang tertulis dalam pasal adalah bentuk NKRI.",
     "r": "UUD NRI Tahun 1945 Pasal 37 ayat (5)"
@@ -103,11 +109,11 @@
     "d": "sedang",
     "q": "Deklarasi Djuanda 13 Desember 1957 penting bagi keutuhan wilayah NKRI karena ….",
     "o": [
-      "menetapkan batas wilayah udara Indonesia",
-      "menyatakan laut di antara dan di sekitar pulau-pulau Indonesia sebagai satu kesatuan wilayah",
-      "menetapkan Irian Barat sebagai bagian dari Indonesia",
-      "mengakhiri konfrontasi dengan Malaysia",
-      "mengatur pembagian provinsi di Indonesia"
+      "menetapkan batas laut teritorial sejauh 3 mil dari garis pantai setiap pulau Indonesia",
+      "menyatakan laut di antara pulau-pulau Indonesia sebagai satu kesatuan wilayah",
+      "menegaskan Irian Barat sebagai bagian dari wilayah Indonesia yang sah secara hukum",
+      "menetapkan wilayah udara di atas kepulauan Indonesia sebagai wilayah kedaulatan",
+      "menetapkan zona ekonomi eksklusif Indonesia sejauh 200 mil dari garis pangkal"
     ],
     "a": "B",
     "e": "Deklarasi Djuanda menyatakan bahwa laut di sekitar, di antara, dan di dalam kepulauan Indonesia merupakan satu kesatuan wilayah NKRI, sehingga laut menjadi pemersatu, bukan pemisah. Tanggal ini diperingati sebagai Hari Nusantara.",
@@ -127,11 +133,11 @@
     "d": "sulit",
     "q": "Rina bekerja di kantor yang pegawainya berasal dari berbagai suku dan agama. Menjelang perayaan hari besar keagamaan rekan yang berbeda agama, kantor mengadakan acara kebersamaan. Sikap Rina yang paling mencerminkan semangat Bhinneka Tunggal Ika adalah ….",
     "o": [
-      "tidak hadir karena acara itu bukan hari raya agamanya",
+      "hadir dan ikut serta dalam seluruh rangkaian acara, termasuk ritual ibadahnya",
       "hadir dan membantu kelancaran acara tanpa mengikuti ritual ibadah agama lain",
-      "hadir hanya bila diwajibkan atasan",
-      "mengusulkan agar acara kebersamaan dihapus supaya adil",
-      "hadir tetapi mengkritik perayaan itu di grup kantor"
+      "hadir sebagai tamu bila diundang secara resmi oleh panitia atau atasannya",
+      "mengusulkan agar acara kebersamaan diadakan tanpa unsur keagamaan apa pun",
+      "tidak hadir, tetapi mengirim ucapan selamat kepada rekan yang merayakannya"
     ],
     "a": "B",
     "e": "Bhinneka Tunggal Ika berarti menghargai perbedaan sambil menjaga persatuan. Ikut membantu acara kebersamaan menunjukkan toleransi, sedangkan tidak mengikuti ritual agama lain tetap menghormati keyakinan masing-masing.",
@@ -142,11 +148,11 @@
     "d": "mudah",
     "q": "Contoh sikap chauvinisme yang bertentangan dengan nasionalisme Pancasila adalah ….",
     "o": [
-      "bangga memakai batik pada acara resmi",
-      "mengutamakan produk dalam negeri yang berkualitas",
+      "bangga memakai batik dan produk budaya bangsa sendiri pada acara resmi",
+      "mengutamakan produk dalam negeri walaupun harganya sedikit lebih mahal",
       "menganggap bangsa sendiri paling unggul dan merendahkan bangsa lain",
-      "mempelajari budaya bangsa lain untuk memperluas wawasan",
-      "mengikuti upacara peringatan hari kemerdekaan"
+      "menolak budaya asing yang tidak sesuai dengan nilai-nilai Pancasila",
+      "menyanyikan lagu kebangsaan dengan penuh semangat di setiap upacara"
     ],
     "a": "C",
     "e": "Chauvinisme adalah cinta tanah air yang berlebihan sehingga merendahkan bangsa lain. Nasionalisme Pancasila mencintai bangsa sendiri sambil tetap menghormati bangsa lain (sila kedua dan ketiga).",
@@ -157,11 +163,11 @@
     "d": "sedang",
     "q": "Di grup percakapan warga beredar video provokatif yang menyebut satu suku sebagai biang keributan di daerah lain. Banyak anggota grup mulai ikut memaki. Tindakan yang paling tepat adalah ….",
     "o": [
-      "ikut membagikan video agar warga waspada",
-      "diam saja karena bukan urusan pribadi",
-      "mengingatkan anggota grup untuk tidak menyebarkan sebelum ada kejelasan, lalu mencari klarifikasi dari sumber resmi",
-      "membalas dengan menyebarkan keburukan suku lain",
-      "keluar dari grup tanpa menyampaikan apa pun"
+      "membagikan video itu disertai imbauan agar warga tetap waspada dan tidak terpancing",
+      "menghapus video itu dari ponsel dan tidak menanggapi percakapan di grup tersebut",
+      "mengingatkan anggota grup agar tidak ikut menyebarkan dan mencari klarifikasi dari sumber resmi",
+      "membalas dengan video lain yang menunjukkan sisi positif suku tersebut agar seimbang",
+      "keluar dari grup agar tidak ikut terseret dalam percakapan yang memecah belah"
     ],
     "a": "C",
     "e": "Konten provokatif berbau SARA dapat memecah persatuan. Sikap nasionalis adalah mencegah penyebaran, mengajak cek fakta ke sumber resmi, dan menjaga kerukunan.",
@@ -187,11 +193,11 @@
     "d": "sulit",
     "q": "Andi sedang mengikuti pertukaran pelajar di luar negeri. Dalam diskusi kelas, seorang teman menyebut Indonesia hanya dikenal karena masalah korupsi dan bencana. Respons Andi yang paling mencerminkan nasionalisme adalah ….",
     "o": [
-      "marah dan meninggalkan kelas",
-      "membenarkan pendapat itu agar tidak terjadi perdebatan",
-      "menjelaskan secara santun dan berbasis data bahwa Indonesia sedang berbenah, sekaligus memperkenalkan prestasi dan kekayaan budayanya",
-      "menyerang balik dengan menyebut keburukan negara teman tersebut",
-      "meminta guru menegur teman itu"
+      "menyampaikan keberatan kepada guru karena pernyataan itu merendahkan bangsa Indonesia",
+      "mengakui pendapat itu benar agar diskusi tetap berjalan tanpa perdebatan yang panjang",
+      "menjelaskan secara santun dan berbasis data tentang upaya perbaikan serta prestasi Indonesia",
+      "membalas dengan menyebutkan masalah serupa yang juga terjadi di negara teman tersebut",
+      "menyangkal pendapat itu dan menegaskan bahwa korupsi di Indonesia sudah tidak ada lagi"
     ],
     "a": "C",
     "e": "Nasionalisme yang dewasa ditunjukkan dengan menjaga nama baik bangsa secara santun dan objektif, tanpa menutupi masalah dan tanpa merendahkan bangsa lain.",
@@ -211,11 +217,11 @@
     "d": "sedang",
     "q": "Atasan meminta Dewi menambahkan satu malam penginapan fiktif pada laporan perjalanan dinas dengan alasan \"semua juga begitu\". Sikap Dewi yang paling menunjukkan integritas adalah ….",
     "o": [
-      "menuruti karena perintah atasan",
-      "menuruti, tetapi uangnya disumbangkan",
+      "menuruti permintaan itu karena atasan yang bertanggung jawab atas laporan perjalanan",
+      "menuruti permintaan itu, lalu menyumbangkan kelebihan uangnya ke panti asuhan",
       "menolak dengan santun, menjelaskan aturannya, dan menyusun laporan sesuai kenyataan",
-      "menolak lalu langsung menyebarkan kejadian itu di media sosial",
-      "meminta rekan lain yang membuat laporannya"
+      "menolak, lalu mengunggah kejadian itu ke media sosial agar menjadi perhatian publik",
+      "meminta rekan lain yang menyusun laporan itu agar ia tidak terlibat secara langsung"
     ],
     "a": "C",
     "e": "Integritas berarti jujur dan konsisten pada aturan meskipun ada tekanan. Menolak secara santun dan tetap melapor sesuai fakta adalah sikap yang akuntabel; menyebarkan di media sosial bukan cara yang tepat.",
@@ -235,11 +241,11 @@
     "d": "sulit",
     "q": "Setelah laporan keuangan diserahkan, Bima menyadari ada kesalahan input yang membuat angka belanja tampak lebih kecil. Belum ada yang menyadarinya, dan memperbaikinya akan membuat timnya terlihat kurang teliti. Tindakan yang paling tepat adalah ….",
     "o": [
-      "membiarkannya karena selisihnya kecil",
-      "memperbaiki diam-diam di laporan berikutnya",
+      "membiarkannya karena selisihnya kecil dan tidak memengaruhi kesimpulan laporan",
+      "memperbaiki angka itu secara diam-diam pada laporan periode berikutnya",
       "segera melapor kepada atasan, mengakui kesalahan, dan mengajukan perbaikan",
-      "menunggu sampai auditor menemukannya",
-      "menyalahkan sistem aplikasi"
+      "menunggu hasil pemeriksaan auditor agar perbaikan dilakukan sesuai temuan resmi",
+      "menjelaskan bahwa selisih itu terjadi karena kesalahan pada sistem aplikasi"
     ],
     "a": "C",
     "e": "Integritas menuntut kejujuran dan tanggung jawab atas kesalahan sendiri, meskipun tidak ada yang tahu. Melapor dan memperbaiki segera menjaga akurasi laporan dan kepercayaan.",
@@ -259,11 +265,11 @@
     "d": "sedang",
     "q": "Tanggal 19 Desember diperingati sebagai Hari Bela Negara untuk mengenang ….",
     "o": [
-      "Pertempuran 10 November di Surabaya",
+      "Pertempuran 10 November 1945 di Surabaya melawan pasukan Sekutu",
       "berdirinya Pemerintahan Darurat Republik Indonesia (PDRI) tahun 1948",
-      "Serangan Umum 1 Maret 1949",
-      "pembentukan Badan Keamanan Rakyat",
-      "Konferensi Meja Bundar"
+      "Serangan Umum 1 Maret 1949 yang berhasil menduduki Yogyakarta",
+      "pembentukan Badan Keamanan Rakyat (BKR) pada 22 Agustus 1945",
+      "penandatanganan hasil Konferensi Meja Bundar di Den Haag tahun 1949"
     ],
     "a": "B",
     "e": "Hari Bela Negara ditetapkan melalui Keppres No. 28 Tahun 2006 untuk memperingati pembentukan PDRI di Bukittinggi pada 19 Desember 1948, saat ibu kota Yogyakarta diduduki Belanda.",
@@ -283,11 +289,11 @@
     "d": "sulit",
     "q": "Seorang perawat ASN ditempatkan di puskesmas daerah perbatasan dengan fasilitas terbatas. Wujud bela negara non-fisik yang paling tepat dalam situasi tersebut adalah ….",
     "o": [
-      "meminta pindah tugas ke kota secepatnya",
-      "bekerja seadanya sambil menunggu mutasi",
-      "melayani masyarakat dengan sungguh-sungguh dan berinovasi memanfaatkan sumber daya yang ada",
-      "mengikuti latihan militer agar siap berperang",
-      "menulis keluhan tentang kondisi daerah di media sosial"
+      "mengikuti pelatihan dasar militer agar siap menghadapi ancaman di daerah perbatasan",
+      "mengusulkan pemindahan pasien ke rumah sakit kota setiap kali fasilitas tidak memadai",
+      "melayani masyarakat dengan sungguh-sungguh dan memanfaatkan sumber daya yang ada",
+      "melayani sesuai fasilitas yang tersedia sambil mengajukan mutasi ke daerah yang lebih maju",
+      "melaporkan kekurangan fasilitas puskesmas melalui media sosial agar mendapat perhatian"
     ],
     "a": "C",
     "e": "Bela negara tidak selalu berbentuk fisik. Mengabdi secara profesional, terutama di daerah perbatasan, memperkuat kehadiran negara dan kesejahteraan rakyat sebagai wujud bela negara non-fisik.",
@@ -312,7 +318,7 @@
     "t": "Sejarah Indonesia",
     "d": "sedang",
     "q": "BPUPKI dibentuk pemerintah pendudukan Jepang pada 29 April 1945 dan diketuai oleh ….",
-    "o": ["Ir. Soekarno", "Drs. Mohammad Hatta", "dr. K.R.T. Radjiman Wedyodiningrat", "Mr. Soepomo", "Mr. Mohammad Yamin"],
+    "o": ["Soekarno", "Mohammad Hatta", "Radjiman Wedyodiningrat", "Raden Pandji Soeroso", "Soepomo"],
     "a": "C",
     "e": "BPUPKI (Dokuritsu Junbi Cosakai) diketuai dr. K.R.T. Radjiman Wedyodiningrat dengan wakil Ichibangase Yosio dan R.P. Soeroso. Soekarno kemudian memimpin PPKI.",
     "r": "Sejarah persiapan kemerdekaan: pembentukan BPUPKI 29 April 1945"

@@ -17,6 +17,24 @@ const DIFF_GUIDE: Record<Difficulty, string> = {
 };
 
 /**
+ * How options must be written so the answer cannot be picked without solving the question
+ * (users found the best TKP answer was always the longest). The validator flags an answer
+ * that is clearly the longest (checkGiveaway) and the app asks for a rewrite.
+ */
+export const GRADED_OPTION_RULES = `Aturan pilihan jawaban (WAJIB, agar peserta benar-benar ragu dan tidak bisa menebak dari bentuknya):
+- Kelima opsi setara panjang dan bentuknya: masing-masing satu kalimat tindakan sekitar 10 sampai 20 kata, dengan selisih panjang antaropsi paling banyak sekitar 20%.
+- Opsi skor tertinggi TIDAK BOLEH menjadi yang paling panjang, paling rinci, atau satu-satunya yang berisi beberapa langkah. Di sebagian besar soal, opsi terpanjang adalah opsi berskor menengah atau rendah.
+- Semua opsi terdengar baik, sopan, dan profesional. Tidak ada opsi yang jelas salah, kasar, malas, atau terang-terangan melanggar aturan. Bedanya ada pada prioritas, urutan langkah, batas kewenangan, atau siapa yang dilibatkan.
+- Contoh pengecoh yang baik: niat baik tetapi melampaui wewenang; cepat tetapi melewati prosedur; taat prosedur tetapi kaku kepada warga; menyerahkan ke atasan padahal bisa diselesaikan sendiri; menunda dengan alasan yang masuk akal.
+- Kata sifat positif ("dengan ramah", "sabar", "profesional", "bijaksana") tidak boleh hanya muncul di opsi terbaik; bagi rata ke beberapa opsi atau tidak dipakai sama sekali. Hindari kata ekstrem ("langsung menolak", "membiarkan", "marah", "tidak peduli") yang membuat opsi mudah dibuang.`;
+
+export const KEYED_OPTION_RULES = `Aturan pilihan jawaban (WAJIB, agar jawaban tidak bisa ditebak dari bentuknya):
+- Kelima opsi sejenis (semua tokoh, semua tahun, semua nilai, semua sikap, dan seterusnya) dengan panjang dan susunan kalimat setara.
+- Opsi benar TIDAK BOLEH selalu yang paling panjang, paling lengkap, atau paling rinci. Di sebagian besar soal, opsi terpanjang adalah pengecoh.
+- Pengecoh berasal dari salah paham yang umum atau fakta yang mirip (pasal, sila, tahun, tokoh, atau konsep yang berdekatan), sehingga peserta yang ragu bisa tergoda memilihnya. Jangan membuat pengecoh yang jelas tidak berhubungan.
+- Jangan memakai "semua benar", "semua salah", atau opsi yang menggabungkan opsi lain. Kata kunci dari soal tidak boleh hanya muncul di opsi benar.`;
+
+/**
  * Sub-tests of an imported exam package: what the package file says, nothing more. The package's
  * own name and source are given so the model writes for that exam, not for SKD.
  */
@@ -30,8 +48,8 @@ Jika Anda tidak yakin suatu aturan atau angka benar, isi "confidence": "low". Ja
     : `Topik: ${topics.map((t) => `"${t}"`).join(', ')}.`;
   const scoring =
     r.kind === 'keyed'
-      ? 'Hanya satu opsi benar; pengecoh harus masuk akal.'
-      : `Kelima opsi adalah tindakan atau jawaban yang masuk akal. Setiap opsi WAJIB punya "score" ${r.min} sampai ${r.max}; tepat satu opsi mendapat skor ${r.max}. Pembahasan menjelaskan alasan skor tiap opsi. Tidak perlu "answer".`;
+      ? `Hanya satu opsi benar; pengecoh harus masuk akal.\n${KEYED_OPTION_RULES}`
+      : `Kelima opsi adalah tindakan atau jawaban yang masuk akal. Setiap opsi WAJIB punya "score" ${r.min} sampai ${r.max}; tepat satu opsi mendapat skor ${r.max}. Pembahasan menjelaskan alasan skor tiap opsi. Tidak perlu "answer".\n${GRADED_OPTION_RULES}`;
   return `Sub-tes: ${subtest} (${spec.name}) untuk ${pkg.name}. Ini BUKAN soal SKD CPNS.${spec.guide ? `\nTujuan sub-tes: ${spec.guide}` : ''}
 ${what}
 ${scoring}`;
@@ -49,6 +67,7 @@ function skdGuide(subtest: Subtest, topics: string[]): string {
     return `Sub-tes: TWK (Tes Wawasan Kebangsaan). Topik: ${list}.
 SKD menilai pengetahuan DAN kemampuan menerapkannya: variasikan antara studi kasus penerapan nilai ("sikap yang mencerminkan ..."), pemahaman konsep, dan dasar hukum, dengan studi kasus paling sedikit separuh soal.
 Hanya satu opsi benar; pengecoh harus masuk akal.
+${KEYED_OPTION_RULES}
 WAJIB isi "reference" dengan rujukan spesifik (contoh: "Sila ke-3 Pancasila", "UUD 1945 Pasal 27 ayat (3)", "Sumpah Pemuda 28 Oktober 1928").
 Jika Anda tidak yakin fakta atau nomor pasal benar, isi "confidence": "low". Jangan mengarang nomor pasal.`;
   }
@@ -56,7 +75,9 @@ Jika Anda tidak yakin fakta atau nomor pasal benar, isi "confidence": "low". Jan
     // Quantitative comparison has its own expression (P - Q), given with its aims.
     const numeric = topics.filter((t) => NUMERIC_TOPICS.has(t) && t !== QUANT_COMPARISON);
     return `Sub-tes: TIU (Tes Intelegensia Umum). Topik: ${list}.
-Hanya satu opsi benar.${
+Hanya satu opsi benar.
+${KEYED_OPTION_RULES}
+Untuk soal hitungan, pengecoh adalah hasil dari kesalahan hitung yang umum (lupa satu langkah, salah urutan operasi, salah satuan), bukan angka acak.${
       numeric.length
         ? `
 Untuk soal bertopik numerik (${numeric.join(', ')}): WAJIB isi "mathExpression", yaitu ekspresi matematika murni (sintaks mathjs, gunakan * dan /, titik sebagai desimal, tanpa pemisah ribuan, tanpa satuan, tanpa teks) yang hasilnya PERSIS nilai jawaban benar. Contoh: "(1200000 * 0.15) + 50000".
@@ -70,6 +91,8 @@ Tulis situasi kerja ASN yang realistis. Kelima opsi adalah tindakan yang masuk a
 Setiap opsi WAJIB punya "score" 1 sampai 5, dan kelima skor HARUS berbeda (tepat satu skor 5, satu 4, satu 3, satu 2, satu 1).
 Skor mencerminkan nilai pelayanan publik, integritas, dan profesionalisme ASN. Acak posisi opsi terbaik.
 Pembahasan menjelaskan alasan skor tiap opsi. Tidak perlu "answer".
+${GRADED_OPTION_RULES}
+Untuk SETIAP soal, skor 5 dan skor 4 harus sama-sama tampak benar; peserta baru bisa membedakannya bila memahami nilai pelayanan publik dan batas kewenangan ASN.
 Untuk soal berkesulitan sulit: buat DILEMA, yaitu dua atau lebih opsi yang sama-sama tampak baik (misalnya cepat tetapi melanggar prosedur, atau taat prosedur tetapi mengabaikan warga), sehingga pembeda skor 5 dan 4 halus tetapi bisa dijelaskan. Pada soal sulit, setiap opsi WAJIB punya "rationale": satu kalimat mengapa opsi itu mendapat skornya.`;
 }
 
@@ -256,6 +279,7 @@ Perbaiki setiap soal sesuai masalahnya: kerjakan ulang dengan teliti, pastikan t
         subtest === 'TIU' ? '; untuk soal hitungan, "mathExpression" (sintaks mathjs, titik sebagai desimal) harus menghasilkan nilai opsi benar' : ''
       }${subtest === 'TWK' ? '; isi "reference" dengan rujukan spesifik yang Anda yakini benar' : ''}.`
 }
+Bila masalahnya pilihan jawaban mudah ditebak karena jawaban terbaik paling panjang: tulis ulang kelima opsi agar setara panjang dan bentuknya sesuai aturan pilihan jawaban di atas. Pertahankan isi soal, kunci, dan skor tiap tindakan bila sudah tepat, lalu sesuaikan pembahasannya.
 Bila soal dilaporkan pengguna, tangani isi laporannya. Bila Anda ragu akan suatu fakta, ganti isi soal dengan fakta yang Anda yakini; jangan mengarang nomor pasal atau tahun.
 Boleh mengubah angka pada soal atau opsi bila perlu. Pertahankan topik dan tingkat kesulitan. Kembalikan ${questions.length} soal dengan urutan yang sama.
 

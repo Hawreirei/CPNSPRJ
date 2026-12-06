@@ -4,24 +4,24 @@
     "d": "sedang",
     "q": "Seorang warga mengeluh di media sosial instansi bahwa ia dipingpong antarloket saat mengurus izin. Anda pengelola akun tersebut. Anda ….",
     "o": [
-      ["Menghapus komentar itu agar citra instansi terjaga", 1],
-      ["Meminta maaf secara terbuka, menghubungi warga untuk menanyakan detail, membantu menuntaskan urusannya, dan menyampaikan masukan kepada unit terkait", 5],
-      ["Membalas bahwa prosedur sudah sesuai aturan", 2],
-      ["Meminta warga datang langsung ke kantor", 3],
-      ["Meminta maaf dan menanyakan detail keluhannya", 4]
+      ["Meminta maaf secara terbuka, menghubungi warga untuk menuntaskan urusannya, dan meneruskan masukannya", 5],
+      ["Meminta maaf di kolom komentar dan mengirim pesan pribadi untuk menanyakan rincian keluhan warga tersebut", 4],
+      ["Meminta warga datang langsung ke kantor agar keluhannya bisa ditangani oleh petugas loket yang bersangkutan", 3],
+      ["Membalas dengan menjelaskan alur dan persyaratan izin yang berlaku agar warga memahami prosedurnya", 2],
+      ["Menyembunyikan komentar itu sementara agar tidak memancing tanggapan negatif dari warganet lainnya", 1]
     ],
-    "e": "Keluhan publik ditangani dengan terbuka, solutif, dan ditindaklanjuti sampai tuntas, sekaligus menjadi bahan perbaikan layanan."
+    "e": "Keluhan publik ditangani terbuka, solutif, dan sampai tuntas, sekaligus menjadi bahan perbaikan layanan. Sekadar menjelaskan prosedur kurang tepat; menyembunyikan keluhan paling rendah."
   },
   {
     "t": "Pelayanan Publik",
     "d": "mudah",
     "q": "Seorang warga lanjut usia kesulitan menggunakan mesin antrean digital. Anda ….",
     "o": [
-      ["Membiarkannya mencoba sendiri", 1],
-      ["Menghampiri, membantu mengambilkan nomor antrean, dan menjelaskan alur layanan dengan sabar", 5],
-      ["Menunjuk petunjuk penggunaan di dinding", 2],
-      ["Meminta keluarganya membantu", 3],
-      ["Membantu mengambilkan nomor antrean", 4]
+      ["Menghampirinya, membantu mengambilkan nomor antrean, dan menjelaskan alur layanan dengan sabar", 5],
+      ["Menghampirinya lalu mengambilkan nomor antrean sesuai layanan yang ia butuhkan agar ia tidak menunggu lama", 4],
+      ["Meminta keluarga atau pendampingnya membantu karena mereka lebih memahami kebutuhan warga tersebut", 3],
+      ["Menunjukkan letak petunjuk penggunaan mesin agar ia dapat mengikutinya sendiri secara perlahan", 2],
+      ["Memberinya waktu mencoba sendiri dulu karena mesin itu dirancang agar mudah dipakai semua orang", 1]
     ],
     "e": "Pelayanan prima peka terhadap kebutuhan kelompok rentan dan membantu secara utuh."
   },
@@ -30,11 +30,11 @@
     "d": "sulit",
     "q": "Atasan meminta Anda mendahulukan berkas milik kenalan pejabat, padahal banyak berkas warga lain yang masuk lebih dulu. Anda ….",
     "o": [
-      ["Mendahulukan berkas itu karena perintah atasan", 1],
-      ["Menyampaikan dengan santun kepada atasan bahwa layanan diproses sesuai urutan dan standar waktu, serta memastikan berkas itu diproses tepat pada gilirannya", 5],
-      ["Mendahulukan berkas itu tetapi mencatatnya", 2],
-      ["Memproses semua berkas sesuai urutan tanpa memberi tahu atasan", 3],
-      ["Meminta atasan memberi perintah tertulis", 4]
+      ["Menyampaikan dengan santun bahwa berkas diproses sesuai urutan, lalu memprosesnya tepat pada gilirannya", 5],
+      ["Meminta atasan memberikan perintah tertulis sebelum Anda mendahulukan berkas milik kenalan pejabat itu", 4],
+      ["Memproses semua berkas sesuai urutan masuk tanpa menyampaikan apa pun lagi kepada atasan Anda", 3],
+      ["Mendahulukan berkas itu sesuai perintah atasan, lalu mencatat kejadian itu sebagai bahan laporan", 2],
+      ["Mendahulukan berkas itu karena atasan yang bertanggung jawab atas keputusan dalam unit kerja Anda", 1]
     ],
     "e": "Keadilan layanan dijaga dengan tetap santun dan komunikatif kepada atasan; mendahulukan karena kedekatan adalah diskriminasi."
   },
@@ -43,11 +43,11 @@
     "d": "sedang",
     "q": "Warga meminta informasi tentang biaya dan waktu penyelesaian layanan di kantor Anda. Anda ….",
     "o": [
-      ["Mengatakan tergantung situasi", 1],
       ["Menjelaskan sesuai standar pelayanan yang berlaku dan menunjukkan papan atau tautan informasi resminya", 5],
-      ["Menyebutkan perkiraan biaya dan waktu", 3],
-      ["Memintanya bertanya kepada petugas lain", 2],
-      ["Menjelaskan sesuai standar pelayanan", 4]
+      ["Menjelaskan biaya dan waktu penyelesaian sesuai standar pelayanan yang Anda ketahui kepada warga itu", 4],
+      ["Menyebutkan perkiraan biaya dan waktu berdasarkan pengalaman Anda melayani permohonan serupa", 3],
+      ["Meminta warga itu bertanya kepada petugas bagian informasi yang lebih memahami rincian layanan", 2],
+      ["Menjelaskan bahwa biaya dan waktu penyelesaian dapat berbeda tergantung kelengkapan berkas warga", 1]
     ],
     "e": "Kepastian biaya dan waktu sesuai standar pelayanan yang dipublikasikan mencegah pungutan liar dan membangun kepercayaan."
   },
@@ -56,11 +56,11 @@
     "d": "sedang",
     "q": "Pada jam istirahat, seorang warga datang dari tempat jauh dengan keperluan mendesak. Petugas lain sedang istirahat. Anda ….",
     "o": [
-      ["Memintanya menunggu sampai jam istirahat selesai", 3],
-      ["Melayaninya karena keperluannya mendesak, lalu mengambil waktu istirahat setelahnya", 5],
-      ["Menyuruhnya datang lagi besok", 1],
-      ["Memintanya menunggu di ruang tunggu tanpa kepastian", 2],
-      ["Menanyakan keperluannya dan menyiapkan berkas yang dibutuhkan", 4]
+      ["Melayaninya karena keperluannya mendesak, lalu mengambil waktu istirahat setelah selesai melayani", 5],
+      ["Menanyakan keperluannya dan memeriksa berkasnya agar bisa langsung diproses begitu jam istirahat usai", 4],
+      ["Mempersilakannya menunggu di ruang tunggu sampai jam istirahat selesai dan petugas kembali bertugas", 3],
+      ["Menghubungi petugas yang sedang istirahat dan memintanya kembali lebih cepat untuk melayani warga", 2],
+      ["Menyarankannya datang kembali esok pagi agar dapat dilayani lebih awal tanpa perlu menunggu lama", 1]
     ],
     "e": "Mengutamakan kepentingan warga yang mendesak dengan tetap menjaga hak istirahat sendiri menunjukkan orientasi pelayanan."
   },
@@ -69,24 +69,24 @@
     "d": "sulit",
     "q": "Anda menemukan bahwa persyaratan sebuah layanan di kantor Anda ternyata tumpang tindih dan memberatkan warga. Anda ….",
     "o": [
-      ["Tetap menerapkan karena itu aturan", 2],
-      ["Menyusun kajian singkat beserta usulan penyederhanaan persyaratan, lalu menyampaikannya kepada pimpinan", 5],
-      ["Menghapus persyaratan itu sendiri", 1],
-      ["Menyampaikan keluhan warga kepada pimpinan", 4],
-      ["Membantu warga memenuhi persyaratan yang memberatkan", 3]
+      ["Menyusun kajian singkat dan usulan penyederhanaan persyaratan, lalu menyampaikannya kepada pimpinan", 5],
+      ["Menyampaikan keluhan warga tentang persyaratan itu kepada pimpinan dalam rapat evaluasi bulanan", 4],
+      ["Membantu setiap warga yang kesulitan memenuhi persyaratan tersebut agar berkasnya tetap dapat diproses", 3],
+      ["Tetap menerapkan persyaratan itu secara konsisten karena sudah ditetapkan dalam standar pelayanan", 2],
+      ["Tidak lagi meminta persyaratan yang menurut Anda tumpang tindih agar warga tidak semakin terbebani", 1]
     ],
-    "e": "Perbaikan prosedur yang terencana dan diajukan melalui jalur yang tepat adalah wujud inovasi pelayanan; mengubah aturan sepihak tidak dibenarkan."
+    "e": "Perbaikan prosedur yang terencana dan diajukan melalui jalur yang tepat adalah wujud inovasi pelayanan; mengubah persyaratan secara sepihak tidak dibenarkan."
   },
   {
     "t": "Pelayanan Publik",
     "d": "mudah",
     "q": "Anda melakukan kesalahan input data sehingga dokumen warga harus dicetak ulang. Anda ….",
     "o": [
-      ["Menyalahkan sistem", 1],
-      ["Mengakui kesalahan, meminta maaf, dan segera memperbaiki tanpa membebani warga", 5],
-      ["Memperbaiki diam-diam tanpa menjelaskan", 3],
-      ["Meminta warga mengisi ulang formulir", 2],
-      ["Mengakui kesalahan dan meminta maaf", 4]
+      ["Mengakui kesalahan, meminta maaf, dan segera memperbaikinya tanpa membebani warga", 5],
+      ["Mengakui kesalahan itu kepada warga, meminta maaf, dan menjelaskan penyebab terjadinya kesalahan input", 4],
+      ["Memperbaiki data dan mencetak ulang dokumen tanpa menjelaskan apa pun kepada warga agar cepat selesai", 3],
+      ["Meminta warga mengisi ulang formulir agar data yang dimasukkan nantinya benar-benar sesuai", 2],
+      ["Menjelaskan bahwa sistem sedang bermasalah sehingga dokumen perlu dicetak ulang untuk warga", 1]
     ],
     "e": "Bertanggung jawab atas kesalahan dan langsung memperbaikinya tanpa membebani warga menunjukkan akuntabilitas pelayanan."
   },
@@ -95,11 +95,11 @@
     "d": "sedang",
     "q": "Seorang warga tidak puas dengan jawaban Anda dan meminta bertemu atasan. Anda ….",
     "o": [
-      ["Melarangnya karena atasan sedang sibuk", 1],
-      ["Mengantarkannya kepada atasan atau menjadwalkan pertemuan, serta menjelaskan kepada atasan duduk persoalannya", 5],
-      ["Memintanya membuat surat pengaduan", 3],
-      ["Menjelaskan ulang jawaban Anda", 2],
-      ["Menanyakan kepada atasan apakah bersedia menemui warga", 4]
+      ["Mengantarkannya kepada atasan atau menjadwalkan pertemuan, serta menjelaskan persoalannya kepada atasan", 5],
+      ["Menanyakan kepada atasan apakah bersedia menemui warga tersebut, lalu menyampaikan jawabannya kepada warga", 4],
+      ["Memintanya menuliskan pengaduan secara resmi agar dapat diteruskan kepada atasan melalui jalur yang sesuai", 3],
+      ["Menjelaskan ulang jawaban Anda dengan lebih rinci agar warga memahami tanpa perlu menemui atasan", 2],
+      ["Menyampaikan bahwa atasan sedang sibuk sehingga semua pertanyaan warga cukup dijawab oleh Anda", 1]
     ],
     "e": "Memfasilitasi warga mendapat penjelasan lebih lanjut adalah bagian dari pelayanan yang terbuka."
   },
@@ -108,11 +108,11 @@
     "d": "sedang",
     "q": "Instansi Anda mengadakan kerja sama dengan perguruan tinggi, dan Anda menjadi penghubung. Anda ….",
     "o": [
-      ["Menunggu arahan atasan untuk setiap langkah", 2],
-      ["Menyusun rencana kegiatan bersama, menjadwalkan pertemuan rutin, dan menjaga komunikasi dengan kedua pihak", 5],
-      ["Menghubungi perguruan tinggi hanya bila ada masalah", 1],
-      ["Mengirim laporan kegiatan kepada kedua pihak", 3],
-      ["Menjadwalkan pertemuan rutin dengan perguruan tinggi", 4]
+      ["Menyusun rencana kegiatan bersama, menjadwalkan pertemuan rutin, dan menjaga komunikasi kedua pihak", 5],
+      ["Menjadwalkan pertemuan rutin dengan perguruan tinggi untuk membahas perkembangan pelaksanaan kerja sama", 4],
+      ["Mengirim laporan perkembangan kegiatan secara berkala kepada pimpinan instansi dan perguruan tinggi", 3],
+      ["Menunggu arahan atasan untuk setiap langkah agar kerja sama berjalan sesuai kebijakan instansi", 2],
+      ["Menghubungi perguruan tinggi saat ada kendala agar komunikasi tidak mengganggu kesibukan mereka", 1]
     ],
     "e": "Penghubung yang efektif aktif merencanakan, menjaga komunikasi, dan memastikan kerja sama berjalan."
   },
@@ -121,11 +121,11 @@
     "d": "mudah",
     "q": "Anda pegawai baru di kantor. Anda ….",
     "o": [
-      ["Menunggu rekan-rekan menyapa lebih dulu", 1],
       ["Memperkenalkan diri kepada rekan di unit dan unit terkait, serta mempelajari alur kerja dari mereka", 5],
-      ["Berkenalan dengan rekan satu ruangan", 4],
-      ["Fokus bekerja tanpa banyak berinteraksi", 2],
-      ["Berkenalan bila ada acara kantor", 3]
+      ["Berkenalan dengan rekan satu ruangan terlebih dahulu dan meminta mereka menjelaskan tugas-tugas Anda", 4],
+      ["Berkenalan dengan rekan dari unit lain ketika ada acara kantor agar suasananya lebih santai", 3],
+      ["Fokus menyelesaikan tugas-tugas awal Anda dulu agar segera dinilai baik oleh atasan dan rekan kerja", 2],
+      ["Menunggu rekan-rekan menyapa lebih dulu agar Anda tidak dianggap terlalu berani sebagai pegawai baru", 1]
     ],
     "e": "Proaktif membangun hubungan kerja sejak awal memudahkan adaptasi dan kerja sama."
   },
@@ -134,11 +134,11 @@
     "d": "sulit",
     "q": "Sebuah program lintas instansi gagal mencapai target karena setiap instansi bekerja sendiri-sendiri. Anda ditunjuk memperbaikinya. Anda ….",
     "o": [
-      ["Melaporkan instansi yang paling lambat", 1],
-      ["Membentuk forum koordinasi rutin, menyepakati target dan pembagian peran, serta membuat sistem berbagi data bersama", 5],
-      ["Mengambil alih pekerjaan instansi lain", 2],
-      ["Mengirim surat teguran kepada semua instansi", 3],
-      ["Mengadakan rapat koordinasi", 4]
+      ["Membentuk forum koordinasi rutin, menyepakati target dan peran, serta membuat sistem berbagi data", 5],
+      ["Mengadakan rapat koordinasi dengan semua instansi untuk membahas penyebab tidak tercapainya target", 4],
+      ["Mengirim surat kepada semua instansi agar masing-masing mempercepat pekerjaannya sesuai target program", 3],
+      ["Mengambil alih pekerjaan instansi yang tertinggal agar target program dapat tercapai tepat waktu", 2],
+      ["Melaporkan instansi yang paling lambat kepada pimpinan agar mendapat perhatian dan teguran khusus", 1]
     ],
     "e": "Kolaborasi lintas instansi membutuhkan wadah koordinasi, kesepakatan peran, dan informasi bersama."
   },
@@ -147,11 +147,11 @@
     "d": "sedang",
     "q": "Rekan satu tim tidak mengerjakan bagiannya sehingga tugas kelompok terancam terlambat. Anda ….",
     "o": [
-      ["Mengerjakan bagiannya tanpa berkata apa-apa", 2],
-      ["Menanyakan kendalanya secara pribadi, menawarkan bantuan, dan menyepakati ulang pembagian kerja agar tenggat terpenuhi", 5],
-      ["Melaporkannya kepada atasan", 3],
-      ["Membiarkan tugas terlambat agar atasan tahu siapa yang salah", 1],
-      ["Mengingatkannya tentang tenggat", 4]
+      ["Menanyakan kendalanya secara pribadi, menawarkan bantuan, dan menyepakati ulang pembagian kerja", 5],
+      ["Mengingatkannya tentang tenggat tugas kelompok dan meminta ia segera menyelesaikan bagiannya", 4],
+      ["Melaporkan kondisi itu kepada atasan agar atasan yang mengatur ulang pembagian tugas dalam kelompok", 3],
+      ["Mengerjakan bagiannya sendiri tanpa berkata apa-apa agar tugas kelompok tetap selesai tepat waktu", 2],
+      ["Membiarkan bagiannya kosong agar atasan dapat melihat sendiri siapa yang tidak menjalankan tugasnya", 1]
     ],
     "e": "Kerja tim yang baik mencari akar masalah dan solusi bersama demi tujuan tim."
   },
@@ -160,11 +160,11 @@
     "d": "mudah",
     "q": "Unit lain mengundang Anda menjadi narasumber berbagi pengalaman kerja. Anda ….",
     "o": [
-      ["Menolak karena bukan tugas utama", 1],
       ["Menerima, menyiapkan materi dengan baik, dan membuka diskusi untuk kerja sama lanjutan", 5],
-      ["Menerima bila tidak ada pekerjaan lain", 3],
-      ["Menerima dan menyiapkan materi", 4],
-      ["Merekomendasikan rekan lain", 2]
+      ["Menerima undangan itu dan menyiapkan materi sebaik mungkin agar pengalaman Anda bermanfaat bagi peserta", 4],
+      ["Menerima undangan bila tidak ada pekerjaan lain yang perlu diselesaikan pada hari pelaksanaan kegiatan", 3],
+      ["Merekomendasikan rekan lain yang lebih berpengalaman agar materi yang disampaikan lebih lengkap", 2],
+      ["Menolak undangan dengan sopan karena menjadi narasumber bukan termasuk tugas pokok jabatan Anda", 1]
     ],
     "e": "Berbagi pengalaman memperkuat jejaring dan membuka peluang kolaborasi."
   },
@@ -173,11 +173,11 @@
     "d": "sedang",
     "q": "Anda membutuhkan data dari dinas lain untuk perencanaan program, tetapi tidak mengenal pejabatnya. Anda ….",
     "o": [
-      ["Membatalkan rencana yang memakai data tersebut", 1],
-      ["Mengirim permohonan resmi, lalu menghubungi kontak dinas tersebut untuk menjelaskan kebutuhan dan menawarkan berbagi data", 5],
-      ["Memakai data lama yang Anda miliki", 2],
-      ["Meminta atasan yang menghubungi", 3],
-      ["Mengirim permohonan resmi", 4]
+      ["Mengirim permohonan resmi, lalu menghubungi kontak dinas itu untuk menjelaskan kebutuhan dan tujuannya", 5],
+      ["Mengirim surat permohonan data secara resmi dan menunggu tanggapan dari dinas tersebut sesuai prosedur", 4],
+      ["Meminta atasan menghubungi pejabat dinas tersebut karena atasan lebih mengenal pejabat di instansi lain", 3],
+      ["Memakai data lama yang sudah Anda miliki dan menambahkan catatan bahwa datanya perlu diperbarui", 2],
+      ["Menyesuaikan rencana program agar tidak bergantung pada data dari dinas yang belum Anda kenal", 1]
     ],
     "e": "Membangun hubungan antarinstansi melalui jalur resmi dan komunikasi langsung mempercepat kerja sama."
   },
@@ -186,11 +186,11 @@
     "d": "sulit",
     "q": "Dalam rapat koordinasi, perwakilan instansi mitra menolak usulan Anda dengan nada keras. Anda ….",
     "o": [
-      ["Membalas dengan nada keras", 1],
       ["Tetap tenang, menanyakan alasan penolakannya, dan mencari titik temu yang menguntungkan kedua pihak", 5],
-      ["Menarik usulan Anda", 2],
-      ["Melaporkannya kepada pimpinannya", 3],
-      ["Menjelaskan ulang usulan Anda", 4]
+      ["Menjelaskan ulang usulan Anda dengan lebih rinci disertai data pendukung agar mitra dapat memahaminya", 4],
+      ["Menyampaikan sikap perwakilan itu kepada pimpinannya setelah rapat agar hal serupa tidak terulang", 3],
+      ["Menarik usulan Anda agar suasana rapat tetap kondusif dan pembahasan agenda lain bisa dilanjutkan", 2],
+      ["Menegaskan dengan suara lantang bahwa usulan Anda sudah melalui kajian sehingga layak diterima", 1]
     ],
     "e": "Mengelola perbedaan dengan tenang dan mencari solusi bersama menjaga hubungan kerja jangka panjang."
   },
@@ -199,11 +199,11 @@
     "d": "mudah",
     "q": "Rekan dari unit lain meminta bantuan Anda menggunakan aplikasi yang Anda kuasai. Anda ….",
     "o": [
-      ["Menolak karena sibuk", 1],
-      ["Membantunya dan membagikan panduan singkat agar ia bisa belajar mandiri", 5],
-      ["Memintanya membaca panduan sendiri", 2],
-      ["Membantunya bila sempat", 3],
-      ["Membantunya", 4]
+      ["Membantunya dan membagikan panduan singkat agar ia bisa belajar menggunakannya secara mandiri", 5],
+      ["Membantunya menggunakan aplikasi itu sampai pekerjaannya selesai dan ia bisa mengirimkan hasilnya", 4],
+      ["Membantunya setelah pekerjaan Anda selesai agar tugas Anda sendiri tidak ikut tertunda karenanya", 3],
+      ["Mengirimkan tautan panduan resmi aplikasi agar ia dapat mempelajari cara penggunaannya sendiri", 2],
+      ["Menyarankannya bertanya kepada rekan di unitnya sendiri karena Anda sedang mengejar tenggat kerja", 1]
     ],
     "e": "Kesediaan membantu dan berbagi pengetahuan memperkuat hubungan antarunit."
   },
@@ -212,11 +212,11 @@
     "d": "sedang",
     "q": "Seorang rekan baru berasal dari daerah dengan kebiasaan berbicara yang berbeda, sehingga sering disalahpahami. Anda ….",
     "o": [
-      ["Menjauhinya agar tidak ikut disalahpahami", 1],
-      ["Membantunya beradaptasi dan menjelaskan kepada rekan lain perbedaan kebiasaan tersebut", 5],
-      ["Menegurnya agar mengubah cara bicaranya", 2],
-      ["Membiarkannya beradaptasi sendiri", 3],
-      ["Mengajaknya mengobrol agar lebih akrab", 4]
+      ["Membantunya beradaptasi dan menjelaskan kepada rekan lain perbedaan kebiasaan bicaranya", 5],
+      ["Sering mengajaknya mengobrol saat istirahat agar ia lebih akrab dan nyaman dengan rekan-rekan kantor", 4],
+      ["Membiarkannya beradaptasi sendiri karena lama-kelamaan rekan lain akan memahami cara bicaranya", 3],
+      ["Menyarankannya menyesuaikan cara bicara dengan kebiasaan di kantor agar tidak lagi disalahpahami", 2],
+      ["Mengurangi interaksi dengannya agar Anda tidak ikut terlibat dalam kesalahpahaman dengan rekan lain", 1]
     ],
     "e": "Kepekaan budaya berarti menjembatani perbedaan agar semua orang diterima."
   },
@@ -225,11 +225,11 @@
     "d": "mudah",
     "q": "Ada rekan yang berpuasa di bulan Ramadan, sedangkan Anda tidak berpuasa. Saat jam makan siang Anda ….",
     "o": [
-      ["Makan di depan rekan yang berpuasa sambil menawarinya", 1],
-      ["Makan di tempat yang tidak mengganggu dan menyesuaikan diri tanpa mengurangi hak Anda", 5],
-      ["Tidak makan sama sekali", 3],
-      ["Makan di meja kerja seperti biasa", 2],
-      ["Makan di kantin", 4]
+      ["Makan di tempat yang tidak mengganggu rekan yang berpuasa tanpa harus mengurangi hak Anda", 5],
+      ["Makan di kantin bersama rekan lain yang tidak berpuasa seperti hari-hari biasa di luar bulan puasa", 4],
+      ["Menahan diri tidak makan siang selama bulan Ramadan sebagai bentuk solidaritas kepada rekan", 3],
+      ["Makan di meja kerja seperti biasa karena makan siang adalah hak setiap pegawai pada jam istirahat", 2],
+      ["Makan di meja kerja sambil menawari rekan yang berpuasa agar mereka tidak merasa diabaikan", 1]
     ],
     "e": "Toleransi diwujudkan dengan saling menghormati tanpa harus mengorbankan hak sendiri."
   },
@@ -238,24 +238,24 @@
     "d": "sulit",
     "q": "Program pemerintah yang Anda jalankan ditolak sebagian warga karena dianggap bertentangan dengan adat setempat. Anda ….",
     "o": [
-      ["Tetap menjalankan program karena sudah ditetapkan", 1],
-      ["Berdialog dengan tokoh adat untuk memahami keberatan warga dan menyesuaikan cara pelaksanaan tanpa mengubah tujuan program", 5],
-      ["Menunda program sampai warga menerima", 2],
-      ["Meminta aparat mengamankan pelaksanaan program", 3],
-      ["Mengadakan sosialisasi ulang", 4]
+      ["Berdialog dengan tokoh adat untuk memahami keberatan warga dan menyesuaikan cara pelaksanaannya", 5],
+      ["Mengadakan sosialisasi ulang kepada warga agar mereka memahami manfaat dan tujuan program pemerintah", 4],
+      ["Meminta aparat setempat mendampingi pelaksanaan program agar kegiatan berjalan aman dan tertib", 3],
+      ["Menunda pelaksanaan program sampai seluruh warga menyatakan bersedia menerima program tersebut", 2],
+      ["Tetap menjalankan program sesuai jadwal karena program tersebut sudah ditetapkan oleh pemerintah", 1]
     ],
-    "e": "Pendekatan dialogis yang menghormati adat membuat program diterima tanpa mengorbankan tujuannya."
+    "e": "Pendekatan dialogis yang menghormati adat membuat program diterima tanpa mengubah tujuannya. Sosialisasi ulang belum menyentuh keberatan warga; mengerahkan aparat atau memaksakan jadwal kurang tepat."
   },
   {
     "t": "Sosial Budaya",
     "d": "sedang",
     "q": "Lingkungan tempat tinggal Anda mengadakan penggalangan dana untuk tetangga yang sakit. Anda ….",
     "o": [
-      ["Tidak ikut karena tidak mengenalnya", 1],
-      ["Ikut menyumbang sesuai kemampuan dan membantu mengoordinasikan bantuan", 5],
-      ["Menyumbang bila diminta", 3],
-      ["Menyumbang sesuai kemampuan", 4],
-      ["Menanyakan dulu siapa saja yang sudah menyumbang", 2]
+      ["Ikut menyumbang sesuai kemampuan dan membantu mengoordinasikan bantuan bersama pengurus", 5],
+      ["Ikut menyumbang sesuai kemampuan Anda melalui pengurus lingkungan yang mengumpulkan dana tersebut", 4],
+      ["Menyumbang bila pengurus lingkungan datang ke rumah untuk meminta sumbangan secara langsung", 3],
+      ["Menanyakan lebih dulu berapa yang sudah disumbangkan warga lain agar jumlah sumbangan Anda sesuai", 2],
+      ["Mendoakan kesembuhannya saja karena Anda belum mengenal tetangga tersebut secara dekat", 1]
     ],
     "e": "Kepedulian sosial diwujudkan dengan partisipasi aktif membantu sesama."
   },
@@ -264,11 +264,11 @@
     "d": "sedang",
     "q": "Dalam grup percakapan kantor, seorang rekan membuat candaan yang menyinggung suku tertentu. Anda ….",
     "o": [
-      ["Ikut menanggapi dengan tertawa", 1],
-      ["Mengingatkannya secara santun bahwa candaan itu tidak pantas dan dapat menyinggung", 5],
-      ["Diam saja", 2],
-      ["Keluar dari grup", 3],
-      ["Mengingatkannya melalui pesan pribadi", 4]
+      ["Mengingatkannya secara santun di grup bahwa candaan itu tidak pantas dan dapat menyinggung", 5],
+      ["Mengingatkannya melalui pesan pribadi agar ia tidak lagi membuat candaan yang menyinggung suku", 4],
+      ["Keluar dari grup percakapan itu agar tidak ikut terlibat dalam candaan yang tidak pantas tersebut", 3],
+      ["Tidak menanggapi candaan itu dan menunggu admin grup yang mengingatkan rekan tersebut", 2],
+      ["Memberi tanggapan berupa emoji tertawa agar suasana grup tetap cair dan tidak menjadi tegang", 1]
     ],
     "e": "Mencegah perilaku diskriminatif dengan cara santun menjaga keharmonisan di lingkungan kerja yang majemuk."
   },
@@ -277,11 +277,11 @@
     "d": "mudah",
     "q": "Anda ditugaskan di daerah yang mayoritas penduduknya memakai bahasa daerah. Anda ….",
     "o": [
-      ["Hanya memakai bahasa Indonesia dan tidak mau belajar bahasa daerah", 1],
-      ["Belajar ungkapan dasar bahasa daerah agar lebih mudah berkomunikasi, sambil tetap memakai bahasa Indonesia dalam urusan resmi", 5],
-      ["Meminta warga memakai bahasa Indonesia", 2],
-      ["Meminta rekan lokal menerjemahkan", 3],
-      ["Belajar bahasa daerah dari rekan kerja", 4]
+      ["Belajar ungkapan dasar bahasa daerah sambil tetap memakai bahasa Indonesia dalam urusan resmi", 5],
+      ["Belajar bahasa daerah dari rekan kerja setempat agar dapat berkomunikasi lebih akrab dengan warga", 4],
+      ["Meminta rekan yang berasal dari daerah itu menerjemahkan setiap kali Anda melayani warga setempat", 3],
+      ["Meminta warga menggunakan bahasa Indonesia ketika berurusan dengan Anda agar tidak terjadi salah paham", 2],
+      ["Tetap memakai bahasa Indonesia saja karena bahasa Indonesia adalah bahasa resmi dalam pelayanan", 1]
     ],
     "e": "Menghargai bahasa lokal mendekatkan diri dengan masyarakat tanpa meninggalkan bahasa resmi."
   },
@@ -290,11 +290,11 @@
     "d": "sulit",
     "q": "Terjadi perselisihan antarwarga di lingkungan Anda karena perbedaan pilihan politik setelah pemilu. Anda ….",
     "o": [
-      ["Memihak kelompok yang sepilihan dengan Anda", 1],
-      ["Mengajak tokoh masyarakat memfasilitasi pertemuan untuk mendinginkan suasana dan menegaskan pentingnya persaudaraan", 5],
-      ["Menghindari kedua kelompok", 2],
-      ["Melaporkannya kepada aparat", 3],
-      ["Mengajak warga yang berselisih berbicara baik-baik", 4]
+      ["Mengajak tokoh masyarakat memfasilitasi pertemuan untuk mendinginkan suasana dan menjaga persaudaraan", 5],
+      ["Mengajak warga yang berselisih berbicara baik-baik secara langsung agar perselisihan tidak berlarut-larut", 4],
+      ["Melaporkan perselisihan itu kepada aparat keamanan setempat agar segera ditangani sebelum meluas", 3],
+      ["Menghindari kedua kelompok yang berselisih agar Anda tidak dianggap memihak salah satu kelompok", 2],
+      ["Mendukung pendapat kelompok yang pilihannya sama dengan Anda agar perselisihan cepat selesai", 1]
     ],
     "e": "Merawat persatuan setelah perbedaan politik dilakukan dengan memfasilitasi dialog bersama tokoh masyarakat."
   },
@@ -303,11 +303,11 @@
     "d": "sedang",
     "q": "Kantor Anda mengadakan acara perayaan hari besar keagamaan yang tidak Anda anut, dan Anda diminta membantu sebagai panitia. Anda ….",
     "o": [
-      ["Menolak karena bukan hari besar agama Anda", 1],
-      ["Bersedia membantu urusan teknis acara dengan sepenuh hati tanpa mengikuti ritual ibadahnya", 5],
-      ["Membantu bila tidak ada panitia lain", 3],
-      ["Datang sebagai tamu saja", 2],
-      ["Bersedia membantu", 4]
+      ["Bersedia membantu urusan teknis acara dengan sepenuh hati tanpa ikut menjalankan ritual ibadahnya", 5],
+      ["Bersedia menjadi panitia dan mengerjakan tugas yang diberikan ketua panitia sampai acara selesai", 4],
+      ["Bersedia membantu bila panitia benar-benar kekurangan orang dan tidak ada rekan lain yang bersedia", 3],
+      ["Hadir sebagai tamu undangan saja agar tetap menghormati acara tanpa terlibat dalam kepanitiaan", 2],
+      ["Menolak dengan sopan karena kepanitiaan acara itu sebaiknya diisi oleh rekan yang menganut agamanya", 1]
     ],
     "e": "Toleransi diwujudkan dengan saling membantu dalam urusan kemasyarakatan tanpa mencampuri ibadah agama lain."
   },
@@ -316,11 +316,11 @@
     "d": "sedang",
     "q": "Instansi Anda meluncurkan layanan daring, tetapi banyak warga belum bisa menggunakannya. Anda ….",
     "o": [
-      ["Membiarkan karena warga harus menyesuaikan diri", 1],
       ["Membuat panduan bergambar dan video singkat, serta menyediakan petugas pendamping di kantor", 5],
-      ["Tetap melayani secara manual saja", 2],
-      ["Membuat panduan tertulis", 3],
-      ["Menyediakan petugas pendamping di kantor", 4]
+      ["Menyediakan petugas pendamping di kantor untuk membantu warga yang kesulitan memakai layanan daring", 4],
+      ["Membuat panduan tertulis yang lengkap tentang cara menggunakan layanan daring di situs web instansi", 3],
+      ["Tetap melayani warga secara manual di loket sampai mereka siap beralih ke layanan daring", 2],
+      ["Mengimbau warga meminta bantuan anggota keluarga yang lebih muda untuk mengakses layanan daring", 1]
     ],
     "e": "Transformasi digital berhasil bila disertai edukasi dan pendampingan bagi pengguna."
   },
@@ -329,11 +329,11 @@
     "d": "mudah",
     "q": "Anda menyimpan berkas kerja penting hanya di laptop. Langkah terbaik untuk mencegah kehilangan data adalah ….",
     "o": [
-      ["Tetap menyimpan di laptop saja", 1],
       ["Rutin mencadangkan berkas ke penyimpanan resmi instansi dan memberi kata sandi pada perangkat", 5],
-      ["Menyimpan salinan di flashdisk pribadi", 3],
-      ["Mengirim berkas ke surel pribadi", 2],
-      ["Mencadangkan berkas ke penyimpanan resmi instansi", 4]
+      ["Mencadangkan berkas penting ke penyimpanan resmi instansi setiap kali ada perubahan besar", 4],
+      ["Menyimpan salinan berkas di diska lepas pribadi yang selalu Anda bawa ke mana pun Anda pergi", 3],
+      ["Mengirim salinan berkas ke surel pribadi agar tetap dapat diakses bila laptop mengalami kerusakan", 2],
+      ["Menyimpan berkas di beberapa folder berbeda di laptop agar salah satunya tetap ada bila terhapus", 1]
     ],
     "e": "Pencadangan ke media resmi dan pengamanan perangkat melindungi data dari kehilangan maupun kebocoran."
   },
@@ -342,11 +342,11 @@
     "d": "sulit",
     "q": "Anda diminta mengusulkan cara mempercepat proses perizinan yang selama ini memakan waktu dua minggu. Anda ….",
     "o": [
-      ["Mengusulkan tambahan pegawai", 2],
-      ["Memetakan alur kerja, mencari tahap yang bisa digitalisasi seperti unggah berkas dan tanda tangan elektronik, lalu mengusulkan uji coba", 5],
-      ["Mengusulkan agar warga datang lebih pagi", 1],
-      ["Mengusulkan lembur bagi petugas", 3],
-      ["Mengusulkan pengunggahan berkas secara daring", 4]
+      ["Memetakan alur kerja, mencari tahap yang bisa digitalisasi, lalu mengusulkan uji coba bertahap", 5],
+      ["Mengusulkan pengunggahan berkas secara daring agar warga tidak perlu datang menyerahkan berkas fisik", 4],
+      ["Mengusulkan jam lembur bagi petugas perizinan agar tumpukan berkas dapat diselesaikan lebih cepat", 3],
+      ["Mengusulkan penambahan jumlah pegawai di bagian perizinan agar beban kerja setiap petugas berkurang", 2],
+      ["Mengusulkan agar warga datang lebih pagi sehingga berkas dapat diproses sejak awal jam layanan", 1]
     ],
     "e": "Analisis proses dan pemanfaatan teknologi yang tepat memberikan percepatan yang berkelanjutan."
   },
@@ -355,24 +355,24 @@
     "d": "sedang",
     "q": "Komputer kantor Anda menampilkan pesan bahwa berkas terenkripsi dan harus membayar tebusan. Anda ….",
     "o": [
-      ["Membayar tebusan agar berkas kembali", 1],
-      ["Segera memutus komputer dari jaringan dan melaporkannya kepada tim TI", 5],
-      ["Mematikan komputer dan pulang", 2],
-      ["Mencoba memperbaiki sendiri dengan aplikasi dari internet", 3],
-      ["Melaporkannya kepada tim TI", 4]
+      ["Segera memutus komputer dari jaringan, lalu melaporkannya kepada tim TI untuk ditangani", 5],
+      ["Segera melaporkan kejadian itu kepada tim TI dan menunggu petunjuk sebelum melakukan tindakan apa pun", 4],
+      ["Mencoba memulihkan berkas sendiri dengan aplikasi pemulih data yang tersedia gratis di internet", 3],
+      ["Mematikan komputer dan tidak menggunakannya lagi sampai ada pemeriksaan dari petugas berwenang", 2],
+      ["Membayar tebusan dengan dana pribadi agar berkas penting kantor dapat segera dipulihkan kembali", 1]
     ],
-    "e": "Ransomware harus diisolasi segera agar tidak menyebar, lalu ditangani tim yang berwenang."
+    "e": "Ransomware harus segera diisolasi agar tidak menyebar ke komputer lain, lalu ditangani tim yang berwenang. Melapor tanpa memutus jaringan membuka peluang penyebaran; membayar tebusan paling rendah."
   },
   {
     "t": "Teknologi Informasi & Komunikasi",
     "d": "mudah",
     "q": "Rekan meminjam akun aplikasi kantor Anda karena akunnya belum aktif. Anda ….",
     "o": [
-      ["Memberikan kata sandi Anda", 1],
       ["Menolak dengan santun dan membantunya menghubungi admin agar akunnya segera diaktifkan", 5],
-      ["Login-kan akun Anda lalu meninggalkannya", 2],
-      ["Menolak meminjamkan akun", 4],
-      ["Mengerjakan tugasnya memakai akun Anda", 3]
+      ["Menolak meminjamkan akun dengan menjelaskan bahwa setiap akun bersifat pribadi dan harus dijaga", 4],
+      ["Mengerjakan tugasnya memakai akun Anda sendiri agar pekerjaannya tetap selesai tepat waktu", 3],
+      ["Masuk ke aplikasi dengan akun Anda, lalu membiarkannya bekerja di komputer Anda sampai selesai", 2],
+      ["Memberikan kata sandi Anda untuk sementara dan menggantinya setelah akun rekan itu aktif", 1]
     ],
     "e": "Akun bersifat pribadi demi keamanan dan akuntabilitas; membantu mencari solusi resmi adalah sikap terbaik."
   },
@@ -381,11 +381,11 @@
     "d": "sedang",
     "q": "Anda ditugasi menyampaikan informasi layanan kepada generasi muda. Anda ….",
     "o": [
-      ["Memasang spanduk di kantor", 2],
-      ["Membuat konten singkat yang menarik di media sosial resmi instansi, berbasis data dan sesuai aturan kehumasan", 5],
-      ["Mengirim surat edaran ke sekolah", 3],
-      ["Meminta influencer mempromosikan tanpa koordinasi", 1],
-      ["Membuat poster digital", 4]
+      ["Membuat konten singkat yang menarik di media sosial resmi instansi sesuai aturan kehumasan", 5],
+      ["Membuat poster digital yang menarik dan membagikannya melalui grup percakapan sekolah dan kampus", 4],
+      ["Mengirim surat edaran berisi informasi layanan ke sekolah dan kampus di wilayah kerja instansi", 3],
+      ["Memasang spanduk informasi layanan di depan kantor agar terlihat oleh warga yang melintas", 2],
+      ["Meminta pemengaruh media sosial yang Anda kenal mempromosikan layanan dengan gaya mereka sendiri", 1]
     ],
     "e": "Memilih kanal dan format yang sesuai sasaran, dengan tetap mengikuti aturan, membuat informasi efektif sampai."
   },
@@ -394,11 +394,11 @@
     "d": "sulit",
     "q": "Tim Anda ingin memakai aplikasi gratis dari pihak luar untuk mengolah data pribadi warga. Anda ….",
     "o": [
-      ["Langsung memakainya karena gratis", 1],
-      ["Mengusulkan agar keamanan dan kebijakan privasi aplikasi diperiksa tim TI terlebih dahulu dan memprioritaskan aplikasi resmi instansi", 5],
-      ["Memakainya hanya untuk sebagian data", 2],
-      ["Meminta persetujuan atasan", 3],
-      ["Menanyakan keamanannya kepada tim TI", 4]
+      ["Mengusulkan pemeriksaan keamanan dan kebijakan privasinya oleh tim TI serta mengutamakan aplikasi resmi", 5],
+      ["Menanyakan kepada tim TI apakah aplikasi tersebut cukup aman sebelum tim mulai menggunakannya", 4],
+      ["Meminta persetujuan atasan sebelum tim memakai aplikasi itu untuk mengolah data pribadi warga", 3],
+      ["Memakai aplikasi itu hanya untuk sebagian data yang tidak terlalu sensitif sebagai uji coba awal", 2],
+      ["Langsung memakai aplikasi itu karena gratis, mudah digunakan, dan banyak dipakai instansi lain", 1]
     ],
     "e": "Pengolahan data pribadi wajib menjamin keamanan sesuai UU Pelindungan Data Pribadi; aplikasi harus diperiksa sebelum dipakai."
   },
@@ -407,11 +407,11 @@
     "d": "mudah",
     "q": "Rapat dimulai pukul 08.00, tetapi Anda terjebak macet dan diperkirakan terlambat. Anda ….",
     "o": [
-      ["Datang terlambat tanpa kabar", 1],
-      ["Mengabari pimpinan rapat sedini mungkin, mengirim bahan yang menjadi bagian Anda, dan segera bergabung", 5],
-      ["Tidak datang sekalian", 2],
-      ["Mengabari rekan bahwa Anda terlambat", 3],
-      ["Mengabari pimpinan rapat bahwa Anda terlambat", 4]
+      ["Mengabari pimpinan rapat sedini mungkin, mengirim bahan bagian Anda, dan segera bergabung", 5],
+      ["Mengabari pimpinan rapat bahwa Anda akan terlambat dan memperkirakan waktu kedatangan Anda", 4],
+      ["Mengabari rekan satu unit bahwa Anda terlambat dan meminta ia menyampaikannya dalam rapat", 3],
+      ["Segera menuju lokasi rapat tanpa mengabari siapa pun agar tidak membuang waktu di perjalanan", 2],
+      ["Tidak menghadiri rapat dan meminta notula dari rekan karena rapat sudah berjalan cukup lama", 1]
     ],
     "e": "Profesional berarti bertanggung jawab atas komitmen waktu dan meminimalkan dampak keterlambatan."
   },
@@ -420,11 +420,11 @@
     "d": "sedang",
     "q": "Anda ditugaskan pada bidang baru yang belum Anda kuasai. Anda ….",
     "o": [
-      ["Meminta dikembalikan ke bidang lama", 1],
       ["Mempelajari regulasi dan proses kerjanya, bertanya kepada yang berpengalaman, dan menyusun target belajar", 5],
-      ["Bekerja sambil menunggu pelatihan", 3],
-      ["Mengandalkan rekan senior", 2],
-      ["Mempelajari regulasi bidang tersebut", 4]
+      ["Mempelajari regulasi bidang tersebut secara mandiri agar segera memahami tugas dan kewenangan baru Anda", 4],
+      ["Mengerjakan tugas sebisanya sambil menunggu jadwal pelatihan resmi untuk bidang yang baru tersebut", 3],
+      ["Mengandalkan rekan senior untuk menangani pekerjaan yang sulit sampai Anda benar-benar menguasainya", 2],
+      ["Mengajukan permohonan agar dikembalikan ke bidang lama yang sudah sesuai dengan keahlian Anda", 1]
     ],
     "e": "Kemauan belajar cepat dan terencana menunjukkan profesionalisme dan kemampuan beradaptasi."
   },
@@ -433,11 +433,11 @@
     "d": "sulit",
     "q": "Atasan meminta Anda menandatangani berita acara pemeriksaan barang, padahal Anda belum memeriksa barangnya. Anda ….",
     "o": [
-      ["Menandatangani karena perintah atasan", 1],
-      ["Menyampaikan bahwa Anda perlu memeriksa barang terlebih dahulu, lalu segera melakukan pemeriksaan sebelum menandatangani", 5],
-      ["Menandatangani lalu memeriksa barang setelahnya", 2],
-      ["Meminta rekan lain yang menandatangani", 3],
-      ["Menolak menandatangani", 4]
+      ["Menyampaikan bahwa Anda perlu memeriksa barang dulu, lalu segera memeriksanya sebelum menandatangani", 5],
+      ["Menolak menandatangani berita acara itu karena Anda belum memeriksa barang yang dimaksud", 4],
+      ["Meminta rekan yang sudah memeriksa barang itu untuk menandatangani berita acara menggantikan Anda", 3],
+      ["Menandatangani lebih dulu agar proses tidak tertunda, lalu memeriksa barangnya setelah itu", 2],
+      ["Menandatanganinya karena atasan tentu sudah memastikan bahwa barang tersebut sesuai spesifikasi", 1]
     ],
     "e": "Tanda tangan adalah pertanggungjawaban. Memeriksa lebih dulu menjaga akuntabilitas tanpa menghambat pekerjaan."
   },
@@ -446,11 +446,11 @@
     "d": "sedang",
     "q": "Ada perbedaan pendapat antara Anda dan atasan tentang cara menyelesaikan tugas. Setelah berdiskusi, atasan tetap pada keputusannya. Anda ….",
     "o": [
-      ["Tetap memakai cara Anda", 1],
       ["Melaksanakan keputusan atasan dengan sungguh-sungguh dan mencatat hasilnya sebagai bahan evaluasi", 5],
-      ["Melaksanakan dengan setengah hati", 2],
-      ["Meminta pendapat atasan yang lebih tinggi", 3],
-      ["Melaksanakan keputusan atasan", 4]
+      ["Melaksanakan keputusan atasan sesuai arahan karena diskusi sudah dilakukan dan keputusan telah diambil", 4],
+      ["Meminta pendapat atasan yang lebih tinggi untuk memastikan cara mana yang sebaiknya dipakai", 3],
+      ["Melaksanakan keputusan atasan sambil menunjukkan kepada rekan bahwa cara Anda sebenarnya lebih baik", 2],
+      ["Tetap memakai cara Anda karena hasilnya lebih cepat, lalu melaporkan hasil akhirnya kepada atasan", 1]
     ],
     "e": "Setelah keputusan diambil, profesional melaksanakannya sepenuh hati sambil tetap belajar dari hasilnya."
   },
@@ -459,11 +459,11 @@
     "d": "mudah",
     "q": "Anda menerima pekerjaan yang membosankan dan berulang. Anda ….",
     "o": [
-      ["Mengerjakannya asal selesai", 1],
-      ["Mengerjakannya dengan teliti dan mencari cara agar lebih efisien", 5],
-      ["Menundanya sampai mendekati tenggat", 2],
-      ["Mengerjakannya sambil mengeluh", 3],
-      ["Mengerjakannya dengan teliti", 4]
+      ["Mengerjakannya dengan teliti dan mencari cara agar pekerjaan itu dapat diselesaikan lebih efisien", 5],
+      ["Mengerjakannya dengan teliti sesuai prosedur yang berlaku meskipun pekerjaannya membosankan", 4],
+      ["Mengerjakannya sambil mendengarkan musik agar tidak bosan walau konsentrasi sedikit berkurang", 3],
+      ["Mengerjakannya menjelang tenggat karena pekerjaan berulang seperti itu biasanya cepat diselesaikan", 2],
+      ["Mengerjakannya secepat mungkin agar segera selesai dan Anda dapat beralih ke pekerjaan yang lain", 1]
     ],
     "e": "Kualitas kerja tetap dijaga apa pun jenis tugasnya, dan efisiensi dicari secara aktif."
   },
@@ -472,11 +472,11 @@
     "d": "sedang",
     "q": "Seorang rekan meminta Anda menutupi kesalahannya yang berdampak pada laporan unit. Anda ….",
     "o": [
-      ["Menutupinya karena ia rekan dekat", 1],
       ["Mengajaknya mengakui kesalahan kepada atasan dan menawarkan bantuan untuk memperbaikinya", 5],
-      ["Melaporkannya langsung kepada atasan", 3],
-      ["Menolak menutupinya", 4],
-      ["Pura-pura tidak tahu", 2]
+      ["Menolak menutupi kesalahannya dan memintanya menyelesaikan sendiri masalah tersebut dengan atasan", 4],
+      ["Langsung melaporkan kesalahan rekan tersebut kepada atasan agar laporan unit dapat segera diperbaiki", 3],
+      ["Tidak ikut campur dan berpura-pura tidak mengetahui kesalahan itu bila nanti atasan bertanya", 2],
+      ["Membantu menutupi kesalahannya kali ini saja karena ia rekan dekat dan berjanji tidak mengulanginya", 1]
     ],
     "e": "Profesional tidak menutupi kesalahan, tetapi tetap suportif membantu rekan memperbaikinya secara jujur."
   },
@@ -485,11 +485,11 @@
     "d": "sulit",
     "q": "Anda mendapat tawaran pekerjaan sampingan di perusahaan yang sedang mengajukan izin di instansi Anda. Anda ….",
     "o": [
-      ["Menerimanya karena di luar jam kerja", 1],
-      ["Menolaknya karena menimbulkan konflik kepentingan dengan jabatan Anda", 5],
-      ["Menerimanya setelah izin perusahaan itu selesai", 2],
-      ["Menanyakan kepada atasan apakah boleh", 4],
-      ["Menerimanya dengan syarat tidak terlibat urusan izinnya", 3]
+      ["Menolaknya karena pekerjaan itu menimbulkan konflik kepentingan dengan jabatan Anda", 5],
+      ["Menanyakan kepada atasan apakah Anda diperbolehkan menerima pekerjaan sampingan dari perusahaan itu", 4],
+      ["Menerimanya dengan syarat Anda tidak dilibatkan sama sekali dalam pemrosesan izin perusahaan tersebut", 3],
+      ["Menerimanya setelah proses izin perusahaan itu selesai agar tidak ada kaitan dengan tugas Anda", 2],
+      ["Menerimanya karena pekerjaan sampingan itu dilakukan di luar jam kerja dan tidak mengganggu tugas", 1]
     ],
     "e": "ASN wajib menghindari konflik kepentingan; menerima pekerjaan dari pihak yang berurusan dengan instansi jelas tidak boleh."
   },
@@ -498,24 +498,24 @@
     "d": "mudah",
     "q": "Seorang tetangga menyebarkan selebaran yang mengajak menolak Pancasila dan mengganti dasar negara. Anda ….",
     "o": [
-      ["Ikut menyebarkan", 1],
-      ["Tidak menerimanya, mengingatkan tetangga tersebut, dan melaporkannya kepada pengurus lingkungan atau aparat", 5],
-      ["Membuang selebaran itu", 3],
-      ["Mengabaikannya", 2],
-      ["Mengingatkan tetangga tersebut", 4]
+      ["Menolak selebaran itu, mengingatkan tetangga tersebut, dan melaporkannya kepada pengurus lingkungan", 5],
+      ["Mengingatkan tetangga tersebut secara baik-baik bahwa ajakan mengganti dasar negara bertentangan hukum", 4],
+      ["Menerima selebaran itu lalu membuangnya agar tidak dibaca oleh anggota keluarga dan tetangga lain", 3],
+      ["Tidak menanggapi tetangga itu karena ajakan seperti itu biasanya tidak akan dipercaya warga lain", 2],
+      ["Menyimpan selebaran itu dan membagikannya ke grup warga agar semua orang tahu isinya", 1]
     ],
-    "e": "Penyebaran ajakan mengganti dasar negara harus dihentikan dan dilaporkan agar ditangani pihak berwenang."
+    "e": "Penyebaran ajakan mengganti dasar negara harus dihentikan dan dilaporkan agar ditangani pihak berwenang. Ikut membagikannya, walau dengan niat memberi tahu, tetap menyebarkan ajakan itu."
   },
   {
     "t": "Anti Radikalisme",
     "d": "sedang",
     "q": "Anda melihat seorang remaja di lingkungan Anda mengunggah konten yang memuja pelaku aksi teror. Anda ….",
     "o": [
-      ["Membiarkannya karena itu kebebasan berpendapat", 1],
-      ["Mengajaknya berbicara secara baik, memberi pemahaman tentang bahaya terorisme, dan melibatkan orang tuanya", 5],
-      ["Memarahinya di depan umum", 2],
-      ["Melaporkan akunnya ke platform", 3],
-      ["Memberi tahu orang tuanya", 4]
+      ["Mengajaknya berbicara baik-baik, menjelaskan bahaya terorisme, dan melibatkan orang tuanya", 5],
+      ["Memberi tahu orang tuanya tentang konten yang diunggah agar mereka yang menasihati remaja tersebut", 4],
+      ["Melaporkan akunnya ke platform media sosial agar konten yang memuja pelaku teror segera diturunkan", 3],
+      ["Menegurnya dengan keras di depan teman-temannya agar ia jera dan tidak mengulangi perbuatannya", 2],
+      ["Membiarkannya karena mengunggah konten di media sosial termasuk kebebasan berpendapat remaja", 1]
     ],
     "e": "Pendekatan persuasif bersama keluarga lebih efektif mencegah remaja terpapar paham kekerasan."
   },
@@ -524,11 +524,11 @@
     "d": "sulit",
     "q": "Dalam sebuah kajian, narasumber mengajarkan bahwa negara adalah thagut sehingga ASN tidak perlu taat aturan. Beberapa rekan Anda mulai terpengaruh. Anda ….",
     "o": [
-      ["Ikut kajian itu agar tidak dikucilkan", 1],
-      ["Menyampaikan pandangan yang meluruskan, mengajak rekan mengikuti kajian dengan narasumber moderat, dan melaporkannya kepada pimpinan", 5],
-      ["Berhenti datang tanpa berkata apa pun", 2],
-      ["Menegur narasumber di depan umum", 3],
-      ["Melaporkannya kepada pimpinan", 4]
+      ["Meluruskan pandangan itu, mengajak rekan mengikuti kajian narasumber moderat, dan melapor ke pimpinan", 5],
+      ["Melaporkan isi kajian dan rekan yang mulai terpengaruh itu kepada pimpinan agar segera ditindaklanjuti", 4],
+      ["Menegur narasumber secara langsung di hadapan peserta kajian agar rekan Anda tidak semakin terpengaruh", 3],
+      ["Berhenti menghadiri kajian itu tanpa menyampaikan apa pun agar tidak terlibat dalam perselisihan", 2],
+      ["Tetap mengikuti kajian itu agar Anda tidak dikucilkan oleh rekan-rekan yang mulai terpengaruh", 1]
     ],
     "e": "Meluruskan pemahaman, memberi alternatif kajian moderat, dan melapor melalui jalur yang tepat adalah langkah menyeluruh."
   },
@@ -537,11 +537,11 @@
     "d": "sedang",
     "q": "Seorang kenalan di media sosial mengajak Anda berdonasi untuk kelompok yang tidak jelas dan berkaitan dengan jaringan teror. Anda ….",
     "o": [
-      ["Berdonasi karena untuk kegiatan sosial", 1],
-      ["Menolak dan melaporkan akun tersebut melalui kanal aduan resmi", 5],
-      ["Menanyakan dulu penggunaan dananya", 2],
-      ["Menolak dengan halus", 4],
-      ["Mengabaikan pesan tersebut", 3]
+      ["Menolak ajakan itu dan melaporkan akun tersebut melalui kanal aduan resmi pemerintah", 5],
+      ["Menolak ajakan berdonasi itu dengan halus agar hubungan dengan kenalan tersebut tetap terjaga", 4],
+      ["Mengabaikan pesan itu dan tidak membalasnya lagi agar kenalan tersebut berhenti menghubungi Anda", 3],
+      ["Menanyakan lebih dulu rincian penggunaan dana dan laporan keuangan kelompok tersebut sebelum berdonasi", 2],
+      ["Berdonasi dalam jumlah kecil karena kenalan itu mengatakan dananya dipakai untuk kegiatan sosial", 1]
     ],
     "e": "Pendanaan terorisme adalah tindak pidana; menolak dan melapor memutus aliran dana bagi jaringan teror."
   },
@@ -550,11 +550,11 @@
     "d": "mudah",
     "q": "Ada rekan yang menolak berjabat tangan dan bekerja sama dengan rekan lain karena berbeda keyakinan. Anda ….",
     "o": [
-      ["Ikut menjauhi rekan yang berbeda keyakinan", 1],
-      ["Mengajaknya berdiskusi bahwa kerja sama profesional tidak bertentangan dengan keyakinan dan penting bagi tugas negara", 5],
-      ["Membiarkannya", 2],
-      ["Melaporkannya kepada atasan", 3],
-      ["Menasihatinya secara pribadi", 4]
+      ["Mengajaknya berdiskusi bahwa kerja sama profesional tidak bertentangan dengan keyakinannya", 5],
+      ["Menasihatinya secara pribadi agar tetap bersikap sopan dan mau bekerja sama dengan semua rekan", 4],
+      ["Melaporkan sikap rekan tersebut kepada atasan agar atasan yang memberikan pembinaan kepadanya", 3],
+      ["Membiarkannya karena sikap itu merupakan bagian dari keyakinan pribadi yang harus dihormati", 2],
+      ["Ikut menjaga jarak dengan rekan yang berbeda keyakinan agar suasana kerja tetap tenang", 1]
     ],
     "e": "Sikap eksklusif yang menolak kerja sama karena perbedaan keyakinan perlu diluruskan dengan dialog."
   },
@@ -563,11 +563,11 @@
     "d": "sedang",
     "q": "Anda menemukan grup percakapan di kantor yang berisi konten intoleran dan ajakan membenci pemerintah. Anda ….",
     "o": [
-      ["Bergabung untuk mengikuti diskusinya", 1],
-      ["Menyimpan bukti, mengingatkan anggota grup, dan melaporkannya kepada pimpinan", 5],
-      ["Keluar dari grup", 2],
-      ["Mengingatkan admin grup", 3],
-      ["Melaporkannya kepada pimpinan", 4]
+      ["Menyimpan bukti, mengingatkan anggota grup, dan melaporkan grup itu kepada pimpinan", 5],
+      ["Melaporkan keberadaan grup itu kepada pimpinan agar segera ditindaklanjuti oleh pihak berwenang", 4],
+      ["Mengingatkan admin grup agar menghapus konten intoleran dan ajakan membenci pemerintah di grup", 3],
+      ["Keluar dari grup percakapan itu agar Anda tidak dianggap mendukung isi percakapan di dalamnya", 2],
+      ["Tetap berada di grup tanpa berkomentar untuk mengetahui perkembangan diskusi para anggotanya", 1]
     ],
     "e": "ASN wajib setia pada Pancasila dan pemerintahan yang sah; konten intoleran perlu dicegah dan dilaporkan dengan bukti."
   },
@@ -576,11 +576,11 @@
     "d": "sulit",
     "q": "Anda menjadi panitia kegiatan pemuda di kelurahan. Salah satu peserta menyebarkan pemikiran bahwa demokrasi haram dan pemilu tidak perlu diikuti. Anda ….",
     "o": [
-      ["Mengeluarkannya dari kegiatan", 2],
-      ["Mengajaknya berdialog, menghadirkan narasumber kebangsaan dalam kegiatan, dan memantau agar paham itu tidak menyebar", 5],
-      ["Membiarkannya karena kebebasan berpendapat", 1],
-      ["Melaporkannya kepada lurah", 3],
-      ["Menasihatinya secara pribadi", 4]
+      ["Mengajaknya berdialog, menghadirkan narasumber kebangsaan, dan memantau agar paham itu tidak menyebar", 5],
+      ["Menasihatinya secara pribadi setelah kegiatan agar tidak lagi menyampaikan pemikiran itu kepada peserta", 4],
+      ["Melaporkan peserta tersebut kepada lurah agar pihak kelurahan yang memberikan pembinaan kepadanya", 3],
+      ["Mengeluarkannya dari kegiatan agar pemikirannya tidak memengaruhi peserta pemuda yang lain", 2],
+      ["Membiarkannya karena setiap peserta bebas menyampaikan pendapat dalam kegiatan kepemudaan", 1]
     ],
     "e": "Kontra-narasi melalui dialog dan penguatan wawasan kebangsaan lebih efektif daripada pengucilan."
   }

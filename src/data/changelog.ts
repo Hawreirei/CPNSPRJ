@@ -26,6 +26,8 @@ export const CHANGELOG: Release[] = [
       'Halaman baru Kisi-kisi SKD di menu Materi: semua materi TWK, TIU (verbal, numerik, figural), dan TKP beserta tujuannya, topik latihannya, dan penguasaan Anda. Setiap materi punya tombol Latihan 10 soal dan tautan ke Kartu Hafalan, Kamus, atau Lab Pola.',
       'Kartu Hafalan TWK punya dek Materi TWK: pasal UUD 1945 tentang bela negara, NKRI, serta bahasa negara, bendera, lambang, dan lagu kebangsaan.',
       'Kamus Rumus TIU kini juga membahas Analogi Verbal (kalimat penghubung, jenis dan arah hubungan) dan Penalaran Analitis (syarat pasti, "pasti benar" dan "mungkin benar", kontraposisi).',
+      'Pilihan jawaban buatan AI kini lebih sulit ditebak: kelima opsi dibuat setara panjang dan sama-sama masuk akal, dan jawaban terbaik tidak lagi selalu yang paling panjang. Soal yang jawabannya masih jauh lebih panjang dari opsi lain diperbaiki otomatis setelah dibuat, atau ditandai "perlu dicek".',
+      'Pilihan jawaban di 2 set SKD trial ditulis ulang: opsi TKP kini setara panjang dan semuanya tampak baik, sehingga Anda perlu menimbang prioritas dan batas kewenangan, bukan memilih yang terpanjang.',
     ],
   },
   {

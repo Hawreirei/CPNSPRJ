@@ -135,6 +135,13 @@ it('builds the starter bundle', async () => {
       warned.map((q) => `${q.subtest} ${q.topic}: ${q.stem.slice(0, 60)} → ${q.flags.map((f) => f.message).join(' | ')}`),
       s.name,
     ).toEqual([]);
+    // The best TKP option is the longest in at most a quarter of the questions, so its length is no hint.
+    const tkpQs = s.questions.filter((q) => q.subtest === 'TKP');
+    const bestLongest = tkpQs.filter((q) => {
+      const best = q.options.reduce((a, b) => (b.score > a.score ? b : a));
+      return q.options.every((o) => o === best || o.text.length < best.text.length);
+    });
+    expect(bestLongest.length, `${s.name}: TKP best option is the longest`).toBeLessThanOrEqual(tkpQs.length / 4);
   }
   const all = sets.flatMap((s) => s.questions);
   const dup = all.filter((q, i) => all.findIndex((x) => x.hash === q.hash) !== i);

@@ -210,6 +210,8 @@ export type FlagKind =
   | 'math-corrected'
   | 'explanation-mismatch'
   | 'tkp-spread'
+  /** The answer (or a graded question's best option) stands out by length alone. */
+  | 'option-giveaway'
   | 'twk-unverified'
   | 'low-confidence'
   | 'structure'

@@ -79,7 +79,7 @@ Bila pembayaran sudah lunas tetapi akses belum aktif, pengguna bisa menekan **Sa
 - **Memberi akses manual** (misalnya untuk penguji): SQL Editor →
   `update profiles set plan = 'lifetime' where email = '…';`
 - **Paket soal trial**: sumbernya `scripts/starter/set{1,2}-{twk,tiu,tkp}.json`. Setelah diubah, bangun ulang dan periksa dengan
-  `npx vitest run --config scripts/starter/vitest.config.ts`, yang menulis `scripts/starter/out/skd-starter-{1,2}.cpnsbundle.json`, lalu perbarui baris `skd-trial-1` dan `skd-trial-2` di tabel `bundles` (kolom `data`). Paket dengan `access = 'paid'` hanya terlihat oleh pelanggan. Setiap paket dimuat sekali per browser saat pengguna masuk.
+  `npx vitest run --config scripts/starter/vitest.config.ts`, yang menulis `scripts/starter/out/skd-starter-{1,2}.cpnsbundle.json`, lalu perbarui baris `skd-trial-1` dan `skd-trial-2` di tabel `bundles` (kolom `data`). Pembangunan gagal bila ada soal "perlu dicek", termasuk jawaban yang jauh lebih panjang dari pilihan lain, atau bila opsi TKP terbaik menjadi yang terpanjang di lebih dari seperempat soal. Paket dengan `access = 'paid'` hanya terlihat oleh pelanggan. Setiap paket dimuat sekali per browser saat pengguna masuk.
 
 ## Yang belum ada
 

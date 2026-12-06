@@ -28,11 +28,11 @@
     "d": "sedang",
     "q": "Banjir besar melanda sebuah kecamatan yang warganya beragam suku dan agama. Posko bantuan yang paling mencerminkan nilai sila kedua Pancasila adalah posko yang ….",
     "o": [
-      "mendahulukan warga yang seagama dengan relawan",
+      "mendahulukan warga yang seagama dengan relawan agar penyaluran lebih mudah",
       "membagikan bantuan sesuai kebutuhan korban tanpa membedakan latar belakang",
-      "membagikan bantuan hanya kepada warga yang ber-KTP setempat",
-      "mendahulukan keluarga relawan",
-      "membagikan bantuan sama rata tanpa melihat kebutuhan"
+      "membagikan bantuan hanya kepada korban yang memiliki KTP kecamatan tersebut",
+      "membagikan bantuan dalam jumlah sama rata kepada setiap keluarga tanpa kecuali",
+      "mendahulukan keluarga relawan agar relawan dapat bertugas dengan lebih tenang"
     ],
     "a": "B",
     "e": "Sila kedua menuntut perlakuan yang adil dan beradab terhadap sesama manusia tanpa membeda-bedakan suku, agama, atau asal; bantuan diberikan menurut kebutuhan.",
@@ -43,11 +43,11 @@
     "d": "sulit",
     "q": "Perilaku berikut yang paling sesuai dengan pengamalan sila kelima Pancasila adalah ….",
     "o": [
-      "menghormati kebebasan beribadah orang lain",
-      "mengutamakan musyawarah dalam mengambil keputusan",
+      "menghormati kebebasan orang lain dalam menjalankan ibadah sesuai keyakinannya",
+      "mengutamakan musyawarah untuk mufakat dalam mengambil keputusan bersama",
       "menghargai hasil karya orang lain yang bermanfaat bagi kesejahteraan bersama",
-      "rela berkorban demi kepentingan bangsa",
-      "mengakui persamaan derajat setiap manusia"
+      "rela berkorban demi kepentingan bangsa dan negara di atas kepentingan pribadi",
+      "mengakui persamaan derajat, hak, dan kewajiban setiap manusia tanpa membedakan"
     ],
     "a": "C",
     "e": "Menghargai hasil karya orang lain yang bermanfaat bagi kemajuan dan kesejahteraan bersama termasuk butir pengamalan sila kelima. Pilihan lain berkaitan dengan sila pertama, keempat, ketiga, dan kedua.",
@@ -75,7 +75,13 @@
     "t": "UUD 1945",
     "d": "sulit",
     "q": "Menurut Pasal 28I ayat (1) UUD NRI Tahun 1945, terdapat hak asasi yang tidak dapat dikurangi dalam keadaan apa pun. Hak berikut yang TIDAK termasuk di dalamnya adalah hak ….",
-    "o": ["untuk hidup", "untuk tidak disiksa", "beragama", "untuk tidak diperbudak", "untuk berserikat dan berkumpul"],
+    "o": [
+      "untuk hidup",
+      "kemerdekaan pikiran dan hati nurani",
+      "untuk diakui sebagai pribadi di hadapan hukum",
+      "untuk tidak dituntut atas dasar hukum yang berlaku surut",
+      "untuk berserikat dan berkumpul"
+    ],
     "a": "E",
     "e": "Pasal 28I ayat (1) menyebut hak hidup, hak untuk tidak disiksa, hak kemerdekaan pikiran dan hati nurani, hak beragama, hak untuk tidak diperbudak, hak diakui sebagai pribadi di hadapan hukum, dan hak untuk tidak dituntut atas dasar hukum yang berlaku surut. Kebebasan berserikat dan berkumpul diatur Pasal 28E ayat (3) dan dapat dibatasi undang-undang (Pasal 28J ayat 2).",
     "r": "UUD NRI Tahun 1945 Pasal 28I ayat (1), Pasal 28E ayat (3), Pasal 28J ayat (2)"
@@ -94,11 +100,11 @@
     "d": "sedang",
     "q": "Pasal 25A UUD NRI Tahun 1945 menyatakan bahwa Negara Kesatuan Republik Indonesia adalah ….",
     "o": [
-      "negara hukum yang berdasarkan Pancasila",
-      "negara kepulauan yang berciri Nusantara dengan wilayah yang batas-batas dan hak-haknya ditetapkan dengan undang-undang",
-      "negara kesatuan yang berbentuk republik",
-      "negara yang terdiri atas provinsi, kabupaten, dan kota",
-      "negara yang berdaulat atas wilayah darat, laut, dan udara"
+      "negara hukum yang menjunjung tinggi hak asasi manusia dan berdasarkan Pancasila",
+      "negara kepulauan berciri Nusantara yang batas dan hak wilayahnya ditetapkan undang-undang",
+      "negara kesatuan berbentuk republik yang kedaulatannya berada di tangan rakyat",
+      "negara yang dibagi atas daerah provinsi, kabupaten, dan kota yang diatur undang-undang",
+      "negara yang berdaulat penuh atas wilayah darat, laut, dan ruang udara di atasnya"
     ],
     "a": "B",
     "e": "Pasal 25A (Perubahan Kedua) menegaskan NKRI sebagai negara kepulauan yang berciri Nusantara, dengan batas dan hak wilayah ditetapkan undang-undang.",
@@ -127,11 +133,11 @@
     "d": "sedang",
     "q": "Sebuah tim kerja yang anggotanya berasal dari berbagai suku akan memilih ketua. Cara yang paling sesuai dengan semangat Bhinneka Tunggal Ika adalah ….",
     "o": [
-      "memilih anggota dari suku mayoritas",
-      "memilih ketua secara bergiliran menurut asal suku",
+      "memilih anggota dari suku mayoritas agar ketua didukung sebagian besar anggota",
+      "menggilir jabatan ketua di antara anggota dari setiap suku secara bergantian",
       "memilih berdasarkan kompetensi dan kepemimpinan melalui musyawarah",
-      "menyerahkan kepada anggota yang paling senior",
-      "memilih anggota yang paling dekat dengan atasan"
+      "menyerahkan jabatan ketua kepada anggota yang paling senior dan berpengalaman",
+      "meminta atasan menunjuk ketua agar tidak timbul persaingan antarsuku di tim"
     ],
     "a": "C",
     "e": "Persatuan dalam keberagaman berarti menilai orang dari kemampuannya, bukan dari suku asalnya, dan memutuskan bersama secara musyawarah.",
@@ -151,11 +157,11 @@
     "d": "sedang",
     "q": "Sebuah tarian tradisional daerah Anda ditampilkan negara lain dalam promosi pariwisatanya seolah-olah milik mereka. Langkah yang paling tepat adalah ….",
     "o": [
-      "menyerang akun media sosial negara tersebut",
-      "memboikot semua produk negara tersebut",
-      "mendorong pendokumentasian dan pencatatan tarian itu sebagai warisan budaya serta aktif melestarikannya",
-      "membiarkannya karena budaya milik bersama",
-      "menuntut pemerintah memutus hubungan diplomatik"
+      "mengajak warganet memprotes keras melalui akun media sosial resmi negara tersebut",
+      "mengajak masyarakat memboikot produk dan destinasi wisata negara tersebut",
+      "mendorong pencatatan tarian itu sebagai warisan budaya dan aktif melestarikannya",
+      "membiarkannya karena budaya serumpun dapat dimiliki bersama oleh negara tetangga",
+      "mendesak pemerintah memutus hubungan diplomatik sampai negara itu meminta maaf"
     ],
     "a": "C",
     "e": "Cara yang efektif dan bermartabat menjaga budaya adalah mencatatkan, mendokumentasikan, dan melestarikannya; serangan emosional tidak menyelesaikan masalah.",
@@ -165,7 +171,13 @@
     "t": "Nasionalisme",
     "d": "mudah",
     "q": "Saat lagu kebangsaan Indonesia Raya diperdengarkan dalam sebuah acara resmi, setiap orang yang hadir wajib ….",
-    "o": ["duduk dengan tenang", "berdiri tegak dengan sikap hormat", "bertepuk tangan", "menundukkan kepala", "melanjutkan kegiatannya"],
+    "o": [
+      "duduk dengan tenang dan menyimak lagu",
+      "berdiri tegak dengan sikap hormat",
+      "berdiri sambil bertepuk tangan mengiringi lagu",
+      "menundukkan kepala dengan sikap khidmat",
+      "meletakkan tangan kanan di dada kiri"
+    ],
     "a": "B",
     "e": "Pasal 62 UU No. 24 Tahun 2009 mewajibkan setiap orang yang hadir saat Lagu Kebangsaan diperdengarkan dan/atau dinyanyikan berdiri tegak dengan sikap hormat.",
     "r": "UU No. 24 Tahun 2009 Pasal 62"
@@ -175,11 +187,11 @@
     "d": "sulit",
     "q": "Kantor Anda mengadakan lomba memperingati Hari Kemerdekaan. Beberapa rekan menganggapnya membuang waktu kerja. Sikap yang paling mencerminkan nasionalisme adalah ….",
     "o": [
-      "tidak ikut agar pekerjaan tidak terganggu",
-      "ikut serta dan mengusulkan kegiatan yang menumbuhkan semangat kebangsaan tanpa mengganggu pelayanan",
-      "ikut hanya bila diwajibkan",
-      "mengkritik panitia di grup kantor",
-      "menyerahkan sepenuhnya kepada panitia"
+      "tidak ikut agar pekerjaan dan pelayanan kepada masyarakat tidak terganggu",
+      "ikut serta dan mengatur jadwal agar lomba tidak mengganggu pelayanan",
+      "ikut serta bila atasan mewajibkan seluruh pegawai mengikuti lomba tersebut",
+      "menyampaikan kritik kepada panitia melalui grup kantor agar lomba ditiadakan",
+      "menyerahkan pelaksanaan lomba sepenuhnya kepada panitia tanpa ikut terlibat"
     ],
     "a": "B",
     "e": "Peringatan kemerdekaan menjadi sarana menumbuhkan rasa kebangsaan. Ikut serta sekaligus mengatur agar pelayanan tetap berjalan menunjukkan nasionalisme yang bertanggung jawab.",
@@ -199,11 +211,11 @@
     "d": "sedang",
     "q": "Seorang teman menawarkan diri menjadi joki untuk mengerjakan ujian seleksi Anda dengan imbalan. Sikap Anda adalah ….",
     "o": [
-      "menerima karena peluang lulus lebih besar",
+      "menerima tawaran itu karena peluang lulus seleksi menjadi jauh lebih besar",
       "menolak tawaran itu dan tetap mengandalkan kemampuan sendiri",
-      "menerima hanya untuk sub-tes yang sulit",
-      "menolak, tetapi menyarankannya kepada teman lain",
-      "meminta waktu untuk mempertimbangkan"
+      "menerima tawaran itu hanya untuk sub-tes yang menurut Anda paling sulit",
+      "menolak tawaran itu, tetapi memberikan kontaknya kepada teman yang membutuhkan",
+      "meminta waktu untuk mempertimbangkan tawaran itu bersama keluarga terlebih dulu"
     ],
     "a": "B",
     "e": "Integritas berarti jujur meskipun ada kesempatan curang. Menggunakan joki adalah kecurangan yang dapat menggugurkan kelulusan.",
@@ -214,11 +226,11 @@
     "d": "sulit",
     "q": "Pemberian berikut kepada pegawai negeri yang paling jelas termasuk gratifikasi yang wajib dilaporkan adalah ….",
     "o": [
-      "hadiah undian dari bank yang terbuka untuk semua nasabah",
-      "seminar kit yang dibagikan kepada semua peserta seminar",
+      "hadiah undian dari bank yang programnya terbuka untuk semua nasabah",
+      "seminar kit yang dibagikan panitia kepada semua peserta seminar",
       "voucher liburan dari rekanan yang sedang mengerjakan proyek di unitnya",
-      "kado ulang tahun dari orang tua",
-      "beasiswa melalui seleksi terbuka"
+      "kado ulang tahun dari orang tua yang tidak memiliki kepentingan dengan jabatan",
+      "beasiswa pendidikan yang diperoleh melalui seleksi terbuka dan kompetitif"
     ],
     "a": "C",
     "e": "Pemberian dari pihak yang memiliki hubungan kerja dan konflik kepentingan dengan jabatan penerima harus dilaporkan. Hadiah yang berlaku umum, dari keluarga tanpa konflik kepentingan, atau melalui seleksi terbuka umumnya dikecualikan.",
@@ -229,11 +241,11 @@
     "d": "sedang",
     "q": "Pada akhir pekan, keluarga Anda meminta diantar ke luar kota menggunakan mobil dinas yang Anda pegang. Anda ….",
     "o": [
-      "memakai mobil dinas karena bensinnya ditanggung kantor",
+      "memakai mobil dinas karena biaya bensin dan perawatannya ditanggung kantor",
       "menolak dan menggunakan kendaraan pribadi atau transportasi lain",
-      "memakai mobil dinas asalkan bensin dibayar sendiri",
-      "meminta izin lisan kepada sopir kantor",
-      "memakai mobil dinas tanpa logo instansi"
+      "memakai mobil dinas asalkan biaya bensin selama perjalanan dibayar sendiri",
+      "meminta izin lisan kepada pengelola kendaraan sebelum memakai mobil dinas",
+      "memakai mobil dinas setelah melepas logo instansi agar tidak menarik perhatian"
     ],
     "a": "B",
     "e": "Fasilitas dinas hanya untuk kepentingan kedinasan. Memakainya untuk keperluan pribadi adalah penyalahgunaan wewenang, sekalipun bensin dibayar sendiri.",
@@ -268,11 +280,11 @@
     "d": "sedang",
     "q": "Anda menemukan akun media sosial yang mengunggah dokumen bersifat rahasia milik instansi Anda. Tindakan yang paling mencerminkan bela negara adalah ….",
     "o": [
-      "membagikan tautannya agar rekan mengetahui",
-      "mengabaikannya karena bukan tugas Anda",
-      "melaporkan kepada atasan dan unit pengelola keamanan informasi agar segera ditangani",
-      "menghubungi pemilik akun dan memarahinya",
-      "mengunduh dokumen itu sebagai arsip"
+      "membagikan tautannya kepada rekan kantor agar mereka segera mengetahuinya",
+      "mengabaikannya karena pengamanan dokumen bukan termasuk tugas dan wewenang Anda",
+      "melaporkannya kepada atasan dan unit pengelola keamanan informasi instansi",
+      "menghubungi pemilik akun secara langsung dan memintanya menghapus unggahan itu",
+      "mengunduh dokumen itu sebagai barang bukti sebelum unggahan tersebut dihapus"
     ],
     "a": "C",
     "e": "Menjaga keamanan informasi negara adalah wujud bela negara di bidang siber. Pelaporan melalui jalur resmi memungkinkan penanganan yang tepat.",
@@ -301,11 +313,11 @@
     "d": "sedang",
     "q": "Peristiwa Rengasdengklok pada 16 Agustus 1945 terjadi karena ….",
     "o": [
-      "Jepang menangkap Soekarno dan Hatta",
-      "golongan muda mendesak agar kemerdekaan segera diproklamasikan tanpa menunggu Jepang",
-      "Sekutu mendarat di Jakarta",
-      "PPKI menolak memproklamasikan kemerdekaan",
-      "rakyat Rengasdengklok memberontak terhadap Belanda"
+      "tentara Jepang menangkap Soekarno dan Hatta setelah Jepang menyerah kepada Sekutu",
+      "golongan muda mendesak proklamasi segera tanpa menunggu janji dari Jepang",
+      "pasukan Sekutu mendarat di Jakarta untuk mengambil alih kekuasaan dari Jepang",
+      "PPKI menolak memproklamasikan kemerdekaan sebelum mendapat izin dari Jepang",
+      "golongan tua ingin menunda proklamasi sampai Belanda mengakui kemerdekaan"
     ],
     "a": "B",
     "e": "Golongan muda membawa Soekarno dan Hatta ke Rengasdengklok agar tidak terpengaruh Jepang dan mendesak proklamasi segera, setelah Jepang menyerah kepada Sekutu.",

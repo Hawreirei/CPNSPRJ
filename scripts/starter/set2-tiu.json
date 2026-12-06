@@ -51,7 +51,13 @@
     "t": "Silogisme",
     "d": "mudah",
     "q": "Rapat koordinasi diadakan di aula atau di ruang rapat lantai 2. Aula sedang direnovasi sehingga tidak dapat digunakan. Kesimpulan yang tepat adalah ….",
-    "o": ["Rapat ditunda.", "Rapat diadakan di aula.", "Rapat diadakan di ruang rapat lantai 2.", "Rapat diadakan secara daring.", "Tidak dapat disimpulkan."],
+    "o": [
+      "Rapat ditunda sampai renovasi aula selesai.",
+      "Rapat diadakan di aula setelah renovasi.",
+      "Rapat diadakan di ruang rapat lantai 2.",
+      "Rapat diadakan secara daring melalui video.",
+      "Tidak dapat ditarik kesimpulan yang pasti."
+    ],
     "a": "C",
     "e": "Silogisme disjungtif: p atau q; bukan p; jadi q. Karena aula tidak dapat digunakan, rapat diadakan di ruang rapat lantai 2."
   },
@@ -153,7 +159,15 @@
     "e": "Setiap suku dikali 2 lalu dikurangi 1: 65 × 2 − 1 = 129.",
     "m": "65*2-1"
   },
-  { "t": "Deret Angka", "d": "mudah", "q": "81, 27, 9, 3, …", "o": ["0", "1", "2", "3", "6"], "a": "B", "e": "Setiap suku dibagi 3, sehingga 3 : 3 = 1.", "m": "3/3" },
+  {
+    "t": "Deret Angka",
+    "d": "mudah",
+    "q": "81, 27, 9, 3, …",
+    "o": ["0", "1", "2", "3", "6"],
+    "a": "B",
+    "e": "Setiap suku dibagi 3, sehingga 3 : 3 = 1.",
+    "m": "3/3"
+  },
   {
     "t": "Deret Angka",
     "d": "mudah",
