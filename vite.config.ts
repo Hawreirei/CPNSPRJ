@@ -86,8 +86,8 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
-        // The link-preview picture is for other sites, not for the app offline.
-        globIgnores: ['og-image.png'],
+        // The link-preview picture is for other sites, and fonts/ for the privacy and terms pages: not for the app offline.
+        globIgnores: ['og-image.png', 'fonts/**'],
         maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
         navigateFallback: 'index.html',
         // Public pages Google's sign-in screen links to; open them as they are, never as the app.
