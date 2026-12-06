@@ -17,6 +17,16 @@ export interface Release {
 
 export const CHANGELOG: Release[] = [
   {
+    version: '1.15.0',
+    date: '2026-12-06',
+    items: [
+      'Semua data belajar kini tersimpan otomatis di akun Anda: set soal, bank soal, riwayat ujian dan latihan, Buku Kesalahan, Kartu Hafalan, rencana belajar, dan pengaturan. Masuk dengan akun yang sama di HP, laptop, atau browser lain, dan semuanya langsung ada.',
+      'Tetap bisa dipakai offline: perubahan disimpan di perangkat dan dikirim ke akun begitu tersambung lagi. Status sinkronisasinya ada di halaman Akun.',
+      'Setiap akun punya datanya sendiri: bila beberapa orang masuk bergantian di browser yang sama, masing-masing hanya melihat set dan progresnya sendiri.',
+      'Kata sandi akun baru (dan kata sandi yang diganti) kini minimal 8 karakter dengan huruf kecil, huruf besar, dan angka. Kata sandi lama tetap bisa dipakai untuk masuk.',
+    ],
+  },
+  {
     version: '1.14.0',
     date: '2026-12-06',
     items: [

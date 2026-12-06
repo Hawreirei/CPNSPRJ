@@ -56,7 +56,7 @@ Setiap set terdiri dari tiga keluaran yang saling terhubung:
 
 ## Akun dan langganan
 
-Versi yang di-deploy ke GitHub Pages meminta login (Google atau email). Akun baru mendapat trial berupa 2 set SKD lengkap. Berlangganan bulanan atau sekali bayar selamanya (lewat Mayar) membuka pembuatan set baru dengan AI milik aplikasi, tanpa API key sendiri. Backend-nya Supabase: tabel dan Edge Function ada di `supabase/`. Pengaturan Google, Mayar, harga, dan paket soal dijelaskan di [docs/saas-setup.md](docs/saas-setup.md).
+Versi yang di-deploy ke GitHub Pages meminta login (Google atau email). Semua data belajar (set, bank soal, riwayat, Buku Kesalahan, Kartu Hafalan, pengaturan) tersimpan otomatis di akun dan ikut saat masuk di perangkat lain, sementara browser tetap menyimpan salinan untuk offline. Akun baru mendapat trial berupa 2 set SKD lengkap. Berlangganan bulanan atau sekali bayar selamanya (lewat Mayar) membuka pembuatan set baru dengan AI milik aplikasi, tanpa API key sendiri. Backend-nya Supabase: tabel dan Edge Function ada di `supabase/`. Pengaturan Google, Mayar, harga, dan paket soal dijelaskan di [docs/saas-setup.md](docs/saas-setup.md).
 
 Build tanpa `VITE_SUPABASE_URL` dan `VITE_SUPABASE_PUBLISHABLE_KEY` (lihat `.env.example`) tetap berjalan tanpa login dengan API key milik pengguna seperti dijelaskan di bawah.
 

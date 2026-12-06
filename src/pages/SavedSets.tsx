@@ -1,3 +1,4 @@
+import { SAAS } from '../lib/supabase';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
@@ -26,7 +27,7 @@ export default function SavedSets() {
     <div className="space-y-4">
       <PageHeader
         title="Set Saya"
-        description={`${sets.length} set soal, tersimpan otomatis di browser ini.`}
+        description={`${sets.length} set soal, tersimpan otomatis di ${SAAS ? 'akun Anda' : 'browser ini'}.`}
         actions={
           <>
             <Link className="btn" to="/import">

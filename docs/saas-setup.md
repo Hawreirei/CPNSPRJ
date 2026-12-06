@@ -7,13 +7,15 @@ Mode akun aktif bila aplikasi dibangun dengan `VITE_SUPABASE_URL` dan `VITE_SUPA
 | Bagian | Isi |
 | --- | --- |
 | Supabase project | `aehnismvyxgihmsftane` (Hawreirei's Project 2) |
-| Tabel | `plans` (harga), `profiles` (status langganan), `payments` (Mayar), `ai_usage` (pemakaian AI), `bundles` (paket soal bawaan) |
+| Tabel | `plans` (harga), `profiles` (status langganan), `payments` (Mayar), `ai_usage` (pemakaian AI), `bundles` (paket soal bawaan), `user_data` (data belajar tiap akun) |
 | Edge Function `ai` | Memanggil Gemini dengan API key pemilik aplikasi, hanya untuk akun berlangganan, dengan batas wajar token per bulan |
 | Edge Function `billing` | Membuat tagihan Mayar (`checkout`) dan mengecek tagihan yang sudah dibayar (`verify`) |
 | Edge Function `mayar-webhook` | Dipanggil Mayar saat pembayaran lunas; isi webhook tidak dipercaya begitu saja, status selalu dicek ulang ke API Mayar |
 | Migrasi | `supabase/migrations/` |
 
-Pengguna hanya bisa membaca datanya sendiri (row-level security). Status langganan hanya diubah oleh Edge Function lewat fungsi `apply_payment`, yang aman dipanggil berulang kali.
+Pengguna hanya bisa membaca datanya sendiri (row-level security).
+
+**Data belajar per akun** (`user_data`, migrasi `20261206120000_user_data_sync.sql`): set, bank soal, riwayat ujian dan latihan, Buku Kesalahan, Kartu Hafalan, dan pengaturan (termasuk rencana belajar) disimpan satu baris per catatan, sehingga ikut saat pengguna masuk di perangkat lain. Browser tetap menyimpan salinan lengkap untuk offline; perubahan dikirim beberapa detik kemudian, dan perubahan dari perangkat lain ditarik saat aplikasi dibuka, setiap menit, dan saat kembali ke tab. Penghapusan dikirim sebagai tanda hapus. API key, log galat, dan log permintaan tidak pernah dikirim. Kodenya di `src/sync/`. Setiap akun juga punya database browser sendiri (`src/db/account.ts`), jadi akun lain yang masuk di browser yang sama tidak melihat datanya. Tabel lama `sync_rows` di database tidak dipakai lagi dan boleh dihapus. Bila migrasi belum dijalankan, aplikasi tetap berjalan dengan data di browser saja. Status langganan hanya diubah oleh Edge Function lewat fungsi `apply_payment`, yang aman dipanggil berulang kali.
 
 Alur pengguna:
 
@@ -45,6 +47,13 @@ Supabase Dashboard → **Authentication → URL Configuration**:
 Tanpa langkah ini, tautan konfirmasi email dan login Google akan kembali ke alamat yang salah.
 
 Email konfirmasi bawaan Supabase dibatasi beberapa email per jam. Bila pendaftar mulai banyak, sambungkan SMTP sendiri di **Authentication → Emails → SMTP Settings** (misalnya Brevo atau Resend versi gratis).
+
+Aturan kata sandi, di **Authentication → Sign In / Providers → Email**:
+
+- **Minimum password length**: 8
+- **Password requirements**: *Lowercase, uppercase letters and digits*
+
+Aplikasi memeriksa aturan yang sama sebelum mendaftar atau mengganti kata sandi (`src/auth/password.ts`), jadi ubah keduanya bersamaan. Pemeriksaan kata sandi bocor (*Prevent use of leaked passwords*) baru tersedia di paket Pro.
 
 ### 3. Secret Edge Function
 

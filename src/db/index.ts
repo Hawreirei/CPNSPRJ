@@ -2,6 +2,7 @@ import Dexie, { type EntityTable } from 'dexie';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { DEFAULT_SETTINGS } from '../domain/blueprint';
 import { setCustomPackages } from '../domain/examPackage';
+import { DB_USER, dbNameFor } from './account';
 import type { ApiKeyRecord, Attempt, CardState, QSet, Question, RequestLog, ReviewItem, Settings } from '../domain/types';
 
 interface MetaRow {
@@ -23,7 +24,8 @@ export class AppDB extends Dexie {
     // Dexie's query cache served a page it had already shown a stale list: an exam finished
     // elsewhere still read as unfinished on the dashboard until a reload. Every query reads
     // IndexedDB instead; the data here is small enough that this costs nothing visible.
-    super('cpns-skd-builder', { cache: 'disabled' });
+    // With accounts, each one has its own database (db/account.ts).
+    super(dbNameFor(DB_USER), { cache: 'disabled' });
     this.version(1).stores({
       questions: 'id, subtest, topic, difficulty, hash, starred, originSetId, createdAt',
       sets: 'id, updatedAt, status',

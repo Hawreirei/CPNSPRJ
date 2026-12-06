@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState, type FormEvent } from 'react';
+import { useCallback, useEffect, useState, useSyncExternalStore, type FormEvent } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useAuth } from '../auth/context';
 import { inTrial, planLabel, rupiah, type PlanOffer } from '../auth/plan';
@@ -6,6 +6,9 @@ import { fetchPlans } from '../auth/offers';
 import { importStarterBundles } from '../auth/starter';
 import { PageHeader } from '../components/ui';
 import { callFunction, getSupabase } from '../lib/supabase';
+import { fmtAgo } from '../domain/backupReminder';
+import { isWeakPasswordError, PASSWORD_RULE, passwordProblem } from '../auth/password';
+import { getSyncStatus, subscribeSyncStatus, syncNow, type SyncStatus } from '../sync/cloudSync';
 
 interface Payment {
   id: string;
@@ -228,16 +231,68 @@ export default function Account() {
 
       <PasswordCard highlight={params.get('sandi') === 'baru'} />
 
+      <DataCard access={access} />
+
       <section className="card flex flex-wrap items-center justify-between gap-3">
-        <p className="muted text-sm">
-          Data latihan (set, riwayat ujian, Buku Kesalahan) tersimpan di browser ini.{' '}
-          {access ? 'Unduh cadangan di Pengaturan sebelum pindah perangkat.' : 'Data itu tidak dihapus dan bisa dipakai lagi setelah akses aktif.'}
-        </p>
+        <p className="muted text-sm">Data Anda tetap tersimpan di akun setelah keluar, dan muncul lagi saat Anda masuk.</p>
         <button className="btn" onClick={() => void signOut()}>
           Keluar
         </button>
       </section>
     </div>
+  );
+}
+
+function syncLine(s: SyncStatus, now: number): string {
+  const waiting = s.pending ? ` ${s.pending} perubahan menunggu dikirim.` : '';
+  switch (s.state) {
+    case 'syncing':
+      return 'Menyinkronkan…';
+    case 'synced':
+      return `Tersinkron${s.lastSyncAt ? ` ${fmtAgo(s.lastSyncAt, now)}` : ''}.${waiting}`;
+    case 'offline':
+      return `Sedang offline. Perubahan disimpan di perangkat ini dan dikirim saat tersambung lagi.${waiting}`;
+    case 'error':
+      return `Belum bisa menyinkronkan; dicoba lagi otomatis.${waiting}${s.error ? ` (${s.error})` : ''}`;
+    default:
+      return 'Sinkronisasi belum berjalan.';
+  }
+}
+
+/** Where the learner's data lives: in the account, synced to every device they sign in on. */
+function DataCard({ access }: { access: boolean }) {
+  const status = useSyncExternalStore(subscribeSyncStatus, getSyncStatus);
+  const [busy, setBusy] = useState(false);
+  const [now, setNow] = useState(() => Date.now());
+  useEffect(() => {
+    const t = setInterval(() => setNow(Date.now()), 30_000);
+    return () => clearInterval(t);
+  }, []);
+  return (
+    <section className="card space-y-2">
+      <h2>Data di akun</h2>
+      <p className="muted text-sm">
+        Set soal, bank soal, riwayat ujian dan latihan, Buku Kesalahan, Kartu Hafalan, rencana belajar, dan pengaturan tersimpan otomatis di akun ini. Masuk dengan akun yang sama
+        di HP, laptop, atau browser lain, dan semuanya langsung ada. Tetap bisa dipakai offline; perubahan dikirim begitu tersambung lagi.
+        {!access && ' Data tidak dihapus walau akses berakhir, dan bisa dipakai lagi setelah akses aktif.'}
+      </p>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <p className="text-sm" role="status">
+          {syncLine(status, Math.max(now, status.lastSyncAt ?? 0))}
+        </p>
+        <button
+          className="btn btn-sm"
+          disabled={busy || status.state === 'off' || status.state === 'syncing'}
+          onClick={async () => {
+            setBusy(true);
+            await syncNow().catch(() => undefined);
+            setBusy(false);
+          }}
+        >
+          Sinkronkan sekarang
+        </button>
+      </div>
+    </section>
   );
 }
 
@@ -248,9 +303,10 @@ function PasswordCard({ highlight }: { highlight: boolean }) {
     e.preventDefault();
     const supabase = await getSupabase();
     if (!supabase) return;
-    if (password.length < 8) return setState('Kata sandi minimal 8 karakter.');
+    const problem = passwordProblem(password);
+    if (problem) return setState(problem);
     const { error } = await supabase.auth.updateUser({ password });
-    setState(error ? error.message : 'Kata sandi baru tersimpan.');
+    setState(error ? (isWeakPasswordError(error.message) ? `Kata sandi terlalu lemah. ${PASSWORD_RULE}` : error.message) : 'Kata sandi baru tersimpan.');
     if (!error) setPassword('');
   }
   return (
@@ -261,7 +317,16 @@ function PasswordCard({ highlight }: { highlight: boolean }) {
           <label className="label" htmlFor="acc-pass">
             Kata sandi baru
           </label>
-          <input id="acc-pass" className="input" type="password" autoComplete="new-password" minLength={8} value={password} onChange={(e) => setPassword(e.target.value)} />
+          <input
+            id="acc-pass"
+            className="input"
+            type="password"
+            autoComplete="new-password"
+            minLength={8}
+            aria-describedby="acc-pass-rule"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+          />
         </div>
         <button className="btn">Simpan</button>
       </form>
@@ -270,6 +335,9 @@ function PasswordCard({ highlight }: { highlight: boolean }) {
           {state}
         </p>
       )}
+      <p id="acc-pass-rule" className="muted text-xs">
+        {PASSWORD_RULE}
+      </p>
       <p className="muted text-xs">Akun yang masuk dengan Google juga bisa menambahkan kata sandi di sini, lalu masuk dengan email.</p>
     </section>
   );

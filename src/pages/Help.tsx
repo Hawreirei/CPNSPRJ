@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { CHANGELOG } from '../data/changelog';
+import { SAAS } from '../lib/supabase';
 
 export default function Help() {
   const [params] = useSearchParams();
@@ -164,7 +165,14 @@ export default function Help() {
       <section className="card space-y-2">
         <h2>Data & privasi</h2>
         <ul className="list-disc space-y-1 pl-5">
-          <li>Tidak ada server dan tidak ada login. Set, bank soal, riwayat, dan key hanya tersimpan di browser ini (IndexedDB).</li>
+          {SAAS ? (
+            <li>
+              Set, bank soal, riwayat, Buku Kesalahan, catatan, rencana belajar, dan pengaturan tersimpan di akun Anda dan di browser ini (untuk offline). Masuk dengan akun yang
+              sama di perangkat lain dan semuanya ikut. Akun lain yang masuk di browser ini tidak bisa melihatnya.
+            </li>
+          ) : (
+            <li>Tidak ada server dan tidak ada login. Set, bank soal, riwayat, dan key hanya tersimpan di browser ini (IndexedDB).</li>
+          )}
           <li>
             Teks soal yang Anda minta, dan gambar halaman yang Anda kirim saat impor dari foto/PDF, dikirim langsung ke penyedia AI pilihan Anda dan tunduk pada kebijakan privasi
             penyedia tersebut. Gambar halaman itu tidak disimpan. Riwayat, Buku Kesalahan, dan catatan Anda tidak pernah dikirim.
@@ -180,24 +188,34 @@ export default function Help() {
 
       <section id="pasang" ref={keep} className="card scroll-mt-4 space-y-2">
         <h2>Agar data tidak hilang</h2>
-        <p>
-          Set, bank soal, riwayat latihan, dan Buku Kesalahan hanya tersimpan di browser ini. Browser bisa menghapusnya bila Anda membersihkan data situs, bila ruang HP hampir
-          penuh, atau (Safari di iPhone/iPad) bila aplikasi tidak dibuka sekitar seminggu. Tiga kebiasaan ini menjaganya:
-        </p>
-        <ol className="list-decimal space-y-1 pl-5">
-          <li>
-            <b>Pasang aplikasi ke layar utama</b> dan buka selalu dari ikonnya. Android (Chrome): menu ⋮ → <i>Instal aplikasi</i> atau <i>Tambahkan ke layar utama</i>. iPhone/iPad
-            (Safari): tombol Bagikan → <i>Tambahkan ke Layar Utama</i>. Laptop (Chrome/Edge): ikon pasang di ujung kanan kolom alamat. Aplikasi yang terpasang lebih jarang
-            dibersihkan browser, dan Safari tidak menghapusnya setelah seminggu.
-          </li>
-          <li>
-            <b>Cadangkan setelah latihan.</b> Laporan Skor dan Beranda mengingatkan setiap ada hasil latihan yang belum dicadangkan. Di HP, <i>Kirim cadangan ke…</i> mengirim
-            berkasnya langsung ke Google Drive, WhatsApp (misalnya ke chat diri sendiri), atau email, sehingga tetap ada walau HP direset.
-          </li>
-          <li>
-            <b>Di laptop Chrome/Edge</b>, pilih <i>Simpan otomatis ke berkas</i> di Pengaturan: cadangan diperbarui sendiri setiap ada perubahan.
-          </li>
-        </ol>
+        {SAAS && (
+          <p>
+            <b>Data Anda tersimpan otomatis di akun</b>, jadi tetap ada walau data browser terhapus atau Anda berganti HP: cukup masuk lagi dengan akun yang sama. Status
+            sinkronisasinya ada di menu Akun. Cadangan berkas di bawah ini tetap bisa dipakai sebagai salinan tambahan.
+          </p>
+        )}
+        {!SAAS && (
+          <>
+            <p>
+              Set, bank soal, riwayat latihan, dan Buku Kesalahan hanya tersimpan di browser ini. Browser bisa menghapusnya bila Anda membersihkan data situs, bila ruang HP hampir
+              penuh, atau (Safari di iPhone/iPad) bila aplikasi tidak dibuka sekitar seminggu. Tiga kebiasaan ini menjaganya:
+            </p>
+            <ol className="list-decimal space-y-1 pl-5">
+              <li>
+                <b>Pasang aplikasi ke layar utama</b> dan buka selalu dari ikonnya. Android (Chrome): menu ⋮ → <i>Instal aplikasi</i> atau <i>Tambahkan ke layar utama</i>.
+                iPhone/iPad (Safari): tombol Bagikan → <i>Tambahkan ke Layar Utama</i>. Laptop (Chrome/Edge): ikon pasang di ujung kanan kolom alamat. Aplikasi yang terpasang lebih
+                jarang dibersihkan browser, dan Safari tidak menghapusnya setelah seminggu.
+              </li>
+              <li>
+                <b>Cadangkan setelah latihan.</b> Laporan Skor dan Beranda mengingatkan setiap ada hasil latihan yang belum dicadangkan. Di HP, <i>Kirim cadangan ke…</i> mengirim
+                berkasnya langsung ke Google Drive, WhatsApp (misalnya ke chat diri sendiri), atau email, sehingga tetap ada walau HP direset.
+              </li>
+              <li>
+                <b>Di laptop Chrome/Edge</b>, pilih <i>Simpan otomatis ke berkas</i> di Pengaturan: cadangan diperbarui sendiri setiap ada perubahan.
+              </li>
+            </ol>
+          </>
+        )}
         <p>
           Memulihkan: Pengaturan → <i>Pulihkan dari file</i>, lalu pilih berkas cadangan terakhir (berakhiran .json, atau .txt bila dikirim dari HP Android). Set, soal, riwayat,
           progres, streak, dan Buku Kesalahan kembali seperti saat dicadangkan; API key perlu dimasukkan lagi.

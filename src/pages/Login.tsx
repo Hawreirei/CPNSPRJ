@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { Logo } from '../components/Logo';
 import { getSupabase } from '../lib/supabase';
+import { isWeakPasswordError, PASSWORD_RULE, passwordProblem } from '../auth/password';
 
 type Mode = 'masuk' | 'daftar' | 'lupa';
 
@@ -12,7 +13,7 @@ const message = (e: unknown) => {
   if (/Invalid login credentials/i.test(m)) return 'Email atau kata sandi salah.';
   if (/Email not confirmed/i.test(m)) return 'Email belum dikonfirmasi. Buka tautan konfirmasi yang kami kirim ke email Anda.';
   if (/already registered|already exists/i.test(m)) return 'Email ini sudah terdaftar. Silakan masuk.';
-  if (/Password should be/i.test(m)) return 'Kata sandi minimal 8 karakter.';
+  if (isWeakPasswordError(m)) return `Kata sandi terlalu lemah. ${PASSWORD_RULE}`;
   if (/provider is not enabled|Unsupported provider/i.test(m)) return 'Login Google belum diaktifkan oleh pengelola aplikasi.';
   return m;
 };
@@ -38,7 +39,8 @@ export default function Login() {
         const { error } = await supabase.auth.signInWithPassword({ email, password });
         if (error) throw error;
       } else if (mode === 'daftar') {
-        if (password.length < 8) throw new Error('Kata sandi minimal 8 karakter.');
+        const problem = passwordProblem(password);
+        if (problem) throw new Error(problem);
         const { data, error } = await supabase.auth.signUp({ email, password, options: { emailRedirectTo: appUrl() } });
         if (error) throw error;
         if (!data.session) setInfo('Pendaftaran berhasil. Buka email Anda dan klik tautan konfirmasi, lalu masuk.');
@@ -123,7 +125,13 @@ export default function Login() {
                       required
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
+                      aria-describedby={mode === 'daftar' ? 'login-password-rule' : undefined}
                     />
+                    {mode === 'daftar' && (
+                      <p id="login-password-rule" className="muted mt-1 text-xs">
+                        {PASSWORD_RULE}
+                      </p>
+                    )}
                   </div>
                 )}
                 {error && (

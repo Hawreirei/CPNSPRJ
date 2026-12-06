@@ -7,6 +7,7 @@ import { backupReminder, persistTip } from '../domain/backupReminder';
 import { autoBackupNow, chooseBackupFile, downloadBackup, isAutoBackupSupported, lastChangeAt } from '../lib/autoBackup';
 import { isInstalled, promptInstall, useCanInstall } from '../lib/pwa';
 import { BackupButtons } from './BackupButtons';
+import { SAAS } from '../lib/supabase';
 
 /**
  * Dashboard nudge, one at a time. A broken automatic backup with unsaved changes comes first, since
@@ -14,6 +15,11 @@ import { BackupButtons } from './BackupButtons';
  * week); then the tip to install the app when the browser may clear its data by itself.
  */
 export function BackupReminderCard() {
+  // With an account the data is kept there; no file backup to remind of.
+  return SAAS ? null : <FileBackupReminder />;
+}
+
+function FileBackupReminder() {
   const data = useLiveQuery(
     async () => ({
       state: await getBackupState(),

@@ -17,6 +17,7 @@ import { DEFAULT_PRICES } from '../providers/types';
 import { getTextSize, getTheme, setTextSize, setTheme, type TextSize, type Theme } from '../lib/theme';
 import { errorText } from '../engine/storage';
 import { PageHeader } from '../components/ui';
+import { SAAS } from '../lib/supabase';
 import { clearErrorLog, downloadErrorLog, logError, useErrorCount } from '../lib/errorLog';
 
 const SECTIONS = [
@@ -380,11 +381,15 @@ export default function SettingsPage() {
 
               <section className="space-y-2 rounded-lg border border-red-200 p-3 dark:border-red-900">
                 <h2>Hapus semua data</h2>
-                <p className="muted text-sm">Menghapus set, bank soal, riwayat, pengaturan, dan API key dari browser ini. Tidak bisa dibatalkan.</p>
+                <p className="muted text-sm">
+                  {SAAS
+                    ? 'Menghapus salinan data di browser ini saja. Data di akun Anda tetap ada dan dimuat lagi dari akun setelah halaman dibuka ulang.'
+                    : 'Menghapus set, bank soal, riwayat, pengaturan, dan API key dari browser ini. Tidak bisa dibatalkan.'}
+                </p>
                 <button
                   className="btn btn-danger"
                   onClick={async () => {
-                    if (!confirm('Hapus SEMUA data? Unduh cadangan dulu bila perlu.')) return;
+                    if (!confirm(SAAS ? 'Hapus data dari browser ini? Data di akun tetap ada.' : 'Hapus SEMUA data? Unduh cadangan dulu bila perlu.')) return;
                     await db.delete();
                     location.reload();
                   }}
