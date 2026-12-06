@@ -1,3 +1,4 @@
+import { SAAS } from '../lib/supabase';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
@@ -283,7 +284,7 @@ export default function ScoreReport() {
  * browser: offer a backup here, until one is made after it. Hidden while saving to a file automatically works.
  */
 function BackupNudge({ finishedAt }: { finishedAt?: number }) {
-  const state = useLiveQuery(getBackupState, []);
+  const state = useLiveQuery(async () => (SAAS ? null : getBackupState()), []);
   if (!state || !finishedAt) return null;
   if ((state.lastBackupAt ?? 0) >= finishedAt) return null;
   if (state.auto && !state.auto.error) return null;
