@@ -64,6 +64,8 @@ test('every main page fits a 360 px phone screen and has no serious WCAG violati
     '#/review',
     '#/review?tab=semua',
     '#/kartu',
+    '#/kisi',
+    '#/kisi?sub=TIU',
     '#/kamus',
     '#/lab',
     '#/lab?resep=relay',

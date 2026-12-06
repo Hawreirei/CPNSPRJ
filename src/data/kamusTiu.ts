@@ -316,4 +316,84 @@ export const KAMUS_TIU: KamusEntry[] = [
       solution: 'Tidak pasti: jalan bisa basah karena hal lain, misalnya disiram. Jawaban yang benar biasanya "tidak dapat disimpulkan".',
     },
   },
+
+  /* ------------------------------------------------------------ Analogi Verbal */
+  {
+    id: 'analogi-kalimat-penghubung',
+    topic: 'Analogi Verbal',
+    title: 'Kalimat penghubung',
+    formula: 'Ubah pasangan pertama menjadi satu kalimat yang paling khas, misalnya "A dipakai untuk B". Lalu uji kalimat yang sama pada setiap pilihan.',
+    note: 'Bila lebih dari satu pilihan cocok, buat kalimatnya lebih spesifik.',
+    example: {
+      question: 'PENA : MENULIS = GUNTING : …',
+      solution: 'Pena dipakai untuk menulis, jadi gunting dipakai untuk memotong. Jawaban: memotong.',
+    },
+  },
+  {
+    id: 'analogi-jenis-hubungan',
+    topic: 'Analogi Verbal',
+    title: 'Jenis hubungan yang sering dipakai',
+    formula:
+      'Alat dan fungsinya, bagian dan keseluruhan, sebab dan akibat, pelaku dan pekerjaannya, bahan dan hasil olahannya, tempat dan kegiatannya, serta tingkatan (kecil ke besar, lemah ke kuat).',
+    example: {
+      question: 'PADI : BERAS = KAPAS : …',
+      solution: 'Beras adalah hasil olahan padi (bahan dan hasil olahan), jadi hasil olahan kapas adalah benang.',
+    },
+  },
+  {
+    id: 'analogi-arah-hubungan',
+    topic: 'Analogi Verbal',
+    title: 'Arah hubungan harus sama',
+    formula: 'Urutan kata ikut menentukan. "A : B" dan "B : A" adalah hubungan yang berbeda, jadi pilih pasangan dengan urutan yang sama.',
+    note: 'Pengecoh sering memakai kata yang masih berkaitan, tetapi hubungannya berbeda.',
+    example: {
+      question: 'DOKTER : PASIEN = GURU : …  (pilihan: sekolah, murid, kapur, kelas)',
+      solution: 'Dokter melayani pasien, jadi guru melayani murid. "Sekolah" dan "kelas" adalah tempatnya, bukan yang dilayani.',
+    },
+  },
+  {
+    id: 'analogi-dua-pasang',
+    topic: 'Analogi Verbal',
+    title: 'Soal dua pasang ("A : B = … : …")',
+    formula: 'Tentukan hubungan pasangan yang diketahui, lalu uji setiap pasangan pilihan dengan kalimat penghubung yang sama, termasuk arahnya.',
+    example: {
+      question: 'AIR : HAUS = … : …  (pilihan: makanan : lapar, piring : nasi, tidur : malam, lapar : makanan)',
+      solution: 'Air menghilangkan haus, jadi pasangan yang cocok adalah makanan : lapar. "Lapar : makanan" berarah terbalik.',
+    },
+  },
+
+  /* ------------------------------------------------------------ Penalaran Analitis */
+  {
+    id: 'analitis-syarat-pasti',
+    topic: 'Penalaran Analitis',
+    title: 'Mulai dari syarat yang pasti',
+    formula:
+      'Gambar kotak atau tabel posisi. Isi dulu syarat yang menetapkan satu tempat ("di ujung kanan", "hari Rabu"), lalu syarat relatif ("tepat di sebelah kiri"), terakhir syarat larangan ("tidak di ujung").',
+    example: {
+      question:
+        'Ani, Budi, Citra, dan Dedi duduk berjajar dari kiri ke kanan. Budi di ujung kanan. Ani tepat di sebelah kiri Budi. Citra tidak di ujung kiri. Siapa yang duduk di ujung kiri?',
+      solution: 'Budi di kursi 4 dan Ani di kursi 3. Tersisa Citra dan Dedi untuk kursi 1 dan 2. Citra tidak di kursi 1, jadi Dedi di ujung kiri.',
+    },
+  },
+  {
+    id: 'analitis-pasti-mungkin',
+    topic: 'Penalaran Analitis',
+    title: '"Pasti benar" dan "mungkin benar"',
+    formula: 'Tulis semua susunan yang memenuhi syarat. Pernyataan yang pasti benar berlaku di semua susunan; yang mungkin benar hanya berlaku di sebagian.',
+    example: {
+      question: 'P, Q, R, dan S piket Senin sampai Kamis, satu orang sehari. P piket sebelum Q, dan R piket hari Rabu. Pernyataan yang pasti benar adalah …',
+      solution:
+        'Susunan yang mungkin: P Senin, Q Selasa, S Kamis; P Senin, S Selasa, Q Kamis; S Senin, P Selasa, Q Kamis. Di ketiganya Q tidak piket Senin, jadi itu pasti benar. "S piket Kamis" hanya mungkin benar.',
+    },
+  },
+  {
+    id: 'analitis-kontraposisi',
+    topic: 'Penalaran Analitis',
+    title: 'Syarat jika–maka dan kontraposisinya',
+    formula: '"Jika $X$ maka $Y$" sama artinya dengan "jika bukan $Y$ maka bukan $X$". Pakai bentuk kedua saat yang diketahui adalah $Y$ tidak terjadi.',
+    example: {
+      question: 'Jika X dipilih, Y juga dipilih. Y dan Z tidak boleh dipilih bersama. Ternyata Z dipilih. Kesimpulannya …',
+      solution: 'Z dipilih, jadi Y tidak dipilih. Dari kontraposisi syarat pertama, karena Y tidak dipilih, X juga tidak dipilih.',
+    },
+  },
 ];

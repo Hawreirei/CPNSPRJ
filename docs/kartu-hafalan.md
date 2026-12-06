@@ -66,7 +66,7 @@ Dek kedua di Kartu Hafalan: kedudukan, tugas, dan wewenang tujuh lembaga negara,
 
 ## Kamus Rumus TIU
 
-25 rumus dan pola dari topik Deret Angka, Aritmetika, Soal Cerita, Perbandingan Kuantitatif, dan Silogisme ada di `src/data/kamusTiu.ts`.
+32 rumus dan pola dari topik Deret Angka, Aritmetika, Soal Cerita, Perbandingan Kuantitatif, Silogisme, Analogi Verbal, dan Penalaran Analitis ada di `src/data/kamusTiu.ts`. Topik penalaran (Silogisme, Analogi Verbal, Penalaran Analitis) tidak memuat hitungan; tautannya di pembahasan berbunyi "Pola ..." alih-alih "Rumus ...".
 
 - **Disusun manual.** Setiap contoh hitungan disertai ekspresi mathjs yang dihitung ulang oleh `src/__tests__/kamus.test.ts`, dan setiap rumus diperiksa valid di KaTeX.
 - **Tautan dari pembahasan:** pembahasan soal TIU dengan topik yang sama menautkan ke bagian kamusnya.

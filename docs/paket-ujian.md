@@ -114,6 +114,21 @@ Keputusan pemilik produk (10 Oktober 2026):
 
 Nama aplikasi menjadi **CASN Set Builder** dengan dua seleksi, CPNS dan PPPK. Id internal tidak berubah, supaya data, cadangan, dan berkas bersama lama tetap terbaca. Contohnya `skd-cpns`, `pppk-2024`, nama database `cpns-skd-builder`, dan `app: 'cpns-skd-builder'` di berkas.
 
+## Topik SKD bawaan mengikuti Diktum KEDUA (sejak 1.15.0)
+
+Profil Sekolah Kedinasan tetap di luar aplikasi, tetapi **materi** SKD-nya kini dipakai untuk profil bawaan CPNS. Keputusan 406/2026 adalah keputusan SKD terbaru yang dimiliki pemilik produk, dan SKD-nya sama dengan SKD CPNS. Jumlah soal, durasi, dan ambang batas CPNS tidak berubah: ambang TKP 156 dari keputusan itu tidak dipakai.
+
+- **Daftar topik** (`TOPICS` di `src/domain/blueprint.ts`):
+  - TKP hanya memakai enam aspek Diktum KEDUA huruf c, termasuk Anti Radikalisme. Lima aspek lama (Integritas Diri, Semangat Berprestasi, Kreativitas & Inovasi, Orientasi pada Orang Lain, Pengendalian Diri) tidak dibuat lagi.
+  - Kemampuan verbal TIU menurut huruf b angka 1 adalah analogi, silogisme, dan analitis, jadi Sinonim dan Antonim dikeluarkan.
+  - Topik TIU buatan aplikasi tetap ada: gambar, Tabel Angka, Analisis Data, dan Pemahaman Bacaan. Masing-masing menguji salah satu kemampuan verbal, numerik, atau figural.
+  - Soal lama dengan topik yang dikeluarkan tetap sah di Bank Soal.
+- **Tujuan per topik** (`src/domain/materi.ts`): tujuan setiap sub-materi dikutip dari Diktum KEDUA dan dikirim ke AI bersama permintaan soal, disertai bentuk soal yang biasa dipakai. Bentuk soal itu rumusan aplikasi sendiri, bukan isi keputusan. Topik "Bahasa Indonesia" memakai tujuan "bahasa negara". Pancasila, UUD 1945, NKRI, dan Bhinneka Tunggal Ika memakai tujuan "pilar negara".
+- **Perbandingan Kuantitatif** ("menarik kesimpulan berdasarkan dua data kuantitatif") diminta dalam format P dan Q. Opsinya "P > Q", "P < Q", "P = Q", dan "tidak dapat ditentukan", ditambah satu hubungan yang salah. `mathExpression` berisi P − Q, dan validator memilih opsi menurut tanda hasilnya (`relationOf` di `src/domain/validators.ts`).
+- **Halaman Kisi-kisi SKD** (`src/pages/Kisi.tsx`, data `src/data/materiSkd.ts`): 20 sub-materi Diktum KEDUA dengan tujuannya dikutip apa adanya, topik aplikasi yang melatihnya, penguasaan dari riwayat ujian dan latihan, serta tombol latihan 10 soal. Nomor dan tahun keputusan tidak tampil di layar. Ruang dan Kubus dan Gabungan Gambar tidak cocok dengan satu sub-materi figural tertentu, jadi tampil sebagai pelengkap figural.
+- **Materi pendukung**: dek Kartu Hafalan "Materi TWK" (`src/data/materiTwk.ts`, pasal UUD tentang bela negara, NKRI, bahasa dan identitas nasional, dikutip dari `uud1945.json`), serta Kamus Rumus TIU untuk Analogi Verbal dan Penalaran Analitis.
+- Diperiksa oleh `src/__tests__/materi.test.ts` dan `src/__tests__/materiSkd.test.ts`, serta e2e `e2e/kisiSkd.e2e.ts`.
+
 ## SKD Sekolah Kedinasan 2026 (dikeluarkan dari aplikasi di 1.4.0)
 
 Profil ini sempat menjadi profil kisi-kisi bawaan di versi 1.2.0 dan 1.3.0. Di versi 1.4.0 profil ini dikeluarkan atas keputusan pemilik produk, karena Sekolah Kedinasan bukan seleksi CASN.

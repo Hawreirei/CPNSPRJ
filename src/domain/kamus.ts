@@ -5,8 +5,11 @@
  */
 
 /** TIU topics the dictionary covers, in the order it shows them. */
-export const KAMUS_TOPICS = ['Deret Angka', 'Aritmetika', 'Soal Cerita', 'Perbandingan Kuantitatif', 'Silogisme'] as const;
+export const KAMUS_TOPICS = ['Deret Angka', 'Aritmetika', 'Soal Cerita', 'Perbandingan Kuantitatif', 'Silogisme', 'Analogi Verbal', 'Penalaran Analitis'] as const;
 export type KamusTopic = (typeof KAMUS_TOPICS)[number];
+
+/** Reasoning topics: patterns and steps, no arithmetic. */
+export const KAMUS_LOGIC: ReadonlySet<string> = new Set(['Silogisme', 'Analogi Verbal', 'Penalaran Analitis']);
 
 export const hasKamus = (subtest: string, topic: string): topic is KamusTopic => subtest === 'TIU' && (KAMUS_TOPICS as readonly string[]).includes(topic);
 

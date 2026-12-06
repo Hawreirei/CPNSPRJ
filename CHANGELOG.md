@@ -2,6 +2,17 @@
 
 Perubahan yang terasa bagi pengguna, per versi. Berkas ini dibuat dari `src/data/changelog.ts` dengan `npm run changelog`; jangan diedit langsung.
 
+## 1.16.0 (2026-12-06)
+
+- Soal SKD buatan AI kini mengikuti kisi-kisi SKD terbaru. TKP memakai enam aspek terbaru, termasuk aspek baru Anti Radikalisme. Lima aspek TKP lama serta Sinonim dan Antonim di TIU tidak dibuat lagi; soal lama bertopik itu tetap ada di Bank Soal.
+- Setiap topik kini disertai tujuan dan bentuk soalnya. TWK lebih banyak memuat studi kasus penerapan nilai. Bahasa Indonesia diuji sebagai bahasa negara dan bahasa persatuan.
+- Perbandingan Kuantitatif kini berbentuk soal P dan Q ("Hubungan P dan Q yang tepat adalah ..."). Kuncinya diperiksa ulang otomatis dari selisih P dan Q.
+- Halaman baru Kisi-kisi SKD di menu Materi: semua materi TWK, TIU (verbal, numerik, figural), dan TKP beserta tujuannya, topik latihannya, dan penguasaan Anda. Setiap materi punya tombol Latihan 10 soal dan tautan ke Kartu Hafalan, Kamus, atau Lab Pola.
+- Kartu Hafalan TWK punya dek Materi TWK: pasal UUD 1945 tentang bela negara, NKRI, serta bahasa negara, bendera, lambang, dan lagu kebangsaan.
+- Kamus Rumus TIU kini juga membahas Analogi Verbal (kalimat penghubung, jenis dan arah hubungan) dan Penalaran Analitis (syarat pasti, "pasti benar" dan "mungkin benar", kontraposisi).
+- Pilihan jawaban buatan AI kini lebih sulit ditebak: kelima opsi dibuat setara panjang dan sama-sama masuk akal, dan jawaban terbaik tidak lagi selalu yang paling panjang. Soal yang jawabannya masih jauh lebih panjang dari opsi lain diperbaiki otomatis setelah dibuat, atau ditandai "perlu dicek".
+- Pilihan jawaban di 2 set SKD trial ditulis ulang: opsi TKP kini setara panjang dan semuanya tampak baik, sehingga Anda perlu menimbang prioritas dan batas kewenangan, bukan memilih yang terpanjang.
+
 ## 1.15.0 (2026-12-06)
 
 - Semua data belajar kini tersimpan otomatis di akun Anda: set soal, bank soal, riwayat ujian dan latihan, Buku Kesalahan, Kartu Hafalan, rencana belajar, dan pengaturan. Masuk dengan akun yang sama di HP, laptop, atau browser lain, dan semuanya langsung ada.

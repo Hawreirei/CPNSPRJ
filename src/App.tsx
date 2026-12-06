@@ -25,6 +25,7 @@ const Review = lazy(() => import('./pages/Review'));
 const ImportSet = lazy(() => import('./pages/ImportSet'));
 const ImportPhoto = lazy(() => import('./pages/ImportPhoto'));
 const Kamus = lazy(() => import('./pages/Kamus'));
+const Kisi = lazy(() => import('./pages/Kisi'));
 const Kartu = lazy(() => import('./pages/Kartu'));
 const Lab = lazy(() => import('./pages/Lab'));
 const Login = lazy(() => import('./pages/Login'));
@@ -75,6 +76,7 @@ function AppRoutes() {
           <Route path="keys" element={SAAS ? <Navigate to="/akun" replace /> : <ApiKeys />} />
           <Route path="akun" element={SAAS ? <Account /> : <Navigate to="/keys" replace />} />
           <Route path="settings" element={<SettingsPage />} />
+          <Route path="kisi" element={<Kisi />} />
           <Route path="kamus" element={<Kamus />} />
           <Route path="kartu" element={<Kartu />} />
           <Route path="lab" element={<Lab />} />

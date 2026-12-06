@@ -16,7 +16,7 @@ import { callAndParse, callAndParsePassages, callModel, openSession, type ModelS
 import { errorText, isQuotaError } from './storage';
 import { logError } from '../lib/errorLog';
 import { controllers } from './running';
-import { needsAutoRepair, repairWith } from './repair';
+import { AUTO_REPAIR_REQUESTS, needsAutoRepair, onlyGiveaway, repairWith } from './repair';
 import { addUsage } from './usage';
 import { examRank } from '../domain/examPackage';
 
@@ -421,15 +421,18 @@ export async function startGeneration(setId: string): Promise<void> {
   const concurrency = limited && session && limitsOf(session.key).rpm ? 1 : Math.max(1, settings.concurrency);
   await Promise.all(Array.from({ length: concurrency }, worker));
 
-  // One extra request to fix questions whose key, explanation and calculation disagree.
+  // Up to AUTO_REPAIR_REQUESTS extra requests to fix questions whose key, explanation and calculation
+  // disagree (those first), or whose answer gives itself away by its length.
   if (session && !quotaStop && !ctrl.signal.aborted) {
-    const broken = ((await db.questions.bulkGet(producedIds)).filter(Boolean) as Question[]).filter(needsAutoRepair);
+    const broken = ((await db.questions.bulkGet(producedIds)).filter(Boolean) as Question[])
+      .filter(needsAutoRepair)
+      .sort((a, b) => Number(onlyGiveaway(a)) - Number(onlyGiveaway(b)));
     const u = broken.length ? await keyUsage(session.key) : null;
     if (u && (u.remainingToday === null || u.remainingToday > 0)) {
       update(setId, { current: ['Memeriksa ulang soal'] });
-      log(setId, 'info', `Memeriksa ulang ${broken.length} soal yang kunci jawaban dan pembahasannya tidak cocok…`);
+      log(setId, 'info', `Memeriksa ulang ${broken.length} soal yang kuncinya tidak cocok atau pilihan jawabannya mudah ditebak…`);
       try {
-        const fixed = await repairWith(session, broken, ctrl.signal, (i, o) => addUsage(setId, i, o), { maxRequests: 1 });
+        const fixed = await repairWith(session, broken, ctrl.signal, (i, o) => addUsage(setId, i, o), { maxRequests: AUTO_REPAIR_REQUESTS });
         log(setId, 'info', `${fixed} dari ${broken.length} soal berhasil diperbaiki.${fixed < broken.length ? ' Sisanya ditandai "perlu dicek".' : ''}`);
       } catch (e) {
         if ((e as Error).name !== 'AbortError') log(setId, 'info', `Perbaikan otomatis dilewati: ${(e as Error).message}`);

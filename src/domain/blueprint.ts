@@ -2,11 +2,17 @@ import { SUBTESTS } from './types';
 import type { Blueprint, Difficulty, DifficultyChoice, ExamNumbers, KisiProfile, KisiTopic, Settings, Subtest } from './types';
 import { isSkd, packageOf, SKD_CPNS, specOf, type ExamPackage } from './examPackage';
 
+/**
+ * The built-in topics for new SKD questions. They follow the sub-materials of the newest SKD decree
+ * (KepMenPAN-RB 406/2026, Diktum KEDUA; see src/domain/materi.ts): TKP's six aspects, and TIU's
+ * verbal part as analogy, syllogism and analysis, so the older Sinonim, Antonim and the five
+ * pre-2021 TKP aspects are no longer made. Questions in the bank that carry them stay valid.
+ * The app's drawn TIU topics, reading and data analysis stay: each tests one of the decree's verbal,
+ * numeric or figural abilities.
+ */
 export const TOPICS: Record<Subtest, string[]> = {
   TWK: ['Pancasila', 'UUD 1945', 'NKRI', 'Bhinneka Tunggal Ika', 'Nasionalisme', 'Integritas', 'Bela Negara', 'Sejarah Indonesia', 'Bahasa Indonesia', 'Pilar Negara'],
   TIU: [
-    'Sinonim',
-    'Antonim',
     'Analogi Verbal',
     'Pemahaman Bacaan',
     'Aritmetika',
@@ -25,18 +31,7 @@ export const TOPICS: Record<Subtest, string[]> = {
     'Gabungan Gambar',
     'Analisis Data',
   ],
-  TKP: [
-    'Pelayanan Publik',
-    'Jejaring Kerja',
-    'Sosial Budaya',
-    'Teknologi Informasi & Komunikasi',
-    'Profesionalisme',
-    'Integritas Diri',
-    'Semangat Berprestasi',
-    'Kreativitas & Inovasi',
-    'Orientasi pada Orang Lain',
-    'Pengendalian Diri',
-  ],
+  TKP: ['Pelayanan Publik', 'Jejaring Kerja', 'Sosial Budaya', 'Teknologi Informasi & Komunikasi', 'Profesionalisme', 'Anti Radikalisme'],
 };
 
 /** Topics generated in-app (no AI cost, always verifiable): figural, and data analysis from tables and charts. */
@@ -55,6 +50,8 @@ export const PROCEDURAL_TOPICS = new Set([
 export const PASSAGE_TOPIC = 'Pemahaman Bacaan';
 /** Topics whose answers are checked with mathjs. */
 export const NUMERIC_TOPICS = new Set(['Aritmetika', 'Deret Angka', 'Soal Cerita', 'Perbandingan Kuantitatif']);
+/** Asks how two quantities P and Q compare; its "mathExpression" is P - Q. */
+export const QUANT_COMPARISON = 'Perbandingan Kuantitatif';
 
 export const SUBTEST_NAMES = Object.fromEntries(SKD_CPNS.subtests.map((s) => [s.id, s.name])) as Record<Subtest, string>;
 

@@ -132,19 +132,19 @@ export function buildDecks(uud: UudData): Deck[] {
  * Constitution's data (so never anything but the official text). Throws on a reference to an
  * ayat that does not exist; the unit test runs every reference.
  */
-export function buildLembagaDecks(uud: UudData, lembaga: readonly Lembaga[]): Deck[] {
+export function buildLembagaDecks(uud: UudData, lembaga: readonly Lembaga[], kind: { prefix: string; label: string } = { prefix: 'lembaga', label: 'Lembaga negara' }): Deck[] {
   return lembaga.map((l) => {
-    const deck = `lembaga-${l.id}`;
+    const deck = `${kind.prefix}-${l.id}`;
     const cards = l.refs.map((r): Card => {
       const found = findPasal(uud, r.pasal);
       const ayat = r.ayat === undefined ? undefined : found?.pasal.ayat.find((a) => a.no === r.ayat);
       const text = r.ayat === undefined ? found?.pasal.text : ayat?.text;
-      if (!found || !text) throw new Error(`Lembaga negara ${l.id}: Pasal ${r.pasal}${r.ayat ? ` ayat (${r.ayat})` : ''} tidak ada di data UUD.`);
+      if (!found || !text) throw new Error(`${kind.label} ${l.id}: Pasal ${r.pasal}${r.ayat ? ` ayat (${r.ayat})` : ''} tidak ada di data UUD.`);
       return {
         id: `${deck}-${r.pasal}${r.ayat ? `-${r.ayat}` : ''}`,
         deck,
         front: r.front,
-        context: `Lembaga negara · ${l.name}`,
+        context: `${kind.label} · ${l.name}`,
         back: text,
         origin: originOf(r.ayat === undefined ? found.pasal.amendments : ayat?.amendments),
         source: `UUD 1945 ${pasalLabel(found.bab, found.pasal)}${r.ayat ? ` ayat (${r.ayat})` : ''}`,

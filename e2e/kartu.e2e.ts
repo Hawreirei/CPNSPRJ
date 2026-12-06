@@ -4,7 +4,7 @@ test('Kartu Hafalan TWK: learn Pancasila from the official text with the keyboar
   await page.goto('#/');
   await page.getByRole('link', { name: 'Kartu Hafalan TWK' }).first().click();
   await expect(page.getByRole('heading', { name: 'Kartu Hafalan TWK', level: 1 })).toBeVisible();
-  await expect(page.getByText('Pilih materi di daftar Pancasila dan UUD 1945 atau Lembaga negara untuk mulai menghafal.')).toBeVisible();
+  await expect(page.getByText('Pilih materi di daftar Materi TWK, Pancasila dan UUD 1945, atau Lembaga negara untuk mulai menghafal.')).toBeVisible();
   await expect(
     page.getByText(/Sumber: Undang-Undang Dasar Negara Republik Indonesia Tahun 1945 Dalam Satu Naskah, Sekretariat Jenderal Majelis Permusyawaratan Rakyat/),
   ).toBeVisible();

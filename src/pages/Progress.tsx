@@ -7,7 +7,7 @@ import { attemptMode, examAttempts } from '../domain/practice';
 import { SUBTESTS } from '../domain/types';
 import type { Attempt, Question, Subtest } from '../domain/types';
 import { isSkd, packageOf, packages } from '../domain/examPackage';
-import { examSeries, MIN_EXAMS_FOR_PROJECTION, reasonSummary, topicMovers, trend } from '../engine/analytics';
+import { examSeries, MIN_EXAMS_FOR_PROJECTION, reasonSummary, topicMastery, topicMovers, trend } from '../engine/analytics';
 import { ScoreChart, ScoreSpark, type TrendPoint } from '../components/ScoreTrend';
 import { MAX_PER_QUESTION } from '../domain/scoring';
 import { historyCsv } from '../domain/historyCsv';
@@ -85,21 +85,8 @@ export default function Progress() {
     .sort((x, y) => x.delta - y.delta)
     .slice(0, 3);
 
-  // Topic mastery: recency-weighted share of max score across all attempts. Practice counts too:
-  // each answer is given before its explanation is shown.
-  const mastery = new Map<string, { subtest: Subtest; topic: string; w: number; ws: number; n: number }>();
-  attempts.forEach((a, idx) => {
-    const weight = 0.7 ** (attempts.length - 1 - idx);
-    for (const t of a.result!.topics) {
-      const k = `${t.subtest}|${t.topic}`;
-      const m = mastery.get(k) ?? { subtest: t.subtest, topic: t.topic, w: 0, ws: 0, n: 0 };
-      m.w += weight * t.max;
-      m.ws += weight * t.score;
-      m.n += t.total;
-      mastery.set(k, m);
-    }
-  });
-  const topics = [...mastery.values()].map((m) => ({ ...m, pct: m.w ? m.ws / m.w : 0 })).sort((a, b) => a.pct - b.pct);
+  // Topic mastery: recency-weighted share of max score across all attempts, practice included.
+  const topics = topicMastery(attempts);
 
   const tab = (['topik', 'riwayat'] as const).find((t) => t === params.get('tab')) ?? 'ringkasan';
   const setTab = (t: string) => setParams(t === 'ringkasan' ? {} : { tab: t }, { replace: true });

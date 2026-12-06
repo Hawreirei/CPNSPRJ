@@ -101,8 +101,11 @@ export async function createVariantSet(source: QSet): Promise<QSet> {
   return set;
 }
 
-/** Retry-weak-topics set: bank first, AI only for what the bank can't cover. */
-export async function createRemedialSet(weak: TopicResult[], perTopic = 5, attemptedIds: string[] = []): Promise<QSet> {
+/**
+ * Retry-weak-topics set: bank first, AI only for what the bank can't cover. Kisi-kisi SKD uses it
+ * too, with the topics of one sub-material and its own name.
+ */
+export async function createRemedialSet<T extends Pick<TopicResult, 'subtest' | 'topic'>>(weak: T[], perTopic = 5, attemptedIds: string[] = [], name?: string): Promise<QSet> {
   const settings = await getSettings();
   const exclude = new Set(attemptedIds);
   const picked: Question[] = [];
@@ -138,7 +141,7 @@ export async function createRemedialSet(weak: TopicResult[], perTopic = 5, attem
   };
   const ordered = keepGroupsTogether(inSubtestOrder(picked));
   const set = newSet({
-    name: `Latihan topik lemah ${new Date().toLocaleDateString('id-ID')}`,
+    name: name ?? `Latihan topik lemah ${new Date().toLocaleDateString('id-ID')}`,
     blueprint,
     source: 'remedial',
     questionIds: ordered.map((q) => q.id),

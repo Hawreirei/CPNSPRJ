@@ -1,0 +1,70 @@
+import { materiOf } from '../data/materiSkd';
+import type { Subtest } from './types';
+
+/*
+ * What each SKD topic is meant to measure, for the AI writing the questions: the aim of the decree
+ * sub-material the topic trains (src/data/materiSkd.ts, quoted from the newest SKD decree), then
+ * the question form. Every SKD sub-test there assesses "penguasaan pengetahuan dan kemampuan
+ * mengimplementasikan" its materials, so TWK questions test applying a value as well as knowing it.
+ *
+ * Only the aims come from the decree. The forms are the app's own wording of how those aims are
+ * usually tested.
+ */
+
+const BAHASA_NEGARA =
+  'kedudukan dan fungsi bahasa Indonesia sebagai bahasa negara (UUD 1945 Pasal 36) dan bahasa persatuan (Sumpah Pemuda), kewajiban memakai bahasa Indonesia dalam dokumen resmi dan pelayanan publik, serta penerapannya: kalimat efektif, kata baku, dan ejaan dalam surat atau pengumuman instansi.';
+
+/** How each topic is asked, after its aim. */
+const FORMS: Partial<Record<Subtest, Record<string, string>>> = {
+  TWK: {
+    Nasionalisme:
+      'studi kasus sikap yang mengutamakan kepentingan nasional di atas kepentingan pribadi atau golongan, menjaga identitas nasional (budaya, bahasa, produk dalam negeri), dan makna peristiwa pergerakan nasional.',
+    'Sejarah Indonesia':
+      'kaitkan peristiwa sejarah dengan nilai nasionalisme dan identitas nasional, misalnya Kebangkitan Nasional, Sumpah Pemuda, Proklamasi, dan sidang BPUPK/PPKI.',
+    Integritas: 'studi kasus gratifikasi, konflik kepentingan, kecurangan, dan nilai antikorupsi; konsistensi antara ucapan dan tindakan.',
+    'Bela Negara': 'hak dan kewajiban bela negara dalam UUD 1945, nilai dasar bela negara, dan wujud bela negara nonmiliter sesuai profesi dalam kehidupan sehari-hari.',
+    'Pilar Negara': 'pengamalan nilai keempat pilar dalam situasi nyata ("sikap yang mencerminkan ..."), serta kedudukan dan fungsi tiap pilar.',
+    Pancasila: 'bagian dari pilar negara: makna dan butir pengamalan tiap sila, Pancasila sebagai dasar negara dan ideologi, serta sejarah perumusannya.',
+    'UUD 1945': 'bagian dari pilar negara: isi pasal (hak dan kewajiban warga negara, lembaga negara), alinea Pembukaan, dan perubahan UUD 1945.',
+    NKRI: 'bagian dari pilar negara: bentuk negara kesatuan, wilayah dan kedaulatan, otonomi daerah dalam kerangka NKRI, dan ancaman terhadap keutuhan NKRI.',
+    'Bhinneka Tunggal Ika':
+      'bagian dari pilar negara: sikap menghargai keberagaman suku, agama, ras, dan budaya, toleransi, serta asal semboyan dan kedudukannya pada lambang negara.',
+    'Bahasa Indonesia': BAHASA_NEGARA,
+    'Bahasa Negara': BAHASA_NEGARA,
+  },
+  TIU: {
+    'Analogi Verbal':
+      '"A : B = C : ..." atau "A : B = ... : ..."; hubungan misalnya alat-fungsi, bagian-keseluruhan, sebab-akibat, pelaku-hasil, atau tingkatan. Hanya satu opsi yang hubungannya sama persis.',
+    Silogisme: 'dua premis (semua/sebagian/tidak ada, atau jika-maka), lalu pilih kesimpulan yang PASTI benar; sertakan opsi "tidak dapat ditarik kesimpulan" bila cocok.',
+    'Penalaran Analitis':
+      'beberapa syarat tentang urutan, posisi duduk, jadwal, atau pembagian tugas, lalu pertanyaan yang jawabannya PASTI. Periksa semua susunan yang memenuhi syarat agar tepat satu opsi benar.',
+    Aritmetika: 'operasi bilangan bulat, pecahan, desimal, persen, pangkat, dan akar yang bisa dihitung tanpa kalkulator.',
+    'Deret Angka': 'deret dengan pola tambah/kali bertingkat, deret selang-seling, atau dua deret bergabung; tanyakan suku berikutnya atau suku yang hilang.',
+    'Perbandingan Kuantitatif': `WAJIB dua besaran P dan Q (dari informasi yang diberikan), lalu "Hubungan P dan Q yang tepat adalah ...". Empat opsi PERSIS berbunyi "P > Q", "P < Q", "P = Q", dan "Hubungan P dan Q tidak dapat ditentukan" (posisinya boleh diacak); opsi kelima berupa hubungan khusus yang SALAH, misalnya "P = 2Q".
+Untuk soal ini "mathExpression" adalah P - Q (contoh: "0.25 * 80 - 0.8 * 25"), BUKAN nilai salah satu opsi. Bila jawabannya "tidak dapat ditentukan", kosongkan "mathExpression".`,
+    'Soal Cerita': 'masalah sehari-hari (kecepatan, pekerjaan, untung-rugi, campuran, umur, perbandingan senilai/berbalik nilai) yang perlu beberapa langkah.',
+  },
+  TKP: {
+    'Anti Radikalisme': `situasi misalnya ajakan atau konten di media sosial dan grup percakapan yang menolak Pancasila atau membenarkan kekerasan, hoaks yang memecah belah, rekan atau warga yang mulai bersikap intoleran, atau kegiatan yang mengatasnamakan kelompok tertentu.
+Skor tertinggi: tetap setia pada Pancasila dan NKRI, menolak kekerasan dan intoleransi, memverifikasi informasi, mengingatkan dengan cara persuasif, dan melapor ke pihak berwenang sesuai prosedur tanpa main hakim sendiri. Skor rendah: ikut menyebarkan, membiarkan, atau bertindak sendiri secara keras.
+JANGAN mengaitkan radikalisme dengan agama, suku, atau kelompok nyata tertentu; pakai gambaran netral seperti "sebuah kelompok".`,
+  },
+};
+
+/** One topic's aim and form for the AI, or undefined when it has neither. "Bahasa Negara" is the app's "Bahasa Indonesia". */
+export function topicAim(subtest: Subtest, topic: string): string | undefined {
+  const m = materiOf(subtest, topic === 'Bahasa Negara' ? 'Bahasa Indonesia' : topic);
+  const form = FORMS[subtest]?.[topic];
+  if (!m && !form) return undefined;
+  const aim = m ? `${m.group ? `${m.group}, ` : ''}${m.name.toLowerCase()}: ${m.aim}` : '';
+  return [aim, form ? `Bentuk soal: ${form}` : ''].filter(Boolean).join('\n');
+}
+
+/** The aims of the given topics, one block per topic that has one; empty when none has. */
+export function topicAims(subtest: Subtest, topics: string[]): string {
+  const lines = topics.flatMap((t) => {
+    const a = topicAim(subtest, t);
+    return a ? [`- ${t}: ${a}`] : [];
+  });
+  return lines.length ? `Tujuan dan bentuk soal per topik (kisi-kisi SKD terbaru):\n${lines.join('\n')}` : '';
+}
