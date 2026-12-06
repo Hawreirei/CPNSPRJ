@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState, type FormEvent } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useAuth } from '../auth/context';
 import { planLabel, rupiah, type PlanOffer } from '../auth/plan';
+import { fetchPlans } from '../auth/offers';
 import { importStarterBundles } from '../auth/starter';
 import { PageHeader } from '../components/ui';
 import { callFunction, getSupabase } from '../lib/supabase';
@@ -16,21 +17,25 @@ interface Payment {
   mayar_link: string | null;
 }
 
+/** For the payment history while the plans are not on sale (row-level security then hides them). */
+const PLAN_NAMES: Record<string, string> = { monthly: 'Langganan 1 bulan', lifetime: 'Akses selamanya' };
+
 const STATUS: Record<string, string> = { pending: 'Menunggu pembayaran', paid: 'Lunas', expired: 'Kedaluwarsa', failed: 'Gagal' };
 
-async function loadAccount(): Promise<{ plans: PlanOffer[]; payments: Payment[]; usage: number | null }> {
+async function loadAccount(): Promise<{ plans: PlanOffer[] | null; payments: Payment[]; usage: number | null }> {
   const supabase = await getSupabase();
   if (!supabase) return { plans: [], payments: [], usage: null };
   const monthStart = new Date();
   monthStart.setDate(1);
   monthStart.setHours(0, 0, 0, 0);
   const [p, pay, use] = await Promise.all([
-    supabase.from('plans').select('id, name, price, days').order('sort'),
+    // null: the plans could not be read (offline); [] means sales are closed for now.
+    fetchPlans().catch(() => null),
     supabase.from('payments').select('id, plan, amount, status, created_at, paid_at, mayar_link').order('created_at', { ascending: false }).limit(10),
     supabase.from('ai_usage').select('output_tokens').gte('at', monthStart.toISOString()),
   ]);
   return {
-    plans: (p.data as PlanOffer[] | null) ?? [],
+    plans: p,
     payments: (pay.data as Payment[] | null) ?? [],
     usage: ((use.data as { output_tokens: number }[] | null) ?? []).reduce((n, r) => n + r.output_tokens, 0),
   };
@@ -45,7 +50,8 @@ const returnUrl = () => `${location.origin}${location.pathname}#/akun`;
 export default function Account() {
   const { session, profile, paid, refreshProfile, signOut } = useAuth();
   const [params, setParams] = useSearchParams();
-  const [plans, setPlans] = useState<PlanOffer[]>([]);
+  // undefined: loading; null: could not be read; []: none on sale yet.
+  const [plans, setPlans] = useState<PlanOffer[] | null | undefined>(undefined);
   const [payments, setPayments] = useState<Payment[]>([]);
   const [usage, setUsage] = useState<number | null>(null);
   const [mobile, setMobile] = useState('');
@@ -136,7 +142,17 @@ export default function Account() {
         )}
       </section>
 
-      {!lifetime && (
+      {!lifetime && plans?.length === 0 && (
+        <section className="card space-y-2">
+          <h2>Langganan segera dibuka</h2>
+          <p className="muted text-sm">
+            Pembelian langganan bulanan dan akses selamanya sedang kami siapkan dan akan dibuka dalam waktu dekat. Sementara itu, akun Anda tetap bisa mengerjakan set yang sudah
+            ada sebagai simulasi CAT atau latihan.
+          </p>
+        </section>
+      )}
+
+      {!lifetime && plans?.length !== 0 && (
         <section className="card space-y-4">
           <h2>{paid ? 'Perpanjang atau tingkatkan' : 'Pilih paket'}</h2>
           <div>
@@ -147,7 +163,7 @@ export default function Account() {
             <p className="muted mt-1 text-xs">Diminta oleh Mayar untuk bukti pembayaran. Bayar dengan QRIS, transfer bank (VA), e-wallet, atau kartu.</p>
           </div>
           <div className="grid gap-3 sm:grid-cols-2">
-            {plans.map((p) => (
+            {plans?.map((p) => (
               <div key={p.id} className="rounded-xl border border-slate-200 p-4 dark:border-slate-700">
                 <div className="font-semibold">{p.name}</div>
                 <div className="my-1 text-2xl font-bold">{rupiah(p.price)}</div>
@@ -161,7 +177,8 @@ export default function Account() {
                 </button>
               </div>
             ))}
-            {!plans.length && <p className="muted text-sm">Memuat paket…</p>}
+            {plans === undefined && <p className="muted text-sm">Memuat paket…</p>}
+            {plans === null && <p className="muted text-sm">Paket belum bisa dimuat. Periksa koneksi internet, lalu buka halaman ini lagi.</p>}
           </div>
         </section>
       )}
@@ -187,7 +204,7 @@ export default function Account() {
             {payments.map((p) => (
               <li key={p.id} className="flex flex-wrap items-center justify-between gap-2 py-2">
                 <span>
-                  {plans.find((x) => x.id === p.plan)?.name ?? p.plan} · {rupiah(p.amount)}
+                  {plans?.find((x) => x.id === p.plan)?.name ?? PLAN_NAMES[p.plan] ?? p.plan} · {rupiah(p.amount)}
                   <span className="muted block text-xs">{new Date(p.created_at).toLocaleString('id-ID')}</span>
                 </span>
                 <span className="flex items-center gap-2">

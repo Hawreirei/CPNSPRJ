@@ -7,7 +7,7 @@ import { createPayment, isPaymentPaid } from '../_shared/mayar.ts';
  */
 
 function allowedReturn(url: string): boolean {
-  const origins = env('APP_ORIGINS', 'https://hawreirei.github.io,http://localhost:5173,http://localhost:4173')
+  const origins = env('APP_ORIGINS', 'https://skorin.pages.dev,https://hawreirei.github.io,http://localhost:5173,http://localhost:4173')
     .split(',')
     .map((s) => s.trim())
     .filter(Boolean);
@@ -52,6 +52,7 @@ Deno.serve(async (req) => {
         description: `SKORIN: ${plan.name}`,
         redirectUrl: `${returnUrl}${sep}payment=${pay.id}`,
         expiredAt: new Date(Date.now() + 24 * 3600_000).toISOString(),
+        ref: pay.id,
       });
       await db.from('payments').update({ mayar_id: mayar.id, mayar_link: mayar.link }).eq('id', pay.id);
       return json({ link: mayar.link, paymentId: pay.id });

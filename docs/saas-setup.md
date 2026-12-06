@@ -53,8 +53,8 @@ Supabase Dashboard → **Edge Functions → Secrets**:
 | `MAYAR_API_KEY` | API key dari dashboard Mayar (menu Integrasi / API Key) | Ya |
 | `MAYAR_WEBHOOK_TOKEN` | Teks acak buatan sendiri, misalnya 32 huruf dan angka | Disarankan |
 | `AI_MODEL` | Model Gemini; bawaan `gemini-flash-latest` | Tidak |
-| `MAYAR_BASE_URL` | `https://api.mayar.club/hl/v1` untuk sandbox; bawaan `https://api.mayar.id/hl/v1` | Tidak |
-| `APP_ORIGINS` | Alamat aplikasi yang boleh dituju setelah bayar, dipisah koma; bawaan `https://hawreirei.github.io,http://localhost:5173,http://localhost:4173` | Tidak |
+| `MAYAR_BASE_URL` | `https://api.mayar.io/hl/v2` untuk sandbox; bawaan `https://api.mayar.id/hl/v2` | Tidak |
+| `APP_ORIGINS` | Alamat aplikasi yang boleh dituju setelah bayar, dipisah koma; bawaan `https://skorin.pages.dev,https://hawreirei.github.io,http://localhost:5173,http://localhost:4173` | Tidak |
 
 Modal awal: API key Gemini versi gratis bisa dipakai untuk mulai (dengan batas permintaan per menit dan per hari). Setelah ada pelanggan yang membayar, aktifkan billing Gemini dari pendapatan itu agar batasnya naik. Satu set SKD lengkap memakai sekitar 50 ribu token keluaran. Batas per bulan untuk setiap paket diatur di kolom `plans.monthly_output_tokens`.
 
@@ -66,7 +66,7 @@ Di dashboard Mayar, menu webhook, isi URL:
 https://aehnismvyxgihmsftane.supabase.co/functions/v1/mayar-webhook?token=<MAYAR_WEBHOOK_TOKEN>
 ```
 
-Coba dulu di sandbox Mayar (`web.mayar.club`) dengan `MAYAR_BASE_URL` sandbox dan API key sandbox: beli paket bulanan dari menu Akun, bayar dengan metode uji, lalu pastikan status di Akun berubah menjadi "Langganan aktif sampai …". Bila berhasil, ganti ke API key produksi dan hapus `MAYAR_BASE_URL`.
+Coba dulu di sandbox Mayar (`web.mayar.io`) dengan `MAYAR_BASE_URL` sandbox dan API key sandbox: beli paket bulanan dari menu Akun, bayar dengan metode uji, lalu pastikan status di Akun berubah menjadi "Langganan aktif sampai …". Bila berhasil, ganti ke API key produksi dan hapus `MAYAR_BASE_URL`.
 
 Bila pembayaran sudah lunas tetapi akses belum aktif, pengguna bisa menekan **Saya sudah bayar, cek sekarang** di menu Akun. Log Edge Function ada di Supabase Dashboard → **Edge Functions → Logs**.
 

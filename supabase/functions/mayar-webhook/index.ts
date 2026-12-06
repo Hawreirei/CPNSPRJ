@@ -27,6 +27,11 @@ Deno.serve(async (req) => {
   const candidates = [...ids(payload)];
   let { data: matches } = await db.from('payments').select('id, mayar_id').eq('status', 'pending').in('mayar_id', candidates.slice(0, 200));
   if (!matches?.length) {
+    // Our own payments.id, sent to Mayar as extraData.paymentId when the request was created.
+    const ours = candidates.filter((c) => /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(c)).slice(0, 200);
+    if (ours.length) ({ data: matches } = await db.from('payments').select('id, mayar_id').eq('status', 'pending').in('id', ours).not('mayar_id', 'is', null));
+  }
+  if (!matches?.length) {
     // Fall back to the buyer's email and the amount, among recent open payments.
     const email = String(data.customerEmail ?? data.email ?? '').toLowerCase();
     const amount = Number(data.amount ?? 0);

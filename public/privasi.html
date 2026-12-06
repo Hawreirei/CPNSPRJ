@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kebijakan Privasi · CASN Set Builder</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <style>
+      body {
+        font:
+          16px/1.6 system-ui,
+          -apple-system,
+          'Segoe UI',
+          Roboto,
+          sans-serif;
+        max-width: 46rem;
+        margin: 0 auto;
+        padding: 2rem 1.25rem 4rem;
+        color: #0f172a;
+        background: #f8fafc;
+      }
+      h1 {
+        font-size: 1.6rem;
+        margin-bottom: 0.25rem;
+      }
+      h2 {
+        font-size: 1.15rem;
+        margin-top: 2rem;
+      }
+      a {
+        color: #2259bd;
+      }
+      .muted {
+        color: #475569;
+        font-size: 0.9rem;
+      }
+      @media (prefers-color-scheme: dark) {
+        body {
+          color: #e2e8f0;
+          background: #020617;
+        }
+        a {
+          color: #93b4f0;
+        }
+        .muted {
+          color: #94a3b8;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <p><a href="./">← Kembali ke CASN Set Builder</a></p>
+    <h1>Kebijakan Privasi</h1>
+    <p class="muted">Berlaku sejak 4 Desember 2026</p>
+
+    <p>CASN Set Builder adalah aplikasi latihan SKD CPNS dan PPPK. Halaman ini menjelaskan data apa yang kami simpan, untuk apa, dan siapa saja pihak yang ikut memprosesnya.</p>
+
+    <h2>Data yang kami simpan di server</h2>
+    <ul>
+      <li>
+        <strong>Akun</strong>: alamat email Anda, dan bila masuk dengan Google, nama serta foto profil yang diberikan Google. Kata sandi disimpan dalam bentuk terenkripsi (hash)
+        oleh penyedia layanan akun kami.
+      </li>
+      <li><strong>Status langganan</strong>: jenis paket (trial, bulanan, atau selamanya) dan masa berlakunya.</li>
+      <li>
+        <strong>Riwayat pembayaran</strong>: paket, nominal, status, waktu bayar, nomor tagihan Mayar, dan data tagihan yang dikirim Mayar (nama, email, dan nomor HP yang Anda isi
+        saat membayar). Kami tidak pernah menerima atau menyimpan nomor kartu, PIN, atau data rekening Anda.
+      </li>
+      <li>
+        <strong>Pemakaian AI</strong>: waktu permintaan, model, dan jumlah token, untuk menghitung batas pemakaian wajar. Isi soal yang Anda minta tidak kami simpan di server.
+      </li>
+    </ul>
+
+    <h2>Data yang hanya ada di perangkat Anda</h2>
+    <p>
+      Set soal, riwayat ujian dan latihan, nilai, Buku Kesalahan, catatan, rencana belajar, dan pengaturan disimpan di browser perangkat Anda dan tidak dikirim ke server kami. Data
+      ini hilang bila data browser dihapus, kecuali Anda menyimpan cadangannya.
+    </p>
+
+    <h2>Pihak lain yang memproses data</h2>
+    <ul>
+      <li><strong>Supabase</strong>: penyimpanan akun, langganan, dan riwayat pembayaran.</li>
+      <li>
+        <strong>Google</strong>: masuk dengan akun Google (bila Anda memilihnya), dan Google Gemini untuk membuat soal. Saat Anda membuat set soal, topik, aturan, dan isi
+        permintaan dikirim ke Gemini melalui server kami. Bila layanan Gemini dipakai pada tingkat gratis, Google dapat memakai isi permintaan untuk meningkatkan layanannya, jadi
+        jangan menulis data pribadi di permintaan soal.
+      </li>
+      <li><strong>Mayar</strong>: pemrosesan pembayaran. Data yang Anda isi di halaman bayar Mayar tunduk pada kebijakan privasi Mayar.</li>
+      <li><strong>Cloudflare dan GitHub</strong>: hosting halaman aplikasi.</li>
+    </ul>
+    <p>Kami tidak menjual data Anda dan tidak memakai iklan atau pelacak pihak ketiga.</p>
+
+    <h2>Untuk apa data dipakai</h2>
+    <p>Hanya untuk menjalankan layanan: mengenali akun Anda, memberikan akses sesuai paket, mencatat dan memverifikasi pembayaran, serta menjaga pemakaian AI tetap wajar.</p>
+
+    <h2>Hak Anda</h2>
+    <p>
+      Anda dapat meminta salinan atau penghapusan data akun Anda. Riwayat pembayaran dapat kami simpan selama diwajibkan oleh ketentuan perpajakan dan akuntansi. Data di perangkat
+      dapat Anda hapus sendiri dari menu Pengaturan aplikasi atau dari pengaturan browser.
+    </p>
+
+    <h2>Kontak</h2>
+    <p>
+      Pertanyaan atau permintaan terkait privasi dapat disampaikan melalui <a href="https://github.com/Hawreirei/CPNSPRJ/issues">halaman Issues proyek ini</a>. Jangan menulis data
+      pribadi di sana; kami akan membalas dan meminta Anda menghubungi kami secara pribadi.
+    </p>
+
+    <p class="muted">Lihat juga <a href="syarat.html">Syarat dan Ketentuan</a>.</p>
+  </body>
+</html>
