@@ -1,6 +1,7 @@
-import { NUMERIC_TOPICS, QUANT_COMPARISON } from './blueprint';
+import { EQUAL_PAIRS, NEAREST_VALUE, NUMERIC_TOPICS, QUANT_COMPARISON } from './blueprint';
 import { isGraded, isSkd, packageOf, scoringOf, specOf } from './examPackage';
 import { topicAims } from './materi';
+import { modelGuide } from './questionModels';
 import type { BatchItem, Difficulty, Question, Subtest } from './types';
 
 export const SYSTEM_PROMPT = `Anda adalah penyusun soal latihan SKD CPNS (Seleksi Kompetensi Dasar) yang teliti.
@@ -72,8 +73,9 @@ WAJIB isi "reference" dengan rujukan spesifik (contoh: "Sila ke-3 Pancasila", "U
 Jika Anda tidak yakin fakta atau nomor pasal benar, isi "confidence": "low". Jangan mengarang nomor pasal.`;
   }
   if (subtest === 'TIU') {
-    // Quantitative comparison has its own expression (P - Q), given with its aims.
-    const numeric = topics.filter((t) => NUMERIC_TOPICS.has(t) && t !== QUANT_COMPARISON);
+    // Quantitative comparison (P - Q), equal pairs and nearest value have their own rule for the
+    // expression, given with their aims.
+    const numeric = topics.filter((t) => NUMERIC_TOPICS.has(t) && !OWN_EXPRESSION.has(t));
     return `Sub-tes: TIU (Tes Intelegensia Umum). Topik: ${list}.
 Hanya satu opsi benar.
 ${KEYED_OPTION_RULES}
@@ -116,13 +118,20 @@ function formatSpec(subtest: Subtest): string {
   return base;
 }
 
+/** Numeric topics whose "mathExpression" is not simply the answer's value. */
+const OWN_EXPRESSION = new Set([QUANT_COMPARISON, EQUAL_PAIRS, NEAREST_VALUE]);
+
+/** One line of a request's question list: topic, model when it has one, and difficulty. */
+const itemLine = (it: BatchItem) => `topik "${it.topic}"${it.model ? `, model "${it.model}"` : ''}, kesulitan ${DIFF_GUIDE[it.difficulty]}`;
+
 export function buildPrompt(opts: { subtest: Subtest; items: BatchItem[]; avoid?: string[]; basedOn?: Question[]; instruction?: string }): string {
   const topics = [...new Set(opts.items.map((i) => i.topic))];
   const parts = [
     subtestGuide(opts.subtest, topics),
-    `Buat ${opts.items.length} soal yang berbeda satu sama lain, berurutan sesuai daftar ini:\n` +
-      opts.items.map((it, i) => `${i + 1}. topik "${it.topic}", kesulitan ${DIFF_GUIDE[it.difficulty]}`).join('\n'),
+    `Buat ${opts.items.length} soal yang berbeda satu sama lain, berurutan sesuai daftar ini:\n` + opts.items.map((it, i) => `${i + 1}. ${itemLine(it)}`).join('\n'),
   ];
+  const models = modelGuide(opts.subtest, opts.items);
+  if (models) parts.push(models);
   if (opts.basedOn?.length) {
     parts.push(
       `Setiap soal baru meniru gaya, topik, dan tingkat kesulitan soal contoh bernomor sama, tetapi dengan isi, angka, dan konteks berbeda:\n` +
@@ -152,7 +161,8 @@ export function buildMultiPrompt(parts: { subtest: Subtest; items: BatchItem[]; 
     const lines = [
       `=== Bagian ${k + 1}: ${p.items.length} soal ${p.subtest} (isi "subtest": "${p.subtest}") ===`,
       subtestGuide(p.subtest, [...new Set(p.items.map((i) => i.topic))]),
-      `Daftar soal ${p.subtest}, berurutan:\n` + p.items.map((it, i) => `${i + 1}. topik "${it.topic}", kesulitan ${DIFF_GUIDE[it.difficulty]}`).join('\n'),
+      `Daftar soal ${p.subtest}, berurutan:\n` + p.items.map((it, i) => `${i + 1}. ${itemLine(it)}`).join('\n'),
+      modelGuide(p.subtest, p.items),
     ];
     if (p.avoid?.length)
       lines.push(
@@ -161,7 +171,7 @@ export function buildMultiPrompt(parts: { subtest: Subtest; items: BatchItem[]; 
           .map((s) => s.slice(0, 100))
           .join('\n- ')}`,
       );
-    return lines.join('\n');
+    return lines.filter(Boolean).join('\n');
   });
   const example = parts
     .map(

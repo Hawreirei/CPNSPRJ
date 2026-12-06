@@ -41,6 +41,11 @@ export function parseNumeric(raw: string): number | null {
     .replace(/\\frac\{([^}]*)\}\{([^}]*)\}/g, '($1)/($2)')
     .replace(/\\times|×/g, '*')
     .replace(/\\div|÷/g, '/')
+    // "717 × 32 : 38": a colon between spaces divides ("08:30" stays a time).
+    .replace(/\s:\s/g, ' / ')
+    .replace(/−/g, '-')
+    .replace(/²/g, '^2')
+    .replace(/³/g, '^3')
     .replace(/rp\.?/gi, '')
     .trim();
 

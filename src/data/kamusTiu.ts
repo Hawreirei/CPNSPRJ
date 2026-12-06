@@ -135,56 +135,125 @@ export const KAMUS_TIU: KamusEntry[] = [
     },
   },
 
+  /* ------------------------------------------------------------ Pasangan Bernilai Sama */
+  {
+    id: 'pasangan-faktor-prima',
+    topic: 'Pasangan Bernilai Sama',
+    title: 'Faktor prima kedua ruas',
+    formula: 'Uraikan setiap bilangan menjadi faktor prima. $a \\times b = c \\times d$ benar bila faktor prima kedua ruas sama persis.',
+    note: 'Faktor prima yang hanya ada di satu ruas langsung menggugurkan pilihan itu, tanpa menghitung hasil kalinya.',
+    example: {
+      question: 'Manakah yang sama dengan $26 \\times 36$: $24 \\times 39$ atau $18 \\times 54$?',
+      solution:
+        '$26 \\times 36 = 2^3 \\cdot 3^2 \\cdot 13$ dan $24 \\times 39 = 2^3 \\cdot 3^2 \\cdot 13$, sama. $18 \\times 54$ tidak punya faktor 13. Jadi $24 \\times 39 = 936$.',
+      expression: '24 * 39',
+      answer: 936,
+    },
+  },
+  {
+    id: 'pasangan-banding-silang',
+    topic: 'Pasangan Bernilai Sama',
+    title: 'Banding silang perkalian',
+    formula: '$a \\times b = c \\times d$ berarti $\\frac{a}{c} = \\frac{d}{b}$: bila satu faktor dibagi suatu bilangan, faktor lainnya dikali bilangan yang sama.',
+    example: {
+      question: '$28 \\times 15 = 14 \\times \\ldots$',
+      solution: '28 dibagi 2 menjadi 14, jadi 15 dikali 2: $14 \\times 30 = 420$.',
+      expression: '28 * 15 / 14',
+      answer: 30,
+    },
+  },
+  {
+    id: 'pasangan-pembagian',
+    topic: 'Pasangan Bernilai Sama',
+    title: 'Pembagian bernilai sama',
+    formula: '$a \\div b = c \\div d$ benar bila $a \\times d = b \\times c$ (kali silang).',
+    example: {
+      question: 'Apakah $84 \\div 12 = 42 \\div 6$?',
+      solution: '$84 \\times 6 = 504$ dan $12 \\times 42 = 504$, sama. Keduanya bernilai 7.',
+      expression: '84 / 12',
+      answer: 7,
+    },
+  },
+
+  /* ------------------------------------------------------------ Nilai Paling Mendekati */
+  {
+    id: 'mendekati-kelipatan-pembagi',
+    topic: 'Nilai Paling Mendekati',
+    title: 'Bulatkan ke kelipatan pembagi',
+    formula: 'Untuk $a \\times b : c$, geser salah satu bilangan ke kelipatan $c$ yang terdekat, bukan sekadar ke puluhan, supaya pembagiannya habis.',
+    note: 'Bandingkan dengan pilihan: bila jaraknya lebar, pembulatan kasar sudah cukup.',
+    example: {
+      question: 'Nilai yang paling mendekati $717 \\times 32 : 38$ adalah …',
+      solution: '$717 \\approx 722 = 38 \\times 19$, jadi hasilnya $\\approx 19 \\times 32 = 608$. Pilih opsi terdekat, misalnya 600 (hasil persisnya 603,8).',
+      expression: '19 * 32',
+      answer: 608,
+    },
+  },
+  {
+    id: 'mendekati-desimal-persen',
+    topic: 'Nilai Paling Mendekati',
+    title: 'Desimal dan persen jadi pecahan sederhana',
+    formula: 'Ganti dengan pecahan terdekat: $0{,}499 \\approx \\frac{1}{2}$, $19{,}9\\% \\approx \\frac{1}{5}$, $0{,}33 \\approx \\frac{1}{3}$, $1.998 \\approx 2.000$.',
+    example: {
+      question: 'Nilai yang paling mendekati $0{,}499 \\times 1.998 + 19{,}9\\% \\times 503$ adalah …',
+      solution: '$\\approx \\frac{1}{2} \\times 2.000 + \\frac{1}{5} \\times 500 = 1.000 + 100 = 1.100$ (persisnya 1.097,1).',
+      expression: '2000 / 2 + 500 / 5',
+      answer: 1100,
+    },
+  },
+  {
+    id: 'mendekati-akar',
+    topic: 'Nilai Paling Mendekati',
+    title: 'Akar yang tidak bulat',
+    formula: 'Cari dua kuadrat sempurna yang mengapit: $35^2 = 1.225$ dan $36^2 = 1.296$, jadi $\\sqrt{1.230}$ sedikit di atas 35.',
+    example: {
+      question: 'Nilai yang paling mendekati $\\sqrt{1.230} \\times 9{,}8$ adalah …',
+      solution: '$\\approx 35 \\times 10 = 350$ (persisnya sekitar 343,7).',
+      expression: '35 * 10',
+      answer: 350,
+    },
+  },
+
+  /* ------------------------------------------------------------ Selisih Kuadrat & Aljabar */
+  {
+    id: 'selisih-kuadrat',
+    topic: 'Selisih Kuadrat & Aljabar',
+    title: 'Selisih dua kuadrat',
+    formula: '$a^2 - b^2 = (a + b)(a - b)$.',
+    note: 'Hitung isi kurung dulu, lalu cari pasangan yang selisihnya kecil.',
+    example: {
+      question: '$(234 - 13)^2 - (161 + 59)^2 = \\ldots$',
+      solution: '$221^2 - 220^2 = (221 + 220)(221 - 220) = 441$.',
+      expression: '(234 - 13)^2 - (161 + 59)^2',
+      answer: 441,
+    },
+  },
+  {
+    id: 'kuadrat-dan-tetangganya',
+    topic: 'Selisih Kuadrat & Aljabar',
+    title: 'Kuadrat dikurangi hasil kali tetangganya',
+    formula: '$a^2 - (a - 1)(a + 1) = 1$, karena $(a - 1)(a + 1) = a^2 - 1$.',
+    example: {
+      question: '$65432^2 - 65431 \\times 65433 = \\ldots$',
+      solution: '$65431 \\times 65433 = 65432^2 - 1$, jadi hasilnya $1$.',
+      expression: '65432^2 - 65431 * 65433',
+      answer: 1,
+    },
+  },
+  {
+    id: 'kuadrat-jumlah',
+    topic: 'Selisih Kuadrat & Aljabar',
+    title: 'Kuadrat jumlah',
+    formula: '$(a + b)^2 = a^2 + 2ab + b^2$, jadi $a^2 + b^2 = (a + b)^2 - 2ab$.',
+    example: {
+      question: 'Jika $x + y = 12$ dan $xy = 20$, maka $x^2 + y^2 = \\ldots$',
+      solution: '$12^2 - 2 \\times 20 = 104$.',
+      expression: '12^2 - 2 * 20',
+      answer: 104,
+    },
+  },
+
   /* ------------------------------------------------------------ Soal Cerita */
-  {
-    id: 'jarak-waktu-kecepatan',
-    topic: 'Soal Cerita',
-    title: 'Jarak, waktu, dan kecepatan',
-    formula: '$s = v \\times t$, jadi $v = \\frac{s}{t}$ dan $t = \\frac{s}{v}$.',
-    note: 'Samakan satuan dulu: menit ke jam dibagi 60.',
-    example: {
-      question: 'Mobil melaju 60 km/jam selama 2 jam 30 menit. Jarak yang ditempuh … km.',
-      solution: '$2$ jam $30$ menit $= 2{,}5$ jam, jadi $60 \\times 2{,}5 = 150$ km.',
-      expression: '60 * 2.5',
-      answer: 150,
-    },
-  },
-  {
-    id: 'berpapasan',
-    topic: 'Soal Cerita',
-    title: 'Berpapasan (saling mendekat)',
-    formula: '$t = \\frac{\\text{jarak}}{v_1 + v_2}$ bila keduanya berangkat bersamaan.',
-    example: {
-      question: 'Kota A dan B berjarak 300 km. Dari A melaju 70 km/jam, dari B 50 km/jam, berangkat bersamaan. Mereka berpapasan setelah … jam.',
-      solution: '$\\frac{300}{70 + 50} = 2{,}5$ jam.',
-      expression: '300 / (70 + 50)',
-      answer: 2.5,
-    },
-  },
-  {
-    id: 'menyusul',
-    topic: 'Soal Cerita',
-    title: 'Menyusul',
-    formula: '$t = \\frac{\\text{jarak yang sudah ditempuh yang di depan}}{v_2 - v_1}$, dihitung sejak yang menyusul berangkat.',
-    example: {
-      question: 'A berangkat pukul 07.00 dengan 40 km/jam. B menyusul pukul 08.00 dengan 60 km/jam. B menyusul A setelah berkendara … jam.',
-      solution: 'Saat B berangkat, A sudah menempuh $40$ km. Jadi $\\frac{40}{60 - 40} = 2$ jam (pukul 10.00).',
-      expression: '40 * 1 / (60 - 40)',
-      answer: 2,
-    },
-  },
-  {
-    id: 'kerja-bersama',
-    topic: 'Soal Cerita',
-    title: 'Kerja bersama',
-    formula: '$\\frac{1}{T} = \\frac{1}{A} + \\frac{1}{B}$, jadi untuk dua orang $T = \\frac{A \\times B}{A + B}$.',
-    example: {
-      question: 'A menyelesaikan pekerjaan dalam 6 hari, B dalam 3 hari. Bila bekerja bersama, selesai dalam … hari.',
-      solution: '$\\frac{6 \\times 3}{6 + 3} = 2$ hari.',
-      expression: '6 * 3 / (6 + 3)',
-      answer: 2,
-    },
-  },
   {
     id: 'untung-rugi',
     topic: 'Soal Cerita',
@@ -208,6 +277,120 @@ export const KAMUS_TIU: KamusEntry[] = [
       solution: '$5.000.000 \\times 0{,}06 \\times 2 = 600.000$.',
       expression: '5000000 * 0.06 * 2',
       answer: 600000,
+    },
+  },
+  {
+    id: 'umur',
+    topic: 'Soal Cerita',
+    title: 'Umur',
+    formula: 'Selisih umur dua orang selalu tetap, berapa tahun pun berlalu.',
+    example: {
+      question: 'Umur ayah 3 kali umur anaknya, dan selisih umur mereka 26 tahun. Umur anak … tahun.',
+      solution: '$3x - x = 26$, jadi $x = 13$.',
+      expression: '26 / 2',
+      answer: 13,
+    },
+  },
+
+  /* ------------------------------------------------------------ Pekerjaan & Kran */
+  {
+    id: 'kerja-bersama',
+    topic: 'Pekerjaan & Kran',
+    title: 'Kerja bersama',
+    formula: '$\\frac{1}{T} = \\frac{1}{A} + \\frac{1}{B}$, jadi untuk dua orang $T = \\frac{A \\times B}{A + B}$.',
+    example: {
+      question: 'A menyelesaikan pekerjaan dalam 6 hari, B dalam 3 hari. Bila bekerja bersama, selesai dalam … hari.',
+      solution: '$\\frac{6 \\times 3}{6 + 3} = 2$ hari.',
+      expression: '6 * 3 / (6 + 3)',
+      answer: 2,
+    },
+  },
+  {
+    id: 'kran-saluran-buang',
+    topic: 'Pekerjaan & Kran',
+    title: 'Kran pengisi dan saluran buang',
+    formula: 'Total pekerjaan = KPK waktu. Kecepatan kran pengisi dijumlahkan, saluran buang dikurangkan.',
+    example: {
+      question: 'Kran A mengisi bak sampai penuh dalam 6 jam, saluran buang mengosongkannya dalam 12 jam. Bila keduanya dibuka bersamaan, bak kosong penuh dalam … jam.',
+      solution: 'KPK 6 dan 12 adalah 12 bagian. Kran 2 bagian per jam, saluran 1 bagian per jam, bersih 1 bagian per jam: $12 : 1 = 12$ jam.',
+      expression: '12 / (12 / 6 - 12 / 12)',
+      answer: 12,
+    },
+  },
+  {
+    id: 'tambahan-pekerja',
+    topic: 'Pekerjaan & Kran',
+    title: 'Tambahan pekerja',
+    formula: 'Pekerja × hari tetap (berbalik nilai). Sisa pekerjaan dalam orang-hari dibagi sisa waktu.',
+    example: {
+      question: 'Proyek dikerjakan 20 orang dalam 30 hari. Setelah 10 hari, pekerjaan terhenti 4 hari. Agar selesai tepat waktu, perlu tambahan … orang.',
+      solution: 'Sisa pekerjaan $20 \\times 20 = 400$ orang-hari, sisa waktu 16 hari: $400 : 16 = 25$ orang, jadi tambahan 5 orang.',
+      expression: '20 * 20 / 16 - 20',
+      answer: 5,
+    },
+  },
+
+  /* ------------------------------------------------------------ Jarak, Waktu, Kecepatan */
+  {
+    id: 'jarak-waktu-kecepatan',
+    topic: 'Jarak, Waktu, Kecepatan',
+    title: 'Jarak, waktu, dan kecepatan',
+    formula: '$s = v \\times t$, jadi $v = \\frac{s}{t}$ dan $t = \\frac{s}{v}$.',
+    note: 'Samakan satuan dulu: menit ke jam dibagi 60.',
+    example: {
+      question: 'Mobil melaju 60 km/jam selama 2 jam 30 menit. Jarak yang ditempuh … km.',
+      solution: '$2$ jam $30$ menit $= 2{,}5$ jam, jadi $60 \\times 2{,}5 = 150$ km.',
+      expression: '60 * 2.5',
+      answer: 150,
+    },
+  },
+  {
+    id: 'berpapasan',
+    topic: 'Jarak, Waktu, Kecepatan',
+    title: 'Berpapasan (saling mendekat)',
+    formula: '$t = \\frac{\\text{jarak}}{v_1 + v_2}$ bila keduanya berangkat bersamaan.',
+    example: {
+      question: 'Kota A dan B berjarak 300 km. Dari A melaju 70 km/jam, dari B 50 km/jam, berangkat bersamaan. Mereka berpapasan setelah … jam.',
+      solution: '$\\frac{300}{70 + 50} = 2{,}5$ jam.',
+      expression: '300 / (70 + 50)',
+      answer: 2.5,
+    },
+  },
+  {
+    id: 'menyusul',
+    topic: 'Jarak, Waktu, Kecepatan',
+    title: 'Menyusul',
+    formula: '$t = \\frac{\\text{jarak yang sudah ditempuh yang di depan}}{v_2 - v_1}$, dihitung sejak yang menyusul berangkat.',
+    example: {
+      question: 'A berangkat pukul 07.00 dengan 40 km/jam. B menyusul pukul 08.00 dengan 60 km/jam. B menyusul A setelah berkendara … jam.',
+      solution: 'Saat B berangkat, A sudah menempuh $40$ km. Jadi $\\frac{40}{60 - 40} = 2$ jam (pukul 10.00).',
+      expression: '40 * 1 / (60 - 40)',
+      answer: 2,
+    },
+  },
+  {
+    id: 'kecepatan-rata-rata',
+    topic: 'Jarak, Waktu, Kecepatan',
+    title: 'Kecepatan rata-rata',
+    formula: 'Rata-rata = total jarak : total waktu. Pergi-pulang pada jarak sama: $\\bar{v} = \\frac{2 v_1 v_2}{v_1 + v_2}$.',
+    note: 'Bukan rata-rata biasa: 60 dan 40 km/jam menghasilkan 48, bukan 50.',
+    example: {
+      question: 'Pergi dengan kecepatan 60 km/jam dan pulang 40 km/jam lewat jalan yang sama. Kecepatan rata-ratanya … km/jam.',
+      solution: '$\\frac{2 \\times 60 \\times 40}{60 + 40} = 48$ km/jam.',
+      expression: '2 * 60 * 40 / (60 + 40)',
+      answer: 48,
+    },
+  },
+  {
+    id: 'kereta-terowongan',
+    topic: 'Jarak, Waktu, Kecepatan',
+    title: 'Kereta melewati terowongan',
+    formula: 'Jarak = panjang kereta + panjang terowongan (atau jembatan).',
+    example: {
+      question: 'Kereta sepanjang 200 m melaju 72 km/jam melewati terowongan 600 m. Dari ujung depan masuk sampai ujung belakang keluar perlu … detik.',
+      solution: '72 km/jam = 20 m/detik, jadi $(200 + 600) : 20 = 40$ detik.',
+      expression: '(200 + 600) / (72 * 1000 / 3600)',
+      answer: 40,
     },
   },
 
@@ -314,6 +497,17 @@ export const KAMUS_TIU: KamusEntry[] = [
     example: {
       question: 'Jika hujan, jalan basah. Jalan basah. Apakah pasti hujan?',
       solution: 'Tidak pasti: jalan bisa basah karena hal lain, misalnya disiram. Jawaban yang benar biasanya "tidak dapat disimpulkan".',
+    },
+  },
+  {
+    id: 'silogisme-individu',
+    topic: 'Silogisme',
+    title: 'Individu dan negasi',
+    formula: 'Semua A adalah B. X bukan B, jadi X bukan A. Arah panah A → B tidak bisa dibalik.',
+    note: '"Sebagian" tidak pernah naik menjadi "semua".',
+    example: {
+      question: 'Semua guru berstamina baik. Budi tidak berstamina baik. Kesimpulannya …',
+      solution: 'Budi bukan guru.',
     },
   },
 

@@ -5,7 +5,20 @@
  */
 
 /** TIU topics the dictionary covers, in the order it shows them. */
-export const KAMUS_TOPICS = ['Deret Angka', 'Aritmetika', 'Soal Cerita', 'Perbandingan Kuantitatif', 'Silogisme', 'Analogi Verbal', 'Penalaran Analitis'] as const;
+export const KAMUS_TOPICS = [
+  'Deret Angka',
+  'Aritmetika',
+  'Pasangan Bernilai Sama',
+  'Nilai Paling Mendekati',
+  'Selisih Kuadrat & Aljabar',
+  'Soal Cerita',
+  'Pekerjaan & Kran',
+  'Jarak, Waktu, Kecepatan',
+  'Perbandingan Kuantitatif',
+  'Silogisme',
+  'Analogi Verbal',
+  'Penalaran Analitis',
+] as const;
 export type KamusTopic = (typeof KAMUS_TOPICS)[number];
 
 /** Reasoning topics: patterns and steps, no arithmetic. */

@@ -315,6 +315,8 @@ export interface Blueprint {
 export interface BatchItem {
   topic: string;
   difficulty: Difficulty;
+  /** The question model to write, by name (src/domain/questionModels.ts); absent for topics without models. */
+  model?: string;
 }
 
 export interface PlanBatch {

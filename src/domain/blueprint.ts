@@ -8,7 +8,9 @@ import { isSkd, packageOf, SKD_CPNS, specOf, type ExamPackage } from './examPack
  * verbal part as analogy, syllogism and analysis, so the older Sinonim, Antonim and the five
  * pre-2021 TKP aspects are no longer made. Questions in the bank that carry them stay valid.
  * The app's drawn TIU topics, reading and data analysis stay: each tests one of the decree's verbal,
- * numeric or figural abilities.
+ * numeric or figural abilities. The numeric part also has topics for the question models of recent
+ * TIU papers (equal pairs, nearest value, difference of squares, work and taps, distance and speed),
+ * so every full set has them; src/domain/questionModels.ts rotates the forms within a topic.
  */
 export const TOPICS: Record<Subtest, string[]> = {
   TWK: ['Pancasila', 'UUD 1945', 'NKRI', 'Bhinneka Tunggal Ika', 'Nasionalisme', 'Integritas', 'Bela Negara', 'Sejarah Indonesia', 'Bahasa Indonesia', 'Pilar Negara'],
@@ -16,9 +18,14 @@ export const TOPICS: Record<Subtest, string[]> = {
     'Analogi Verbal',
     'Pemahaman Bacaan',
     'Aritmetika',
+    'Pasangan Bernilai Sama',
+    'Nilai Paling Mendekati',
+    'Selisih Kuadrat & Aljabar',
     'Deret Angka',
     'Tabel Angka',
     'Soal Cerita',
+    'Pekerjaan & Kran',
+    'Jarak, Waktu, Kecepatan',
     'Perbandingan Kuantitatif',
     'Silogisme',
     'Penalaran Analitis',
@@ -48,10 +55,24 @@ export const PROCEDURAL_TOPICS = new Set([
 ]);
 /** Reading comprehension: two or more of these in a section are written as passages with several questions each. */
 export const PASSAGE_TOPIC = 'Pemahaman Bacaan';
-/** Topics whose answers are checked with mathjs. */
-export const NUMERIC_TOPICS = new Set(['Aritmetika', 'Deret Angka', 'Soal Cerita', 'Perbandingan Kuantitatif']);
 /** Asks how two quantities P and Q compare; its "mathExpression" is P - Q. */
 export const QUANT_COMPARISON = 'Perbandingan Kuantitatif';
+/** Options are equations ("26 × 36 = 24 × 39") of which one holds, or products equal to the stem's quantity. */
+export const EQUAL_PAIRS = 'Pasangan Bernilai Sama';
+/** Estimation: "mathExpression" is the exact value and the key is the option nearest to it. */
+export const NEAREST_VALUE = 'Nilai Paling Mendekati';
+/** Topics whose answers are checked with mathjs. */
+export const NUMERIC_TOPICS = new Set([
+  'Aritmetika',
+  EQUAL_PAIRS,
+  NEAREST_VALUE,
+  'Selisih Kuadrat & Aljabar',
+  'Deret Angka',
+  'Soal Cerita',
+  'Pekerjaan & Kran',
+  'Jarak, Waktu, Kecepatan',
+  QUANT_COMPARISON,
+]);
 
 export const SUBTEST_NAMES = Object.fromEntries(SKD_CPNS.subtests.map((s) => [s.id, s.name])) as Record<Subtest, string>;
 

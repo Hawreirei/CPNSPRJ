@@ -1,4 +1,5 @@
 import { materiOf } from '../data/materiSkd';
+import { EQUAL_PAIRS, NEAREST_VALUE } from './blueprint';
 import type { Subtest } from './types';
 
 /*
@@ -42,7 +43,17 @@ const FORMS: Partial<Record<Subtest, Record<string, string>>> = {
     'Deret Angka': 'deret dengan pola tambah/kali bertingkat, deret selang-seling, atau dua deret bergabung; tanyakan suku berikutnya atau suku yang hilang.',
     'Perbandingan Kuantitatif': `WAJIB dua besaran P dan Q (dari informasi yang diberikan), lalu "Hubungan P dan Q yang tepat adalah ...". Empat opsi PERSIS berbunyi "P > Q", "P < Q", "P = Q", dan "Hubungan P dan Q tidak dapat ditentukan" (posisinya boleh diacak); opsi kelima berupa hubungan khusus yang SALAH, misalnya "P = 2Q".
 Untuk soal ini "mathExpression" adalah P - Q (contoh: "0.25 * 80 - 0.8 * 25"), BUKAN nilai salah satu opsi. Bila jawabannya "tidak dapat ditentukan", kosongkan "mathExpression".`,
-    'Soal Cerita': 'masalah sehari-hari (kecepatan, pekerjaan, untung-rugi, campuran, umur, perbandingan senilai/berbalik nilai) yang perlu beberapa langkah.',
+    'Soal Cerita': 'masalah sehari-hari (untung-rugi, umur, campuran, perbandingan senilai/berbalik nilai, himpunan) yang perlu beberapa langkah.',
+    [EQUAL_PAIRS]: `soal cerita singkat, lalu pilih pasangan perkalian atau pembagian yang bernilai sama. Dikerjakan dengan banding silang atau faktor prima, tanpa menghitung hasil penuh.
+Bila opsi berupa persamaan ("26 × 36 = 24 × 39" atau "84 ÷ 12 = 42 ÷ 6"), tepat satu persamaan benar dan "mathExpression" dikosongkan. Bila opsi berupa perkalian tanpa hasil, "mathExpression" adalah perkalian di soal.`,
+    [NEAREST_VALUE]: `hitungan perkiraan dengan bilangan yang tidak bulat; peserta membulatkan dengan cerdik (ke kelipatan pembagi) lalu memilih opsi terdekat.
+Untuk soal ini "mathExpression" adalah hitungan PERSIS soal itu (contoh: "717 * 32 / 38"), BUKAN nilai opsi. Kunci adalah opsi yang paling dekat dengan hasilnya, dan opsi terdekat kedua harus jelas lebih jauh.`,
+    'Selisih Kuadrat & Aljabar':
+      'bilangan besar atau bentuk aljabar yang diselesaikan dengan sifat aljabar (a² − b² = (a + b)(a − b), (a + b)² = a² + 2ab + b²), bukan dihitung langsung. "mathExpression" tetap hitungan langsungnya, misalnya "65432^2 - 65431 * 65433".',
+    'Pekerjaan & Kran':
+      'kerja bersama, bergantian, atau tambahan pekerja, serta kran pengisi dan saluran buang. Pembahasan memakai total pekerjaan = KPK waktu lalu menjumlahkan kecepatan kerja.',
+    'Jarak, Waktu, Kecepatan':
+      'kecepatan rata-rata (total jarak : total waktu), berpapasan, menyusul, dan kereta melewati terowongan atau jembatan. Opsi berupa angka dengan satuan di belakangnya (km/jam, menit, jam), bukan "pukul …".',
   },
   TKP: {
     'Anti Radikalisme': `situasi misalnya ajakan atau konten di media sosial dan grup percakapan yang menolak Pancasila atau membenarkan kekerasan, hoaks yang memecah belah, rekan atau warga yang mulai bersikap intoleran, atau kegiatan yang mengatasnamakan kelompok tertentu.
