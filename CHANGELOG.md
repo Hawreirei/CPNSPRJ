@@ -2,6 +2,10 @@
 
 Perubahan yang terasa bagi pengguna, per versi. Berkas ini dibuat dari `src/data/changelog.ts` dengan `npm run changelog`; jangan diedit langsung.
 
+## 1.17.1 (2026-12-06)
+
+- Akun yang sudah punya Tryout Perdana kini otomatis mendapat Edisi 2 dengan semua perbaikan dan model soal TIU terbaru. Set lama tetap ada beserta riwayat ujiannya.
+
 ## 1.17.0 (2026-12-06)
 
 - TIU kini memuat model soal yang sering muncul di SKD terbaru: Pasangan Bernilai Sama (a × b = c × d), Nilai Paling Mendekati, Selisih Kuadrat & Aljabar, Pekerjaan & Kran (termasuk kran dengan saluran buang), serta Jarak, Waktu, Kecepatan (kecepatan rata-rata, berpapasan, menyusul, kereta melewati terowongan). Setiap set SKD lengkap memuat semuanya.

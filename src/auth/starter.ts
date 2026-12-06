@@ -1,16 +1,24 @@
 import { db } from '../db';
 import { parseSharedFile } from '../domain/share';
-import { importMany } from '../engine/share';
+import { importShared, isAllKnown } from '../engine/share';
 import { getSupabase } from '../lib/supabase';
 
-/** Bundle ids already added to this browser, so a set the learner deleted does not come back. */
+/**
+ * Bundle editions already added to this browser (and, through sync, to the account), so a set the
+ * learner deleted does not come back. An edition is "id@revision"; entries from before editions were
+ * tracked are the bare id.
+ */
 const KEY = 'importedBundles';
 let running: Promise<number> | null = null;
 
+/** The edition of a bundle row: its id and when its first set was exported, which changes whenever the row is rebuilt. */
+export const editionOf = (id: string, revision: string | null | undefined) => (revision ? `${id}@${revision}` : id);
+
 /**
  * Add the ready-made sets the account may read (row-level security decides: every account gets the
- * trial sets, subscribers also the paid ones) that this browser does not have yet. Returns how many
- * sets were added.
+ * trial sets, subscribers also the paid ones) whose current edition this browser does not have yet.
+ * A new edition of a bundle is added beside the sets of the old one, which stay with their history;
+ * a set whose questions are all in the bank already is skipped. Returns how many sets were added.
  */
 export function importStarterBundles(): Promise<number> {
   running ??= run().finally(() => (running = null));
@@ -21,16 +29,21 @@ async function run(): Promise<number> {
   const supabase = await getSupabase();
   if (!supabase) return 0;
   const done = new Set(((await db.meta.get(KEY))?.value as string[] | undefined) ?? []);
-  const { data, error } = await supabase.from('bundles').select('id').order('sort');
+  const { data, error } = await supabase.from('bundles').select('id, revision:data->sets->0->>exportedAt').order('sort');
   if (error) throw error;
-  const fresh = (data ?? []).map((r) => r.id as string).filter((id) => !done.has(id));
+  const rows = (data ?? []) as { id: string; revision: string | null }[];
   let added = 0;
-  for (const id of fresh) {
+  for (const { id, revision } of rows) {
+    const edition = editionOf(id, revision);
+    if (done.has(edition)) continue;
     const { data: row, error: e } = await supabase.from('bundles').select('id, data').eq('id', id).single();
     if (e) throw e;
-    const { sets } = parseSharedFile(row.data);
-    added += (await importMany(sets)).length;
-    done.add(id);
+    for (const shared of parseSharedFile(row.data).sets) {
+      if (await isAllKnown(shared)) continue;
+      await importShared(shared);
+      added++;
+    }
+    done.add(edition);
     await db.meta.put({ key: KEY, value: [...done] });
   }
   return added;

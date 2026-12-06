@@ -17,6 +17,11 @@ export interface Release {
 
 export const CHANGELOG: Release[] = [
   {
+    version: '1.17.1',
+    date: '2026-12-06',
+    items: ['Akun yang sudah punya Tryout Perdana kini otomatis mendapat Edisi 2 dengan semua perbaikan dan model soal TIU terbaru. Set lama tetap ada beserta riwayat ujiannya.'],
+  },
+  {
     version: '1.17.0',
     date: '2026-12-06',
     items: [

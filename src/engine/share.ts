@@ -48,6 +48,12 @@ async function knownUnits(shared: SharedSet): Promise<{ known: Map<string, strin
   return { known, groups };
 }
 
+/** Whether every question of the shared set is already in the bank, so importing it would add nothing new. */
+export async function isAllKnown(shared: SharedSet): Promise<boolean> {
+  const { known } = await knownUnits(shared);
+  return known.size === shared.questions.length;
+}
+
 export interface ImportPreview {
   name: string;
   /** Questions per sub-test, in exam order (SKD sets list all three). */
