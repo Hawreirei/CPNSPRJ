@@ -12,6 +12,11 @@ import { applyTextSize, applyTheme, watchSystemTheme } from './lib/theme';
 import { setupErrorLog } from './lib/errorLog';
 import { noteFirstVersion } from './lib/whatsNew';
 import { retireRemovedProfiles } from './lib/retiredProfiles';
+import { DB_USER } from './db/account';
+import { trackChanges } from './sync/cloudSync';
+
+// Signed in: every change from here on is also sent to the account (sync starts once the login is confirmed).
+if (DB_USER) trackChanges(DB_USER);
 
 applyTheme();
 applyTextSize();
