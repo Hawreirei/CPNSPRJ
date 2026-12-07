@@ -69,8 +69,11 @@ export async function pickFromBank(blueprint: Blueprint, opts: { starredOnly?: b
   return { picked, shortfall };
 }
 
+/** Questions in the order a set holds them: sub-tests in exam order, passage groups together. */
+export const setOrder = (questions: Question[]): Question[] => keepGroupsTogether(inSubtestOrder(questions));
+
 export async function createBankSet(name: string, blueprint: Blueprint, questions: Question[]): Promise<QSet> {
-  const ordered = keepGroupsTogether(inSubtestOrder(questions));
+  const ordered = setOrder(questions);
   const set = newSet({ name, blueprint, source: 'bank', status: 'ready', questionIds: ordered.map((q) => q.id) });
   await db.sets.add(set);
   return set;
