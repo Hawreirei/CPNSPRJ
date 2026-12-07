@@ -2,6 +2,11 @@
 
 Perubahan yang terasa bagi pengguna, per versi. Berkas ini dibuat dari `src/data/changelog.ts` dengan `npm run changelog`; jangan diedit langsung.
 
+## 1.17.2 (2026-12-07)
+
+- Perbaikan: Tryout Perdana Edisi 2 di akun lama memakai pilihan jawaban TKP versi lama, sehingga jawaban terbaik selalu yang paling panjang. Set itu kini otomatis memakai soal Edisi 2 yang benar; riwayat ujian yang sudah ada tidak berubah.
+- Mengimpor set kini hanya memakai ulang soal di bank yang isinya sama persis (pilihan, skor, kunci, pembahasan, dan gambar), bukan sekadar teks soalnya.
+
 ## 1.17.1 (2026-12-06)
 
 - Akun yang sudah punya Tryout Perdana kini otomatis mendapat Edisi 2 dengan semua perbaikan dan model soal TIU terbaru. Set lama tetap ada beserta riwayat ujiannya.
