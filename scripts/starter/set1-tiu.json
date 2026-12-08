@@ -142,10 +142,10 @@
   {
     "t": "Nilai Paling Mendekati",
     "d": "sedang",
-    "q": "Nilai yang paling mendekati 717 × 32 : 38 adalah ….",
+    "q": "Nilai yang paling mendekati $\\dfrac{717 \\times 32}{38}$ adalah ….",
     "o": ["500", "550", "600", "650", "700"],
     "a": "C",
-    "e": "Cara cepat: 38 × 19 = 722, jadi 717 : 38 sedikit di bawah 19 (sekitar 18,9). Lalu 18,9 × 32 ≈ 604. Nilai sebenarnya 22.944 : 38 ≈ 603,8, paling dekat dengan 600.",
+    "e": "Cara cepat: bulatkan 717 ke kelipatan 38 terdekat, yaitu 722 = 38 × 19, sehingga $\\dfrac{717 \\times 32}{38} \\approx \\dfrac{722 \\times 32}{38} = 19 \\times 32 = 608$. Karena 717 sedikit lebih kecil dari 722, nilai sebenarnya sedikit di bawah 608, yaitu $\\dfrac{22.944}{38} \\approx 603{,}8$, paling dekat dengan 600.",
     "m": "717*32/38"
   },
   {

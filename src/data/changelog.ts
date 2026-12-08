@@ -17,6 +17,13 @@ export interface Release {
 
 export const CHANGELOG: Release[] = [
   {
+    version: '1.18.1',
+    date: '2026-12-08',
+    items: [
+      'Tryout Perdana Edisi 3 otomatis ditambahkan ke setiap akun. Soal nilai paling mendekati kini ditulis sebagai pecahan bersusun. Soal aljabar x + y dan soal tambahan pekerja diganti model terbaru: selisih dua kuadrat dalam kurung dan kerja bergantian. Set edisi sebelumnya tetap ada beserta riwayat ujiannya.',
+    ],
+  },
+  {
     version: '1.18.0',
     date: '2026-12-08',
     items: [
