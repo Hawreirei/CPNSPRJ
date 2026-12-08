@@ -8,7 +8,7 @@ Pembeli di Lynk tidak membayar lewat menu Akun, jadi aksesnya diaktifkan pengelo
 
 ## Produk 1: Akses selamanya
 
-**Harga:** Rp149.000 (sama dengan menu Akun)
+**Harga:** Rp99.000 (sama dengan menu Akun)
 
 **Platform:** Other → `https://skorin.pages.dev`
 
