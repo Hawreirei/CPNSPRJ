@@ -2,7 +2,6 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import type { ReactNode } from 'react';
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { createFiguralSet } from '../engine/sets';
 import { isGraded } from '../domain/examPackage';
 import type { TopicResult } from '../domain/types';
 import { db, useSettings } from '../db';
@@ -175,7 +174,7 @@ export default function Dashboard() {
           </ol>
           <p className="muted mt-6">
             Sudah punya bundel soal dari teman atau bimbel?{' '}
-            <Link to="/import" className="text-brand-600 hover:underline dark:text-brand-300">
+            <Link to="/import" className="text-brand-600 underline underline-offset-2 dark:text-brand-300">
               Impor bundel
             </Link>
             , soalnya langsung bisa dikerjakan.
@@ -255,7 +254,7 @@ export default function Dashboard() {
                 {finished.length > 0 && (
                   <p className="mt-3 text-sm text-slate-600 dark:text-slate-400">
                     Punya tanggal ujian?{' '}
-                    <Link className="text-brand-600 hover:underline dark:text-brand-300" to="/settings">
+                    <Link className="text-brand-600 underline underline-offset-2 dark:text-brand-300" to="/settings">
                       Buat rencana belajar
                     </Link>{' '}
                     agar target harian dan hitung mundur muncul di sini.
@@ -289,7 +288,7 @@ export default function Dashboard() {
               {data.sets.length === 0 ? (
                 <p className="muted border-t border-slate-200 pt-3 dark:border-slate-800">
                   Belum ada set. Punya bundel soal?{' '}
-                  <Link to="/import" className="text-brand-600 hover:underline dark:text-brand-300">
+                  <Link to="/import" className="text-brand-600 underline underline-offset-2 dark:text-brand-300">
                     Impor bundel
                   </Link>
                   , soalnya langsung bisa dikerjakan.
@@ -349,7 +348,7 @@ function TodayRow({ title, text, action, done }: { title: string; text: ReactNod
         {done ? '✓' : ''}
       </span>
       <div className="min-w-0">
-        <div className={`font-bold ${done ? 'text-slate-500 line-through dark:text-slate-400' : ''}`}>
+        <div className={`font-bold ${done ? 'text-slate-600 line-through dark:text-slate-400' : ''}`}>
           {done && <span className="sr-only">Selesai: </span>}
           {title}
         </div>
@@ -383,6 +382,7 @@ function TryFigural() {
   async function start() {
     setBusy(true);
     try {
+      const { createFiguralSet } = await import('../engine/sets');
       const set = await createFiguralSet('Coba TIU bergambar', [
         { topic: 'Deret Figural', difficulty: 'sedang', count: 4 },
         { topic: 'Analogi Figural', difficulty: 'sedang', count: 3 },

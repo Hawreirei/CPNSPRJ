@@ -7,7 +7,7 @@ const SATURDAY = new Date('2026-10-10T08:00:00+07:00');
 test('studying two days in a row makes a streak of 2; badges are announced once; the feature can be switched off', async ({ page }) => {
   await page.clock.setFixedTime(FRIDAY);
   const setUrl = await keyAndSet(page);
-  const card = page.locator('section', { has: page.getByRole('heading', { name: 'Konsistensi belajar' }) });
+  const card = page.getByRole('region', { name: 'Konsistensi belajar' });
 
   // Nothing studied yet: no card.
   await page.goto('#/');

@@ -89,7 +89,7 @@ function BoardBar({ row }: { row: BoardRow }) {
       </div>
       <div aria-hidden className={`text-right text-2xl font-extrabold tracking-tight tabular-nums ${score === undefined ? 'text-slate-300 dark:text-slate-600' : ''}`}>
         {score ?? 0}
-        {score !== undefined && <span className="text-[13px] font-semibold text-slate-500 dark:text-slate-400">/{max}</span>}
+        {score !== undefined && <span className="text-[13px] font-semibold text-slate-600 dark:text-slate-400">/{max}</span>}
       </div>
       {row.detail && <div className="col-start-2 col-end-4 mt-4 text-xs text-slate-600 dark:text-slate-400">{row.detail}</div>}
     </li>
@@ -101,7 +101,7 @@ export function BigScore({ value, max, muted }: { value: ReactNode; max: ReactNo
   return (
     <div className={`text-[4.5rem] leading-[0.95] font-extrabold tracking-[-0.045em] tabular-nums md:text-[5.5rem] ${muted ? 'text-slate-300 dark:text-slate-600' : ''}`}>
       {value}
-      <span className="ml-1.5 text-[1.375rem] font-semibold tracking-normal text-slate-500 dark:text-slate-400">{max}</span>
+      <span className="ml-1.5 text-[1.375rem] font-semibold tracking-normal text-slate-600 dark:text-slate-400">{max}</span>
     </div>
   );
 }

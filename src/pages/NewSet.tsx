@@ -521,17 +521,15 @@ function NewSetForm() {
             </div>
           )}
           <dl className="text-[15px]">
-            <div className="space-y-1.5 pb-3">
-              {bp.sections.map((sec) => (
-                <div key={sec.subtest} className="flex items-center justify-between gap-3">
-                  <dt className="flex min-w-0 items-baseline gap-3">
-                    <span className={`st w-10 shrink-0 text-[13px] ${subtestClass(sec.subtest)}`}>{sec.subtest}</span>
-                    <span className="truncate">{specOf(sec.subtest).name.replace(/^Tes /, '')}</span>
-                  </dt>
-                  <dd className="font-bold tabular-nums">{sec.count}</dd>
-                </div>
-              ))}
-            </div>
+            {bp.sections.map((sec, i) => (
+              <div key={sec.subtest} className={`flex items-center justify-between gap-3 py-0.5 ${i === bp.sections.length - 1 ? 'pb-3' : ''}`}>
+                <dt className="flex min-w-0 items-baseline gap-3">
+                  <span className={`st w-10 shrink-0 text-[13px] ${subtestClass(sec.subtest)}`}>{sec.subtest}</span>
+                  <span className="truncate">{specOf(sec.subtest).name.replace(/^Tes /, '')}</span>
+                </dt>
+                <dd className="font-bold tabular-nums">{sec.count}</dd>
+              </div>
+            ))}
             <div className="flex justify-between gap-2 border-t border-slate-200 py-3 dark:border-slate-800">
               <dt>Waktu ujian</dt>
               <dd className="font-bold">{bp.durationMinutes} menit</dd>

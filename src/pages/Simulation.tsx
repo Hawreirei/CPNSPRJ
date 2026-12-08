@@ -216,7 +216,7 @@ export default function Simulation() {
         <div key={g.from}>
           <div className="mb-1.5 flex items-baseline justify-between text-xs">
             <span className={`st ${subtestClass(g.subtest)}`}>{g.subtest}</span>
-            <span className="text-slate-500 tabular-nums dark:text-slate-400">
+            <span className="text-slate-600 tabular-nums dark:text-slate-400">
               {g.from + 1}–{g.to + 1}
             </span>
           </div>
@@ -261,7 +261,7 @@ export default function Simulation() {
         <div className="min-w-0 flex-1 lg:flex-none lg:basis-60">
           <h1 className="truncate text-sm font-bold tracking-normal">{attempt.setName}</h1>
           <p className="truncate text-xs text-white/75">
-            {catMode ? 'Mode CAT' : 'Ujian'}, {questions.length} soal
+            {catMode ? <span>Mode CAT</span> : 'Ujian'}, {questions.length} soal
           </p>
         </div>
         {/* Answered per sub-test; the same numbers are in the grid's buttons for screen readers. */}

@@ -125,7 +125,7 @@ export default function Kisi() {
         </table>
         <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
           Durasi {settings.durationMinutes} menit. Angka ini bisa diubah di{' '}
-          <Link className="text-brand-600 hover:underline dark:text-brand-300" to="/settings">
+          <Link className="text-brand-600 underline underline-offset-2 dark:text-brand-300" to="/settings">
             Pengaturan
           </Link>
           .
@@ -140,7 +140,7 @@ export default function Kisi() {
               s,
               <>
                 <span className={`st mr-2 text-[13px] ${subtestClass(s)}`}>{s}</span>
-                {SUBTEST_NAMES[s].replace(/^Tes /, '')}
+                <span className="max-sm:sr-only">{SUBTEST_NAMES[s].replace(/^Tes /, '')}</span>
               </>,
             ] as const,
         )}
@@ -230,14 +230,8 @@ function MateriCard({ m, mastery, busy, disabled, onPractise }: { m: SubMateri; 
       </div>
       <div className="flex flex-wrap items-center gap-2 md:col-span-2 xl:col-span-1 xl:justify-end">
         {decks.map((d) => (
-          <Link key={d} className="btn" to={`/kartu?dek=${d}`}>
-            {decks.length === 1 ? (
-              <>
-                Kartu hafalan<span className="sr-only">: {DECK_TITLES[d] ?? d}</span>
-              </>
-            ) : (
-              `Kartu: ${DECK_TITLES[d] ?? d}`
-            )}
+          <Link key={d} className="btn" to={`/kartu?dek=${d}`} aria-label={decks.length === 1 ? `Kartu hafalan: ${DECK_TITLES[d] ?? d}` : undefined}>
+            {decks.length === 1 ? 'Kartu hafalan' : `Kartu: ${DECK_TITLES[d] ?? d}`}
           </Link>
         ))}
         {kamus.map((t) => (
