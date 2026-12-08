@@ -16,7 +16,7 @@ test('data analysis questions come with their numbers as a table or chart, check
   // TIU with only "Analisis Data": drawn by the app, so no API key is needed.
   await page.goto('#/new');
   await page.getByRole('button', { name: /TIU saja/ }).click();
-  await page.getByText('Sesuaikan lebih lanjut (opsional)').click();
+  await page.getByText('Atur nama set, waktu, topik, dan nilai minimal').click();
   const pressed = page.locator('button[aria-pressed="true"]', { hasText: /^✓ / });
   for (const name of (await pressed.allTextContents()).map((t) => t.replace(/^✓ /, '').replace(/ \(gratis\)$/, ''))) {
     if (name !== 'Analisis Data') await page.getByRole('button', { name: new RegExp(`^✓ ${name}( \\(gratis\\))?$`) }).click();
@@ -24,7 +24,10 @@ test('data analysis questions come with their numbers as a table or chart, check
   await expect(pressed).toHaveCount(1);
   await page.getByLabel('Jumlah').fill('8');
   await expect(page.getByText('Tidak memakai kuota AI.')).toBeVisible();
-  await page.getByRole('button', { name: 'Buat Soal', exact: true }).first().click();
+  await page
+    .getByRole('button', { name: /^Buat \d+ soal$/ })
+    .first()
+    .click();
   await page.waitForURL(/#\/sets\/[\w-]+$/);
   await expect(page.getByText('(8 dari 8 soal)')).toBeVisible({ timeout: 30_000 });
   const setId = page.url().split('/').pop();

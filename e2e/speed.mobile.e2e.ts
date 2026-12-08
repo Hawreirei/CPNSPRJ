@@ -95,12 +95,12 @@ type Ready = 'dashboard' | 'question';
 
 /**
  * Runs in the page (no eval: the build's CSP forbids it). The time the page became usable, or
- * false: the dashboard with its "Buat soal" link, or question 1 with an option that can be chosen.
+ * false: the dashboard with its score board, or question 1 with an option that can be chosen.
  */
 function isReady(ready: Ready): number | false {
   const ok =
     ready === 'dashboard'
-      ? !!document.querySelector('h1') && [...document.querySelectorAll('a')].some((a) => a.textContent?.includes('Buat soal'))
+      ? !!document.querySelector('h1') && !!document.getElementById('board-title')
       : [...document.querySelectorAll('main h2')].some((h) => h.textContent?.trim() === 'Soal 1') &&
         [...document.querySelectorAll('main button')].some((b) => /^[A-E]/.test(b.textContent ?? '') && !(b as HTMLButtonElement).disabled);
   return ok && performance.now();

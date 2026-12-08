@@ -9,11 +9,11 @@ import { StemMedia } from '../components/DataView';
 import { PassageView } from '../components/PassageView';
 import { passageLabel } from '../domain/groups';
 import { RichText } from '../components/RichText';
-import { Badge, Modal, SubtestBadge } from '../components/ui';
+import { Modal, SubtestBadge } from '../components/ui';
 import { allowedRange, canGo, nextSection } from '../domain/catMode';
 import { fmtSec } from '../engine/analytics';
 import { specOf } from '../domain/examPackage';
-import { subtestBar, subtestClass } from '../components/subtest';
+import { subtestClass } from '../components/subtest';
 
 const fullscreenSupported = () => typeof document !== 'undefined' && !!document.fullscreenEnabled;
 const exitFullscreen = () => {
@@ -216,7 +216,7 @@ export default function Simulation() {
         <div key={g.from}>
           <div className="mb-1.5 flex items-baseline justify-between text-xs">
             <span className={`st ${subtestClass(g.subtest)}`}>{g.subtest}</span>
-            <span className="text-slate-500 tabular-nums dark:text-slate-400">
+            <span className="text-slate-600 tabular-nums dark:text-slate-400">
               {g.from + 1}–{g.to + 1}
             </span>
           </div>
@@ -232,8 +232,8 @@ export default function Simulation() {
                   key={x.id}
                   onClick={() => go(i)}
                   disabled={locked}
-                  className={`h-11 rounded-md border text-xs font-bold tabular-nums disabled:opacity-40 lg:h-8 ${
-                    i === idx ? 'ring-2 ring-brand-600 ring-offset-2 ring-offset-white dark:ring-brand-300 dark:ring-offset-slate-900' : ''
+                  className={`h-11 rounded-md border text-xs font-bold tabular-nums disabled:opacity-40 lg:h-10 short:lg:h-8 ${
+                    i === idx ? 'ring-2 ring-brand-600 ring-offset-1 ring-offset-canvas dark:ring-brand-300 dark:ring-offset-slate-950' : ''
                   } ${
                     fl
                       ? 'border-kuning bg-kuning text-navy'
@@ -256,127 +256,143 @@ export default function Simulation() {
 
   return (
     <div className="flex min-h-screen flex-col">
-      <header className="sticky top-0 z-10 flex items-center gap-3 border-b border-slate-200 bg-white px-4 py-2 dark:border-slate-800 dark:bg-slate-900">
-        <div className="min-w-0 flex-1 lg:flex-none lg:basis-56">
+      {/* Navy bar like the CAT at the test centre; in dark mode a charcoal panel with a hairline. */}
+      <header className="sticky top-0 z-10 flex items-center gap-3 bg-navy px-4 py-2.5 text-white md:gap-6 md:px-6 dark:border-b dark:border-slate-800 dark:bg-slate-900">
+        <div className="min-w-0 flex-1 lg:flex-none lg:basis-60">
           <h1 className="truncate text-sm font-bold tracking-normal">{attempt.setName}</h1>
-          <p className="truncate text-xs text-slate-600 dark:text-slate-400">
-            {catMode ? <Badge>Mode CAT</Badge> : 'Ujian'}, {questions.length} soal
+          <p className="truncate text-xs text-white/75">
+            {catMode ? <span>Mode CAT</span> : 'Ujian'}, {questions.length} soal
           </p>
         </div>
         {/* Answered per sub-test; the same numbers are in the grid's buttons for screen readers. */}
-        <div aria-hidden className="hidden flex-1 gap-4 md:flex">
+        <div aria-hidden className="hidden max-w-3xl flex-1 gap-7 md:flex">
           {counts.map((g) => (
             <div key={g.from} className="min-w-0 flex-1">
-              <div className="mb-1 flex justify-between text-[11px]">
-                <span className={`st ${subtestClass(g.subtest)}`}>{g.subtest}</span>
-                <b className="tabular-nums">
+              <div className="mb-1.5 flex justify-between text-[11px] text-white/75">
+                <span className="font-semibold">{g.subtest}</span>
+                <b className="text-white tabular-nums">
                   {g.answered}/{g.total}
                 </b>
               </div>
-              <div className="h-1.5 rounded-full bg-slate-100 dark:bg-slate-800">
-                <div className={`h-full rounded-full ${subtestBar(g.subtest)}`} style={{ width: `${(g.answered / g.total) * 100}%` }} />
+              <div className="h-1.5 rounded-full bg-white/20">
+                <div className="h-full rounded-full bg-white" style={{ width: `${(g.answered / g.total) * 100}%` }} />
               </div>
             </div>
           ))}
         </div>
+        <span className="hidden flex-1 lg:block" />
         {catMode && fullscreenSupported() && (
-          <button className="btn btn-sm" onClick={() => (fullscreen ? exitFullscreen() : void document.documentElement.requestFullscreen().catch(() => {}))}>
+          <button
+            className="btn btn-sm border-white/40 bg-transparent text-white hover:bg-white/10 dark:border-slate-600 dark:bg-transparent"
+            onClick={() => (fullscreen ? exitFullscreen() : void document.documentElement.requestFullscreen().catch(() => {}))}
+          >
             {fullscreen ? 'Keluar layar penuh' : 'Layar penuh'}
           </button>
         )}
         <div
           role="timer"
           aria-label={`Sisa waktu ${mm} menit ${ss} detik`}
-          className={`rounded-lg px-3 py-1 text-right text-xl leading-none font-extrabold tracking-tight tabular-nums ${remaining < 5 * 60000 ? 'bg-red-100 text-red-700 dark:bg-red-950 dark:text-red-300' : ''}`}
+          className={`rounded-lg px-2 text-right text-2xl leading-none font-extrabold tracking-tight tabular-nums md:text-[2.5rem] ${remaining < 5 * 60000 ? 'bg-red-600 py-1 text-white' : ''}`}
         >
-          <span aria-hidden className="block text-[10px] font-semibold tracking-normal text-slate-500 max-sm:hidden dark:text-slate-400">
+          <span aria-hidden className="block text-[11px] font-medium tracking-normal text-white/75 max-sm:hidden">
             sisa waktu
           </span>
           {String(mm).padStart(2, '0')}:{String(ss).padStart(2, '0')}
         </div>
-        <button className="btn btn-sm lg:hidden" onClick={() => setGridOpen(true)}>
+        <button
+          className="btn btn-sm border-white/40 bg-transparent text-white hover:bg-white/10 lg:hidden dark:border-slate-600 dark:bg-transparent"
+          onClick={() => setGridOpen(true)}
+        >
           Nomor
         </button>
-        <button className="btn btn-sm" onClick={() => setConfirmOpen(true)}>
+        <button className="btn btn-sm border-white/40 bg-transparent text-white hover:bg-white/10 dark:border-slate-600 dark:bg-transparent" onClick={() => setConfirmOpen(true)}>
           Selesai
         </button>
       </header>
 
-      <div className="mx-auto grid w-full max-w-6xl flex-1 gap-6 p-4 md:p-6 lg:grid-cols-[1fr_280px]">
-        <main className="card self-start md:p-7">
-          <div className="mb-4 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-            <h2 ref={headingRef} tabIndex={-1} data-focus-target className="text-2xl font-extrabold tracking-tight tabular-nums">
-              Soal {idx + 1}
-            </h2>
-            <span className="text-sm text-slate-600 dark:text-slate-400">
-              <SubtestBadge subtest={q.subtest} />
-              {q.topic && `, ${q.topic}`}
-            </span>
-            {isFlagged && <span className="badge bg-kuning text-navy">ragu-ragu</span>}
-          </div>
-          {/* Every question of a passage group shows the passage, so it stays in view while moving through the group. */}
-          {q.passage && <PassageView passage={q.passage} label={passageLabel(questions, q)} />}
-          <div className="text-[15px] leading-relaxed">
-            <RichText text={q.stem} />
-          </div>
-          <StemMedia q={q} />
-          {/* min-h-11: each option is at least 44 px tall, big enough to tap on a phone (#69). */}
-          <div className="mt-4 space-y-2">
-            {q.options.map((o) => {
-              const sel = attempt.answers[q.id] === o.label;
-              return (
-                <button
-                  key={o.label}
-                  onClick={() => answer(o.label)}
-                  className={`flex min-h-11 w-full items-start gap-3 rounded-lg border px-3 py-2 text-left text-sm transition ${
-                    sel
-                      ? 'border-navy bg-canvas ring-1 ring-navy dark:border-slate-100 dark:bg-slate-800 dark:ring-slate-100'
-                      : 'border-slate-200 hover:border-slate-400 dark:border-slate-700 dark:hover:border-slate-500'
-                  }`}
-                >
-                  <span
-                    className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-md border text-xs font-extrabold ${sel ? 'border-navy bg-navy text-white dark:border-slate-100 dark:bg-slate-100 dark:text-slate-950' : 'border-slate-300 dark:border-slate-600'}`}
+      <div className="grid flex-1 lg:grid-cols-[minmax(0,1fr)_340px]">
+        {/* The question sits on the page like an answer sheet, not inside a card. */}
+        <main className="bg-white px-4 py-6 md:px-12 md:py-10 xl:px-16 dark:bg-slate-900">
+          <div className="max-w-3xl">
+            <div className="mb-5 flex flex-wrap items-baseline gap-x-4 gap-y-1">
+              <h2 ref={headingRef} tabIndex={-1} data-focus-target className="text-[2.75rem] leading-none font-extrabold tracking-[-0.03em] tabular-nums">
+                <span className="sr-only">Soal </span>
+                {idx + 1}
+              </h2>
+              <span className="text-sm text-slate-600 dark:text-slate-400">
+                <SubtestBadge subtest={q.subtest} />
+                {q.topic && `, ${q.topic}`}
+              </span>
+              {isFlagged && <span className="badge bg-kuning text-navy">ragu-ragu</span>}
+            </div>
+            {/* Every question of a passage group shows the passage, so it stays in view while moving through the group. */}
+            {q.passage && <PassageView passage={q.passage} label={passageLabel(questions, q)} />}
+            <div className="text-[17px] leading-relaxed">
+              <RichText text={q.stem} />
+            </div>
+            <StemMedia q={q} />
+            {/* min-h-11: each option is at least 44 px tall, big enough to tap on a phone (#69). */}
+            <div className="mt-5 space-y-1.5">
+              {q.options.map((o) => {
+                const sel = attempt.answers[q.id] === o.label;
+                return (
+                  <button
+                    key={o.label}
+                    onClick={() => answer(o.label)}
+                    className={`flex min-h-11 w-full items-center gap-4 rounded-xl px-3 py-2.5 text-left text-[15px] transition ${
+                      sel ? 'bg-brand-50 dark:bg-slate-800' : 'hover:bg-slate-50 dark:hover:bg-slate-800/60'
+                    }`}
                   >
-                    {o.label}
-                  </span>
-                  <span className="flex-1 pt-0.5">{o.figure ? <CellView cell={o.figure} /> : <RichText text={o.text} />}</span>
+                    <span
+                      className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-2 text-sm font-bold ${
+                        sel ? 'border-navy bg-navy text-white dark:border-slate-100 dark:bg-slate-100 dark:text-slate-950' : 'border-navy dark:border-slate-300'
+                      }`}
+                    >
+                      {o.label}
+                    </span>
+                    <span className="flex-1">{o.figure ? <CellView cell={o.figure} /> : <RichText text={o.text} />}</span>
+                  </button>
+                );
+              })}
+            </div>
+            <div className="mt-8 flex flex-wrap gap-2 border-t border-slate-200 pt-6 dark:border-slate-800">
+              <button className="btn" disabled={idx === range.from} onClick={() => go(idx - 1)}>
+                Sebelumnya
+              </button>
+              <button
+                className={`btn ${
+                  isFlagged
+                    ? 'border-kuning bg-kuning text-navy hover:bg-kuning dark:border-kuning dark:bg-kuning dark:text-navy dark:hover:bg-kuning'
+                    : 'border-kuning bg-kuning-pucat/70 text-navy hover:bg-kuning-pucat dark:border-tanah-garis dark:bg-tanah dark:text-tanah-teks dark:hover:bg-tanah'
+                }`}
+                aria-pressed={isFlagged}
+                onClick={toggleFlag}
+              >
+                <span aria-hidden className={`mr-2 inline-block h-3.5 w-3.5 rounded-[4px] ${isFlagged ? 'bg-navy' : 'bg-kuning'}`} />
+                Tandai ragu-ragu
+              </button>
+              {next && idx === range.to ? (
+                <button className="btn btn-primary ml-auto" onClick={() => setSectionAsk(next.index)}>
+                  Lanjut ke {next.subtest} →
                 </button>
-              );
-            })}
+              ) : (
+                <button className="btn btn-primary ml-auto" disabled={idx === questions.length - 1} onClick={() => go(idx + 1)}>
+                  Berikutnya
+                </button>
+              )}
+            </div>
+            <p className="mt-3 text-xs text-slate-600 dark:text-slate-400">
+              <kbd>A</kbd>–<kbd>E</kbd> pilih atau batalkan jawaban, <kbd>←</kbd> <kbd>→</kbd> pindah soal
+              {attempt.lockedOrder && '. Urutan sub-tes dikunci: setelah lanjut ke sub-tes berikutnya, sub-tes sebelumnya tidak bisa dibuka lagi.'}
+            </p>
           </div>
-          <div className="mt-6 flex flex-wrap gap-2">
-            <button className="btn" disabled={idx === range.from} onClick={() => go(idx - 1)}>
-              ← Sebelumnya
-            </button>
-            <button
-              className={`btn ${isFlagged ? 'border-kuning bg-kuning text-navy hover:bg-kuning dark:border-kuning dark:bg-kuning dark:text-navy' : ''}`}
-              aria-pressed={isFlagged}
-              onClick={toggleFlag}
-            >
-              <span aria-hidden className={`mr-1.5 inline-block h-3 w-3 rounded-[3px] border-2 ${isFlagged ? 'border-navy bg-navy' : 'border-kuning bg-kuning'}`} />
-              Ragu-ragu
-            </button>
-            {next && idx === range.to ? (
-              <button className="btn btn-primary ml-auto" onClick={() => setSectionAsk(next.index)}>
-                Lanjut ke {next.subtest} →
-              </button>
-            ) : (
-              <button className="btn btn-primary ml-auto" disabled={idx === questions.length - 1} onClick={() => go(idx + 1)}>
-                Berikutnya →
-              </button>
-            )}
-          </div>
-          <p className="muted mt-3 text-xs">
-            <kbd>A</kbd>–<kbd>E</kbd> memilih jawaban (tekan lagi untuk membatalkan), <kbd>←</kbd> <kbd>→</kbd> pindah soal.
-            {attempt.lockedOrder && ' Urutan sub-tes dikunci: setelah lanjut ke sub-tes berikutnya, sub-tes sebelumnya tidak bisa dibuka lagi.'}
-          </p>
         </main>
 
-        <aside className="hidden lg:block">
-          <div className="card sticky top-20 space-y-4">
-            <h2 className="flex items-baseline justify-between text-sm font-extrabold">
-              Nomor soal
-              <span className="text-xs font-medium text-slate-600 tabular-nums dark:text-slate-400">
+        <aside className="hidden border-l border-slate-200 bg-canvas px-7 py-9 lg:block dark:border-slate-800 dark:bg-slate-950">
+          <div className="sticky top-24 space-y-4">
+            <h2 className="text-base font-extrabold">
+              Nomor soal{' '}
+              <span className="font-medium text-slate-600 tabular-nums dark:text-slate-400">
                 {answeredCount} dari {questions.length} terjawab
               </span>
             </h2>
@@ -445,7 +461,7 @@ export default function Simulation() {
 
 function Legend() {
   return (
-    <div className="flex flex-wrap gap-3 border-t border-slate-200 pt-3 text-xs text-slate-600 dark:border-slate-800 dark:text-slate-400">
+    <div className="flex flex-wrap gap-4 pt-1 text-xs text-slate-600 dark:text-slate-400">
       <span className="flex items-center gap-1.5">
         <span className="h-3 w-3 rounded-[3px] bg-navy dark:bg-slate-100" /> terjawab
       </span>

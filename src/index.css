@@ -164,6 +164,10 @@
   .strip {
     @apply flex flex-wrap items-center gap-x-3 gap-y-2 rounded-xl border border-kuning/60 bg-kuning-pucat/60 px-3 py-2 text-sm text-navy dark:border-tanah-garis dark:bg-tanah dark:text-tanah-teks;
   }
+  /* The same notice across the top of the window, flush with its edges (TopStrip). */
+  .strip-top {
+    @apply block rounded-none border-x-0 border-t-0 bg-kuning-pucat p-0 dark:bg-tanah;
+  }
   /* Segmented control: a row of mutually exclusive buttons on a grey track. */
   .seg {
     @apply inline-flex rounded-lg bg-slate-200/70 p-0.5 dark:bg-slate-800;

@@ -80,7 +80,7 @@ export const PPPK_2024: ExamPackage = {
   notes: [
     'Waktu: 120 menit untuk kompetensi teknis, manajerial, dan sosial kultural, ditambah 10 menit wawancara. Di aplikasi digabung menjadi satu sesi 130 menit.',
     'Pelamar disabilitas sensorik netra: 150 menit dan 15 menit.',
-    'Jabatan Pengelola Umum Operasional: kompetensi teknis 45 soal, nilai tertinggi 445. Ubah jumlah soal teknis di "Sesuaikan lebih lanjut".',
+    'Jabatan Pengelola Umum Operasional: kompetensi teknis 45 soal, nilai tertinggi 445. Ubah jumlah soal teknis di "Atur nama set, waktu, topik, dan nilai minimal".',
     'Tidak ada ambang batas: pelamar lulus bila berperingkat terbaik.',
   ],
   subtests: [

@@ -17,6 +17,18 @@ export interface Release {
 
 export const CHANGELOG: Release[] = [
   {
+    version: '1.21.1',
+    date: '2026-12-08',
+    items: [
+      'Halaman ujian kini mirip CAT di lokasi tes: bilah atas biru tua dengan sisa waktu besar, soal tanpa kotak, pilihan jawaban berbentuk bulatan, dan tombol "Tandai ragu-ragu" berwarna kuning.',
+      'Beranda: pengingat cadangan kini berupa pita tipis di atas layar, streak jadi baris kecil di samping "Target hari ini", dan set yang siap bisa langsung dikerjakan dari daftar "Set terbaru". Pengguna baru bisa langsung mencoba 10 soal TIU bergambar tanpa API key.',
+      'Laporan skor: perbandingan dengan ujian sebelumnya kini berdampingan dengan satu batang "Perubahan per soal" (membaik, tetap benar, tetap salah, memburuk).',
+      'Buat Soal: pilihan CPNS atau PPPK kini berupa dua tombol berdampingan, daftar paket lebih ringkas, dan tombol utama menyebut jumlah soalnya, misalnya "Buat 30 soal".',
+      'Kisi-kisi SKD: setiap materi kini satu baris dengan batang penguasaan berwarna sub-tes dan tombol "Kartu hafalan".',
+      'Di ponsel, Beranda langsung dibuka dengan skor, tanggal pindah ke bilah atas, dan tombol menu bawah kini bernama "Lainnya".',
+    ],
+  },
+  {
     version: '1.21.0',
     date: '2026-12-08',
     items: [
