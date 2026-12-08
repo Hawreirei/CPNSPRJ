@@ -578,5 +578,9 @@ function NewSetForm() {
 }
 
 function StepNo({ n }: { n: number }) {
-  return <span className="mr-1.5 inline-flex h-6 w-6 items-center justify-center rounded-full bg-navy align-[0.1em] text-xs font-extrabold text-white dark:bg-slate-100 dark:text-slate-950">{n}</span>;
+  return (
+    <span className="mr-1.5 inline-flex h-6 w-6 items-center justify-center rounded-full bg-navy align-[0.1em] text-xs font-extrabold text-white dark:bg-slate-100 dark:text-slate-950">
+      {n}
+    </span>
+  );
 }

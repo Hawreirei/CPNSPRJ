@@ -151,7 +151,12 @@ export default function ScoreReport() {
           <>
             {!practice && r.passedAll !== undefined && (
               <p className={`font-bold ${r.passedAll ? 'text-lulus' : 'text-red-700 dark:text-red-400'}`}>
-                {r.passedAll ? '✓ Lulus semua ambang batas' : `Belum lulus ambang batas ${r.perSubtest.filter((s) => s.passed === false).map((s) => s.subtest).join(' dan ')}`}
+                {r.passedAll
+                  ? '✓ Lulus semua ambang batas'
+                  : `Belum lulus ambang batas ${r.perSubtest
+                      .filter((s) => s.passed === false)
+                      .map((s) => s.subtest)
+                      .join(' dan ')}`}
               </p>
             )}
             <p className="mt-1.5 text-[13px] text-slate-600 dark:text-slate-400">

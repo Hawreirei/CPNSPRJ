@@ -27,7 +27,9 @@ const TALLY: { change: Change; title: string; tone: string }[] = [
 
 /** A change in points, signed and coloured; zero stays plain. */
 function Delta({ d }: { d: number }) {
-  return <td className={`py-2 pl-3 text-right font-bold ${d > 0 ? 'text-lulus' : d < 0 ? 'text-red-700 dark:text-red-400' : 'text-slate-600 dark:text-slate-400'}`}>{signed(d)}</td>;
+  return (
+    <td className={`py-2 pl-3 text-right font-bold ${d > 0 ? 'text-lulus' : d < 0 ? 'text-red-700 dark:text-red-400' : 'text-slate-600 dark:text-slate-400'}`}>{signed(d)}</td>
+  );
 }
 
 /** What happened to one question between the two exams, in words. */

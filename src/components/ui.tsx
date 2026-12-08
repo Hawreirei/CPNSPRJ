@@ -2,7 +2,6 @@ import { useEffect, useId, useRef, type ReactNode } from 'react';
 import type { Flag, Subtest } from '../domain/types';
 import { subtestClass } from './subtest';
 
-
 /** The sub-test's name in its colour: text, not a pill. */
 export function SubtestBadge({ subtest }: { subtest: Subtest }) {
   return <span className={`st text-xs ${subtestClass(subtest)}`}>{subtest}</span>;

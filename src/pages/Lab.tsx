@@ -133,13 +133,7 @@ export default function Lab() {
         <div className="flex flex-wrap items-center gap-2">
           <span className="text-sm font-semibold">Tingkat</span>
           {LEVELS.map((d) => (
-            <button
-              key={d}
-              className="chip"
-              aria-pressed={d === level}
-              disabled={!!arch && !arch.levels.includes(d)}
-              onClick={() => setLevel(d)}
-            >
+            <button key={d} className="chip" aria-pressed={d === level} disabled={!!arch && !arch.levels.includes(d)} onClick={() => setLevel(d)}>
               {d}
             </button>
           ))}
@@ -151,12 +145,7 @@ export default function Lab() {
               {arch.families.map((f) => {
                 const on = families.includes(f.id);
                 return (
-                  <button
-                    key={f.id}
-                    className="chip"
-                    aria-pressed={on}
-                    onClick={() => setFamilies(on ? families.filter((x) => x !== f.id) : [...families, f.id])}
-                  >
+                  <button key={f.id} className="chip" aria-pressed={on} onClick={() => setFamilies(on ? families.filter((x) => x !== f.id) : [...families, f.id])}>
                     {f.name}
                   </button>
                 );

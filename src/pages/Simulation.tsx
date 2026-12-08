@@ -329,7 +329,9 @@ export default function Simulation() {
                   key={o.label}
                   onClick={() => answer(o.label)}
                   className={`flex min-h-11 w-full items-start gap-3 rounded-lg border px-3 py-2 text-left text-sm transition ${
-                    sel ? 'border-navy bg-canvas ring-1 ring-navy dark:border-slate-100 dark:bg-slate-800 dark:ring-slate-100' : 'border-slate-200 hover:border-slate-400 dark:border-slate-700 dark:hover:border-slate-500'
+                    sel
+                      ? 'border-navy bg-canvas ring-1 ring-navy dark:border-slate-100 dark:bg-slate-800 dark:ring-slate-100'
+                      : 'border-slate-200 hover:border-slate-400 dark:border-slate-700 dark:hover:border-slate-500'
                   }`}
                 >
                   <span
@@ -346,7 +348,11 @@ export default function Simulation() {
             <button className="btn" disabled={idx === range.from} onClick={() => go(idx - 1)}>
               ← Sebelumnya
             </button>
-            <button className={`btn ${isFlagged ? 'border-kuning bg-kuning text-navy hover:bg-kuning dark:border-kuning dark:bg-kuning dark:text-navy' : ''}`} aria-pressed={isFlagged} onClick={toggleFlag}>
+            <button
+              className={`btn ${isFlagged ? 'border-kuning bg-kuning text-navy hover:bg-kuning dark:border-kuning dark:bg-kuning dark:text-navy' : ''}`}
+              aria-pressed={isFlagged}
+              onClick={toggleFlag}
+            >
               <span aria-hidden className={`mr-1.5 inline-block h-3 w-3 rounded-[3px] border-2 ${isFlagged ? 'border-navy bg-navy' : 'border-kuning bg-kuning'}`} />
               Ragu-ragu
             </button>

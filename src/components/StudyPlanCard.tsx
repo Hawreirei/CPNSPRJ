@@ -109,7 +109,16 @@ function Ring({ done, total }: { done: number; total: number }) {
     <span className="relative inline-flex h-9 w-9 items-center justify-center">
       <svg viewBox="0 0 36 36" className="absolute inset-0 -rotate-90" aria-hidden>
         <circle cx="18" cy="18" r={r} fill="none" strokeWidth="4" className="stroke-slate-200 dark:stroke-slate-700" />
-        <circle cx="18" cy="18" r={r} fill="none" strokeWidth="4" strokeLinecap="round" className="stroke-navy dark:stroke-slate-100" strokeDasharray={`${(done / total) * c} ${c}`} />
+        <circle
+          cx="18"
+          cy="18"
+          r={r}
+          fill="none"
+          strokeWidth="4"
+          strokeLinecap="round"
+          className="stroke-navy dark:stroke-slate-100"
+          strokeDasharray={`${(done / total) * c} ${c}`}
+        />
       </svg>
       <span className="text-[11px] font-bold tabular-nums">
         {done}/{total}

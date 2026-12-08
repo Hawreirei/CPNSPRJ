@@ -18,6 +18,9 @@ export function env(name: string, fallback?: string): string {
   return v;
 }
 
+/** A value for .ilike() that matches itself only (case aside): % and _ lose their wildcard meaning. */
+export const ilikeExact = (s: string) => s.replace(/[\\%_]/g, (c) => `\\${c}`);
+
 /** Service-role client: bypasses RLS, used only inside these functions. */
 export function admin(): SupabaseClient {
   return createClient(env('SUPABASE_URL'), env('SUPABASE_SERVICE_ROLE_KEY'), { auth: { persistSession: false } });

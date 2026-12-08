@@ -17,7 +17,7 @@ export interface Release {
 
 export const CHANGELOG: Release[] = [
   {
-    version: '1.19.0',
+    version: '1.20.0',
     date: '2026-12-08',
     items: [
       'Tampilan baru. Beranda dan Laporan Skor kini dibuka dengan papan skor: total besar, lalu satu batang per sub-tes dengan garis ambang batas, jadi jarak ke setiap ambang terlihat sekilas. Di Beranda juga ada "Target hari ini" dan kenaikan skor dari ujian sebelumnya.',
@@ -26,6 +26,14 @@ export const CHANGELOG: Release[] = [
       'Saat ujian, bagian atas menunjukkan jumlah soal terjawab per sub-tes, dan nomor soal dikelompokkan per sub-tes: navy untuk terjawab, kuning untuk ragu-ragu.',
       'Perbandingan dengan ujian sebelumnya kini berupa tabel per sub-tes, ditambah jumlah soal yang membaik, tetap benar, tetap salah, dan memburuk.',
       'Di ponsel ada bilah navigasi di bawah layar: Beranda, Latihan, Kesalahan, dan Menu. Menu samping menampilkan jumlah set dan soal di bank.',
+    ],
+  },
+  {
+    version: '1.19.0',
+    date: '2026-12-08',
+    items: [
+      'Berlangganan kini lewat Lynk.id: pilih paket bulanan atau akses selamanya, bayar dengan QRIS, e-wallet, atau transfer bank, dan paket aktif otomatis begitu pembayaran masuk. Isi email akun Anda saat checkout.',
+      'Sudah bayar di Lynk.id dengan email lain? Aktifkan dari dialog bayar dengan nomor pesanan dan email yang dipakai saat membayar.',
     ],
   },
   {

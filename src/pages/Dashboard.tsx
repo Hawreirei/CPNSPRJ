@@ -136,12 +136,22 @@ export default function Dashboard() {
           <h2 id="start-title">Untuk soal TWK, TIU, dan TKP buatan AI</h2>
           <ol className="mt-4 grid gap-6 md:grid-cols-3 md:gap-0">
             {[
-              ['Simpan API key', 'Buat API key gratis di Google AI Studio, lalu tempel di halaman API Key.', <Link key="k" className="btn btn-primary btn-sm" to="/keys">Tempel API key</Link>],
+              [
+                'Simpan API key',
+                'Buat API key gratis di Google AI Studio, lalu tempel di halaman API Key.',
+                <Link key="k" className="btn btn-primary btn-sm" to="/keys">
+                  Tempel API key
+                </Link>,
+              ],
               ['Buat Latihan Singkat', 'Buka Buat Soal, pilih Latihan Singkat: 30 soal, 10 per sub-tes.', null],
               ['Kerjakan seperti CAT', 'Unduh sebagai PDF/Word, atau kerjakan langsung dengan timer di Latihan Ujian.', null],
             ].map(([title, text, action], i) => (
               <li key={i} className="md:border-l md:border-slate-200 md:px-7 md:first:border-l-0 md:first:pl-0 dark:md:border-slate-800">
-                <span className={`mb-3 flex h-8 w-8 items-center justify-center rounded-full border-2 border-navy text-sm font-extrabold dark:border-slate-100 ${i === 0 ? 'bg-navy text-white dark:bg-slate-100 dark:text-slate-950' : ''}`}>{i + 1}</span>
+                <span
+                  className={`mb-3 flex h-8 w-8 items-center justify-center rounded-full border-2 border-navy text-sm font-extrabold dark:border-slate-100 ${i === 0 ? 'bg-navy text-white dark:bg-slate-100 dark:text-slate-950' : ''}`}
+                >
+                  {i + 1}
+                </span>
                 <h3 className="text-base font-extrabold">{title}</h3>
                 <p className="muted mt-1 mb-3">{text}</p>
                 {action}

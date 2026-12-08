@@ -183,12 +183,7 @@ function AddKeyForm({ onDone, onCancel }: { onDone: () => void; onCancel?: () =>
         <div className="label">1. Pilih penyedia</div>
         <div className="flex flex-wrap gap-2">
           {OWN_PROVIDERS.map((p) => (
-            <button
-              key={p}
-              onClick={() => pickProvider(p)}
-              aria-pressed={p === provider}
-              className="chip text-sm"
-            >
+            <button key={p} onClick={() => pickProvider(p)} aria-pressed={p === provider} className="chip text-sm">
               {SHORT_NAME[p]}
             </button>
           ))}
