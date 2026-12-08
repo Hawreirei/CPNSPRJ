@@ -2,6 +2,10 @@
 
 Perubahan yang terasa bagi pengguna, per versi. Berkas ini dibuat dari `src/data/changelog.ts` dengan `npm run changelog`; jangan diedit langsung.
 
+## 1.17.2 (2026-12-08)
+
+- Halaman baru Paket dan Harga yang bisa dibuka tanpa akun: semua paket dan harganya, isi fitur, contoh soal TWK, TIU, dan TKP dari paket trial, serta cara membeli. Tautannya ada di layar Masuk.
+
 ## 1.17.1 (2026-12-06)
 
 - Akun yang sudah punya Tryout Perdana kini otomatis mendapat Edisi 2 dengan semua perbaikan dan model soal TIU terbaru. Set lama tetap ada beserta riwayat ujiannya.

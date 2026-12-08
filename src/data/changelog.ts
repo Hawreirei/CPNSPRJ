@@ -17,6 +17,13 @@ export interface Release {
 
 export const CHANGELOG: Release[] = [
   {
+    version: '1.17.2',
+    date: '2026-12-08',
+    items: [
+      'Halaman baru Paket dan Harga yang bisa dibuka tanpa akun: semua paket dan harganya, isi fitur, contoh soal TWK, TIU, dan TKP dari paket trial, serta cara membeli. Tautannya ada di layar Masuk.',
+    ],
+  },
+  {
     version: '1.17.1',
     date: '2026-12-06',
     items: ['Akun yang sudah punya Tryout Perdana kini otomatis mendapat Edisi 2 dengan semua perbaikan dan model soal TIU terbaru. Set lama tetap ada beserta riwayat ujiannya.'],

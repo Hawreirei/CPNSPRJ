@@ -168,6 +168,11 @@ export default function Login() {
           )}
         </div>
         <p className="muted text-center text-xs">Akun baru mendapat trial 2 hari: semua fitur, 2 set SKD lengkap, dan 1 set soal baru buatan AI.</p>
+        <p className="text-center text-sm">
+          <a className="text-brand-600 underline dark:text-brand-300" href={`${import.meta.env.BASE_URL}harga.html`}>
+            Lihat paket, harga, dan contoh soal
+          </a>
+        </p>
         <p className="muted text-center text-xs">
           Dengan masuk, Anda menyetujui{' '}
           <a className="underline" href={`${import.meta.env.BASE_URL}syarat.html`}>

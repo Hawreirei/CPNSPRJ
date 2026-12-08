@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Paket dan Harga · SKORIN</title>
+    <meta
+      name="description"
+      content="Paket SKORIN: trial 2 hari gratis, langganan 1 bulan Rp49.000, akses selamanya Rp149.000. Latihan SKD CPNS dan PPPK dengan simulasi CAT, kunci, dan pembahasan."
+    />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="preload" href="fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <style>
+      /* The SKORIN typeface, the same file the app uses (SIL OFL 1.1, fonts/OFL.txt). */
+      @font-face {
+        font-family: 'Plus Jakarta Sans';
+        font-style: normal;
+        font-display: swap;
+        font-weight: 200 800;
+        src: url(fonts/plus-jakarta-sans-latin-wght-normal.woff2) format('woff2-variations');
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        font:
+          16px/1.6 'Plus Jakarta Sans',
+          system-ui,
+          -apple-system,
+          'Segoe UI',
+          Roboto,
+          sans-serif;
+        max-width: 60rem;
+        margin: 0 auto;
+        padding: 2rem 1.25rem 4rem;
+        color: #0b1b45;
+        background: #f3f6ff;
+      }
+      h1 {
+        font-size: clamp(1.7rem, 4vw, 2.3rem);
+        font-weight: 800;
+        line-height: 1.15;
+        letter-spacing: -0.02em;
+        margin: 0.5rem 0 0.5rem;
+      }
+      h2 {
+        font-size: 1.3rem;
+        font-weight: 800;
+        margin-top: 2.5rem;
+      }
+      h3 {
+        font-size: 1.05rem;
+        font-weight: 700;
+        margin: 0;
+      }
+      a {
+        color: #2259bd;
+      }
+      .muted {
+        color: #475569;
+        font-size: 0.9rem;
+      }
+      .lead {
+        font-size: 1.08rem;
+        max-width: 44rem;
+      }
+      .cta {
+        display: inline-block;
+        background: #2259bd;
+        color: #fff;
+        font-weight: 700;
+        text-decoration: none;
+        border-radius: 999px;
+        padding: 0.7rem 1.4rem;
+        margin: 0.5rem 0.5rem 0 0;
+      }
+      .cta.alt {
+        background: #ffc93c;
+        color: #0b1b45;
+      }
+      .plans {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+        gap: 1rem;
+      }
+      .card {
+        background: #fff;
+        border: 2px solid #dce6fa;
+        border-radius: 1.5rem;
+        padding: 1.25rem 1.25rem 1rem;
+      }
+      .card.hl {
+        border-color: #2259bd;
+      }
+      .price {
+        font-size: 2rem;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        margin: 0.4rem 0 0;
+        white-space: nowrap;
+      }
+      .per {
+        color: #475569;
+        font-size: 0.9rem;
+        margin: 0 0 0.6rem;
+      }
+      .card ul {
+        padding-left: 1.2rem;
+        margin: 0;
+      }
+      .card li {
+        margin: 0.3rem 0;
+      }
+      .pill {
+        display: inline-block;
+        font-size: 0.8rem;
+        font-weight: 700;
+        border-radius: 999px;
+        padding: 0.1rem 0.7rem;
+        background: #eef3fd;
+        color: #2259bd;
+      }
+      .card.hl .pill {
+        background: #ffc93c;
+        color: #0b1b45;
+      }
+      .feat {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+        gap: 0.25rem 1.5rem;
+        padding-left: 1.2rem;
+      }
+      .q {
+        background: #fff;
+        border: 2px solid #dce6fa;
+        border-radius: 1.5rem;
+        padding: 1.1rem 1.25rem;
+        margin-bottom: 1rem;
+      }
+      .q ol {
+        list-style: upper-alpha;
+        padding-left: 1.6rem;
+        margin: 0.5rem 0;
+      }
+      .q li {
+        margin: 0.2rem 0;
+      }
+      .ok {
+        font-weight: 700;
+      }
+      .ex {
+        background: #eef3fd;
+        border-radius: 1rem;
+        padding: 0.6rem 0.9rem;
+        margin: 0.5rem 0 0;
+        font-size: 0.95rem;
+      }
+      .steps li {
+        margin: 0.35rem 0;
+      }
+      @media (prefers-color-scheme: dark) {
+        body {
+          color: #e2e8f0;
+          background: #020617;
+        }
+        a {
+          color: #93b4f0;
+        }
+        .muted,
+        .per {
+          color: #94a3b8;
+        }
+        .card,
+        .q {
+          background: #0b1638;
+          border-color: #1f3570;
+        }
+        .card.hl {
+          border-color: #93b4f0;
+        }
+        .pill,
+        .ex {
+          background: #12224d;
+          color: #cfdcf7;
+        }
+        .cta {
+          background: #93b4f0;
+          color: #0b1b45;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <p>
+      <picture>
+        <source srcset="logo-skorin-putih.svg" media="(prefers-color-scheme: dark)" />
+        <img src="logo-skorin.svg" alt="SKORIN" height="32" />
+      </picture>
+    </p>
+
+    <h1>Latihan SKD CPNS dan PPPK dengan simulasi CAT</h1>
+    <p class="lead">
+      SKORIN adalah aplikasi web untuk latihan seleksi CASN. Susun paket soal TWK, TIU, dan TKP dengan bantuan AI, kerjakan dengan timer seperti ujian sungguhan, lalu lihat kunci
+      jawaban, pembahasan, dan perkembangan skor Anda. Bisa dibuka di HP maupun laptop.
+    </p>
+    <p>
+      <a class="cta" href="./">Mulai trial gratis</a>
+      <a class="cta alt" href="#cara-membeli">Cara membeli</a>
+    </p>
+
+    <h2 id="paket">Paket dan harga</h2>
+    <div class="plans">
+      <div class="card">
+        <span class="pill">Trial</span>
+        <p class="price">Gratis</p>
+        <p class="per">2 hari sejak mendaftar</p>
+        <ul>
+          <li>Semua fitur terbuka</li>
+          <li>2 set SKD lengkap (TWK 30, TIU 35, TKP 45 soal) beserta kunci dan pembahasan</li>
+          <li>Membuat 1 set soal baru dengan AI</li>
+        </ul>
+      </div>
+      <div class="card hl">
+        <span class="pill">Langganan 1 bulan</span>
+        <p class="price">Rp49.000</p>
+        <p class="per">per 30 hari, tidak diperpanjang otomatis</p>
+        <ul>
+          <li>Semua fitur</li>
+          <li>Membuat set soal dengan AI tanpa API key sendiri, dalam batas wajar per bulan</li>
+          <li>Data belajar tersimpan di akun dan bisa dibuka di semua perangkat</li>
+          <li>Pembayaran berikutnya menambah 30 hari dari sisa masa aktif</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="pill">Akses selamanya</span>
+        <p class="price">Rp149.000</p>
+        <p class="per">sekali bayar</p>
+        <ul>
+          <li>Semua fitur tanpa batas waktu</li>
+          <li>Membuat set soal dengan AI, dalam batas wajar per bulan</li>
+          <li>Data belajar tersimpan di akun dan bisa dibuka di semua perangkat</li>
+        </ul>
+      </div>
+    </div>
+    <p class="muted">Produk digital berupa akses akun di website ini. Akses aktif otomatis setelah pembayaran lunas.</p>
+
+    <h2>Yang Anda dapat</h2>
+    <ul class="feat">
+      <li><strong>Simulasi CAT</strong>: timer, grid nomor soal, tanda ragu-ragu, layar penuh</li>
+      <li><strong>Kunci dan pembahasan</strong> untuk setiap soal, skor TKP 1 sampai 5 per opsi</li>
+      <li><strong>Laporan Skor</strong> per sub-tes dibanding ambang batas, dengan saran latihan</li>
+      <li><strong>Mode Latihan</strong>: pembahasan tampil langsung setelah menjawab</li>
+      <li><strong>Buku Kesalahan</strong>: soal yang salah diulang secara terjadwal</li>
+      <li><strong>Kartu Hafalan TWK</strong>: Pancasila dan UUD 1945 dari teks resmi</li>
+      <li><strong>Kamus Rumus TIU</strong>: rumus dan trik cepat dengan contoh</li>
+      <li><strong>Rencana belajar</strong>: hitung mundur ke tanggal ujian dan target harian</li>
+      <li><strong>Soal PPPK</strong>: kompetensi teknis dari nama jabatan yang dilamar</li>
+      <li><strong>Unduh PDF atau Word</strong> untuk latihan di kertas</li>
+    </ul>
+
+    <h2>Contoh soal dari paket trial</h2>
+    <p>Tiga soal berikut diambil dari set SKD lengkap yang didapat setiap akun baru.</p>
+
+    <div class="q">
+      <h3>TWK · Pancasila</h3>
+      <p>
+        Rumusan sila pertama dalam Piagam Jakarta diubah menjadi "Ketuhanan Yang Maha Esa" demi menjaga persatuan bangsa. Perubahan itu disepakati dan disahkan dalam sidang PPKI
+        pada tanggal ….
+      </p>
+      <ol>
+        <li>22 Juni 1945</li>
+        <li>17 Agustus 1945</li>
+        <li class="ok">18 Agustus 1945</li>
+        <li>19 Agustus 1945</li>
+        <li>29 Mei 1945</li>
+      </ol>
+      <p class="ex">
+        <strong>Kunci C.</strong> Pada sidang PPKI 18 Agustus 1945, UUD beserta Pembukaannya disahkan; tujuh kata dalam sila pertama Piagam Jakarta dihapus sehingga menjadi
+        "Ketuhanan Yang Maha Esa". Rujukan: Risalah sidang PPKI 18 Agustus 1945; Pembukaan UUD 1945 alinea keempat.
+      </p>
+    </div>
+
+    <div class="q">
+      <h3>TIU · Analogi Verbal</h3>
+      <p>BENIH : POHON = … : …</p>
+      <ol>
+        <li>BATANG KAYU : MEJA</li>
+        <li>TEPUNG TERIGU : ROTI</li>
+        <li class="ok">KEPOMPONG : KUPU-KUPU</li>
+        <li>AYAH : ANAK</li>
+        <li>SUNGAI : LAUT</li>
+      </ol>
+      <p class="ex">
+        <strong>Kunci C.</strong> Benih tumbuh secara alami menjadi pohon; kepompong berkembang secara alami menjadi kupu-kupu. Kayu menjadi meja dan tepung menjadi roti karena
+        diolah manusia, bukan tumbuh.
+      </p>
+    </div>
+
+    <div class="q">
+      <h3>TKP · Pelayanan Publik</h3>
+      <p>Kantor Anda menerapkan antrean daring. Seorang warga yang datang tanpa nomor antrean meminta dilayani lebih dulu karena mengenal kepala kantor. Sikap Anda ….</p>
+      <ol>
+        <li class="ok">Menjelaskan dengan sopan bahwa semua warga dilayani sesuai antrean dan membantunya mengambil nomor (skor 5)</li>
+        <li>Memintanya mengambil nomor antrean di mesin dan menunggu giliran seperti warga lain yang sudah datang (skor 4)</li>
+        <li>Menghubungi kepala kantor lebih dulu untuk memastikan apakah warga tersebut memang perlu didahulukan (skor 3)</li>
+        <li>Memintanya menunggu di ruang tamu sementara Anda menyelesaikan antrean yang sedang berjalan saat itu (skor 2)</li>
+        <li>Melayaninya lebih dulu secara cepat agar tidak timbul kesan kurang menghormati kenalan pimpinan (skor 1)</li>
+      </ol>
+      <p class="ex">
+        <strong>Skor tertinggi A.</strong> Pelayanan publik harus adil dan tidak diskriminatif. Menjelaskan aturan dengan sopan sekaligus membantu prosesnya bernilai tertinggi.
+      </p>
+    </div>
+
+    <h2 id="cara-membeli">Cara membeli</h2>
+    <ol class="steps">
+      <li>Buka <a href="./">SKORIN</a>, lalu daftar atau masuk dengan Google atau email. Akun baru langsung mendapat trial 2 hari.</li>
+      <li>Buka menu <strong>Akun</strong>, pilih <strong>Langganan 1 bulan</strong> atau <strong>Akses selamanya</strong>, lalu isi nomor HP.</li>
+      <li>Bayar di halaman Mayar dengan QRIS, e-wallet, atau transfer bank.</li>
+      <li>Akses aktif otomatis setelah pembayaran lunas. Status langganan terlihat di menu Akun.</li>
+    </ol>
+    <p><a class="cta" href="./">Buka SKORIN</a></p>
+
+    <h2>Perlu diketahui</h2>
+    <ul>
+      <li>SKORIN adalah aplikasi latihan, bukan produk resmi BKN, dan tidak memuat soal asli atau bocoran ujian. Latihan tidak menjamin kelulusan.</li>
+      <li>Soal dibuat dengan bantuan AI lalu diperiksa otomatis. Materi TWK sebaiknya diperiksa ke sumber resmi; skor TKP adalah rasional berbasis nilai pelayanan publik.</li>
+      <li>Karena akses langsung aktif, pembayaran tidak dapat dikembalikan, kecuali bila akses gagal aktif dan tidak dapat kami perbaiki.</li>
+    </ul>
+
+    <p class="muted">Lihat juga <a href="syarat.html">Syarat dan Ketentuan</a> dan <a href="privasi.html">Kebijakan Privasi</a>.</p>
+  </body>
+</html>
