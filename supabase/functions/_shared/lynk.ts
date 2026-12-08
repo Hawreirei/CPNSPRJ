@@ -1,18 +1,24 @@
 /**
- * Lynk.id webhooks. Lynk.id publishes no schema; the shape below follows the integrations that
- * read it (an order under data.message_data with ref_id, customer, items and totals), and every
- * field is looked for in a few likely places so a renamed field does not lose an order.
- * Pure (no Deno APIs): the app's unit tests run it too.
+ * Lynk.id webhooks. What Lynk.id's "Test URL" sends: { event: 'payment.received', data: { message_id,
+ * message_title, message_desc, message_action, message_data: { refId, customer: { name, email, phone },
+ * items: [{ title, price, qty }], totals: { totalPrice, discount, convenienceFee, grandTotal } } } }.
+ * Every field is also looked for under a few other names (snake_case, flatter payloads), so a renamed
+ * field does not lose an order. Pure (no Deno APIs): the app's unit tests run it too.
  */
 
 export interface LynkOrder {
   ref: string;
   email: string;
+  /** What the buyer paid (grand total). */
   amount: number | null;
+  /** Every amount that can say which plan this is: the items' price, the total before and after discount and fees. */
+  prices: number[];
   titles: string[];
   messageId: string | null;
   /** The event or status Lynk.id sent, if any. */
   state: string | null;
+  /** Lynk.id's "Test URL" sample, not an order. */
+  test: boolean;
 }
 
 type Obj = Record<string, unknown>;
@@ -44,24 +50,33 @@ export function parseLynk(payload: unknown): LynkOrder | null {
   );
   const totals = obj(md.totals);
   const itemSum = items.reduce((n, i) => n + (num(i.price) ?? 0) * (num(i.qty, i.quantity) ?? 1), 0);
-  const amount = num(totals?.grand_total, md.grand_total, md.total_amount, md.total, md.amount, totals?.total_price) ?? (itemSum || null);
+  const totalPrice = num(totals?.totalPrice, totals?.total_price);
+  const amount = num(totals?.grandTotal, totals?.grand_total, md.grandTotal, md.grand_total, md.total_amount, md.total, md.amount) ?? totalPrice ?? (itemSum || null);
+  const prices = [...new Set([itemSum, totalPrice, amount].filter((n): n is number => !!n && n > 0))];
   const messageId = str(data?.message_id, root.message_id, md.message_id);
   const ref = str(md.ref_id, md.refId, md.reference_id, md.order_id, md.invoice_id, md.transaction_id, md.id, messageId);
   if (!ref || !email || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return null;
   const state = str(root.event, data?.event, md.event, md.status, md.payment_status, data?.status, root.status);
-  return { ref: ref.slice(0, 120), email, amount, titles, messageId, state };
+  const test = /\btest\b/i.test(`${str(data?.message_title) ?? ''} ${str(data?.message_desc) ?? ''}`);
+  return { ref: ref.slice(0, 120), email, amount, prices, titles, messageId, state, test };
 }
 
 /** Lynk.id calls for completed orders; anything that says otherwise is not a payment. */
 export const lynkPaid = (o: Pick<LynkOrder, 'state'>) => !o.state || !/unpaid|pending|waiting|cancel|expire|refund|fail|void/i.test(o.state);
 
-/** The plan an order is for: by the product's name first, then by the amount paid. */
-export function matchPlan(o: Pick<LynkOrder, 'titles' | 'amount'>, plans: { id: string; price: number; lynk_title: string | null }[]): string | null {
+/**
+ * The plan an order is for: by the product's name first, then by price (the items' price, so a fee
+ * added for the buyer or a voucher does not hide it; else the total).
+ */
+export function matchPlan(o: Pick<LynkOrder, 'titles' | 'prices'>, plans: { id: string; price: number; lynk_title: string | null }[]): string | null {
   const titles = o.titles.map((t) => t.toLowerCase());
   const byTitle = plans.filter((p) => p.lynk_title && titles.some((t) => t.includes(p.lynk_title!.toLowerCase())));
   if (byTitle.length === 1) return byTitle[0].id;
-  const byAmount = plans.filter((p) => o.amount !== null && p.price === o.amount);
-  return byAmount.length === 1 ? byAmount[0].id : null;
+  for (const price of o.prices) {
+    const byPrice = plans.filter((p) => p.price === price);
+    if (byPrice.length) return byPrice.length === 1 ? byPrice[0].id : null;
+  }
+  return null;
 }
 
 /** The X-Signature the integrations describe: SHA-256 (hex) of amount, ref_id, message_id and the merchant key. */

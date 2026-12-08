@@ -28,6 +28,8 @@ Deno.serve(async (req) => {
     console.log('lynk: tanpa nomor pesanan atau email', text.slice(0, 1000));
     return json({ ok: true, ignored: 'tanpa nomor pesanan atau email' });
   }
+  // Test URL: the sample order is public (same number and email for everyone), so it is never kept.
+  if (order.test) return json({ ok: true, ignored: 'test', parsed: order });
   if (!lynkPaid(order)) return json({ ok: true, ignored: `status ${order.state}` });
 
   // Recorded for the logs only: Lynk.id does not document its signature, so a mismatch is not refused.
@@ -44,7 +46,7 @@ Deno.serve(async (req) => {
     return json({ error: 'gagal menyimpan' }, 500);
   }
   if (!plan) {
-    console.log('lynk: pesanan tanpa paket yang cocok', order.ref, order.titles, order.amount);
+    console.log('lynk: pesanan tanpa paket yang cocok', order.ref, order.titles, order.prices);
     return json({ ok: true, plan: null });
   }
 

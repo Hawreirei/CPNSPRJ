@@ -11,7 +11,6 @@ Mode akun aktif bila aplikasi dibangun dengan `VITE_SUPABASE_URL` dan `VITE_SUPA
 | Edge Function `ai` | Memanggil Gemini dengan API key pemilik aplikasi, hanya untuk akun berlangganan, dengan batas wajar token per bulan |
 | Edge Function `lynk-webhook` | Dipanggil Lynk.id untuk setiap pesanan selesai: mencatat pesanan dan mengaktifkan paket untuk akun dengan email pembeli |
 | Edge Function `billing` | `claim`: memberikan pesanan Lynk.id ke akun yang memanggil, baik yang dibayar dengan emailnya maupun dengan email lain (nomor pesanan dan email) |
-| Mayar (cadangan) | `billing` (`checkout`, `verify`) dan `mayar-webhook` masih ada bila suatu saat ingin kembali ke Mayar, tetapi tidak dipakai aplikasi |
 | Migrasi | `supabase/migrations/` |
 
 Pengguna hanya bisa membaca datanya sendiri (row-level security).
@@ -87,7 +86,7 @@ Modal awal: API key Gemini versi gratis bisa dipakai untuk mulai (dengan batas p
 https://aehnismvyxgihmsftane.supabase.co/functions/v1/lynk-webhook?token=<LYNK_WEBHOOK_TOKEN>
 ```
 
-Fitur webhook mungkin hanya ada di paket Lynk.id tertentu. Lynk.id tidak menerbitkan format webhooknya; aplikasi membaca bentuk yang dipakai integrasi lain (pesanan di `data.message_data`: `ref_id`, `customer.email`, `items[].title`, `totals.grand_total`) dan mencari tiap kolom di beberapa tempat. Setiap pesanan yang masuk tersimpan apa adanya di `lynk_orders.payload`, jadi setelah pembelian uji pertama, periksa tabel itu dan log **Edge Functions → lynk-webhook → Logs**. Pesanan yang paketnya tidak dikenali tetap tersimpan dengan `plan` kosong: isi `plan` lalu jalankan `select claim_lynk_order('<ref>', '<id akun>');` di SQL Editor.
+Menu webhook ada di pengaturan akun Lynk.id, bukan di tab *Integrations* milik produk, dan mungkin hanya ada di paket Lynk.id tertentu. Bentuk yang dikirim Lynk.id (dari **Test URL**): `event` `payment.received`, pesanan di `data.message_data` dengan `refId`, `customer.email`, `items[].title` dan `items[].price`, serta `totals` (`totalPrice`, `convenienceFee`, `grandTotal`). Aplikasi juga mencari tiap kolom dengan nama lain. Kiriman **Test URL** dikenali dari judulnya dan tidak disimpan. Paket dikenali dari nama produk (`lynk_title`), lalu dari harga barang, sehingga biaya layanan yang dibebankan ke pembeli tidak mengganggu. Setiap pesanan yang masuk tersimpan apa adanya di `lynk_orders.payload`, jadi setelah pembelian uji pertama, periksa tabel itu dan log **Edge Functions → lynk-webhook → Logs**. Pesanan yang paketnya tidak dikenali tetap tersimpan dengan `plan` kosong: isi `plan` lalu jalankan `select claim_lynk_order('<ref>', '<id akun>');` di SQL Editor.
 
 Uji coba: beli produk termurah dengan akun Google lain (atau beri kupon 100% di Lynk.id), lalu pastikan dialog bayar berubah menjadi "Pembayaran diterima" dan status di Akun ikut berubah.
 

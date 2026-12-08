@@ -16,6 +16,25 @@ const sample = {
   },
 };
 
+// What Lynk.id's "Test URL" sent (camelCase names), with this app's lifetime product and a fee for the buyer.
+const real = {
+  event: 'payment.received',
+  data: {
+    message_id: 'API_CALL_1',
+    message_code: '0',
+    message_title: 'Pembayaran',
+    message_desc: 'Pembayaran diterima',
+    message_action: 'SUCCESS',
+    message_data: {
+      refId: '13f8d23beeb2aacbbc01c94060cc9999',
+      items: [{ qty: 1, uuid: 'u-1', price: 99000, stock: 1, title: 'SKORIN Akses Selamanya', addons: [] }],
+      totals: { discount: 0, affiliate: 0, totalItem: 1, grandTotal: 101500, totalAddon: 0, totalPrice: 99000, totalShipping: 0, convenienceFee: 2500 },
+      customer: { name: 'Budi', email: 'budi@example.com', phone: '0812345677889' },
+      createdAt: '2026-12-08T14:30:45',
+    },
+  },
+};
+
 const plans = [
   { id: 'monthly', price: 49000, lynk_title: 'Langganan Bulanan' },
   { id: 'lifetime', price: 149000, lynk_title: 'Akses Selamanya' },
@@ -27,10 +46,28 @@ describe('Lynk.id webhook', () => {
       ref: 'LYNK-20261208-ABC123',
       email: 'budi@example.com',
       amount: 149000,
+      prices: [149000, 249000],
       titles: ['SKORIN Akses Selamanya'],
       messageId: 'msg-1',
       state: 'payment.received',
+      test: false,
     });
+  });
+
+  it('reads what Lynk.id really sends: refId, totals in camelCase, a fee on top of the price', () => {
+    const o = parseLynk(real);
+    expect(o).toMatchObject({ ref: '13f8d23beeb2aacbbc01c94060cc9999', email: 'budi@example.com', amount: 101500, prices: [99000, 101500], test: false });
+    // The fee does not hide the plan: the item's price is looked at first.
+    const now = [
+      { id: 'monthly', price: 60000, lynk_title: null },
+      { id: 'lifetime', price: 99000, lynk_title: null },
+    ];
+    expect(matchPlan(o!, now)).toBe('lifetime');
+  });
+
+  it('marks the Test URL sample, which is never an order', () => {
+    const sampleTest = { ...real, data: { ...real.data, message_title: 'TEST Webhook POST', message_desc: 'This a TEST webhook POST' } };
+    expect(parseLynk(sampleTest)?.test).toBe(true);
   });
 
   it('copes with flatter payloads and amounts written as text', () => {
@@ -53,14 +90,15 @@ describe('Lynk.id webhook', () => {
     for (const s of ['unpaid', 'PENDING', 'order.cancelled', 'expired', 'order.refunded', 'failed']) expect(lynkPaid({ state: s })).toBe(false);
   });
 
-  it('finds the plan by product name, else by the amount paid', () => {
-    expect(matchPlan({ titles: ['SKORIN Akses Selamanya'], amount: 99000 }, plans)).toBe('lifetime');
-    expect(matchPlan({ titles: ['Produk lain'], amount: 49000 }, plans)).toBe('monthly');
-    expect(matchPlan({ titles: ['Produk lain'], amount: 10000 }, plans)).toBeNull();
-    // Without product names set, the amount decides; two plans at one price decide nothing.
+  it('finds the plan by product name, else by price', () => {
+    expect(matchPlan({ titles: ['SKORIN Akses Selamanya'], prices: [99000] }, plans)).toBe('lifetime');
+    expect(matchPlan({ titles: ['Produk lain'], prices: [49000] }, plans)).toBe('monthly');
+    expect(matchPlan({ titles: ['Produk lain'], prices: [10000] }, plans)).toBeNull();
+    // Without product names set, the price decides; two plans at one price decide nothing.
     const noTitles = plans.map((p) => ({ ...p, lynk_title: null }));
-    expect(matchPlan({ titles: ['x'], amount: 149000 }, noTitles)).toBe('lifetime');
-    expect(matchPlan({ titles: [], amount: 49000 }, [...noTitles, { id: 'promo', price: 49000, lynk_title: null }])).toBeNull();
+    expect(matchPlan({ titles: ['x'], prices: [149000] }, noTitles)).toBe('lifetime');
+    expect(matchPlan({ titles: ['x'], prices: [12345, 49000] }, noTitles)).toBe('monthly');
+    expect(matchPlan({ titles: [], prices: [49000] }, [...noTitles, { id: 'promo', price: 49000, lynk_title: null }])).toBeNull();
   });
 
   it('computes the documented signature: sha256 hex of amount, ref, message id and key', async () => {

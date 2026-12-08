@@ -27,7 +27,7 @@ export function PlanCards({ plans, onPick }: { plans: PlanOffer[]; onPick: (p: P
             key={p.id}
             type="button"
             onClick={() => onPick(p)}
-            className={`relative block w-full rounded-xl border-2 p-4 text-left transition hover:shadow-md ${best ? 'border-brand-500 bg-brand-50/60 dark:bg-brand-950/30' : 'border-slate-200 dark:border-slate-700'}`}
+            className={`relative block w-full rounded-xl border-2 p-4 text-left transition hover:shadow-md ${best ? 'border-brand-500 bg-brand-50/60 dark:bg-slate-800/70' : 'border-slate-200 dark:border-slate-700'}`}
           >
             {best && (
               <span className="absolute -top-3 left-4 rounded-full bg-slate-900 px-2 py-0.5 text-[11px] font-bold tracking-wide text-white dark:bg-white dark:text-slate-900">
