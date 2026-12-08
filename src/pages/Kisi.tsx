@@ -10,7 +10,7 @@ import { SUBTESTS, type Subtest } from '../domain/types';
 import { topicMastery, type TopicMastery } from '../engine/analytics';
 import { startGeneration } from '../engine/generator';
 import { createRemedialSet } from '../engine/sets';
-import { Badge, PageHeader, ProgressBar, Tabs } from '../components/ui';
+import { PageHeader, Tabs } from '../components/ui';
 import { subtestClass } from '../components/subtest';
 
 /** Questions in a "Latihan" set made from one sub-material. */
@@ -25,10 +25,18 @@ const DECK_TITLES: Record<string, string> = {
 };
 
 const SCORING: Record<Subtest, string> = {
-  TWK: 'Benar 5, salah atau kosong 0.',
-  TIU: 'Benar 5, salah atau kosong 0.',
-  TKP: 'Setiap pilihan bernilai 1 sampai 5, kosong 0.',
+  TWK: 'Benar 5, salah atau kosong 0',
+  TIU: 'Benar 5, salah atau kosong 0',
+  TKP: 'Setiap pilihan bernilai 1 sampai 5, kosong 0',
 };
+
+/** The active sub-test tab is underlined in the sub-test's colour. */
+const TAB_ACCENT: Record<Subtest, string> = {
+  TWK: 'border-twk dark:border-twk',
+  TIU: 'border-tiu dark:border-tiu',
+  TKP: 'border-tkp dark:border-tkp',
+};
+const BAR: Record<Subtest, string> = { TWK: 'bg-twk', TIU: 'bg-tiu', TKP: 'bg-tkp' };
 
 /** Mastery of a sub-material: its topics' shares, weighted by questions answered; undefined before any. */
 function materiMastery(m: SubMateri, mastery: Map<string, TopicMastery>): { pct: number; n: number } | undefined {
@@ -83,40 +91,41 @@ export default function Kisi() {
     <div className="space-y-5">
       <PageHeader
         title="Kisi-kisi SKD"
-        description="Apa yang diukur setiap sub-tes SKD menurut ketentuan terbaru, topik latihannya di aplikasi, dan penguasaan Anda. Latihan mengambil soal dari Bank Soal dulu; yang kurang dibuat dengan AI."
+        description="Apa yang diukur setiap sub-tes menurut ketentuan terbaru, topik latihannya di aplikasi, dan seberapa jauh Anda sudah menguasainya."
       />
 
-      <section className="card overflow-x-auto" aria-labelledby="struktur-title">
-        <h2 id="struktur-title" className="mb-2">
+      <section className="overflow-x-auto" aria-labelledby="struktur-title">
+        <h2 id="struktur-title" className="sr-only">
           Struktur ujian
         </h2>
-        <table className="w-full text-sm">
+        <table className="w-full text-[15px]">
           <thead>
-            <tr className="border-b border-slate-200 text-left text-xs text-slate-600 dark:border-slate-800 dark:text-slate-400">
-              <th className="py-2 pr-3">Sub-tes</th>
-              <th className="pr-3 text-right">Soal</th>
-              <th className="pr-3 text-right">Nilai maks.</th>
-              <th className="pr-3 text-right">Ambang batas</th>
-              <th>Penilaian</th>
+            <tr className="border-b-2 border-navy text-left text-xs text-slate-600 dark:border-slate-400 dark:text-slate-400">
+              <th className="py-2 pr-3 font-semibold">Sub-tes</th>
+              <th className="pr-3 text-right font-semibold">Soal</th>
+              <th className="pr-3 text-right font-semibold">Nilai maks.</th>
+              <th className="pr-6 text-right font-semibold">Ambang batas</th>
+              <th className="font-semibold">Penilaian</th>
             </tr>
           </thead>
-          <tbody>
+          <tbody className="rows">
             {SUBTESTS.map((s) => (
-              <tr key={s} className="border-t border-slate-200 first:border-t-0 dark:border-slate-800">
-                <td className="py-2.5 pr-3">
-                  <span className={`st ${subtestClass(s)}`}>{s}</span> <span className="text-[13px] text-slate-600 dark:text-slate-400">{SUBTEST_NAMES[s]}</span>
+              <tr key={s} className="border-b border-slate-200 dark:border-slate-800">
+                <td className="py-3 pr-3">
+                  <span className={`st ${subtestClass(s)}`}>{s}</span>{' '}
+                  <span className="ml-1 text-[14px] text-slate-700 dark:text-slate-300">{SUBTEST_NAMES[s].replace(/^Tes /, '')}</span>
                 </td>
                 <td className="pr-3 text-right tabular-nums">{settings.counts[s]}</td>
                 <td className="pr-3 text-right tabular-nums">{settings.counts[s] * 5}</td>
-                <td className="pr-3 text-right font-extrabold tabular-nums">{settings.passing[s]}</td>
-                <td className="text-xs">{SCORING[s]}</td>
+                <td className="pr-6 text-right font-extrabold tabular-nums">{settings.passing[s]}</td>
+                <td className="text-sm text-slate-700 dark:text-slate-300">{SCORING[s]}</td>
               </tr>
             ))}
           </tbody>
         </table>
-        <p className="muted mt-2 text-xs">
-          Durasi {settings.durationMinutes} menit. Jumlah soal, durasi, dan ambang batas mengikuti{' '}
-          <Link className="underline" to="/settings">
+        <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
+          Durasi {settings.durationMinutes} menit. Angka ini bisa diubah di{' '}
+          <Link className="text-brand-600 hover:underline dark:text-brand-300" to="/settings">
             Pengaturan
           </Link>
           .
@@ -125,20 +134,30 @@ export default function Kisi() {
 
       <Tabs
         label="Sub-tes"
-        tabs={SUBTESTS.map((s) => [s, `${s}, ${SUBTEST_NAMES[s]}`] as const)}
+        tabs={SUBTESTS.map(
+          (s) =>
+            [
+              s,
+              <>
+                <span className={`st mr-2 text-[13px] ${subtestClass(s)}`}>{s}</span>
+                {SUBTEST_NAMES[s].replace(/^Tes /, '')}
+              </>,
+            ] as const,
+        )}
         value={sub}
+        accent={(s) => TAB_ACCENT[s]}
         onChange={(s) => setParams(s === 'TWK' ? {} : { sub: s }, { replace: true })}
       />
 
       <div role="tabpanel" aria-labelledby={`tab-${sub}`} className="space-y-5">
-        <p className="text-sm">
-          {SUBTEST_AIM} materi berikut. {sub === 'TWK' && 'Artinya, selain hafal konsep, Anda perlu bisa menerapkannya dalam studi kasus.'}
+        <p className="text-[15px] text-slate-700 dark:text-slate-300">
+          {SUBTEST_AIM} materi berikut. {sub === 'TWK' && 'Selain hafal konsep, Anda perlu bisa memakainya dalam studi kasus.'}
           {sub === 'TKP' && 'Setiap pilihan jawaban punya skor 1 sampai 5; yang dinilai adalah sikap dan tindakan yang paling tepat sebagai ASN.'}
         </p>
         {groups.map((g) => (
           <section key={g || sub} className="space-y-3" aria-label={g || `Materi ${sub}`}>
-            {g && <h2 className="text-[15px]">{g}</h2>}
-            <div className="grid items-start gap-4 lg:grid-cols-2">
+            {g && <h2 className="pt-2 text-[15px]">{g}</h2>}
+            <div className="rows border-b border-slate-200 dark:border-slate-800">
               {list
                 .filter((m) => (m.group ?? '') === g)
                 .map((m) => (
@@ -168,56 +187,72 @@ export default function Kisi() {
 function MateriCard({ m, mastery, busy, disabled, onPractise }: { m: SubMateri; mastery: Map<string, TopicMastery>; busy: boolean; disabled: boolean; onPractise: () => void }) {
   const total = materiMastery(m, mastery);
   const kamus = (m.links?.kamus ?? []).filter((t): t is KamusTopic => (KAMUS_TOPICS as readonly string[]).includes(t));
+  const decks = m.links?.kartu ?? [];
+  const weak = !!total && total.pct < WEAK;
   return (
-    <article className="card space-y-3" aria-labelledby={`materi-${m.id}`}>
-      <div className="flex flex-wrap items-start justify-between gap-2">
-        <h3 id={`materi-${m.id}`} className="text-base font-extrabold">
+    <article className="grid items-center gap-x-8 gap-y-3 py-5 md:grid-cols-[minmax(0,1fr)_12rem] xl:grid-cols-[minmax(0,1fr)_12rem_17rem]" aria-labelledby={`materi-${m.id}`}>
+      <div className="min-w-0 space-y-1">
+        <h3 id={`materi-${m.id}`} className="text-[17px] font-extrabold">
           {m.name.charAt(0).toUpperCase() + m.name.slice(1)}
         </h3>
-        {total ? (
-          <span className="text-sm tabular-nums">
-            {Math.round(total.pct * 100)}% {total.pct < WEAK && <Badge tone="red">lemah</Badge>}
-          </span>
-        ) : (
-          <span className="muted text-xs">belum dicoba</span>
-        )}
+        <p className="text-[15px] leading-relaxed text-slate-700 dark:text-slate-300">{m.aim}</p>
+        <p className="text-sm text-slate-600 dark:text-slate-400">
+          Topik latihan:{' '}
+          {m.topics.map((t, i) => {
+            const x = mastery.get(`${m.subtest}|${t}`);
+            const pct = x && x.n > 0 ? Math.round(x.pct * 100) : undefined;
+            return (
+              <span key={t}>
+                {i > 0 && ', '}
+                <span
+                  className="border-b border-dotted border-slate-400 text-navy dark:border-slate-500 dark:text-slate-100"
+                  title={pct === undefined ? 'Belum dicoba' : `Penguasaan ${pct}% dari ${x!.n} soal`}
+                >
+                  {t}
+                </span>
+                {pct !== undefined && <span className={`sr-only`}> ({pct}%)</span>}
+              </span>
+            );
+          })}
+        </p>
       </div>
-      {total && <ProgressBar value={total.pct} max={1} tone={total.pct < WEAK ? 'red' : 'green'} />}
-      <p className="text-sm leading-relaxed">
-        <span className="font-semibold">Tujuan:</span> {m.aim}
-      </p>
-      <p className="text-[13px] text-slate-600 dark:text-slate-400">
-        Topik latihan:{' '}
-        {m.topics.map((t, i) => {
-          const x = mastery.get(`${m.subtest}|${t}`);
-          return (
-            <span key={t}>
-              {i > 0 && ', '}
-              <span className="font-semibold text-navy dark:text-slate-100">{t}</span>
-              {x && x.n > 0 && <span className={`tabular-nums ${x.pct < WEAK ? 'text-red-700 dark:text-red-300' : ''}`}> ({Math.round(x.pct * 100)}%)</span>}
-            </span>
-          );
-        })}
-      </p>
-      <div className="flex flex-wrap items-center gap-2">
-        <button className="btn btn-sm btn-primary" disabled={disabled} onClick={onPractise}>
-          {busy ? 'Menyiapkan…' : `Latihan ${PRACTICE_SIZE} soal`}
-        </button>
-        {m.links?.kartu?.map((d) => (
-          <Link key={d} className="btn btn-sm" to={`/kartu?dek=${d}`}>
-            Kartu: {DECK_TITLES[d] ?? d}
+      <div className="text-[13px]">
+        <div className="flex items-baseline justify-between gap-2">
+          <span className="text-slate-600 dark:text-slate-400">Penguasaan</span>
+          <b className={`tabular-nums ${weak ? 'text-red-700 dark:text-red-300' : ''}`}>
+            {total ? `${Math.round(total.pct * 100)}%, ${total.n} soal` : 'belum dicoba'}
+            {weak && <span className="sr-only">, lemah</span>}
+          </b>
+        </div>
+        <div aria-hidden className="mt-1.5 h-1.5 rounded-full bg-slate-200 dark:bg-slate-700">
+          {total && <div className={`h-full rounded-full ${BAR[m.subtest]}`} style={{ width: `${Math.max(2, total.pct * 100)}%` }} />}
+        </div>
+      </div>
+      <div className="flex flex-wrap items-center gap-2 md:col-span-2 xl:col-span-1 xl:justify-end">
+        {decks.map((d) => (
+          <Link key={d} className="btn" to={`/kartu?dek=${d}`}>
+            {decks.length === 1 ? (
+              <>
+                Kartu hafalan<span className="sr-only">: {DECK_TITLES[d] ?? d}</span>
+              </>
+            ) : (
+              `Kartu: ${DECK_TITLES[d] ?? d}`
+            )}
           </Link>
         ))}
         {kamus.map((t) => (
-          <Link key={t} className="btn btn-sm" to={kamusPath(t)}>
+          <Link key={t} className="btn" to={kamusPath(t)}>
             Kamus: {t}
           </Link>
         ))}
         {m.links?.lab && (
-          <Link className="btn btn-sm" to="/lab">
+          <Link className="btn" to="/lab">
             Lab Pola
           </Link>
         )}
+        <button className="btn btn-primary" disabled={disabled} onClick={onPractise}>
+          {busy ? 'Menyiapkan…' : `Latihan ${PRACTICE_SIZE} soal`}
+        </button>
       </div>
     </article>
   );

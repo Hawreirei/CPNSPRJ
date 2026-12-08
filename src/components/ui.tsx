@@ -69,7 +69,20 @@ export function PageHeader({ title, description, actions }: { title: ReactNode; 
 }
 
 /** Underlined tabs. The caller renders the panel for `value`; arrow keys move between tabs. */
-export function Tabs<T extends string>({ tabs, value, onChange, label }: { tabs: readonly (readonly [T, string])[]; value: T; onChange: (v: T) => void; label: string }) {
+/** Tabs; `accent` gives a tab its own underline colour when active (sub-test tabs). */
+export function Tabs<T extends string>({
+  tabs,
+  value,
+  onChange,
+  label,
+  accent,
+}: {
+  tabs: readonly (readonly [T, ReactNode])[];
+  value: T;
+  onChange: (v: T) => void;
+  label: string;
+  accent?: (v: T) => string;
+}) {
   const move = (i: number) => {
     const next = tabs[(i + tabs.length) % tabs.length][0];
     onChange(next);
@@ -89,7 +102,7 @@ export function Tabs<T extends string>({ tabs, value, onChange, label }: { tabs:
             if (e.key === 'ArrowRight') move(i + 1);
             if (e.key === 'ArrowLeft') move(i - 1);
           }}
-          className={`tab ${value === id ? 'tab-active' : ''}`}
+          className={`tab ${value === id ? `tab-active ${accent?.(id) ?? ''}` : ''}`}
         >
           {text}
         </button>

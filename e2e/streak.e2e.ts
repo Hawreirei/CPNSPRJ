@@ -35,6 +35,7 @@ test('studying two days in a row makes a streak of 2; badges are announced once;
 
   // Announced once: after a reload the badge is listed, not announced again.
   await page.reload();
+  await card.getByText('Lencana (1)').click();
   await expect(card.getByRole('listitem').filter({ hasText: 'Ujian pertama selesai' })).toBeVisible();
   await expect(news).toBeEmpty();
 

@@ -15,6 +15,7 @@ import { refreshStaleKeyModels } from '../engine/keys';
 import { keyUsage, limitsOf } from '../engine/quota';
 import { ModelSelect } from '../components/ModelSelect';
 import { SubtestBadge } from '../components/ui';
+import { subtestBar, subtestClass } from '../components/subtest';
 import { fmtUsd } from '../lib/format';
 import { useAuth } from '../auth/context';
 import { canCreateSet, inTrial } from '../auth/plan';
@@ -23,10 +24,10 @@ import { SAAS } from '../lib/supabase';
 
 const DIFFICULTIES: { id: DifficultyChoice; label: string; hint: string }[] = [
   // Every level is HOTS (src/domain/prompts.ts); the level sets how deep the reasoning goes.
-  { id: 'campuran', label: 'Campuran', hint: 'Semua HOTS, dari dasar sampai tinggi, seperti ujian asli (disarankan)' },
-  { id: 'mudah', label: 'Mudah', hint: 'HOTS dasar: dua langkah penalaran' },
-  { id: 'sedang', label: 'Sedang', hint: 'HOTS setara soal SKD terbaru' },
-  { id: 'sulit', label: 'Sulit', hint: 'HOTS tinggi: banyak langkah, pengecoh sangat kuat' },
+  { id: 'campuran', label: 'Campuran', hint: 'Dari dasar sampai tinggi, seperti ujian asli' },
+  { id: 'mudah', label: 'Mudah', hint: 'HOTS dasar, dua langkah' },
+  { id: 'sedang', label: 'Sedang', hint: 'Setara soal SKD terbaru' },
+  { id: 'sulit', label: 'Sulit', hint: 'Banyak langkah, pengecoh kuat' },
 ];
 
 const fmtReset = (t: number) => new Date(t).toLocaleString('id-ID', { weekday: 'long', hour: '2-digit', minute: '2-digit' });
@@ -196,24 +197,37 @@ function NewSetForm() {
     const b = presetFor(id);
     const n = b.sections.reduce((x, sec) => x + sec.count, 0);
     const on = preset === id;
+    // "TWK saja": the sub-test in its colour, as everywhere else.
+    const [code, ...rest] = p.name.split(' ');
+    const coded = (SUBTESTS as readonly string[]).includes(code);
     return (
       <button
         key={id}
         onClick={() => applyPreset(id)}
         aria-pressed={on}
-        className={`flex w-full items-center gap-3.5 px-4 py-3.5 text-left transition ${on ? 'bg-canvas dark:bg-slate-800' : 'hover:bg-slate-50 dark:hover:bg-slate-800/60'}`}
+        className={`flex w-full items-center gap-4 border-l-[3px] py-3.5 pr-4 pl-4 text-left transition ${
+          on ? 'border-brand-600 bg-white dark:border-brand-300 dark:bg-slate-900' : 'border-transparent hover:bg-white/60 dark:hover:bg-slate-900/60'
+        }`}
       >
         <span
           aria-hidden
-          className={`flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full border-2 ${on ? 'border-navy dark:border-slate-100' : 'border-slate-300 dark:border-slate-600'}`}
+          className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 ${on ? 'border-brand-600 dark:border-brand-300' : 'border-slate-300 dark:border-slate-600'}`}
         >
-          {on && <span className="h-2 w-2 rounded-full bg-navy dark:bg-slate-100" />}
+          {on && <span className="h-2.5 w-2.5 rounded-full bg-brand-600 dark:bg-brand-300" />}
         </span>
         <span className="min-w-0 flex-1">
-          <span className={`block font-bold ${big ? 'text-base' : 'text-sm'}`}>{p.name}</span>
-          <span className="block text-[13px] text-slate-600 dark:text-slate-400">{p.description}</span>
+          <span className={`block font-bold ${big ? 'text-base' : 'text-[15px]'}`}>
+            {coded ? (
+              <>
+                <span className={`st ${subtestClass(code as Subtest)}`}>{code}</span> {rest.join(' ')}
+              </>
+            ) : (
+              p.name
+            )}
+          </span>
+          <span className="block text-sm text-slate-600 dark:text-slate-400">{p.description}</span>
         </span>
-        <span className="shrink-0 text-right text-[13px] font-semibold text-slate-600 tabular-nums sm:flex sm:gap-5 dark:text-slate-400">
+        <span className="shrink-0 text-right text-sm text-slate-600 tabular-nums sm:flex sm:gap-7 dark:text-slate-400">
           <span className="block">{n} soal</span>
           <span className="block">{b.durationMinutes} menit</span>
         </span>
@@ -223,29 +237,34 @@ function NewSetForm() {
 
   return (
     <div className="max-w-6xl space-y-6">
-      <div>
-        <h1>Buat soal baru</h1>
-        <p className="muted mt-1">Pilih paket soal dan tingkat kesulitan, lalu klik "Buat Soal".</p>
-      </div>
+      <h1>Buat soal baru</h1>
 
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start">
         <div className="min-w-0 space-y-7">
           {pkgList.length > 1 && (
             <section className="space-y-2">
-              <h2>Pilih seleksi</h2>
-              <div role="radiogroup" aria-label="Seleksi" className="grid gap-2 sm:grid-cols-2">
-                {pkgList.map((p) => (
-                  <button
-                    key={p.id}
-                    role="radio"
-                    aria-checked={p.id === pkg.id}
-                    onClick={() => pickPackage(p.id)}
-                    className={`rounded-lg border px-3 py-2 text-left ${p.id === pkg.id ? 'border-navy bg-white ring-1 ring-navy dark:border-slate-100 dark:bg-slate-800 dark:ring-slate-100' : 'border-slate-300 bg-white dark:border-slate-700 dark:bg-slate-900'}`}
-                  >
-                    <span className="block font-semibold">{p.name}</span>
-                    <span className="muted block text-xs">{p.subtests.map((s) => s.name).join(', ')}</span>
-                  </button>
-                ))}
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+                <div role="radiogroup" aria-label="Seleksi" aria-describedby="ns-pkg-what" className="inline-flex flex-wrap rounded-xl bg-slate-200/70 p-1 dark:bg-slate-800">
+                  {pkgList.map((p) => {
+                    const on = p.id === pkg.id;
+                    return (
+                      <button
+                        key={p.id}
+                        role="radio"
+                        aria-checked={on}
+                        onClick={() => pickPackage(p.id)}
+                        className={`rounded-lg px-4 py-1.5 text-[15px] font-bold transition ${
+                          on ? 'bg-white text-navy shadow-sm dark:bg-slate-600 dark:text-slate-50' : 'text-slate-600 hover:text-navy dark:text-slate-400 dark:hover:text-slate-100'
+                        }`}
+                      >
+                        {p.id === SKD_CPNS.id ? 'CPNS: SKD' : p.name}
+                      </button>
+                    );
+                  })}
+                </div>
+                <p id="ns-pkg-what" className="text-sm text-slate-600 dark:text-slate-400">
+                  {skd ? 'TWK, TIU, dan TKP sesuai kisi-kisi SKD terbaru' : pkg.subtests.map((s) => s.name).join(', ')}
+                </p>
               </div>
               {!skd && !!pkg.notes?.length && (
                 <ul className="muted list-disc space-y-0.5 pl-4 text-xs">
@@ -269,13 +288,13 @@ function NewSetForm() {
 
           <section className="space-y-3">
             <h2>
-              <StepNo n={1} /> Pilih paket soal
+              <StepNo n={1} /> Pilih paket
             </h2>
-            <div className="rows overflow-hidden rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
+            <div className="rows border-y border-slate-200 dark:border-slate-800">
               {(['mini', 'full'] as const).map((id) => presetCard(id, true))}
               {skd && (
                 <>
-                  <div className="bg-slate-50 px-4 py-2 text-xs font-bold text-slate-600 dark:bg-slate-950/40 dark:text-slate-400">Atau latih satu sub-tes saja</div>
+                  <div className="px-4 pt-4 pb-2 text-sm text-slate-600 dark:text-slate-400">Atau latih satu sub-tes saja</div>
                   {(['twk', 'tiu', 'tkp'] as const).map((id) => presetCard(id))}
                 </>
               )}
@@ -286,7 +305,8 @@ function NewSetForm() {
             <h2>
               <StepNo n={2} /> Tingkat kesulitan
             </h2>
-            <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+            {/* One connected block: a choice of four, not four cards. */}
+            <div className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-slate-200 bg-slate-200 sm:grid-cols-4 dark:border-slate-800 dark:bg-slate-800">
               {DIFFICULTIES.map((d) => {
                 const on = difficulty === d.id;
                 return (
@@ -294,31 +314,26 @@ function NewSetForm() {
                     key={d.id}
                     onClick={() => applyDifficulty(d.id)}
                     aria-pressed={on}
-                    className={`rounded-xl border p-3 text-left transition ${
-                      on
-                        ? 'border-navy bg-white ring-1 ring-navy dark:border-slate-100 dark:bg-slate-800 dark:ring-slate-100'
-                        : 'border-slate-200 bg-white hover:border-slate-400 dark:border-slate-800 dark:bg-slate-900'
+                    className={`px-4 py-3.5 text-left transition ${
+                      on ? 'bg-navy text-white dark:bg-slate-100 dark:text-slate-950' : 'bg-white hover:bg-slate-50 dark:bg-slate-900 dark:hover:bg-slate-800'
                     }`}
                   >
-                    <span className="block text-sm font-bold">{d.label}</span>
-                    <span className="muted mt-0.5 block text-xs">{d.hint}</span>
+                    <span className="block text-[15px] font-bold">{d.label}</span>
+                    <span className={`mt-0.5 block text-[13px] ${on ? 'text-white/85 dark:text-slate-700' : 'text-slate-600 dark:text-slate-400'}`}>{d.hint}</span>
                   </button>
                 );
               })}
             </div>
           </section>
 
-          <details className="group rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
-            <summary className="flex cursor-pointer list-none items-center gap-3 p-4 [&::-webkit-details-marker]:hidden">
-              <span className="flex-1">
-                <span className="block font-bold">Sesuaikan lebih lanjut (opsional)</span>
-                <span className="muted block text-xs">Nama set, waktu ujian, jumlah soal dan topik tiap bagian, nilai minimal lulus.</span>
-              </span>
-              <span className="muted text-sm transition group-open:rotate-180" aria-hidden>
+          <details className="group">
+            <summary className="inline-flex cursor-pointer list-none items-center gap-2 font-bold text-brand-600 hover:underline dark:text-brand-300 [&::-webkit-details-marker]:hidden">
+              Atur nama set, waktu, topik, dan nilai minimal
+              <span className="text-sm transition group-open:rotate-180" aria-hidden>
                 ▾
               </span>
             </summary>
-            <div className="space-y-6 border-t border-slate-200 p-4 dark:border-slate-800">
+            <div className="mt-4 space-y-6 rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
               <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_10rem]">
                 <div>
                   <label className="label" htmlFor="ns-name">
@@ -486,37 +501,46 @@ function NewSetForm() {
           </details>
         </div>
 
-        <aside className="card space-y-4 lg:sticky lg:top-6">
+        <aside className="card space-y-4 lg:sticky lg:top-6 md:p-7">
           <h2>
-            <StepNo n={3} /> Buat soal
+            <StepNo n={3} /> Buat
           </h2>
           <div>
-            <div className="text-3xl font-bold tracking-tight">
-              {total} <span className="text-base font-medium">soal</span>
+            <div className="text-6xl leading-none font-extrabold tracking-[-0.04em] tabular-nums">
+              {total} <span className="text-xl font-medium tracking-normal text-slate-600 dark:text-slate-400">soal</span>
             </div>
-            <div className="muted text-sm">
-              {PRESETS.find((p) => p.id === preset)?.name} · {DIFFICULTIES.find((d) => d.id === difficulty)?.label}
+            <div className="sr-only">
+              {PRESETS.find((p) => p.id === preset)?.name}, {DIFFICULTIES.find((d) => d.id === difficulty)?.label}
             </div>
           </div>
-          <dl className="space-y-1.5 text-sm">
-            {bp.sections.map((sec) => (
-              <div key={sec.subtest} className="flex items-center justify-between gap-2">
-                <dt className="flex items-center gap-2">
-                  <SubtestBadge subtest={sec.subtest} />
-                  <span className="muted">{specOf(sec.subtest).name}</span>
-                </dt>
-                <dd className="font-medium">{sec.count}</dd>
-              </div>
-            ))}
-            <div className="flex justify-between gap-2 border-t border-slate-200 pt-1.5 dark:border-slate-800">
-              <dt className="muted">Waktu ujian</dt>
-              <dd className="font-medium">{bp.durationMinutes} menit</dd>
+          {total > 0 && (
+            <div aria-hidden className="flex h-2 gap-0.5 overflow-hidden rounded-full">
+              {bp.sections.map((sec) => (
+                <span key={sec.subtest} className={subtestBar(sec.subtest)} style={{ width: `${(sec.count / total) * 100}%` }} />
+              ))}
+            </div>
+          )}
+          <dl className="text-[15px]">
+            <div className="space-y-1.5 pb-3">
+              {bp.sections.map((sec) => (
+                <div key={sec.subtest} className="flex items-center justify-between gap-3">
+                  <dt className="flex min-w-0 items-baseline gap-3">
+                    <span className={`st w-10 shrink-0 text-[13px] ${subtestClass(sec.subtest)}`}>{sec.subtest}</span>
+                    <span className="truncate">{specOf(sec.subtest).name.replace(/^Tes /, '')}</span>
+                  </dt>
+                  <dd className="font-bold tabular-nums">{sec.count}</dd>
+                </div>
+              ))}
+            </div>
+            <div className="flex justify-between gap-2 border-t border-slate-200 py-3 dark:border-slate-800">
+              <dt>Waktu ujian</dt>
+              <dd className="font-bold">{bp.durationMinutes} menit</dd>
             </div>
             {est.requests > 0 && est.minutes[1] > 0 && (
-              <div className="flex justify-between gap-2">
-                <dt className="muted">Lama pembuatan</dt>
-                <dd className="font-medium">
-                  ±{Math.max(1, Math.round(est.minutes[0]))}–{Math.max(2, Math.round(est.minutes[1]))} menit
+              <div className="flex justify-between gap-2 border-t border-slate-200 py-3 dark:border-slate-800">
+                <dt>Lama pembuatan</dt>
+                <dd className="font-bold">
+                  {Math.max(1, Math.round(est.minutes[0]))} sampai {Math.max(2, Math.round(est.minutes[1]))} menit
                 </dd>
               </div>
             )}
@@ -543,10 +567,10 @@ function NewSetForm() {
           {needsJob && !jobTitle.trim() && <p className="text-sm text-amber-800 dark:text-amber-300">Isi nama jabatan dulu.</p>}
           <div className="space-y-2">
             <button className="btn btn-primary w-full py-2.5 text-base" disabled={busy || !total || missingTopics || needsKey} onClick={generate}>
-              Buat Soal
+              Buat {total} soal
             </button>
             <button className="btn w-full" disabled={busy || !total} onClick={fromBank} title="Memakai soal yang sudah pernah dibuat. Tidak memakai kuota AI.">
-              Ambil dari Bank Soal (tanpa AI)
+              Ambil dari Bank Soal, tanpa AI
             </button>
             {!!reportedCount && (
               <label className="muted flex items-center gap-2 text-xs">
@@ -569,7 +593,7 @@ function NewSetForm() {
           </Link>
         ) : (
           <button className="btn btn-primary px-5" disabled={busy || !total || missingTopics} onClick={generate}>
-            Buat Soal
+            Buat {total} soal
           </button>
         )}
       </div>

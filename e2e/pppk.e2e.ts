@@ -16,7 +16,7 @@ test('PPPK is built in: a set from the job title, an exam scored 5/0 and 1–4, 
   // Buat Soal starts with the two selections of CASN.
   const selection = page.getByRole('radiogroup', { name: 'Seleksi' });
   await expect(selection.getByRole('radio', { name: /^CPNS/ })).toHaveAttribute('aria-checked', 'true');
-  await selection.getByRole('radio', { name: /^PPPK Kompetensi Teknis, Kompetensi Manajerial/ }).click();
+  await selection.getByRole('radio', { name: /^PPPK/ }).click();
   // ("Pengambilan Keputusan" is a topic, so the decree is matched by its full name.)
   await expect(page.locator('main')).not.toContainText(/Keputusan Men|MenPAN|Diktum|Sumber angka|2024/);
   await expect(page.getByText('Pengelola Umum Operasional: kompetensi teknis 45 soal')).toBeVisible();
@@ -24,7 +24,10 @@ test('PPPK is built in: a set from the job title, an exam scored 5/0 and 1–4, 
   await expect(page.getByRole('button', { name: /PPPK lengkap/ })).toContainText('130 menit');
   await page.getByLabel('Nama jabatan yang dilamar').fill('Arsiparis Ahli Pertama');
   await page.getByRole('button', { name: /Latihan Singkat/ }).click();
-  await page.getByRole('button', { name: 'Buat Soal', exact: true }).first().click();
+  await page
+    .getByRole('button', { name: /^Buat \d+ soal$/ })
+    .first()
+    .click();
   await page.waitForURL(/#\/sets\/[\w-]+$/);
   await expect(page.getByText('Semua soal selesai dibuat')).toBeVisible({ timeout: 60_000 });
   await expect(page.getByText('(40 dari 40 soal)')).toBeVisible();

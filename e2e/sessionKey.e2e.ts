@@ -37,7 +37,10 @@ test('a session-only key generates questions, is never stored, and is gone in a 
   await mockGemini(tab);
   await tab.goto('#/new');
   await tab.getByRole('button', { name: /Latihan Singkat/ }).click();
-  await tab.getByRole('button', { name: 'Buat Soal', exact: true }).first().click();
+  await tab
+    .getByRole('button', { name: /^Buat \d+ soal$/ })
+    .first()
+    .click();
   await tab.waitForURL(/#\/sets\/[\w-]+$/);
   await expect(tab.getByText(/hanya untuk sesi dan sudah hilang karena tab atau browser ditutup/).first()).toBeVisible();
 

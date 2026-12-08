@@ -18,7 +18,7 @@ test('matrix, transform and odd-one-out figures are drawn by the app and work ev
   // TIU with only the new figural topics: no AI, so no API key is needed.
   await page.goto('#/new');
   await page.getByRole('button', { name: /TIU saja/ }).click();
-  await page.getByText('Sesuaikan lebih lanjut (opsional)').click();
+  await page.getByText('Atur nama set, waktu, topik, dan nilai minimal').click();
   const pressed = page.locator('button[aria-pressed="true"]', { hasText: /^✓ / });
   for (const name of (await pressed.allTextContents()).map((t) => t.replace(/^✓ /, '').replace(/ \(gratis\)$/, ''))) {
     if (!NEW_TOPICS.includes(name)) await page.getByRole('button', { name: new RegExp(`^✓ ${name}( \\(gratis\\))?$`) }).click();
@@ -26,7 +26,10 @@ test('matrix, transform and odd-one-out figures are drawn by the app and work ev
   await expect(pressed).toHaveCount(3);
   await page.getByLabel('Jumlah').fill('6');
   await expect(page.getByText('Tidak memakai kuota AI.')).toBeVisible();
-  await page.getByRole('button', { name: 'Buat Soal', exact: true }).first().click();
+  await page
+    .getByRole('button', { name: /^Buat \d+ soal$/ })
+    .first()
+    .click();
   await page.waitForURL(/#\/sets\/[\w-]+$/);
   await expect(page.getByText('(6 dari 6 soal)')).toBeVisible({ timeout: 30_000 });
   const setUrl = page.url();

@@ -37,11 +37,14 @@ test('an imported exam package: questions from a job title, an exam without pass
   await page.getByRole('radio', { name: /Ujian Uji/ }).click();
   await expect(page.getByText(/bukan data resmi|Sumber angka/)).toHaveCount(0);
   await expect(page.getByText('Isi nama jabatan dulu.')).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Buat Soal', exact: true }).first()).toBeDisabled();
+  await expect(page.getByRole('button', { name: /^Buat \d+ soal$/ }).first()).toBeDisabled();
   await page.getByLabel('Nama jabatan yang dilamar').fill('Pranata Komputer');
   expect(await seriousViolations(page)).toEqual([]);
   await page.getByRole('button', { name: /Latihan Singkat/ }).click();
-  await page.getByRole('button', { name: 'Buat Soal', exact: true }).first().click();
+  await page
+    .getByRole('button', { name: /^Buat \d+ soal$/ })
+    .first()
+    .click();
   await page.waitForURL(/#\/sets\/[\w-]+$/);
   await expect(page.getByText('Semua soal selesai dibuat')).toBeVisible({ timeout: 60_000 });
   await expect(page.getByText('(20 dari 20 soal)')).toBeVisible();

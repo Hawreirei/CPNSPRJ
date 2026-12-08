@@ -27,7 +27,7 @@ test('Kisi-kisi SKD: each sub-material with its aim, practice and study links', 
   await expect(page.getByRole('heading', { name: 'Penalaran Analitis', level: 2 })).toBeVisible();
 
   await page.goto('#/kisi');
-  await page.getByRole('link', { name: 'Kartu: Bela negara' }).click();
+  await page.getByRole('link', { name: 'Kartu hafalan: Bela negara' }).click();
   await expect(page).toHaveURL(/#\/kartu\?dek=materi-bela-negara/);
   await expect(page.getByRole('button', { name: 'Pelajari Bela negara' })).toBeVisible();
 });

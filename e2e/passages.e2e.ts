@@ -25,7 +25,7 @@ test('reading passages keep their questions together everywhere, and hard TKP ex
   await page.goto('#/new');
   await page.getByRole('button', { name: /TIU saja/ }).click();
   await page.getByRole('button', { name: /^Sulit/ }).click();
-  await page.getByText('Sesuaikan lebih lanjut (opsional)').click();
+  await page.getByText('Atur nama set, waktu, topik, dan nilai minimal').click();
   const pressed = page.locator('button[aria-pressed="true"]', { hasText: /^✓ / });
   for (const name of (await pressed.allTextContents()).map((t) => t.replace(/^✓ /, '').replace(/ \(gratis\)$/, ''))) {
     if (name !== 'Pemahaman Bacaan') await page.getByRole('button', { name: new RegExp(`^✓ ${name}( \\(gratis\\))?$`) }).click();
@@ -33,7 +33,10 @@ test('reading passages keep their questions together everywhere, and hard TKP ex
   await page.getByLabel('Jumlah').fill('5');
   await page.getByRole('checkbox', { name: /TKP/ }).check();
   await page.getByLabel('Jumlah').nth(1).fill('3');
-  await page.getByRole('button', { name: 'Buat Soal', exact: true }).first().click();
+  await page
+    .getByRole('button', { name: /^Buat \d+ soal$/ })
+    .first()
+    .click();
   await page.waitForURL(/#\/sets\/[\w-]+$/);
   await expect(page.getByText('Semua soal selesai dibuat')).toBeVisible({ timeout: 60_000 });
   await expect(page.getByText('(8 dari 8 soal)')).toBeVisible();

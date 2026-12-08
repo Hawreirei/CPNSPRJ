@@ -161,11 +161,11 @@ export const easier = (d: Difficulty): Difficulty => (d === 'sulit' ? 'sedang' :
 export type PresetId = 'full' | 'twk' | 'tiu' | 'tkp' | 'mini';
 
 export const PRESETS: { id: PresetId; name: string; description: string }[] = [
-  { id: 'mini', name: 'Latihan Singkat', description: '10 soal tiap bagian (TWK, TIU, TKP). Cocok untuk mencoba.' },
+  { id: 'mini', name: 'Latihan Singkat', description: '10 soal tiap sub-tes. Cocok untuk mencoba.' },
   { id: 'full', name: 'SKD Lengkap', description: 'Seperti ujian sungguhan: TWK, TIU, dan TKP.' },
-  { id: 'twk', name: 'TWK saja', description: 'Wawasan kebangsaan: Pancasila, UUD 1945, sejarah, dll.' },
-  { id: 'tiu', name: 'TIU saja', description: 'Kemampuan verbal, hitungan, logika, dan gambar.' },
-  { id: 'tkp', name: 'TKP saja', description: 'Sikap dan perilaku dalam situasi kerja.' },
+  { id: 'twk', name: 'TWK saja', description: 'Pancasila, UUD 1945, sejarah, bela negara' },
+  { id: 'tiu', name: 'TIU saja', description: 'Verbal, hitungan, logika, dan gambar' },
+  { id: 'tkp', name: 'TKP saja', description: 'Sikap dan perilaku dalam situasi kerja' },
 ];
 
 export function buildPreset(id: PresetId, settings: Settings, difficulty: DifficultyChoice = 'campuran'): Blueprint {

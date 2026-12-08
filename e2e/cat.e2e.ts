@@ -65,7 +65,7 @@ test('Mode CAT: full screen, a locked sub-test order and tab switches recorded, 
   // No way back to TWK: not by arrow key, button, or grid.
   await page.keyboard.press('ArrowLeft');
   await expect(page.getByRole('heading', { name: 'Soal 11', exact: true })).toBeFocused();
-  await expect(page.getByRole('button', { name: '← Sebelumnya' })).toBeDisabled();
+  await expect(page.getByRole('button', { name: 'Sebelumnya', exact: true })).toBeDisabled();
   await expect(page.getByRole('button', { name: 'Soal 10, terjawab, terkunci' })).toBeDisabled();
   await expect(page.getByRole('button', { name: 'Soal 12, belum dijawab', exact: true })).toBeEnabled();
 

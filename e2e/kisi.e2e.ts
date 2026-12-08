@@ -32,7 +32,7 @@ test('an imported syllabus profile sets the topics for new sets, and its export 
 
   await page.goto('#/new');
   await page.getByRole('button', { name: /TWK saja/ }).click();
-  await page.getByText('Sesuaikan lebih lanjut (opsional)').click();
+  await page.getByText('Atur nama set, waktu, topik, dan nilai minimal').click();
   await expect(page.getByText('Topik dari profil kisi-kisi "Kisi-kisi uji".')).toBeVisible();
   await expect(page.getByRole('button', { name: '✓ Topik Uji Baru' })).toBeVisible();
   await expect(page.getByRole('button', { name: /^(✓ )?UUD 1945$/ })).toHaveCount(0);

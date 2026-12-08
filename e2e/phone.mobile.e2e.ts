@@ -135,7 +135,7 @@ test('an exam, a practice and the notebook are done by tapping, with targets big
   // Every option of a question can be hit with a finger: at least 44 px tall.
   expect((await smallest(options(page))).height).toBeGreaterThanOrEqual(44);
   await option(page, 'B').tap();
-  await page.getByRole('button', { name: 'Berikutnya →' }).tap();
+  await page.getByRole('button', { name: 'Berikutnya', exact: true }).tap();
   await expect(page.getByText('Soal 2', { exact: true })).toBeVisible();
   await option(page, KEY).tap();
   await page.getByRole('button', { name: 'Ragu-ragu' }).tap();
