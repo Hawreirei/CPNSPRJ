@@ -47,7 +47,7 @@ describe('prompts carry the aims', () => {
 
   it('asks TWK for applying values, not only recalling them', () => {
     const p = buildPrompt({ subtest: 'TWK', items: [{ topic: 'Bahasa Indonesia', difficulty: 'sedang' }] });
-    expect(p).toContain('pengetahuan DAN kemampuan menerapkannya');
+    expect(p).toContain('SETIAP soal berbentuk studi kasus atau stimulus');
     expect(p).toContain('bahasa persatuan');
   });
 

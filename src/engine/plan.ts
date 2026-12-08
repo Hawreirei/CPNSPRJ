@@ -8,6 +8,13 @@ import type { BatchItem, Blueprint, Difficulty, KeyLimits, PlanBatch, Settings, 
 
 const MIX: Difficulty[] = ['sedang', 'mudah', 'sedang', 'sulit', 'sedang', 'mudah', 'sulit', 'sedang', 'sedang', 'mudah'];
 
+/**
+ * Every question is HOTS (src/domain/prompts.ts). AI questions get that from the prompt at every
+ * level; questions the app draws itself (figures, tables) have no prompt, and their "mudah" is a
+ * single plain rule, so they are drawn at "sedang" at least, with more rules and larger steps.
+ */
+export const atLeastHots = (topic: string, level: Difficulty): Difficulty => (PROCEDURAL_TOPICS.has(topic) && level === 'mudah' ? 'sedang' : level);
+
 export const isProcedural = (b: Pick<PlanBatch, 'items'>) => b.items.length > 0 && b.items.every((i) => PROCEDURAL_TOPICS.has(i.topic));
 
 /** Questions per reading passage, and the most passage questions asked for in one request. */
@@ -87,11 +94,12 @@ export function planBatches(blueprint: Blueprint, batchSize: number): PlanBatch[
   for (const sec of blueprint.sections) {
     if (!sec.count || !sec.topics.length) continue;
     const sequence = topicSequence(sec.topics, sec.count, sec.weights);
-    const items: BatchItem[] = Array.from({ length: sec.count }, (_, i) => ({
-      topic: sequence[i],
+    const items: BatchItem[] = Array.from({ length: sec.count }, (_, i) => {
+      const topic = sequence[i];
       // Rotate the mix per topic round so a topic doesn't always get the same difficulty.
-      difficulty: sec.difficulty === 'campuran' ? MIX[(i + Math.floor(i / sec.topics.length) * 3) % MIX.length] : sec.difficulty,
-    }));
+      const level = sec.difficulty === 'campuran' ? MIX[(i + Math.floor(i / sec.topics.length) * 3) % MIX.length] : sec.difficulty;
+      return { topic, difficulty: atLeastHots(topic, level) };
+    });
     batches.push(...chunkItems(sec.subtest, items, batchSize));
   }
   return batches;

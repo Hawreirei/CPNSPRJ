@@ -2,6 +2,12 @@
 
 Perubahan yang terasa bagi pengguna, per versi. Berkas ini dibuat dari `src/data/changelog.ts` dengan `npm run changelog`; jangan diedit langsung.
 
+## 1.18.0 (2026-12-08)
+
+- Semua soal yang dibuat AI kini bertipe HOTS: menganalisis, mengevaluasi, atau mencipta, bukan hafalan. Tingkat kesulitan kini mengatur kedalaman penalarannya: Mudah = HOTS dasar, Sedang = HOTS setara SKD terbaru, Sulit = HOTS tinggi.
+- TWK selalu berupa studi kasus, bukan hafalan tanggal, tokoh, atau bunyi pasal. TIU memakai analogi tidak langsung, silogisme tiga premis atau lebih, hitungan dua langkah atau lebih, dan deret berpola berlapis. Setiap soal TKP berupa dilema dengan beberapa kepentingan yang bertabrakan.
+- Soal bacaan menanyakan simpulan, asumsi, dan penilaian argumen, bukan informasi yang tinggal disalin dari wacana. Soal gambar yang dibuat aplikasi paling mudah kini setara tingkat sedang.
+
 ## 1.17.2 (2026-12-07)
 
 - Perbaikan: Tryout Perdana Edisi 2 di akun lama memakai pilihan jawaban TKP versi lama, sehingga jawaban terbaik selalu yang paling panjang. Set itu kini otomatis memakai soal Edisi 2 yang benar; riwayat ujian yang sudah ada tidak berubah.

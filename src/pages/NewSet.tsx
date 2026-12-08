@@ -22,10 +22,11 @@ import { Paywall } from '../components/Paywall';
 import { SAAS } from '../lib/supabase';
 
 const DIFFICULTIES: { id: DifficultyChoice; label: string; hint: string }[] = [
-  { id: 'campuran', label: 'Campuran', hint: 'Mudah sampai sulit, seperti ujian asli (disarankan)' },
-  { id: 'mudah', label: 'Mudah', hint: 'Konsep dasar, satu langkah' },
-  { id: 'sedang', label: 'Sedang', hint: 'Setara rata-rata soal SKD' },
-  { id: 'sulit', label: 'Sulit', hint: 'Banyak langkah, pengecoh kuat' },
+  // Every level is HOTS (src/domain/prompts.ts); the level sets how deep the reasoning goes.
+  { id: 'campuran', label: 'Campuran', hint: 'Semua HOTS, dari dasar sampai tinggi, seperti ujian asli (disarankan)' },
+  { id: 'mudah', label: 'Mudah', hint: 'HOTS dasar: dua langkah penalaran' },
+  { id: 'sedang', label: 'Sedang', hint: 'HOTS setara soal SKD terbaru' },
+  { id: 'sulit', label: 'Sulit', hint: 'HOTS tinggi: banyak langkah, pengecoh sangat kuat' },
 ];
 
 const fmtReset = (t: number) => new Date(t).toLocaleString('id-ID', { weekday: 'long', hour: '2-digit', minute: '2-digit' });

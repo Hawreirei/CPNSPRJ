@@ -149,8 +149,8 @@ describe('passage prompt and reply', () => {
 
   it('asks for each passage with its number of questions', () => {
     const p = buildPassagePrompt({ items, sizes });
-    expect(p).toMatch(/^Wacana 1: 3 soal, kesulitan mudah/m);
-    expect(p).toMatch(/^Wacana 2: 2 soal, kesulitan sulit/m);
+    expect(p).toMatch(/^Wacana 1: 3 soal, kesulitan HOTS dasar/m);
+    expect(p).toMatch(/^Wacana 2: 2 soal, kesulitan HOTS tinggi/m);
     expect(p).toContain('"passages"');
   });
 

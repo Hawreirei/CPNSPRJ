@@ -4,18 +4,32 @@ import { topicAims } from './materi';
 import { modelGuide } from './questionModels';
 import type { BatchItem, Difficulty, Question, Subtest } from './types';
 
+/**
+ * Every question the app asks for is HOTS (owner's choice): the difficulty sets how deep the
+ * reasoning goes, never whether there is any. Stated in the system prompt so it holds for single,
+ * multi-sub-test, passage and "similar" requests alike.
+ */
+export const HOTS_RULES = `SEMUA soal WAJIB bertipe HOTS (Higher Order Thinking Skills): level kognitif C4 menganalisis, C5 mengevaluasi, atau C6 mencipta pada taksonomi Bloom, bukan sekadar mengingat (C1), memahami (C2), atau memakai rumus secara langsung (C3).
+- Soal memuat stimulus yang harus diolah lebih dulu: kasus, data, wacana singkat, atau situasi nyata. Jawaban tidak bisa didapat dari hafalan atau dengan mencocokkan kata di soal dengan kata di opsi.
+- Peserta harus berpikir paling sedikit dua langkah: memilah informasi yang relevan dari yang tidak, menghubungkan dua konsep atau lebih, menyimpulkan yang tersirat, atau menilai mana yang paling tepat.
+- Tingkat kesulitan hanya mengatur kedalaman penalaran; soal berkesulitan "HOTS dasar" tetap menuntut analisis.
+- Pengecoh lahir dari kesalahan berpikir yang khas: menyimpulkan terlalu jauh, membalik sebab-akibat, mengabaikan satu syarat, atau berhenti satu langkah terlalu cepat. Hanya peserta yang benar-benar bernalar yang memilih jawaban terbaik.
+- Pembahasan menunjukkan jalan berpikirnya langkah demi langkah dan menjelaskan mengapa pengecoh terkuat keliru.
+- Bila soal meminta model soal tertentu (misalnya "Nilai yang paling mendekati …" atau "Pasangan yang bernilai sama adalah …"), bentuk model itu tetap diikuti; daya pikirnya ada pada trik penyelesaian yang harus ditemukan peserta.`;
+
+const DIFF_GUIDE: Record<Difficulty, string> = {
+  mudah: 'HOTS dasar (C4 menganalisis: dua langkah penalaran, informasi kuncinya tersirat dalam stimulus)',
+  sedang: 'HOTS (C4–C5: tiga langkah penalaran atau lebih, setara soal SKD terbaru, pengecoh dari kesalahan berpikir yang umum)',
+  sulit: 'HOTS tinggi (C5–C6: multi-langkah, menggabungkan beberapa konsep atau syarat sekaligus, pengecoh sangat kuat)',
+};
+
 export const SYSTEM_PROMPT = `Anda adalah penyusun soal latihan SKD CPNS (Seleksi Kompetensi Dasar) yang teliti.
 Tulis soal ORISINAL dalam Bahasa Indonesia baku. Jangan menyalin soal resmi BKN atau soal bimbel.
 Setiap soal memiliki tepat 5 opsi (A–E). Pembahasan ditulis langkah demi langkah dan jelas untuk belajar mandiri.
 Gunakan notasi LaTeX di antara tanda $...$ hanya bila perlu (pecahan, pangkat, akar).
 Untuk TWK dan TIU: sebelum menulis, kerjakan sendiri soalnya dan pastikan "answer", kesimpulan pembahasan, dan nilai opsi itu saling cocok. Akhiri pembahasan dengan kalimat "Jawaban: <huruf opsi>." (contoh: "Jawaban: C.").
+${HOTS_RULES}
 Balas HANYA dengan JSON valid sesuai format yang diminta, tanpa teks lain.`;
-
-const DIFF_GUIDE: Record<Difficulty, string> = {
-  mudah: 'mudah (konsep dasar, satu langkah)',
-  sedang: 'sedang (setara rata-rata soal SKD)',
-  sulit: 'sulit (multi-langkah, pengecoh kuat, setara soal HOTS)',
-};
 
 /**
  * How options must be written so the answer cannot be picked without solving the question
@@ -66,7 +80,7 @@ function skdGuide(subtest: Subtest, topics: string[]): string {
   const list = topics.map((t) => `"${t}"`).join(', ');
   if (subtest === 'TWK') {
     return `Sub-tes: TWK (Tes Wawasan Kebangsaan). Topik: ${list}.
-SKD menilai pengetahuan DAN kemampuan menerapkannya: variasikan antara studi kasus penerapan nilai ("sikap yang mencerminkan ..."), pemahaman konsep, dan dasar hukum, dengan studi kasus paling sedikit separuh soal.
+SETIAP soal berbentuk studi kasus atau stimulus (peristiwa, kebijakan, kutipan teks, atau situasi di masyarakat atau tempat kerja) yang menuntut peserta menganalisis atau menilai penerapan nilai, konsep, atau dasar hukum. Jangan menulis soal hafalan langsung (tanggal, nama tokoh, bunyi pasal, atau isi sila tanpa konteks); pengetahuan itu dipakai untuk menalar kasusnya.
 Hanya satu opsi benar; pengecoh harus masuk akal.
 ${KEYED_OPTION_RULES}
 WAJIB isi "reference" dengan rujukan spesifik (contoh: "Sila ke-3 Pancasila", "UUD 1945 Pasal 27 ayat (3)", "Sumpah Pemuda 28 Oktober 1928").
@@ -79,6 +93,7 @@ Jika Anda tidak yakin fakta atau nomor pasal benar, isi "confidence": "low". Jan
     return `Sub-tes: TIU (Tes Intelegensia Umum). Topik: ${list}.
 Hanya satu opsi benar.
 ${KEYED_OPTION_RULES}
+Analogi memakai hubungan kata yang tidak langsung tampak (fungsi, sebab-akibat, proses, atau tingkatan), dengan pengecoh yang hubungannya mirip tetapi tidak sejajar. Silogisme dan penalaran analitis memakai tiga premis atau syarat atau lebih. Soal hitungan dibungkus dalam konteks dan memerlukan dua operasi atau lebih, bukan satu operasi langsung; deret angka memakai pola berlapis (dua pola selang-seling, pola tingkat dua, atau gabungan operasi).
 Untuk soal hitungan, pengecoh adalah hasil dari kesalahan hitung yang umum (lupa satu langkah, salah urutan operasi, salah satuan), bukan angka acak.${
       numeric.length
         ? `
@@ -95,7 +110,7 @@ Skor mencerminkan nilai pelayanan publik, integritas, dan profesionalisme ASN. A
 Pembahasan menjelaskan alasan skor tiap opsi. Tidak perlu "answer".
 ${GRADED_OPTION_RULES}
 Untuk SETIAP soal, skor 5 dan skor 4 harus sama-sama tampak benar; peserta baru bisa membedakannya bila memahami nilai pelayanan publik dan batas kewenangan ASN.
-Untuk soal berkesulitan sulit: buat DILEMA, yaitu dua atau lebih opsi yang sama-sama tampak baik (misalnya cepat tetapi melanggar prosedur, atau taat prosedur tetapi mengabaikan warga), sehingga pembeda skor 5 dan 4 halus tetapi bisa dijelaskan. Pada soal sulit, setiap opsi WAJIB punya "rationale": satu kalimat mengapa opsi itu mendapat skornya.`;
+SETIAP soal berupa DILEMA: dua atau lebih opsi sama-sama tampak baik (misalnya cepat tetapi melanggar prosedur, atau taat prosedur tetapi mengabaikan warga), sehingga pembeda skor 5 dan 4 halus tetapi bisa dijelaskan. Situasinya memuat beberapa kepentingan yang bertabrakan (warga, atasan, rekan, aturan, waktu), dan opsi terbaik adalah yang menyeimbangkannya, bukan yang paling ideal di atas kertas. Pada soal sulit, dilemanya melibatkan tiga kepentingan atau lebih, dan setiap opsi WAJIB punya "rationale": satu kalimat mengapa opsi itu mendapat skornya.`;
 }
 
 function formatSpec(subtest: Subtest): string {
@@ -212,7 +227,7 @@ export function buildPassagePrompt(opts: { items: BatchItem[]; sizes: number[]; 
   const parts = [
     `Sub-tes: TIU (Tes Intelegensia Umum). Topik: "Pemahaman Bacaan".
 Tulis wacana ORISINAL berbahasa Indonesia baku, 150 sampai 250 kata, bertema pelayanan publik, kebijakan, lingkungan, ekonomi, atau sosial budaya. Jangan menyalin teks yang sudah ada.
-Setiap soal harus bisa dijawab HANYA dari isi wacananya: gagasan utama, informasi tersurat, simpulan, makna kata dalam konteks, atau sikap penulis. Hanya satu opsi benar.
+Setiap soal harus bisa dijawab HANYA dari isi wacananya dan menuntut penalaran atas wacana: simpulan yang tersirat, asumsi penulis, pernyataan yang memperkuat atau melemahkan gagasan, implikasi, atau penilaian atas argumen. Jangan bertanya informasi tersurat yang jawabannya bisa disalin dari satu kalimat. Hanya satu opsi benar.
 Variasikan jenis pertanyaan di dalam satu wacana. Akhiri pembahasan dengan kalimat "Jawaban: <huruf opsi>.".`,
     `Buat ${opts.sizes.length} wacana berbeda, berurutan sesuai daftar ini, masing-masing dengan TEPAT jumlah soal yang diminta:\n${plan}`,
   ];
