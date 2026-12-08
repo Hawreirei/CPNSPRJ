@@ -123,6 +123,8 @@ export default function ScoreReport() {
 
   return (
     <div className="space-y-6">
+      {/* First, so its strip sits flush at the top of the page. */}
+      <BackupNudge finishedAt={a.finishedAt} />
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1>Laporan skor {practice && <Badge tone="blue">Latihan</Badge>}</h1>
@@ -140,8 +142,6 @@ export default function ScoreReport() {
           </Link>
         </div>
       </div>
-
-      <BackupNudge finishedAt={a.finishedAt} />
 
       {a.catMode && <CatModeCard aways={a.tabAways} lockedOrder={!!a.lockedOrder} />}
 

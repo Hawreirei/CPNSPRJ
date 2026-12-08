@@ -61,6 +61,8 @@ export default function Dashboard() {
 
   return (
     <div className="space-y-6 short:space-y-4">
+      {/* First, so its strip sits flush at the top of the page. */}
+      <BackupReminderCard />
       <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-3">
         <div className="min-w-0">
           {/* Phones: the date sits in the top bar and the board says what the heading says. */}
@@ -81,7 +83,6 @@ export default function Dashboard() {
       </div>
 
       <WhatsNewCard />
-      <BackupReminderCard />
       <StorageWarningCard />
 
       {last?.result ? (

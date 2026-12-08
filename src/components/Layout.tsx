@@ -1,4 +1,3 @@
-import { TopStripSlot } from './topStripSlot';
 import { useEffect, useState, Suspense } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { NavLink, Outlet, useMatch } from 'react-router-dom';
@@ -69,8 +68,6 @@ const QUICK: NavItem[] = [
 
 export default function Layout() {
   const [open, setOpen] = useState(false);
-  /** Where TopStrip notices go: the top of the content column, above the page. */
-  const [stripSlot, setStripSlot] = useState<HTMLElement | null>(null);
   const home = !!useMatch('/');
   const [today] = useState(() => new Date().toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'short' }));
   const updateWaiting = useUpdateWaiting();
@@ -190,14 +187,11 @@ export default function Layout() {
             </button>
           </div>
         )}
-        <div ref={setStripSlot} />
         <div className="mx-auto max-w-[1280px] p-4 md:px-8 md:py-7 xl:px-10">
           {/* Pages load on first visit; the menu stays put meanwhile. */}
-          <TopStripSlot.Provider value={stripSlot}>
-            <Suspense fallback={null}>
-              <Outlet />
-            </Suspense>
-          </TopStripSlot.Provider>
+          <Suspense fallback={null}>
+            <Outlet />
+          </Suspense>
         </div>
       </main>
     </div>
