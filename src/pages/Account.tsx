@@ -1,11 +1,12 @@
-import { useCallback, useEffect, useState, useSyncExternalStore, type FormEvent } from 'react';
+import { useEffect, useState, useSyncExternalStore, type FormEvent } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useAuth } from '../auth/context';
 import { inTrial, planLabel, rupiah, type PlanOffer } from '../auth/plan';
-import { fetchPlans } from '../auth/offers';
+import { claimOrders, fetchPlans } from '../auth/offers';
 import { importStarterBundles } from '../auth/starter';
 import { PageHeader } from '../components/ui';
-import { callFunction, getSupabase } from '../lib/supabase';
+import { PayDialog, PlanCards } from '../components/PlanPicker';
+import { getSupabase } from '../lib/supabase';
 import { fmtAgo } from '../domain/backupReminder';
 import { isWeakPasswordError, PASSWORD_RULE, passwordProblem } from '../auth/password';
 import { getSyncStatus, subscribeSyncStatus, syncNow, type SyncStatus } from '../sync/cloudSync';
@@ -17,7 +18,6 @@ interface Payment {
   status: string;
   created_at: string;
   paid_at: string | null;
-  mayar_link: string | null;
 }
 
 /** For the payment history while the plans are not on sale (row-level security then hides them). */
@@ -34,7 +34,7 @@ async function loadAccount(): Promise<{ plans: PlanOffer[] | null; payments: Pay
   const [p, pay, use] = await Promise.all([
     // null: the plans could not be read (offline); [] means sales are closed for now.
     fetchPlans().catch(() => null),
-    supabase.from('payments').select('id, plan, amount, status, created_at, paid_at, mayar_link').order('created_at', { ascending: false }).limit(10),
+    supabase.from('payments').select('id, plan, amount, status, created_at, paid_at').order('created_at', { ascending: false }).limit(10),
     supabase.from('ai_usage').select('output_tokens').gte('at', monthStart.toISOString()),
   ]);
   return {
@@ -44,22 +44,15 @@ async function loadAccount(): Promise<{ plans: PlanOffer[] | null; payments: Pay
   };
 }
 
-/** Ask the server to check this account's open payments with Mayar. */
-const checkPayments = () => callFunction<{ activated: number }>('billing', { action: 'verify' }).catch((e: unknown) => (e instanceof Error ? e : new Error(String(e))));
-
-/** Where Mayar sends the buyer back after paying: this page, which then checks the payment. */
-const returnUrl = () => `${location.origin}${location.pathname}#/akun`;
-
 export default function Account() {
   const { session, profile, paid, access, refreshProfile, signOut } = useAuth();
   const trial = inTrial(profile);
-  const [params, setParams] = useSearchParams();
+  const [params] = useSearchParams();
   // undefined: loading; null: could not be read; []: none on sale yet.
   const [plans, setPlans] = useState<PlanOffer[] | null | undefined>(undefined);
   const [payments, setPayments] = useState<Payment[]>([]);
   const [usage, setUsage] = useState<number | null>(null);
-  const [mobile, setMobile] = useState('');
-  const [busy, setBusy] = useState<string | null>(null);
+  const [picked, setPicked] = useState<PlanOffer | null>(null);
   const [msg, setMsg] = useState<{ tone: 'ok' | 'err'; text: string } | null>(null);
 
   const [version, setVersion] = useState(0);
@@ -78,48 +71,24 @@ export default function Account() {
     };
   }, [version]);
 
-  const showResult = useCallback(
-    (r: { activated: number } | Error, quiet: boolean) => {
-      setBusy(null);
-      if (r instanceof Error) {
-        if (!quiet) setMsg({ tone: 'err', text: r.message });
-        return;
-      }
-      reload();
-      void refreshProfile().then((p) => {
-        if (r.activated) {
-          setMsg({ tone: 'ok', text: `Pembayaran diterima. ${planLabel(p)}. Terima kasih!` });
-          void importStarterBundles();
-        } else if (!quiet) setMsg({ tone: 'err', text: 'Belum ada pembayaran baru yang lunas. Bila Anda baru saja membayar, tunggu sebentar lalu cek lagi.' });
-      });
-    },
-    [refreshProfile],
-  );
-
-  // Back from Mayar (…#/akun?payment=…): check right away, quietly.
-  const returned = params.get('payment');
+  // A Lynk.id order paid before this account could take it (an email confirmed later, say): take it now.
   useEffect(() => {
-    if (!returned) return;
-    void checkPayments().then((r) => {
-      setParams({}, { replace: true });
-      showResult(r, true);
-    });
-  }, [returned, showResult, setParams]);
-
-  async function buy(planId: string) {
-    setMsg(null);
-    setBusy(planId);
-    try {
-      const { link } = await callFunction<{ link: string }>('billing', { action: 'checkout', plan: planId, mobile, returnUrl: returnUrl() });
-      window.location.assign(link);
-    } catch (e) {
-      setMsg({ tone: 'err', text: (e as Error).message });
-      setBusy(null);
-    }
-  }
+    let live = true;
+    void claimOrders()
+      .then(async (r) => {
+        if (!live || !r.activated) return;
+        const p = await refreshProfile();
+        setMsg({ tone: 'ok', text: `Pembayaran Lynk.id diterima. ${planLabel(p)}. Terima kasih!` });
+        void importStarterBundles();
+        reload();
+      })
+      .catch(() => {});
+    return () => {
+      live = false;
+    };
+  }, [refreshProfile]);
 
   const lifetime = profile?.plan === 'lifetime';
-  const pending = payments.some((p) => p.status === 'pending');
 
   return (
     <div className="max-w-3xl space-y-5">
@@ -162,51 +131,27 @@ export default function Account() {
 
       {!lifetime && plans?.length !== 0 && (
         <section className="card space-y-4">
-          <h2>{paid ? 'Perpanjang atau tingkatkan' : 'Pilih paket'}</h2>
           <div>
-            <label className="label" htmlFor="acc-mobile">
-              Nomor HP (untuk pembayaran)
-            </label>
-            <input id="acc-mobile" className="input max-w-xs" inputMode="tel" placeholder="081234567890" value={mobile} onChange={(e) => setMobile(e.target.value)} />
-            <p className="muted mt-1 text-xs">Diminta oleh Mayar untuk bukti pembayaran. Bayar dengan QRIS, transfer bank (VA), e-wallet, atau kartu.</p>
+            <h2>{paid ? 'Perpanjang atau tingkatkan' : 'Pilih paket'}</h2>
+            <p className="muted text-sm">Bayar lewat Lynk.id dengan QRIS, e-wallet, atau transfer bank. Paket aktif otomatis setelah pembayaran masuk.</p>
           </div>
-          <div className="grid gap-3 sm:grid-cols-2">
-            {plans?.map((p) => (
-              <div key={p.id} className="rounded-xl border border-slate-200 p-4 dark:border-slate-700">
-                <div className="font-semibold">{p.name}</div>
-                <div className="my-1 text-2xl font-bold">{rupiah(p.price)}</div>
-                <p className="muted mb-3 text-xs">
-                  {p.days
-                    ? `Akses penuh ${p.days} hari. Bayar lagi kapan saja untuk menambah ${p.days} hari.`
-                    : 'Sekali bayar, akses penuh selamanya dengan batas pemakaian AI yang wajar per bulan.'}
-                </p>
-                <button className="btn btn-primary w-full justify-center" disabled={!!busy || !mobile.trim()} onClick={() => buy(p.id)}>
-                  {busy === p.id ? 'Membuka pembayaran…' : 'Bayar'}
-                </button>
-              </div>
-            ))}
-            {plans === undefined && <p className="muted text-sm">Memuat paket…</p>}
-            {plans === null && <p className="muted text-sm">Paket belum bisa dimuat. Periksa koneksi internet, lalu buka halaman ini lagi.</p>}
-          </div>
+          {plans && <PlanCards plans={plans} onPick={setPicked} />}
+          {plans === undefined && <p className="muted text-sm">Memuat paket…</p>}
+          {plans === null && <p className="muted text-sm">Paket belum bisa dimuat. Periksa koneksi internet, lalu buka halaman ini lagi.</p>}
         </section>
       )}
+      <PayDialog
+        plan={picked}
+        onClose={() => {
+          setPicked(null);
+          reload();
+        }}
+      />
 
       {payments.length > 0 && (
         <section className="card space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2>Riwayat pembayaran</h2>
-            {pending && (
-              <button
-                className="btn btn-sm"
-                disabled={!!busy}
-                onClick={() => {
-                  setBusy('verify');
-                  void checkPayments().then((r) => showResult(r, false));
-                }}
-              >
-                {busy === 'verify' ? 'Memeriksa…' : 'Saya sudah bayar, cek sekarang'}
-              </button>
-            )}
           </div>
           <ul className="divide-y divide-slate-200 text-sm dark:divide-slate-800">
             {payments.map((p) => (
@@ -217,11 +162,6 @@ export default function Account() {
                 </span>
                 <span className="flex items-center gap-2">
                   <span className={p.status === 'paid' ? 'text-green-700 dark:text-green-300' : 'muted'}>{STATUS[p.status] ?? p.status}</span>
-                  {p.status === 'pending' && p.mayar_link && (
-                    <a className="btn btn-sm" href={p.mayar_link}>
-                      Lanjut bayar
-                    </a>
-                  )}
                 </span>
               </li>
             ))}

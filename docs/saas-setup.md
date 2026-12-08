@@ -7,10 +7,11 @@ Mode akun aktif bila aplikasi dibangun dengan `VITE_SUPABASE_URL` dan `VITE_SUPA
 | Bagian | Isi |
 | --- | --- |
 | Supabase project | `aehnismvyxgihmsftane` (Hawreirei's Project 2) |
-| Tabel | `plans` (harga), `profiles` (status langganan), `payments` (Mayar), `ai_usage` (pemakaian AI), `bundles` (paket soal bawaan), `user_data` (data belajar tiap akun) |
+| Tabel | `plans` (harga dan produk Lynk.id), `profiles` (status langganan), `payments` (riwayat pembayaran), `lynk_orders` (pesanan Lynk.id), `ai_usage` (pemakaian AI), `bundles` (paket soal bawaan), `user_data` (data belajar tiap akun) |
 | Edge Function `ai` | Memanggil Gemini dengan API key pemilik aplikasi, hanya untuk akun berlangganan, dengan batas wajar token per bulan |
-| Edge Function `billing` | Membuat tagihan Mayar (`checkout`) dan mengecek tagihan yang sudah dibayar (`verify`) |
-| Edge Function `mayar-webhook` | Dipanggil Mayar saat pembayaran lunas; isi webhook tidak dipercaya begitu saja, status selalu dicek ulang ke API Mayar |
+| Edge Function `lynk-webhook` | Dipanggil Lynk.id untuk setiap pesanan selesai: mencatat pesanan dan mengaktifkan paket untuk akun dengan email pembeli |
+| Edge Function `billing` | `claim`: memberikan pesanan Lynk.id ke akun yang memanggil, baik yang dibayar dengan emailnya maupun dengan email lain (nomor pesanan dan email) |
+| Mayar (cadangan) | `billing` (`checkout`, `verify`) dan `mayar-webhook` masih ada bila suatu saat ingin kembali ke Mayar, tetapi tidak dipakai aplikasi |
 | Migrasi | `supabase/migrations/` |
 
 Pengguna hanya bisa membaca datanya sendiri (row-level security).
@@ -23,8 +24,11 @@ Alur pengguna:
    - Selama trial semua fitur terbuka, tetapi hanya **1 set baru** yang boleh dibuat dengan AI. Server mencatat set itu di `profiles.trial_set_id` saat set mulai dibuat dan menolak set lain.
    - Pemakaian AI selama trial dibatasi `TRIAL_OUTPUT_TOKENS` token keluaran (bawaan 150.000, cukup untuk sekitar 3 set SKD lengkap; ubah lewat secret dengan nama itu).
    - Setelah 2 hari, aplikasi hanya menampilkan halaman Akun sampai pengguna berlangganan atau membeli akses selamanya. Server juga menolak permintaan AI.
-2. Di menu **Akun**, pengguna memilih paket, mengisi nomor HP, lalu diarahkan ke halaman bayar Mayar.
-3. Setelah bayar, Mayar mengembalikan pengguna ke `#/akun?payment=…`. Aplikasi meminta server mengecek tagihan itu, dan webhook Mayar melakukan hal yang sama di belakang. Mana pun yang lebih dulu akan mengaktifkan langganan.
+2. Di menu **Akun** (atau layar "trial berakhir"), pengguna memilih paket, lalu menekan **Bayar otomatis via Lynk.id**, yang membuka halaman produk Lynk.id. Pengguna diminta mengisi email akunnya saat checkout.
+3. Setelah lunas, Lynk.id memanggil `lynk-webhook`. Pesanan dicatat di `lynk_orders` dan paket langsung aktif untuk akun dengan email itu (fungsi `claim_lynk_order`, lalu `apply_payment`). Dialog bayar di aplikasi memeriksa akun setiap beberapa detik dan menampilkan "Pembayaran diterima" begitu aktif.
+   - Membayar sebelum punya akun: pesanan menunggu dan diberikan otomatis saat email itu mendaftar.
+   - Membayar dengan email lain: pengguna membuka **Sudah bayar di Lynk.id pakai email lain?** di dialog bayar, lalu mengisi nomor pesanan (Ref ID) dan email saat membayar.
+   - Pesanan hanya diberikan ke akun yang emailnya sudah terverifikasi (Google, atau email yang sudah dikonfirmasi).
 4. Bulanan: setiap pembayaran menambah 30 hari (sisa hari tidak hilang). Selamanya: tanpa batas waktu.
 
 ## Langkah yang perlu dilakukan pemilik aplikasi (sekali saja)
@@ -62,29 +66,34 @@ Supabase Dashboard → **Edge Functions → Secrets**:
 | Nama | Isi | Wajib |
 | --- | --- | --- |
 | `GEMINI_API_KEY` | API key dari [Google AI Studio](https://aistudio.google.com/apikey) | Ya |
-| `MAYAR_API_KEY` | API key dari dashboard Mayar (menu Integrasi / API Key) | Ya |
-| `MAYAR_WEBHOOK_TOKEN` | Teks acak buatan sendiri, misalnya 32 huruf dan angka | Disarankan |
+| `LYNK_WEBHOOK_TOKEN` | Teks acak buatan sendiri, misalnya 32 huruf dan angka. Tanpa ini webhook Lynk.id ditolak. | Ya |
+| `LYNK_MERCHANT_KEY` | Merchant Key dari dashboard Lynk.id. Hanya dipakai untuk mencatat di log apakah tanda tangan pesanan cocok. | Tidak |
 | `AI_MODEL` | Model Gemini; bawaan `gemini-flash-latest` | Tidak |
-| `MAYAR_BASE_URL` | `https://api.mayar.io/hl/v2` untuk sandbox; bawaan `https://api.mayar.id/hl/v2` | Tidak |
-| `APP_ORIGINS` | Alamat aplikasi yang boleh dituju setelah bayar, dipisah koma; bawaan `https://skorin.pages.dev,https://hawreirei.github.io,http://localhost:5173,http://localhost:4173` | Tidak |
+| `TRIAL_OUTPUT_TOKENS` | Batas token keluaran AI selama trial; bawaan 150.000 | Tidak |
 
 Modal awal: API key Gemini versi gratis bisa dipakai untuk mulai (dengan batas permintaan per menit dan per hari). Setelah ada pelanggan yang membayar, aktifkan billing Gemini dari pendapatan itu agar batasnya naik. Satu set SKD lengkap memakai sekitar 50 ribu token keluaran. Batas per bulan untuk setiap paket diatur di kolom `plans.monthly_output_tokens`.
 
-### 4. Webhook Mayar
+### 4. Produk dan webhook Lynk.id
 
-Di dashboard Mayar, menu webhook, isi URL:
+1. Di Lynk.id, buat dua produk digital: misalnya **SKORIN Langganan Bulanan** dan **SKORIN Akses Selamanya**, dengan harga yang sama seperti di tabel `plans`.
+2. Isi kolom di tabel `plans` (Table Editor) untuk tiap paket:
+   - `lynk_url`: tautan produk di Lynk.id (halaman yang dibuka pembeli)
+   - `lynk_title`: potongan nama produk yang khas, misalnya `Langganan Bulanan` dan `Akses Selamanya`. Pesanan dikenali dari nama produknya; bila tidak cocok, dari nominal yang dibayar.
+   - `list_price` (opsional): harga coret yang ditampilkan di samping harga
+   - `active` = `true` agar paket tampil di aplikasi
+3. Di Lynk.id, buka **Settings → Integrations → Webhooks**, isi URL berikut, klik **Save URL**, lalu **Test URL**:
 
 ```
-https://aehnismvyxgihmsftane.supabase.co/functions/v1/mayar-webhook?token=<MAYAR_WEBHOOK_TOKEN>
+https://aehnismvyxgihmsftane.supabase.co/functions/v1/lynk-webhook?token=<LYNK_WEBHOOK_TOKEN>
 ```
 
-Coba dulu di sandbox Mayar (`web.mayar.io`) dengan `MAYAR_BASE_URL` sandbox dan API key sandbox: beli paket bulanan dari menu Akun, bayar dengan metode uji, lalu pastikan status di Akun berubah menjadi "Langganan aktif sampai …". Bila berhasil, ganti ke API key produksi dan hapus `MAYAR_BASE_URL`.
+Fitur webhook mungkin hanya ada di paket Lynk.id tertentu. Lynk.id tidak menerbitkan format webhooknya; aplikasi membaca bentuk yang dipakai integrasi lain (pesanan di `data.message_data`: `ref_id`, `customer.email`, `items[].title`, `totals.grand_total`) dan mencari tiap kolom di beberapa tempat. Setiap pesanan yang masuk tersimpan apa adanya di `lynk_orders.payload`, jadi setelah pembelian uji pertama, periksa tabel itu dan log **Edge Functions → lynk-webhook → Logs**. Pesanan yang paketnya tidak dikenali tetap tersimpan dengan `plan` kosong: isi `plan` lalu jalankan `select claim_lynk_order('<ref>', '<id akun>');` di SQL Editor.
 
-Bila pembayaran sudah lunas tetapi akses belum aktif, pengguna bisa menekan **Saya sudah bayar, cek sekarang** di menu Akun. Log Edge Function ada di Supabase Dashboard → **Edge Functions → Logs**.
+Uji coba: beli produk termurah dengan akun Google lain (atau beri kupon 100% di Lynk.id), lalu pastikan dialog bayar berubah menjadi "Pembayaran diterima" dan status di Akun ikut berubah.
 
 ## Mengubah harga dan paket soal
 
-- **Harga**: Table Editor → `plans` → ubah `price` (rupiah) atau `days`. Langsung berlaku tanpa deploy ulang.
+- **Harga**: ubah harga produk di Lynk.id, lalu samakan `price` di Table Editor → `plans` (dipakai untuk tampilan dan untuk mengenali pesanan dari nominalnya). Langsung berlaku tanpa deploy ulang.
 - **Memberi akses manual** (misalnya untuk penguji): SQL Editor →
   `update profiles set plan = 'lifetime' where email = '…';`
 - **Paket soal trial**: sumbernya `scripts/starter/set{1,2}-{twk,tiu,tkp}.json`. Setelah diubah, bangun ulang dan periksa dengan

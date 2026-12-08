@@ -17,6 +17,14 @@ export interface Release {
 
 export const CHANGELOG: Release[] = [
   {
+    version: '1.19.0',
+    date: '2026-12-08',
+    items: [
+      'Berlangganan kini lewat Lynk.id: pilih paket bulanan atau akses selamanya, bayar dengan QRIS, e-wallet, atau transfer bank, dan paket aktif otomatis begitu pembayaran masuk. Isi email akun Anda saat checkout.',
+      'Sudah bayar di Lynk.id dengan email lain? Aktifkan dari dialog bayar dengan nomor pesanan dan email yang dipakai saat membayar.',
+    ],
+  },
+  {
     version: '1.18.1',
     date: '2026-12-08',
     items: [
