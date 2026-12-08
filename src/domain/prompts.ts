@@ -1,4 +1,4 @@
-import { EQUAL_PAIRS, NEAREST_VALUE, NUMERIC_TOPICS, QUANT_COMPARISON } from './blueprint';
+import { EQUAL_PAIRS, NEAREST_VALUE, NUMERIC_TOPICS, PASSAGE_TOPIC, QUANT_COMPARISON } from './blueprint';
 import { isGraded, isSkd, packageOf, scoringOf, specOf } from './examPackage';
 import { topicAims } from './materi';
 import { modelGuide } from './questionModels';
@@ -93,7 +93,7 @@ Jika Anda tidak yakin fakta atau nomor pasal benar, isi "confidence": "low". Jan
     return `Sub-tes: TIU (Tes Intelegensia Umum). Topik: ${list}.
 Hanya satu opsi benar.
 ${KEYED_OPTION_RULES}
-Analogi memakai hubungan kata yang tidak langsung tampak (fungsi, sebab-akibat, proses, atau tingkatan), dengan pengecoh yang hubungannya mirip tetapi tidak sejajar. Silogisme dan penalaran analitis memakai tiga premis atau syarat atau lebih. Soal hitungan dibungkus dalam konteks dan memerlukan dua operasi atau lebih, bukan satu operasi langsung; deret angka memakai pola berlapis (dua pola selang-seling, pola tingkat dua, atau gabungan operasi).
+Analogi memakai hubungan kata yang tidak langsung tampak (fungsi, sebab-akibat, proses, atau tingkatan), dengan pengecoh yang hubungannya mirip tetapi tidak sejajar. Silogisme tetap dari dua pernyataan sesuai kisi-kisi, tetapi dengan kuantor atau negasi yang menjebak (sebagian, tidak ada, bukan) dan kesimpulan yang harus diuji, bukan disalin. Penalaran analitis memakai tiga syarat atau lebih. Soal hitungan dibungkus dalam konteks dan memerlukan dua operasi atau lebih, bukan satu operasi langsung; deret angka memakai pola berlapis (dua pola selang-seling, pola tingkat dua, atau gabungan operasi).
 Untuk soal hitungan, pengecoh adalah hasil dari kesalahan hitung yang umum (lupa satu langkah, salah urutan operasi, salah satuan), bukan angka acak.${
       numeric.length
         ? `
@@ -228,7 +228,8 @@ export function buildPassagePrompt(opts: { items: BatchItem[]; sizes: number[]; 
     `Sub-tes: TIU (Tes Intelegensia Umum). Topik: "Pemahaman Bacaan".
 Tulis wacana ORISINAL berbahasa Indonesia baku, 150 sampai 250 kata, bertema pelayanan publik, kebijakan, lingkungan, ekonomi, atau sosial budaya. Jangan menyalin teks yang sudah ada.
 Setiap soal harus bisa dijawab HANYA dari isi wacananya dan menuntut penalaran atas wacana: simpulan yang tersirat, asumsi penulis, pernyataan yang memperkuat atau melemahkan gagasan, implikasi, atau penilaian atas argumen. Jangan bertanya informasi tersurat yang jawabannya bisa disalin dari satu kalimat. Hanya satu opsi benar.
-Variasikan jenis pertanyaan di dalam satu wacana. Akhiri pembahasan dengan kalimat "Jawaban: <huruf opsi>.".`,
+Variasikan jenis pertanyaan di dalam satu wacana. Akhiri pembahasan dengan kalimat "Jawaban: <huruf opsi>.".
+${topicAims('TIU', [PASSAGE_TOPIC])}`,
     `Buat ${opts.sizes.length} wacana berbeda, berurutan sesuai daftar ini, masing-masing dengan TEPAT jumlah soal yang diminta:\n${plan}`,
   ];
   if (opts.avoid?.length)

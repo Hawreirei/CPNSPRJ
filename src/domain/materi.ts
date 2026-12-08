@@ -1,4 +1,4 @@
-import { materiOf } from '../data/materiSkd';
+import { FIGURAL_EXTRA, MATERI_SKD, materiOf, SUBTEST_AIM } from '../data/materiSkd';
 import { EQUAL_PAIRS, NEAREST_VALUE } from './blueprint';
 import type { Subtest } from './types';
 
@@ -71,11 +71,43 @@ export function topicAim(subtest: Subtest, topic: string): string | undefined {
   return [aim, form ? `Bentuk soal: ${form}` : ''].filter(Boolean).join('\n');
 }
 
-/** The aims of the given topics, one block per topic that has one; empty when none has. */
+/**
+ * The sub-test's whole grid, sub-materials by name ("Kemampuan verbal: analogi, silogisme,
+ * analitis; …"), so every question is written for one of them; empty for a sub-test the grid
+ * does not cover.
+ */
+export function gridOf(subtest: Subtest): string {
+  const subs = MATERI_SKD.filter((m) => m.subtest === subtest);
+  if (!subs.length) return '';
+  const groups = [...new Set(subs.map((m) => m.group ?? ''))];
+  const list = groups
+    .map((g) => {
+      const names = subs.filter((m) => (m.group ?? '') === g).map((m) => m.name.toLowerCase());
+      return g ? `${g.toLowerCase()} (${names.join(', ')})` : names.join(', ');
+    })
+    .join('; ');
+  return `Kisi-kisi SKD terbaru untuk ${subtest}: ${SUBTEST_AIM.toLowerCase()} ${list}. Setiap soal WAJIB menguji salah satu sub-materi itu.`;
+}
+
+/**
+ * The grid, then the aims of the given topics, one block per topic that has one. A topic the grid
+ * does not have (a learner's own syllabus) is written as the nearest sub-material of the grid.
+ */
 export function topicAims(subtest: Subtest, topics: string[]): string {
+  const grid = gridOf(subtest);
   const lines = topics.flatMap((t) => {
     const a = topicAim(subtest, t);
     return a ? [`- ${t}: ${a}`] : [];
   });
-  return lines.length ? `Tujuan dan bentuk soal per topik (kisi-kisi SKD terbaru):\n${lines.join('\n')}` : '';
+  // The app's own figural topics train the grid's figural ability without matching one sub-material by name.
+  const outside = grid ? topics.filter((t) => !topicAim(subtest, t) && !FIGURAL_EXTRA.includes(t)) : [];
+  return [
+    grid,
+    lines.length ? `Tujuan dan bentuk soal per topik (kisi-kisi SKD terbaru):\n${lines.join('\n')}` : '',
+    outside.length
+      ? `Topik ${outside.map((t) => `"${t}"`).join(', ')} tidak disebut di kisi-kisi SKD terbaru: tulis soalnya sebagai soal sub-materi kisi-kisi di atas yang paling dekat dengan topik itu.`
+      : '',
+  ]
+    .filter(Boolean)
+    .join('\n');
 }

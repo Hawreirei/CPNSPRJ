@@ -5,7 +5,8 @@ Perubahan yang terasa bagi pengguna, per versi. Berkas ini dibuat dari `src/data
 ## 1.18.0 (2026-12-08)
 
 - Semua soal yang dibuat AI kini bertipe HOTS: menganalisis, mengevaluasi, atau mencipta, bukan hafalan. Tingkat kesulitan kini mengatur kedalaman penalarannya: Mudah = HOTS dasar, Sedang = HOTS setara SKD terbaru, Sulit = HOTS tinggi.
-- TWK selalu berupa studi kasus, bukan hafalan tanggal, tokoh, atau bunyi pasal. TIU memakai analogi tidak langsung, silogisme tiga premis atau lebih, hitungan dua langkah atau lebih, dan deret berpola berlapis. Setiap soal TKP berupa dilema dengan beberapa kepentingan yang bertabrakan.
+- TWK selalu berupa studi kasus, bukan hafalan tanggal, tokoh, atau bunyi pasal. TIU memakai analogi tidak langsung, silogisme dua pernyataan dengan kuantor atau negasi yang menjebak, penalaran analitis dengan tiga syarat atau lebih, hitungan dua langkah atau lebih, dan deret berpola berlapis. Setiap soal TKP berupa dilema dengan beberapa kepentingan yang bertabrakan.
+- Setiap permintaan soal SKD kini memuat seluruh sub-materi kisi-kisi SKD terbaru, dan setiap soal wajib menguji salah satunya. Topik lama yang sudah tidak ada di kisi-kisi (Sinonim, Antonim, dan lima aspek TKP lama) tidak dibuat lagi, juga saat membuat varian, ulang topik lemah, atau "soal serupa": soalnya dibuat dengan topik terbaru penggantinya.
 - Soal bacaan menanyakan simpulan, asumsi, dan penilaian argumen, bukan informasi yang tinggal disalin dari wacana. Soal gambar yang dibuat aplikasi paling mudah kini setara tingkat sedang.
 
 ## 1.17.2 (2026-12-07)

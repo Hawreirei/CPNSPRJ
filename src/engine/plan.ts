@@ -1,4 +1,4 @@
-import { PASSAGE_TOPIC, PROCEDURAL_TOPICS } from '../domain/blueprint';
+import { currentTopic, isLegacyTopic, PASSAGE_TOPIC, PROCEDURAL_TOPICS } from '../domain/blueprint';
 import { isGraded } from '../domain/examPackage';
 import { withModels } from '../domain/questionModels';
 import { DEFAULT_PRICES, FALLBACK_PRICE } from '../providers/types';
@@ -36,8 +36,10 @@ export function balancedSizes(n: number, size: number): number[] {
 }
 
 /** Chunk items into batches: procedural topics alone (no AI), the rest mixed up to `batchSize`. */
-export function chunkItems(subtest: Subtest, items: BatchItem[], batchSize: number, basedOn?: string[]): PlanBatch[] {
+export function chunkItems(subtest: Subtest, wanted: BatchItem[], batchSize: number, basedOn?: string[]): PlanBatch[] {
   const batches: PlanBatch[] = [];
+  // New questions follow the newest SKD grid, whatever topic the request came with.
+  const items = wanted.map((it) => (isLegacyTopic(subtest, it.topic) ? { ...it, topic: currentTopic(subtest, it.topic) } : it));
   const procedural = items.filter((i) => PROCEDURAL_TOPICS.has(i.topic));
   const groups = new Map<string, BatchItem[]>();
   for (const it of procedural) groups.set(`${it.topic}|${it.difficulty}`, [...(groups.get(`${it.topic}|${it.difficulty}`) ?? []), it]);
