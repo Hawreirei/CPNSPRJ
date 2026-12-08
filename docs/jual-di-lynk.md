@@ -1,145 +1,99 @@
-# Teks untuk Lynk.id: deskripsi produk dan panduan pembeli
+# Menjual akses SKORIN di Lynk.id
 
-Ganti semua isian dalam kurung siku `[...]` sebelum dipakai. Angka dan fitur di bawah mengikuti aplikasi versi 1.3.0.
+Teks produk dan cara mengaktifkan akses pembeli. Mengikuti aplikasi versi 1.17.2: akun, trial 2 hari, AI sudah termasuk, dan paket berbayar di menu Akun (Mayar).
 
----
-
-## BAGIAN 1. Halaman produk di Lynk
-
-### Judul produk
-
-Bundel Latihan SKD CPNS 2026 + Aplikasi Simulasi CAT (Soal, Kunci, Pembahasan)
-
-### Deskripsi (tempel ke kolom deskripsi)
-
-**Latihan SKD yang rapi: soal, kunci, pembahasan, dan simulasi CAT dalam satu paket.**
-
-Bingung latihan dari soal yang acak dan tanpa pembahasan? Paket ini memberi Anda bank soal siap pakai dan aplikasi untuk mengerjakannya seperti ujian sungguhan.
-
-**Yang Anda dapat**
-- [JUMLAH SET] set latihan, total [JUMLAH SOAL] soal TWK, TIU, dan TKP
-- Kunci jawaban, skor TKP per opsi (1 sampai 5), dan pembahasan langkah demi langkah
-- Aplikasi latihan yang bisa dibuka di HP maupun laptop, tanpa daftar dan tanpa login
-- Semua soal langsung masuk ke Set Saya dan Bank Soal begitu bundel diimpor
-- Pembaruan bundel: [JELASKAN, misalnya "gratis lewat link yang sama" atau hapus baris ini]
-
-**Fitur aplikasi**
-- **Simulasi CAT**: timer, grid nomor soal, tanda ragu-ragu, dan layar penuh
-- **Mode Latihan**: kunci dan pembahasan langsung tampil setelah menjawab
-- **Laporan Skor**: skor per sub-tes dibanding ambang batas, soal yang memakan waktu, dan saran latihan berikutnya
-- **Buku Kesalahan**: soal yang salah atau ragu-ragu diulang terjadwal supaya benar-benar hafal
-- **Kartu Hafalan TWK** dari teks UUD 1945, dan **Kamus Rumus TIU**
-- **Rencana belajar** dengan hitung mundur ke tanggal ujian
-- **Unduh PDF atau Word** untuk latihan di kertas
-- Bisa dipasang seperti aplikasi dan jalan **tanpa internet** setelah dibuka sekali
-
-**Soal TIU figural dan analisis data** (deret gambar, tabel, grafik) dibuat dan dihitung oleh aplikasi, jadi kuncinya diperiksa otomatis.
-
-**Cocok untuk**
-Pejuang CPNS dan sekolah kedinasan yang ingin latihan terstruktur, terutama yang mau melihat perkembangan skor dari waktu ke waktu.
-
-**Bagaimana cara pakainya**
-1. Setelah bayar, Anda mendapat link aplikasi dan berkas bundel.
-2. Buka aplikasi, klik **Impor di sini**, pilih berkas bundel.
-3. Mulai **Latihan ujian**. Panduan lengkap ada di file panduan yang ikut dalam paket.
-
-**Perlu diketahui**
-- Ini produk latihan, **bukan produk resmi BKN**, dan bukan soal asli atau bocoran ujian.
-- Soal dibuat dengan bantuan AI lalu diperiksa. Materi TWK tetap periksa ke sumber resmi. Skor TKP adalah rasional berbasis nilai pelayanan publik, bukan kunci resmi.
-- Data latihan Anda tersimpan di browser perangkat Anda sendiri. Tidak ada akun dan tidak ada server kami yang menyimpan nilai Anda.
-- Produk digital: berkas dikirim setelah pembayaran, sehingga tidak bisa dikembalikan. Kalau ada kendala membuka berkas, hubungi kami: [KONTAK WA / IG].
-- Dilarang membagikan ulang atau menjual ulang bundel ini.
-
-### Teks pendek untuk kartu/thumbnail
-
-> [JUMLAH SOAL] Soal SKD + Kunci + Pembahasan + Simulasi CAT. Langsung pakai.
-
-### Ide gambar thumbnail dan galeri (buat di Canva)
-
-1. Judul besar dan angka: "[JUMLAH SOAL] SOAL SKD"
-2. Tangkapan layar simulasi CAT (grid nomor dan timer)
-3. Tangkapan layar Laporan Skor
-4. Tangkapan layar Buku Kesalahan
-5. Daftar isi paket
-
-### Produk gratis pemancing (opsional)
-
-**Judul:** Sampel 20 Soal SKD + Pembahasan (Gratis)
-**Isi:** satu set kecil dalam format yang sama dan satu halaman PDF "cara pakai". Di akhir halaman, ajak ke produk bundel.
+Pembeli di Lynk tidak membayar lewat menu Akun, jadi aksesnya diaktifkan pengelola lewat tabel `plan_grants` (lihat [Mengaktifkan akses pembeli](#mengaktifkan-akses-pembeli)).
 
 ---
 
-## BAGIAN 2. Panduan pembeli (jadikan PDF 1 sampai 2 halaman, ikut dalam paket)
+## Produk 1: Akses selamanya
 
-# Panduan Memulai: Bundel Latihan SKD CPNS
+**Harga:** Rp149.000 (sama dengan menu Akun)
 
-Terima kasih sudah membeli. Panduan ini membawa Anda dari nol sampai latihan pertama dalam sekitar 3 menit.
+**Platform:** Other → `https://skorin.pages.dev`
 
-## Isi paket
+**Gambar:** sampul 1080 × 1080 dengan logo, judul "Latihan SKD CPNS dan PPPK dengan simulasi CAT", dan harga. Tambahkan tangkapan layar simulasi CAT, Laporan Skor, dan Buku Kesalahan.
 
-- **Link aplikasi**: [LINK APLIKASI]
-- **Berkas bundel**: `[NAMA-BUNDEL].cpnsbundle.json`
-- Panduan ini
+### Judul
 
-## Langkah 1: Simpan berkas bundel
+```
+SKORIN Akses Selamanya: Latihan SKD CPNS & PPPK, Simulasi CAT, Kunci & Pembahasan
+```
 
-- **Laptop:** unduh berkas ke folder mana saja, misalnya Downloads.
-- **HP:** unduh berkas dari Lynk. Biasanya tersimpan di folder **Download/Unduhan**. Jangan dibuka langsung, cukup disimpan.
+### Deskripsi
 
-## Langkah 2: Buka aplikasi
+```
+Latihan SKD CPNS dan PPPK dalam satu web: soal, kunci jawaban, pembahasan, dan simulasi CAT seperti ujian sungguhan. Sekali bayar, dipakai selamanya.
 
-1. Buka [LINK APLIKASI] di Chrome (disarankan), Edge, atau Safari.
-2. Tidak perlu daftar atau login.
+Yang kamu dapat
+• Akses selamanya ke SKORIN untuk 1 akun, tanpa biaya bulanan
+• 2 set SKD lengkap siap pakai (TWK 30, TIU 35, TKP 45 soal) dengan kunci dan pembahasan
+• Buat set soal baru dengan AI tanpa API key sendiri (dalam batas wajar per bulan)
+• Data belajar tersimpan di akun: buka di HP dan laptop, progres tetap sama
 
-## Langkah 3: Impor bundel
+Fitur
+• Simulasi CAT: timer, grid nomor, tanda ragu-ragu, layar penuh
+• Mode Latihan: kunci dan pembahasan langsung tampil setelah menjawab
+• Laporan Skor per sub-tes dibanding ambang batas, plus saran latihan berikutnya
+• Buku Kesalahan: soal yang salah atau ragu-ragu diulang terjadwal
+• Mengikuti kisi-kisi SKD terbaru, termasuk aspek TKP Anti Radikalisme
+• Soal TIU gambar dan tabel angka dibuat aplikasi, kuncinya diperiksa otomatis
+• Kartu Hafalan TWK (Pancasila dan UUD 1945) dan Kamus Rumus TIU
+• Soal kompetensi teknis PPPK dari nama jabatan yang kamu lamar
+• Rencana belajar dengan hitung mundur ke tanggal ujian
+• Unduh soal ke PDF atau Word; bisa dipasang di HP dan dipakai offline
 
-1. Di Beranda, klik **Impor di sini**. Kalau tidak terlihat, buka menu **Set Saya** lalu klik **Impor set dari berkas**.
-2. Klik **Pilih berkas** dan pilih berkas bundel tadi.
-3. Aplikasi menampilkan daftar set dan jumlah soalnya. Klik **Impor semua**.
+Cara aktivasi
+1. Saat checkout, isi email yang akan kamu pakai untuk masuk SKORIN (akun Google atau email).
+2. Buka skorin.pages.dev, lalu daftar atau masuk dengan email yang sama.
+3. Akses selamanya aktif paling lambat 1 x 24 jam setelah pembayaran. Cek statusnya di menu Akun.
 
-Selesai. Semua set kini ada di **Set Saya**, dan semua soalnya ada di **Bank Soal**.
+Lihat paket, harga, dan contoh soal: https://skorin.pages.dev/harga.html
 
-## Langkah 4: Mulai latihan
+Perlu diketahui
+• Produk latihan, bukan produk resmi BKN, dan bukan soal asli atau bocoran ujian.
+• Soal dibuat dengan bantuan AI lalu diperiksa otomatis. Materi TWK tetap cek ke sumber resmi; skor TKP adalah rasional berbasis nilai pelayanan publik.
+• Produk digital: tidak dapat dikembalikan, kecuali akses gagal aktif dan tidak dapat kami perbaiki.
+• 1 akun untuk 1 orang. Dilarang membagikan akun.
+```
 
-- **Latihan ujian (simulasi CAT):** menu **Latihan ujian**, pilih set. Timer, grid nomor, dan tanda ragu-ragu berjalan seperti ujian. Setelah selesai, buka **Laporan Skor**.
-- **Mode Latihan:** kunci dan pembahasan tampil langsung setelah Anda menjawab. Cocok untuk belajar topik tertentu.
-- **Buku Kesalahan:** soal yang salah masuk otomatis dan diulang pada hari-hari berikutnya. Cek tiap hari di Beranda.
+## Produk 2 (opsional): Langganan 1 bulan
 
-## Saran jadwal belajar
+**Harga:** Rp49.000. **Platform** dan **gambar** sama, dengan harga di sampul diganti.
 
-| Hari | Kegiatan |
-|---|---|
-| Senin sampai Kamis | Mode Latihan per topik (TWK, TIU, TKP bergantian), lalu ulangan Buku Kesalahan |
-| Jumat | Kartu Hafalan TWK dan Kamus Rumus TIU |
-| Sabtu atau Minggu | Satu simulasi CAT penuh, lalu baca Laporan Skor |
+**Judul:**
 
-Atur tanggal ujian dan waktu belajar Anda di **Rencana belajar** pada Beranda.
+```
+SKORIN 1 Bulan: Latihan SKD CPNS & PPPK, Simulasi CAT, Kunci & Pembahasan
+```
 
-## Penting: amankan data Anda
+**Deskripsi:** sama dengan produk 1, dengan tiga perubahan:
 
-Latihan, nilai, dan Buku Kesalahan Anda tersimpan **di browser perangkat ini**.
+- Kalimat pembuka: `... seperti ujian sungguhan. Akses penuh selama 30 hari.`
+- Poin pertama "Yang kamu dapat": `• Akses penuh SKORIN selama 30 hari untuk 1 akun (tidak diperpanjang otomatis)`
+- Langkah 3 aktivasi: `Akses 30 hari aktif paling lambat 1 x 24 jam setelah pembayaran. Cek statusnya di menu Akun.`
 
-- Jangan menghapus data situs/cache browser tanpa membuat cadangan.
-- Buat cadangan lewat **Pengaturan → Cadangan**, lalu simpan berkasnya. Di perangkat lain, pulihkan dari menu yang sama.
-- Pasang sebagai aplikasi: di Chrome pilih menu **Pasang aplikasi / Tambahkan ke layar utama**. Setelah itu aplikasi bisa dipakai tanpa internet.
+---
 
-## Opsional: membuat soal baru dengan AI
+## Mengaktifkan akses pembeli
 
-Soal di bundel sudah cukup untuk berlatih dan **tidak perlu API key**. Kalau ingin membuat soal tambahan, Anda perlu API key dari penyedia AI (Gemini, OpenAI, Claude, atau OpenRouter). Biaya dan kuota gratis ditentukan penyedia, jadi cek di situs mereka. Masukkan key di menu **API Key**. Key hanya disimpan di browser Anda dan tidak melewati server kami.
+Ambil email pembeli dari notifikasi pesanan Lynk, lalu jalankan di Supabase Dashboard → **SQL Editor** (email ditulis dengan huruf kecil):
 
-## Masalah umum
+Akses selamanya:
 
-| Pesan atau masalah | Yang dilakukan |
-|---|---|
-| "Berkas bukan set bersama SKORIN" | Berkas yang dipilih salah. Pilih berkas yang berakhiran `.cpnsbundle.json`. |
-| "Berkas ... bukan JSON yang valid" | Berkas terpotong atau berubah saat diunduh. Unduh ulang dari Lynk. |
-| "Dibuat oleh versi aplikasi yang lebih baru" | Tutup aplikasi dan buka lagi dari link, atau muat ulang halaman agar pembaruan masuk. |
-| Berkas tidak terlihat di HP saat memilih | Buka folder **Download/Unduhan** di pemilih berkas. |
-| Soal sudah ada di Bank Soal | Wajar kalau bundel diimpor dua kali. Soal yang sama dipakai ulang, bukan digandakan. |
-| Ada soal bertanda "perlu dicek" | Itu pengingat dari pemeriksa otomatis. Baca pembahasannya dan laporkan lewat tombol Laporkan bila menurut Anda ada yang salah. |
+```sql
+insert into public.plan_grants (email, plan, note)
+values ('email.pembeli@contoh.com', 'lifetime', 'Lynk, nomor pesanan ...');
+```
 
-Masih bermasalah? Hubungi: [KONTAK WA / IG]. Sertakan tangkapan layar pesannya.
+Langganan 1 bulan:
 
-## Catatan
+```sql
+insert into public.plan_grants (email, plan, days, note)
+values ('email.pembeli@contoh.com', 'monthly', 30, 'Lynk, nomor pesanan ...');
+```
 
-Ini materi latihan, bukan produk resmi BKN, dan bukan soal asli atau bocoran. Periksa materi TWK ke sumber resmi. Skor TKP adalah rasional berbasis nilai pelayanan publik, bukan kunci resmi. Dilarang membagikan atau menjual ulang bundel ini.
+- Bila akun dengan email itu sudah ada, aksesnya langsung aktif. Bila belum, aksesnya aktif saat pembeli mendaftar dengan email itu.
+- Pembeli bulanan yang membeli lagi: perbarui barisnya, misalnya `update public.plan_grants set days = 30, note = '...' where email = '...';`. Setiap pembaruan menambah 30 hari dari sisa masa aktif.
+- Jangan menaruh email pembeli di repo ini (repo publik). Tabel `plan_grants` hanya terbaca lewat SQL Editor dan service role.
+- Janji "1 x 24 jam" di deskripsi hanya bisa ditepati bila pesanan dicek setiap hari. Ubah kalimatnya bila perlu.
