@@ -38,7 +38,7 @@ describe('the models follow the reference table', () => {
   const names = (topic: string) => modelsOf('TIU', topic).map((m) => m.name);
 
   it('has the forms of the table for each of its topics, and no others', () => {
-    expect(names(NEAREST_VALUE)).toEqual(['a × b : c dengan pembagi dua digit', 'a × b : c dengan pembagi satu digit']);
+    expect(names(NEAREST_VALUE)).toEqual(['pecahan a × b per c, penyebut dua digit', 'pecahan a × b per c, penyebut satu digit']);
     expect(names('Selisih Kuadrat & Aljabar')).toEqual(['a² − (a − 1)(a + 1)', 'selisih dua kuadrat dalam kurung']);
     expect(names('Pekerjaan & Kran')).toEqual(['kerja bersama', 'kerja bergantian', 'kran pengisi dan saluran buang']);
     expect(names('Jarak, Waktu, Kecepatan')).toEqual(['kecepatan rata-rata pergi-pulang', 'berpapasan', 'menyusul', 'kereta melewati terowongan atau jembatan']);
@@ -65,9 +65,19 @@ describe('the models follow the reference table', () => {
   });
 
   it('puts a model before the general rules when they disagree', () => {
-    const p = buildPrompt({ subtest: 'TIU', items: [{ topic: NEAREST_VALUE, difficulty: 'sedang', model: 'a × b : c dengan pembagi dua digit' }] });
+    const p = buildPrompt({ subtest: 'TIU', items: [{ topic: NEAREST_VALUE, difficulty: 'sedang', model: 'pecahan a × b per c, penyebut dua digit' }] });
     expect(p).toContain('model inilah yang berlaku');
-    expect(p).toContain('TANPA cerita: "Nilai yang paling mendekati 717 × 32 : 38');
+    expect(p).toContain('TANPA cerita: "Nilai yang paling mendekati $\\dfrac{717 \\times 32}{38}$');
+  });
+
+  it('writes the division of a nearest value as a fraction', () => {
+    const p = buildPrompt({ subtest: 'TIU', items: [{ topic: NEAREST_VALUE, difficulty: 'sedang', model: 'pecahan a × b per c, penyebut satu digit' }] });
+    expect(p).toContain('Pembagian WAJIB ditulis sebagai pecahan LaTeX bersusun');
+    // No division sign is left in the model's own words.
+    for (const m of modelsOf('TIU', NEAREST_VALUE)) expect(m.form, m.name).not.toMatch(/\d \: \d|÷/);
+    // The checks read such a fraction, from the stem or an option.
+    expect(parseNumeric('$\\dfrac{717 \\times 32}{38}$')).toBeCloseTo(603.789, 3);
+    expect(parseNumeric('\\frac{309 \\times 24}{9}')).toBe(824);
   });
 });
 

@@ -36,12 +36,12 @@ export const QUESTION_MODELS: Partial<Record<Subtest, Record<string, QuestionMod
     ],
     [NEAREST_VALUE]: [
       {
-        name: 'a × b : c dengan pembagi dua digit',
-        form: 'TANPA cerita: "Nilai yang paling mendekati 717 × 32 : 38 adalah …" atau "191 × 51 : 19"; bilangan tiga digit dikali dua digit lalu dibagi dua digit, tidak habis dibagi. Opsi bilangan bulat kelipatan 100 (contoh: 717 × 32 : 38 kuncinya 600; 191 × 51 : 19 kuncinya 500). Trik di pembahasan: bulatkan secara fleksibel ke kelipatan pembagi (717 ≈ 722 = 38 × 19, 191 ≈ 190 = 19 × 10).',
+        name: 'pecahan a × b per c, penyebut dua digit',
+        form: 'TANPA cerita: "Nilai yang paling mendekati $\\dfrac{717 \\times 32}{38}$ adalah …" atau $\\dfrac{191 \\times 51}{19}$; bilangan tiga digit dikali dua digit lalu dibagi dua digit, tidak habis dibagi. Opsi bilangan bulat kelipatan 100 (contoh: $\\dfrac{717 \\times 32}{38}$ kuncinya 600; $\\dfrac{191 \\times 51}{19}$ kuncinya 500). Trik di pembahasan: bulatkan secara fleksibel ke kelipatan penyebut (717 ≈ 722 = 38 × 19, sehingga $\\dfrac{722 \\times 32}{38} = 19 \\times 32$; 191 ≈ 190 = 19 × 10).',
       },
       {
-        name: 'a × b : c dengan pembagi satu digit',
-        form: 'TANPA cerita: "Nilai yang paling mendekati 309 × 24 : 9 adalah …" atau "249 × 26 : 29"; opsi kelipatan 100 (contoh: 309 × 24 : 9 kuncinya 800; 249 × 26 : 29 kuncinya 200). Trik di pembahasan: bulatkan ke kelipatan pembagi (309 ≈ 306 = 9 × 34, atau 24 : 9 ≈ 8 : 3) sebelum mengalikan.',
+        name: 'pecahan a × b per c, penyebut satu digit',
+        form: 'TANPA cerita: "Nilai yang paling mendekati $\\dfrac{309 \\times 24}{9}$ adalah …" atau $\\dfrac{249 \\times 26}{29}$; opsi kelipatan 100 (contoh: $\\dfrac{309 \\times 24}{9}$ kuncinya 800; $\\dfrac{249 \\times 26}{29}$ kuncinya 200). Trik di pembahasan: bulatkan ke kelipatan penyebut (309 ≈ 306 = 9 × 34, atau sederhanakan $\\dfrac{24}{9} = \\dfrac{8}{3}$) sebelum mengalikan.',
       },
     ],
     'Selisih Kuadrat & Aljabar': [
@@ -110,6 +110,10 @@ export const QUESTION_MODELS: Partial<Record<Subtest, Record<string, QuestionMod
   },
 };
 
+/** The owner's wish: in a nearest-value question the division is written as a fraction, never with ":" or "÷". */
+export const NEAREST_FRACTION =
+  'Pembagian WAJIB ditulis sebagai pecahan LaTeX bersusun, pembilang di atas dan penyebut di bawah, misalnya $\\dfrac{717 \\times 32}{38}$, baik di soal maupun di pembahasan; jangan memakai ":" atau "÷".';
+
 export const modelsOf = (subtest: Subtest, topic: string): QuestionModel[] => QUESTION_MODELS[subtest]?.[topic] ?? [];
 
 /**
@@ -134,7 +138,7 @@ export function modelGuide(subtest: Subtest, items: BatchItem[]): string {
   const lines = [...asked].flatMap((key) => {
     const [topic, name] = key.split('|');
     const m = modelsOf(subtest, topic).find((x) => x.name === name);
-    return m ? [`- ${topic}, model ${m.name}: ${m.form}`] : [];
+    return m ? [`- ${topic}, model ${m.name}: ${m.form}${topic === NEAREST_VALUE ? ` ${NEAREST_FRACTION}` : ''}`] : [];
   });
   return lines.length
     ? `Model soal yang diminta (WAJIB diikuti persis untuk soal yang menyebut modelnya; bila bertentangan dengan aturan umum di atas, model inilah yang berlaku):\n${lines.join('\n')}`

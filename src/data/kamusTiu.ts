@@ -180,10 +180,10 @@ export const KAMUS_TIU: KamusEntry[] = [
     id: 'mendekati-kelipatan-pembagi',
     topic: 'Nilai Paling Mendekati',
     title: 'Bulatkan ke kelipatan pembagi',
-    formula: 'Untuk $a \\times b : c$, geser salah satu bilangan ke kelipatan $c$ yang terdekat, bukan sekadar ke puluhan, supaya pembagiannya habis.',
+    formula: 'Untuk $\\dfrac{a \\times b}{c}$, geser salah satu bilangan ke kelipatan $c$ yang terdekat, bukan sekadar ke puluhan, supaya pembagiannya habis.',
     note: 'Bandingkan dengan pilihan: bila jaraknya lebar, pembulatan kasar sudah cukup.',
     example: {
-      question: 'Nilai yang paling mendekati $717 \\times 32 : 38$ adalah …',
+      question: 'Nilai yang paling mendekati $\\dfrac{717 \\times 32}{38}$ adalah …',
       solution: '$717 \\approx 722 = 38 \\times 19$, jadi hasilnya $\\approx 19 \\times 32 = 608$. Pilih opsi terdekat, misalnya 600 (hasil persisnya 603,8).',
       expression: '19 * 32',
       answer: 608,

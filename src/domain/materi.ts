@@ -46,7 +46,7 @@ Untuk soal ini "mathExpression" adalah P - Q (contoh: "0.25 * 80 - 0.8 * 25"), B
     'Soal Cerita': 'masalah sehari-hari (untung-rugi, umur, campuran, perbandingan senilai/berbalik nilai, himpunan) yang perlu beberapa langkah.',
     [EQUAL_PAIRS]: `soal cerita singkat, lalu pilih pasangan perkalian atau pembagian yang bernilai sama. Dikerjakan dengan banding silang atau faktor prima, tanpa menghitung hasil penuh.
 Bila opsi berupa persamaan ("26 × 36 = 24 × 39" atau "84 ÷ 12 = 42 ÷ 6"), tepat satu persamaan benar dan "mathExpression" dikosongkan. Bila opsi berupa perkalian tanpa hasil, "mathExpression" adalah perkalian di soal.`,
-    [NEAREST_VALUE]: `hitungan perkiraan dengan bilangan yang tidak bulat; peserta membulatkan dengan cerdik (ke kelipatan pembagi) lalu memilih opsi terdekat.
+    [NEAREST_VALUE]: `hitungan perkiraan dengan bilangan yang tidak bulat; peserta membulatkan dengan cerdik (ke kelipatan pembagi) lalu memilih opsi terdekat. Pembagian ditulis sebagai pecahan LaTeX bersusun, misalnya $\\dfrac{717 \\times 32}{38}$, bukan dengan ":" atau "÷".
 Untuk soal ini "mathExpression" adalah hitungan PERSIS soal itu (contoh: "717 * 32 / 38"), BUKAN nilai opsi. Kunci adalah opsi yang paling dekat dengan hasilnya, dan opsi terdekat kedua harus jelas lebih jauh.`,
     'Selisih Kuadrat & Aljabar':
       'bilangan besar atau bentuk aljabar yang diselesaikan dengan sifat aljabar (a² − b² = (a + b)(a − b), (a + b)² = a² + 2ab + b²), bukan dihitung langsung. "mathExpression" tetap hitungan langsungnya, misalnya "65432^2 - 65431 * 65433".',
