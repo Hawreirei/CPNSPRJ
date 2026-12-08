@@ -58,21 +58,61 @@ Perlu diketahui
 • 1 akun untuk 1 orang. Dilarang membagikan akun.
 ```
 
-## Produk 2 (opsional): Langganan 1 bulan
+## Produk 2: Langganan 1 bulan
 
-**Harga:** Rp49.000. **Platform** dan **gambar** sama, dengan harga di sampul diganti.
+**Harga:** Rp60.000 (sama dengan menu Akun)
 
-**Judul:**
+**Platform:** Other → `https://skorin.pages.dev`
+
+**Gambar:** sampul yang sama dengan produk 1, dengan harga "Langganan 1 bulan Rp60.000" dan "Akses 30 hari".
+
+### Judul
 
 ```
-SKORIN 1 Bulan: Latihan SKD CPNS, Kedinasan & PPPK, Simulasi CAT, Kunci & Pembahasan
+SKORIN Langganan 1 Bulan: Latihan SKD CPNS, Kedinasan & PPPK, Simulasi CAT, Kunci & Pembahasan
 ```
 
-**Deskripsi:** sama dengan produk 1, dengan tiga perubahan:
+### Deskripsi
 
-- Kalimat pembuka: `... seperti ujian sungguhan. Akses penuh selama 30 hari.`
-- Poin pertama "Yang kamu dapat": `• Akses penuh SKORIN selama 30 hari untuk 1 akun (tidak diperpanjang otomatis)`
-- Langkah 3 aktivasi: `Akses 30 hari aktif paling lambat 1 x 24 jam setelah pembayaran. Cek statusnya di menu Akun.`
+```
+Latihan SKD CPNS, sekolah kedinasan, dan PPPK dalam satu web: soal, kunci jawaban, pembahasan, dan simulasi CAT seperti ujian sungguhan. Akses penuh selama 30 hari.
+
+Yang kamu dapat
+• Akses penuh SKORIN selama 30 hari untuk 1 akun
+• 2 set SKD lengkap siap pakai (TWK 30, TIU 35, TKP 45 soal) dengan kunci dan pembahasan
+• Buat set soal baru dengan AI tanpa API key sendiri (dalam batas wajar per bulan)
+• Data belajar tersimpan di akun: buka di HP dan laptop, progres tetap sama
+
+Fitur
+• Simulasi CAT: timer, grid nomor, tanda ragu-ragu, layar penuh
+• Mode Latihan: kunci dan pembahasan langsung tampil setelah menjawab
+• Laporan Skor per sub-tes dibanding ambang batas, plus saran latihan berikutnya
+• Buku Kesalahan: soal yang salah atau ragu-ragu diulang terjadwal
+• Cocok untuk SKD CPNS dan SKD sekolah kedinasan: sub-tes TWK, TIU, TKP dan sistem CAT yang sama
+• Mengikuti kisi-kisi SKD terbaru, termasuk aspek TKP Anti Radikalisme
+• Soal TIU gambar dan tabel angka dibuat aplikasi, kuncinya diperiksa otomatis
+• Kartu Hafalan TWK (Pancasila dan UUD 1945) dan Kamus Rumus TIU
+• Soal kompetensi teknis PPPK dari nama jabatan yang kamu lamar
+• Rencana belajar dengan hitung mundur ke tanggal ujian
+• Unduh soal ke PDF atau Word; bisa dipasang di HP dan dipakai offline
+
+Cara aktivasi
+1. Saat checkout, isi email yang akan kamu pakai untuk masuk SKORIN (akun Google atau email).
+2. Buka skorin.pages.dev, lalu daftar atau masuk dengan email yang sama.
+3. Akses 30 hari aktif paling lambat 1 x 24 jam setelah pembayaran. Cek statusnya di menu Akun.
+
+Perpanjang
+• Langganan tidak diperpanjang otomatis. Beli lagi dengan email yang sama untuk menambah 30 hari; sisa hari tidak hilang.
+• Ingin sekali bayar saja? Ambil Akses Selamanya seharga Rp99.000.
+
+Lihat paket, harga, dan contoh soal: https://skorin.pages.dev/harga.html
+
+Perlu diketahui
+• Produk latihan, bukan produk resmi BKN, dan bukan soal asli atau bocoran ujian.
+• Soal dibuat dengan bantuan AI lalu diperiksa otomatis. Materi TWK tetap cek ke sumber resmi; skor TKP adalah rasional berbasis nilai pelayanan publik.
+• Produk digital: tidak dapat dikembalikan, kecuali akses gagal aktif dan tidak dapat kami perbaiki.
+• 1 akun untuk 1 orang. Dilarang membagikan akun.
+```
 
 ---
 
