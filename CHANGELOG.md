@@ -2,6 +2,11 @@
 
 Perubahan yang terasa bagi pengguna, per versi. Berkas ini dibuat dari `src/data/changelog.ts` dengan `npm run changelog`; jangan diedit langsung.
 
+## 1.20.0 (2026-12-08)
+
+- Set SKD baru hanya memakai topik kisi-kisi SKD terbaru. Ruang dan Kubus serta Gabungan Gambar tidak lagi dimasukkan karena bukan sub-materi figural kisi-kisi (analogi, ketidaksamaan, serial). Keduanya tetap bisa dicoba di Lab Pola.
+- Tryout Perdana Edisi 4 otomatis ditambahkan ke setiap akun. Soal TWK yang berupa hafalan tanggal, tokoh, atau letak pasal kini berupa studi kasus. Penalaran analitis berupa soal syarat berlapis, silogisme selalu dari dua pernyataan, dan soal Ruang dan Kubus diganti Matriks Figural. Jumlah soal per topik tetap sama, dan set edisi sebelumnya tetap ada beserta riwayat ujiannya.
+
 ## 1.19.0 (2026-12-08)
 
 - Berlangganan kini lewat Lynk.id: pilih paket bulanan atau akses selamanya, bayar dengan QRIS, e-wallet, atau transfer bank, dan paket aktif otomatis begitu pembayaran masuk. Isi email akun Anda saat checkout.

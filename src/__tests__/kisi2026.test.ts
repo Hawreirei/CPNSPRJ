@@ -9,8 +9,13 @@ import { FIGURAL_EXTRA } from '../data/materiSkd';
 
 describe('new SKD questions follow the newest grid', () => {
   it('every AI topic of a full SKD set has an aim from the grid', () => {
-    for (const s of ['TWK', 'TIU', 'TKP'] as const)
-      for (const t of TOPICS[s].filter((t) => !PROCEDURAL_TOPICS.has(t) && !FIGURAL_EXTRA.includes(t))) expect(topicAim(s, t), `${s} ${t}`).toBeTruthy();
+    for (const s of ['TWK', 'TIU', 'TKP'] as const) for (const t of TOPICS[s].filter((t) => !PROCEDURAL_TOPICS.has(t))) expect(topicAim(s, t), `${s} ${t}`).toBeTruthy();
+  });
+
+  it('a full SKD set has only topics of the grid, drawn ones included', () => {
+    const bp = buildPreset('full', DEFAULT_SETTINGS);
+    for (const sec of bp.sections) for (const t of sec.topics) expect(topicAim(sec.subtest, t), `${sec.subtest} ${t}`).toBeTruthy();
+    for (const t of FIGURAL_EXTRA) expect(bp.sections.find((x) => x.subtest === 'TIU')!.topics).not.toContain(t);
   });
 
   it('names every sub-material of the grid in each SKD prompt', () => {

@@ -2,26 +2,32 @@
   {
     "t": "Pancasila",
     "d": "mudah",
-    "q": "Nama \"Pancasila\" sebagai dasar negara pertama kali diusulkan dalam sidang BPUPKI pada 1 Juni 1945 oleh ….",
-    "o": ["Mr. Mohammad Yamin", "Ir. Soekarno", "Mr. Soepomo", "Drs. Mohammad Hatta", "K.H. Wahid Hasyim"],
-    "a": "B",
-    "e": "Dalam pidatonya pada 1 Juni 1945, Ir. Soekarno mengusulkan lima dasar negara dan menamainya Pancasila atas petunjuk seorang ahli bahasa.",
-    "r": "Pidato Ir. Soekarno di sidang BPUPKI 1 Juni 1945; Keppres No. 24 Tahun 2016"
+    "q": "Selepas pilkada, seorang warga menolak ikut kerja bakti membersihkan saluran air bersama tetangganya karena mereka berbeda pilihan politik. Sikap warga tersebut paling bertentangan dengan sila ….",
+    "o": [
+      "Ketuhanan Yang Maha Esa",
+      "Kemanusiaan yang adil dan beradab",
+      "Persatuan Indonesia",
+      "Kerakyatan yang dipimpin oleh hikmat kebijaksanaan dalam permusyawaratan/perwakilan",
+      "Keadilan sosial bagi seluruh rakyat Indonesia"
+    ],
+    "a": "C",
+    "e": "Kerja bakti untuk kepentingan bersama adalah wujud persatuan. Membiarkan perbedaan pilihan politik memecah kebersamaan bertentangan dengan sila ketiga, Persatuan Indonesia. Sila keempat menyangkut cara memutuskan bersama, bukan kesediaan bekerja bersama.",
+    "r": "Sila ketiga Pancasila"
   },
   {
     "t": "Pancasila",
     "d": "sedang",
-    "q": "Kedudukan Pancasila sebagai sumber segala sumber hukum negara ditegaskan dalam ….",
+    "q": "Sebuah rancangan peraturan daerah mewajibkan seluruh pegawai pemerintah daerah memeluk satu agama tertentu. Berdasarkan kedudukan Pancasila sebagai sumber segala sumber hukum negara, rancangan itu sebaiknya ….",
     "o": [
-      "Pasal 1 ayat (3) UUD NRI Tahun 1945",
-      "UU No. 12 Tahun 2011 Pasal 2",
-      "UU No. 24 Tahun 2009 Pasal 46",
-      "Ketetapan MPR No. II/MPR/1978",
-      "Keputusan Presiden No. 24 Tahun 2016"
+      "disahkan, bila disetujui mayoritas anggota DPRD",
+      "disahkan, karena urusan kepegawaian daerah adalah kewenangan daerah",
+      "tidak disahkan, karena bertentangan dengan nilai Pancasila",
+      "disahkan, setelah diuji terlebih dahulu oleh Mahkamah Konstitusi",
+      "tidak disahkan, karena peraturan daerah tidak boleh mengatur kepegawaian"
     ],
-    "a": "B",
-    "e": "Pasal 2 UU No. 12 Tahun 2011 tentang Pembentukan Peraturan Perundang-undangan berbunyi \"Pancasila merupakan sumber segala sumber hukum negara.\"",
-    "r": "UU No. 12 Tahun 2011 Pasal 2"
+    "a": "C",
+    "e": "Pasal 2 UU No. 12 Tahun 2011 menempatkan Pancasila sebagai sumber segala sumber hukum, sehingga setiap peraturan tidak boleh bertentangan dengan nilainya. Memaksa orang memeluk agama tertentu melanggar kebebasan beragama (sila pertama) dan martabat manusia (sila kedua). Suara mayoritas DPRD tidak mengubah hal itu, dan Mahkamah Konstitusi tidak menguji rancangan peraturan daerah. Daerah boleh mengatur kepegawaiannya, tetapi isi aturan itu yang bertentangan dengan Pancasila.",
+    "r": "UU No. 12 Tahun 2011 Pasal 2; UUD NRI Tahun 1945 Pasal 29 ayat (2)"
   },
   {
     "t": "Pancasila",
@@ -41,92 +47,122 @@
   {
     "t": "Pancasila",
     "d": "sulit",
-    "q": "Perilaku berikut yang paling sesuai dengan pengamalan sila kelima Pancasila adalah ….",
+    "q": "Sebuah desa menerima dana perbaikan jalan yang hanya cukup untuk satu ruas. Kepala desa memilih ruas menuju dusun terpencil yang paling rusak dan setiap hari dilalui petani mengangkut hasil panen, walaupun warga pusat desa meminta jalan di depan rumah mereka diperbaiki lebih dulu. Keputusan itu paling mencerminkan ….",
     "o": [
-      "menghormati kebebasan orang lain dalam menjalankan ibadah sesuai keyakinannya",
-      "mengutamakan musyawarah untuk mufakat dalam mengambil keputusan bersama",
-      "menghargai hasil karya orang lain yang bermanfaat bagi kesejahteraan bersama",
-      "rela berkorban demi kepentingan bangsa dan negara di atas kepentingan pribadi",
-      "mengakui persamaan derajat, hak, dan kewajiban setiap manusia tanpa membedakan"
+      "persatuan, karena setiap dusun akhirnya mendapat bagian yang sama",
+      "kerakyatan, karena kepala desa mengikuti permintaan warga yang jumlahnya paling banyak",
+      "keadilan sosial, karena sumber daya diarahkan kepada yang paling membutuhkan",
+      "kemanusiaan, karena kepala desa menolong korban bencana",
+      "ketuhanan, karena keputusan diambil dengan niat beribadah"
     ],
     "a": "C",
-    "e": "Menghargai hasil karya orang lain yang bermanfaat bagi kemajuan dan kesejahteraan bersama termasuk butir pengamalan sila kelima. Pilihan lain berkaitan dengan sila pertama, keempat, ketiga, dan kedua.",
-    "r": "Ketetapan MPR No. I/MPR/2003, butir pengamalan sila kelima"
+    "e": "Keadilan sosial bukan membagi sama rata atau mengikuti suara terbanyak, melainkan mengarahkan sumber daya yang terbatas kepada yang paling membutuhkan demi kesejahteraan bersama. Dalam kasus ini bukan setiap dusun mendapat bagian, dan permintaan warga pusat desa justru tidak diikuti.",
+    "r": "Sila kelima Pancasila; Ketetapan MPR No. I/MPR/2003, butir pengamalan sila kelima"
   },
   {
     "t": "UUD 1945",
     "d": "mudah",
-    "q": "\"Kedaulatan berada di tangan rakyat dan dilaksanakan menurut Undang-Undang Dasar.\" Bunyi tersebut merupakan isi UUD NRI Tahun 1945 ….",
-    "o": ["Pasal 1 ayat (1)", "Pasal 1 ayat (2)", "Pasal 1 ayat (3)", "Pasal 2 ayat (1)", "Pasal 3 ayat (1)"],
+    "q": "Sejak perubahan UUD 1945, presiden tidak lagi dipilih oleh MPR, melainkan dipilih langsung oleh rakyat. Perubahan itu merupakan pelaksanaan ketentuan UUD NRI Tahun 1945 bahwa ….",
+    "o": [
+      "Negara Indonesia adalah negara hukum",
+      "kedaulatan berada di tangan rakyat dan dilaksanakan menurut UUD",
+      "MPR merupakan lembaga tertinggi negara",
+      "Presiden memegang kekuasaan pemerintahan negara menurut Undang-Undang Dasar",
+      "Negara Indonesia ialah negara kesatuan yang berbentuk republik"
+    ],
     "a": "B",
-    "e": "Pasal 1 ayat (2) hasil Perubahan Ketiga menyatakan kedaulatan berada di tangan rakyat dan dilaksanakan menurut UUD, bukan lagi sepenuhnya oleh MPR.",
-    "r": "UUD NRI Tahun 1945 Pasal 1 ayat (2)"
+    "e": "Pasal 1 ayat (2) hasil Perubahan Ketiga menyatakan kedaulatan berada di tangan rakyat dan dilaksanakan menurut UUD, bukan lagi sepenuhnya oleh MPR. Pemilihan presiden secara langsung (Pasal 6A) adalah wujud kedaulatan itu. Sejak perubahan, MPR bukan lagi lembaga tertinggi negara.",
+    "r": "UUD NRI Tahun 1945 Pasal 1 ayat (2) dan Pasal 6A"
   },
   {
     "t": "UUD 1945",
     "d": "mudah",
-    "q": "Lembaga negara yang berwenang mengubah dan menetapkan Undang-Undang Dasar adalah ….",
-    "o": ["DPR", "Presiden", "MPR", "Mahkamah Konstitusi", "DPD"],
-    "a": "C",
-    "e": "Pasal 3 ayat (1) UUD NRI Tahun 1945: Majelis Permusyawaratan Rakyat berwenang mengubah dan menetapkan Undang-Undang Dasar.",
-    "r": "UUD NRI Tahun 1945 Pasal 3 ayat (1)"
+    "q": "Sejumlah organisasi masyarakat mendesak DPR segera mengubah salah satu pasal UUD NRI Tahun 1945. Tanggapan yang paling tepat atas desakan itu adalah ….",
+    "o": [
+      "DPR dapat mengubahnya bersama Presiden melalui undang-undang",
+      "perubahan UUD merupakan wewenang MPR, bukan DPR",
+      "DPR dapat mengubahnya bila disetujui Mahkamah Konstitusi",
+      "perubahan UUD hanya dapat dilakukan melalui referendum",
+      "DPR dapat mengubahnya bila didukung DPD"
+    ],
+    "a": "B",
+    "e": "Pasal 3 ayat (1) menyatakan MPR berwenang mengubah dan menetapkan UUD, dengan tata cara Pasal 37. DPR bersama Presiden membentuk undang-undang, dan undang-undang tidak dapat mengubah UUD.",
+    "r": "UUD NRI Tahun 1945 Pasal 3 ayat (1) dan Pasal 37"
   },
   {
     "t": "UUD 1945",
     "d": "sulit",
-    "q": "Menurut Pasal 28I ayat (1) UUD NRI Tahun 1945, terdapat hak asasi yang tidak dapat dikurangi dalam keadaan apa pun. Hak berikut yang TIDAK termasuk di dalamnya adalah hak ….",
+    "q": "Dalam keadaan darurat bencana, pemerintah membatasi kegiatan berkumpul warga berdasarkan undang-undang dan menunda sejumlah acara organisasi. Seorang warga menilai pembatasan itu melanggar hak asasi yang tidak dapat dikurangi dalam keadaan apa pun. Penilaian yang paling tepat atas pendapat warga itu adalah ….",
     "o": [
-      "untuk hidup",
-      "kemerdekaan pikiran dan hati nurani",
-      "untuk diakui sebagai pribadi di hadapan hukum",
-      "untuk tidak dituntut atas dasar hukum yang berlaku surut",
-      "untuk berserikat dan berkumpul"
+      "tepat, karena semua hak dalam Bab XA UUD bersifat mutlak",
+      "tepat, karena kebebasan berkumpul termasuk hak dalam Pasal 28I ayat (1) UUD NRI Tahun 1945",
+      "kurang tepat, karena kebebasan berkumpul dapat dibatasi dengan undang-undang",
+      "kurang tepat, karena dalam keadaan darurat semua hak asasi dapat dikurangi",
+      "kurang tepat, karena hak asasi hanya berlaku bagi warga yang taat hukum"
     ],
-    "a": "E",
-    "e": "Pasal 28I ayat (1) menyebut hak hidup, hak untuk tidak disiksa, hak kemerdekaan pikiran dan hati nurani, hak beragama, hak untuk tidak diperbudak, hak diakui sebagai pribadi di hadapan hukum, dan hak untuk tidak dituntut atas dasar hukum yang berlaku surut. Kebebasan berserikat dan berkumpul diatur Pasal 28E ayat (3) dan dapat dibatasi undang-undang (Pasal 28J ayat 2).",
-    "r": "UUD NRI Tahun 1945 Pasal 28I ayat (1), Pasal 28E ayat (3), Pasal 28J ayat (2)"
+    "a": "C",
+    "e": "Pasal 28I ayat (1) hanya menyebut hak yang tidak dapat dikurangi, seperti hak hidup, hak tidak disiksa, dan hak beragama. Kebebasan berkumpul (Pasal 28E ayat 3) dapat dibatasi dengan undang-undang menurut Pasal 28J ayat (2). Namun tidak semua hak boleh dikurangi saat darurat, dan HAM berlaku bagi setiap orang.",
+    "r": "UUD NRI Tahun 1945 Pasal 28E ayat (3), Pasal 28I ayat (1), Pasal 28J ayat (2)"
   },
   {
     "t": "UUD 1945",
     "d": "sedang",
-    "q": "Ketentuan bahwa bumi, air, dan kekayaan alam yang terkandung di dalamnya dikuasai oleh negara dan dipergunakan untuk sebesar-besar kemakmuran rakyat terdapat dalam ….",
-    "o": ["Pasal 23 ayat (1)", "Pasal 27 ayat (2)", "Pasal 31 ayat (1)", "Pasal 33 ayat (3)", "Pasal 34 ayat (1)"],
+    "q": "Pemerintah daerah berencana memberi izin tambang dengan syarat sebagian besar keuntungan dinikmati perusahaan, sementara warga sekitar menanggung kerusakan sumber air mereka. Rencana itu paling bertentangan dengan ketentuan UUD NRI Tahun 1945 bahwa ….",
+    "o": [
+      "fakir miskin dan anak telantar dipelihara oleh negara",
+      "tiap warga berhak atas pekerjaan dan penghidupan yang layak",
+      "perekonomian disusun sebagai usaha bersama berdasar asas kekeluargaan",
+      "kekayaan alam dikuasai negara untuk sebesar-besar kemakmuran rakyat",
+      "negara menjamin kemerdekaan tiap penduduk untuk beribadah"
+    ],
     "a": "D",
-    "e": "Pasal 33 ayat (3) mengatur penguasaan negara atas bumi, air, dan kekayaan alam untuk sebesar-besar kemakmuran rakyat.",
-    "r": "UUD NRI Tahun 1945 Pasal 33 ayat (3)"
+    "e": "Pasal 33 ayat (3) mengatur bahwa bumi, air, dan kekayaan alam dikuasai negara dan dipergunakan untuk sebesar-besar kemakmuran rakyat. Izin yang membuat keuntungan dinikmati segelintir pihak sambil merugikan warga paling langsung bertentangan dengan ketentuan ini. Pasal 33 ayat (1) tentang usaha bersama bersifat lebih umum.",
+    "r": "UUD NRI Tahun 1945 Pasal 33 ayat (1) dan (3)"
   },
   {
     "t": "NKRI",
     "d": "sedang",
-    "q": "Pasal 25A UUD NRI Tahun 1945 menyatakan bahwa Negara Kesatuan Republik Indonesia adalah ….",
+    "q": "Sebuah negara lain mengklaim perairan di antara dua pulau besar Indonesia sebagai laut internasional karena jaraknya lebih dari 24 mil. Dasar konstitusional yang paling kuat untuk menolak klaim itu adalah bahwa NKRI ….",
     "o": [
-      "negara hukum yang menjunjung tinggi hak asasi manusia dan berdasarkan Pancasila",
-      "negara kepulauan berciri Nusantara yang batas dan hak wilayahnya ditetapkan undang-undang",
-      "negara kesatuan berbentuk republik yang kedaulatannya berada di tangan rakyat",
-      "negara yang dibagi atas daerah provinsi, kabupaten, dan kota yang diatur undang-undang",
-      "negara yang berdaulat penuh atas wilayah darat, laut, dan ruang udara di atasnya"
+      "negara kesatuan berbentuk republik, sehingga wilayahnya tidak terbagi",
+      "negara kepulauan berciri Nusantara, sehingga perairan antarpulau termasuk wilayahnya",
+      "negara hukum, sehingga klaim negara lain itu harus diselesaikan di pengadilan nasional",
+      "dibagi atas provinsi, sehingga perairan itu milik provinsi terdekat",
+      "negara berdaulat, sehingga dapat langsung menggunakan kekuatan militer"
     ],
     "a": "B",
-    "e": "Pasal 25A (Perubahan Kedua) menegaskan NKRI sebagai negara kepulauan yang berciri Nusantara, dengan batas dan hak wilayah ditetapkan undang-undang.",
-    "r": "UUD NRI Tahun 1945 Pasal 25A"
+    "e": "Pasal 25A menyatakan NKRI adalah negara kepulauan berciri Nusantara dengan wilayah yang batas dan haknya ditetapkan undang-undang. Sebagai negara kepulauan, perairan di antara pulau-pulau Indonesia termasuk wilayahnya, sejalan dengan Deklarasi Djuanda dan hukum laut internasional.",
+    "r": "UUD NRI Tahun 1945 Pasal 25A; UU No. 6 Tahun 1996 tentang Perairan Indonesia"
   },
   {
     "t": "NKRI",
     "d": "mudah",
-    "q": "Pembagian wilayah NKRI atas daerah provinsi, yang kemudian dibagi atas kabupaten dan kota, diatur dalam UUD NRI Tahun 1945 ….",
-    "o": ["Pasal 1 ayat (1)", "Pasal 4 ayat (1)", "Pasal 18 ayat (1)", "Pasal 22D ayat (1)", "Pasal 37 ayat (5)"],
+    "q": "Warga sebuah kabupaten mengusulkan agar daerahnya langsung berada di bawah pemerintah pusat tanpa melalui provinsi supaya urusan lebih cepat. Berdasarkan UUD NRI Tahun 1945, usulan tersebut ….",
+    "o": [
+      "sesuai, karena setiap daerah berhak menentukan hubungannya sendiri",
+      "sesuai, bila disetujui melalui referendum warga kabupaten",
+      "tidak sesuai, karena NKRI dibagi atas provinsi, lalu kabupaten dan kota",
+      "tidak sesuai, karena kabupaten tidak memiliki pemerintahan daerah sendiri",
+      "sesuai, karena otonomi daerah dijalankan seluas-luasnya"
+    ],
     "a": "C",
-    "e": "Pasal 18 ayat (1) menyatakan NKRI dibagi atas daerah-daerah provinsi dan daerah provinsi itu dibagi atas kabupaten dan kota, yang masing-masing mempunyai pemerintahan daerah.",
-    "r": "UUD NRI Tahun 1945 Pasal 18 ayat (1)"
+    "e": "Pasal 18 ayat (1) menyatakan NKRI dibagi atas daerah provinsi, dan daerah provinsi dibagi atas kabupaten dan kota yang masing-masing mempunyai pemerintahan daerah. Otonomi yang luas tetap dijalankan dalam susunan itu.",
+    "r": "UUD NRI Tahun 1945 Pasal 18 ayat (1) dan (5)"
   },
   {
     "t": "Bhinneka Tunggal Ika",
     "d": "sedang",
-    "q": "\"Lambang Negara ialah Garuda Pancasila dengan semboyan Bhinneka Tunggal Ika.\" Ketentuan ini tercantum dalam UUD NRI Tahun 1945 ….",
-    "o": ["Pasal 35", "Pasal 36", "Pasal 36A", "Pasal 36B", "Pasal 36C"],
+    "q": "Panitia sebuah acara membuat poster bergambar Garuda Pancasila, tetapi pita bertuliskan Bhinneka Tunggal Ika diganti dengan slogan \"Bersatu Kita Maju\" agar tampak lebih modern. Penilaian yang paling tepat adalah ….",
+    "o": [
+      "tepat, selama warna dan bentuk garudanya tidak diubah",
+      "tepat, karena slogan baru memiliki makna yang serupa",
+      "tidak tepat, karena semboyan adalah bagian lambang negara yang ditetapkan UUD",
+      "tidak tepat, karena hanya instansi pemerintah yang boleh memakai lambang negara pada poster",
+      "tepat, bila poster itu tidak dipakai dalam acara resmi"
+    ],
     "a": "C",
-    "e": "Pasal 35 mengatur bendera, Pasal 36 bahasa, Pasal 36A lambang negara beserta semboyannya, Pasal 36B lagu kebangsaan, dan Pasal 36C memerintahkan pengaturan lebih lanjut dengan undang-undang.",
-    "r": "UUD NRI Tahun 1945 Pasal 36A"
+    "e": "Pasal 36A UUD menetapkan Garuda Pancasila dengan semboyan Bhinneka Tunggal Ika sebagai lambang negara, dan UU No. 24 Tahun 2009 melarang penggunaan lambang negara yang tidak sesuai bentuknya. Semboyan adalah bagian dari lambang, sehingga tidak boleh diganti walaupun maknanya mirip.",
+    "r": "UUD NRI Tahun 1945 Pasal 36A; UU No. 24 Tahun 2009 Pasal 46 dan Pasal 57"
   },
   {
     "t": "Bhinneka Tunggal Ika",
@@ -146,11 +182,17 @@
   {
     "t": "Nasionalisme",
     "d": "mudah",
-    "q": "Berdirinya organisasi Budi Utomo, yang menandai bangkitnya kesadaran nasional, diperingati setiap tanggal ….",
-    "o": ["28 Oktober", "20 Mei", "10 November", "1 Juni", "17 Agustus"],
-    "a": "B",
-    "e": "Budi Utomo berdiri pada 20 Mei 1908 dan tanggal itu diperingati sebagai Hari Kebangkitan Nasional.",
-    "r": "Keputusan Presiden No. 316 Tahun 1959 tentang Hari-Hari Nasional"
+    "q": "Seorang pemuda lebih bangga mengenakan pakaian merek luar negeri dan menganggap produk lokal kampungan, walaupun mutu keduanya setara. Sikap tersebut menunjukkan ….",
+    "o": [
+      "sikap kosmopolitan yang wajar di era globalisasi",
+      "chauvinisme karena mengagungkan bangsa lain secara berlebihan",
+      "lunturnya kebanggaan terhadap hasil karya bangsa sendiri",
+      "patriotisme karena memilih mutu yang terbaik",
+      "primordialisme karena mengutamakan selera pribadi"
+    ],
+    "a": "C",
+    "e": "Merendahkan produk bangsa sendiri padahal mutunya setara menunjukkan lunturnya rasa bangga sebagai bangsa, salah satu wujud nasionalisme. Chauvinisme justru mengagungkan bangsa sendiri secara berlebihan, dan primordialisme menyangkut ikatan kesukuan atau kedaerahan.",
+    "r": "Nilai nasionalisme; sila ketiga Pancasila"
   },
   {
     "t": "Nasionalisme",
@@ -170,16 +212,16 @@
   {
     "t": "Nasionalisme",
     "d": "mudah",
-    "q": "Saat lagu kebangsaan Indonesia Raya diperdengarkan dalam sebuah acara resmi, setiap orang yang hadir wajib ….",
+    "q": "Saat lagu Indonesia Raya diperdengarkan dalam upacara di kantor, seorang pegawai tetap duduk sambil membalas pesan di ponselnya karena sedang mengejar tenggat pekerjaan. Sikap pegawai itu melanggar ketentuan bahwa setiap orang yang hadir wajib ….",
     "o": [
-      "duduk dengan tenang dan menyimak lagu",
+      "ikut menyanyikan seluruh bait lagu kebangsaan",
+      "menyimpan ponsel di luar ruang upacara",
       "berdiri tegak dengan sikap hormat",
-      "berdiri sambil bertepuk tangan mengiringi lagu",
-      "menundukkan kepala dengan sikap khidmat",
-      "meletakkan tangan kanan di dada kiri"
+      "meletakkan tangan kanan di dada kiri",
+      "hadir paling lambat sebelum upacara dimulai"
     ],
-    "a": "B",
-    "e": "Pasal 62 UU No. 24 Tahun 2009 mewajibkan setiap orang yang hadir saat Lagu Kebangsaan diperdengarkan dan/atau dinyanyikan berdiri tegak dengan sikap hormat.",
+    "a": "C",
+    "e": "Pasal 62 UU No. 24 Tahun 2009 mewajibkan setiap orang yang hadir saat Lagu Kebangsaan diperdengarkan atau dinyanyikan berdiri tegak dengan sikap hormat. Kesibukan pekerjaan tidak menghapus kewajiban itu.",
     "r": "UU No. 24 Tahun 2009 Pasal 62"
   },
   {
@@ -200,11 +242,17 @@
   {
     "t": "Integritas",
     "d": "mudah",
-    "q": "Laporan Harta Kekayaan Penyelenggara Negara (LHKPN) disampaikan kepada ….",
-    "o": ["Badan Pemeriksa Keuangan", "Komisi Pemberantasan Korupsi", "Kejaksaan Agung", "Ombudsman Republik Indonesia", "PPATK"],
-    "a": "B",
-    "e": "Penyelenggara negara wajib melaporkan harta kekayaannya kepada KPK, yang berwenang menerima dan memeriksa LHKPN.",
-    "r": "UU No. 28 Tahun 1999; UU No. 30 Tahun 2002 jo. UU No. 19 Tahun 2019 tentang KPK"
+    "q": "Seorang pejabat yang termasuk wajib lapor harta kekayaan enggan menyerahkan LHKPN karena merasa seluruh hartanya diperoleh secara sah. Penilaian yang paling tepat atas sikap itu adalah ….",
+    "o": [
+      "wajar, karena kewajiban lapor hanya bagi yang hartanya bertambah",
+      "wajar, karena LHKPN hanya wajib bagi pejabat yang dicurigai",
+      "keliru, karena LHKPN wajib diserahkan kepada KPK sebagai bentuk keterbukaan",
+      "keliru, karena seluruh harta pejabat harus diperiksa BPK terlebih dahulu sebelum dilaporkan",
+      "wajar, selama ia bersedia diperiksa bila ada laporan warga"
+    ],
+    "a": "C",
+    "e": "Penyelenggara negara wajib melaporkan dan mengumumkan harta kekayaannya kepada KPK, sebelum dan selama menjabat. Kewajiban itu berlaku bagi semua wajib lapor, bukan hanya yang dicurigai, karena tujuannya keterbukaan dan pencegahan korupsi.",
+    "r": "UU No. 28 Tahun 1999 Pasal 5; UU No. 30 Tahun 2002 jo. UU No. 19 Tahun 2019 tentang KPK"
   },
   {
     "t": "Integritas",
@@ -254,25 +302,31 @@
   {
     "t": "Bela Negara",
     "d": "sedang",
-    "q": "Menurut UU No. 3 Tahun 2002 tentang Pertahanan Negara, keikutsertaan warga negara dalam upaya bela negara diselenggarakan melalui hal-hal berikut, KECUALI ….",
+    "q": "Seorang dokter ASN di rumah sakit daerah merasa belum ikut bela negara karena tidak pernah mengikuti pelatihan militer. Menurut UU No. 3 Tahun 2002 tentang Pertahanan Negara, pandangan itu ….",
     "o": [
-      "pendidikan kewarganegaraan",
-      "pelatihan dasar kemiliteran secara wajib",
-      "pengabdian sebagai prajurit TNI secara sukarela atau wajib",
-      "pengabdian sesuai dengan profesi",
-      "keanggotaan dalam partai politik"
+      "benar, karena bela negara hanya dilakukan melalui pelatihan dasar kemiliteran",
+      "benar, karena dokter baru ikut bela negara saat terjadi perang",
+      "keliru, karena pengabdian sesuai profesi juga merupakan bela negara",
+      "keliru, karena setiap ASN otomatis menjadi komponen cadangan",
+      "keliru, karena bela negara cukup dengan mengikuti upacara"
     ],
-    "a": "E",
-    "e": "Pasal 9 ayat (2) UU No. 3 Tahun 2002 menyebut empat cara: pendidikan kewarganegaraan, pelatihan dasar kemiliteran secara wajib, pengabdian sebagai prajurit TNI, dan pengabdian sesuai profesi.",
-    "r": "UU No. 3 Tahun 2002 Pasal 9 ayat (2)"
+    "a": "C",
+    "e": "Pasal 9 ayat (2) UU No. 3 Tahun 2002 menyebut keikutsertaan dalam bela negara melalui pendidikan kewarganegaraan, pelatihan dasar kemiliteran, pengabdian sebagai prajurit TNI, dan pengabdian sesuai profesi. Komponen cadangan diikuti secara sukarela, bukan otomatis.",
+    "r": "UU No. 3 Tahun 2002 Pasal 9 ayat (2); UU No. 23 Tahun 2019"
   },
   {
     "t": "Bela Negara",
     "d": "sulit",
-    "q": "Nilai dasar bela negara menurut UU No. 23 Tahun 2019 meliputi cinta tanah air, sadar berbangsa dan bernegara, setia pada Pancasila sebagai ideologi negara, rela berkorban untuk bangsa dan negara, serta ….",
-    "o": ["kemampuan awal bela negara", "kemampuan bersaing secara global", "kepatuhan kepada pimpinan", "kesiapan bertempur", "kebanggaan terhadap daerah asal"],
-    "a": "A",
-    "e": "Pasal 7 ayat (3) UU No. 23 Tahun 2019 menyebut lima nilai dasar bela negara; yang kelima adalah kemampuan awal bela negara.",
+    "q": "Para pegawai sebuah kecamatan rawan banjir rutin menjaga kebugaran, mengikuti pelatihan evakuasi dan pertolongan pertama, lalu melatih warga. Dari lima nilai dasar bela negara dalam UU No. 23 Tahun 2019, kegiatan itu paling mencerminkan ….",
+    "o": [
+      "cinta tanah air",
+      "sadar berbangsa dan bernegara",
+      "setia pada Pancasila sebagai ideologi negara",
+      "rela berkorban untuk bangsa dan negara",
+      "kemampuan awal bela negara"
+    ],
+    "a": "E",
+    "e": "Lima nilai dasar bela negara (Pasal 7 ayat 3) adalah cinta tanah air, sadar berbangsa dan bernegara, setia pada Pancasila, rela berkorban, dan kemampuan awal bela negara. Menjaga kebugaran serta membekali diri dan warga dengan keterampilan menghadapi keadaan darurat adalah wujud kemampuan awal bela negara. Nilai lain lebih menyangkut sikap dan kesadaran.",
     "r": "UU No. 23 Tahun 2019 Pasal 7 ayat (3)"
   },
   {
@@ -293,59 +347,77 @@
   {
     "t": "Bela Negara",
     "d": "mudah",
-    "q": "Pertempuran rakyat Surabaya melawan pasukan Sekutu pada tahun 1945 yang kemudian diperingati sebagai Hari Pahlawan terjadi pada tanggal ….",
-    "o": ["10 November", "19 Desember", "1 Maret", "20 Mei", "28 Oktober"],
-    "a": "A",
-    "e": "Pertempuran Surabaya mencapai puncaknya pada 10 November 1945 dan tanggal itu diperingati sebagai Hari Pahlawan.",
+    "q": "Pertempuran 10 November 1945 di Surabaya kini diperingati sebagai Hari Pahlawan. Cara yang paling tepat bagi seorang ASN untuk meneladani semangat itu dalam tugas sehari-hari adalah ….",
+    "o": [
+      "mengikuti latihan bela diri agar siap bertempur",
+      "mengunjungi taman makam pahlawan dan mengikuti upacara setiap tanggal 10 November",
+      "bekerja sungguh-sungguh dan berani menolak praktik yang merugikan negara",
+      "menolak bekerja sama dengan warga negara asing",
+      "memasang foto para pahlawan di ruang kerjanya"
+    ],
+    "a": "C",
+    "e": "Semangat 10 November adalah keberanian dan rela berkorban demi bangsa. Di masa damai, bagi ASN semangat itu diwujudkan dengan bekerja sungguh-sungguh dan berani menolak praktik yang merugikan negara. Ziarah dan simbol baik, tetapi bukan wujud utama dalam tugas.",
     "r": "Keputusan Presiden No. 316 Tahun 1959 tentang Hari-Hari Nasional"
   },
   {
     "t": "Sejarah Indonesia",
     "d": "mudah",
-    "q": "Naskah Proklamasi Kemerdekaan Indonesia yang ditandatangani Soekarno-Hatta diketik oleh ….",
-    "o": ["Sukarni", "Sayuti Melik", "B.M. Diah", "Achmad Soebardjo", "Fatmawati"],
-    "a": "B",
-    "e": "Naskah tulisan tangan Soekarno diketik oleh Sayuti Melik dengan beberapa perubahan, lalu ditandatangani Soekarno dan Hatta atas nama bangsa Indonesia.",
+    "q": "Atas usul golongan muda, naskah Proklamasi ditandatangani Soekarno dan Hatta \"atas nama bangsa Indonesia\", bukan oleh seluruh anggota PPKI yang dibentuk Jepang. Makna pilihan itu yang paling tepat adalah ….",
+    "o": [
+      "kemerdekaan dinyatakan oleh bangsa Indonesia sendiri, bukan pemberian Jepang",
+      "Soekarno dan Hatta bertindak sebagai wakil resmi PPKI yang dibentuk pemerintah Jepang",
+      "hanya golongan tua yang berhak menyatakan kemerdekaan",
+      "kemerdekaan baru berlaku setelah disetujui Sekutu",
+      "naskah itu sah karena disusun di rumah perwira Jepang"
+    ],
+    "a": "A",
+    "e": "Golongan muda menolak PPKI menandatangani naskah karena PPKI bentukan Jepang. Penandatanganan \"atas nama bangsa Indonesia\" menegaskan bahwa kemerdekaan adalah kehendak bangsa sendiri, bukan hadiah Jepang.",
     "r": "Sejarah perumusan teks Proklamasi, 16–17 Agustus 1945"
   },
   {
     "t": "Sejarah Indonesia",
     "d": "sedang",
-    "q": "Peristiwa Rengasdengklok pada 16 Agustus 1945 terjadi karena ….",
+    "q": "Menjelang proklamasi, golongan muda ingin kemerdekaan segera dinyatakan, sedangkan golongan tua ingin menunggu sidang PPKI. Setelah peristiwa Rengasdengklok, kedua golongan berunding di Jakarta dan proklamasi dibacakan 17 Agustus 1945. Pelajaran yang paling relevan dari peristiwa itu untuk menyikapi perbedaan pendapat di tempat kerja adalah ….",
     "o": [
-      "tentara Jepang menangkap Soekarno dan Hatta setelah Jepang menyerah kepada Sekutu",
-      "golongan muda mendesak proklamasi segera tanpa menunggu janji dari Jepang",
-      "pasukan Sekutu mendarat di Jakarta untuk mengambil alih kekuasaan dari Jepang",
-      "PPKI menolak memproklamasikan kemerdekaan sebelum mendapat izin dari Jepang",
-      "golongan tua ingin menunda proklamasi sampai Belanda mengakui kemerdekaan"
+      "pendapat pihak yang lebih muda harus selalu didahulukan",
+      "perbedaan diselesaikan melalui dialog demi tujuan bersama",
+      "keputusan sebaiknya menunggu persetujuan pihak luar",
+      "pihak yang lebih senior selalu menentukan keputusan akhir",
+      "perbedaan pendapat sebaiknya dihindari sejak awal"
     ],
     "a": "B",
-    "e": "Golongan muda membawa Soekarno dan Hatta ke Rengasdengklok agar tidak terpengaruh Jepang dan mendesak proklamasi segera, setelah Jepang menyerah kepada Sekutu.",
+    "e": "Walaupun berbeda pendapat tentang waktu proklamasi, kedua golongan memiliki tujuan yang sama dan akhirnya mencapai kesepakatan melalui perundingan. Perbedaan tidak dihindari, dan keputusan tidak ditentukan oleh satu pihak saja.",
     "r": "Peristiwa Rengasdengklok, 16 Agustus 1945"
   },
   {
     "t": "Sejarah Indonesia",
     "d": "sulit",
-    "q": "Salah satu hasil Konferensi Meja Bundar (1949) adalah ….",
+    "q": "Konferensi Meja Bundar 1949 menghasilkan penyerahan kedaulatan kepada Republik Indonesia Serikat, bentuk federal yang dirancang Belanda. Kurang dari setahun kemudian, negara-negara bagian bergabung kembali dan Indonesia menjadi negara kesatuan pada 17 Agustus 1950. Kesimpulan yang paling tepat dari rangkaian peristiwa itu adalah ….",
     "o": [
-      "Indonesia menjadi negara kesatuan",
-      "Belanda menyerahkan kedaulatan kepada Republik Indonesia Serikat",
-      "Irian Barat langsung diserahkan kepada Indonesia",
-      "Indonesia menjadi anggota PBB",
-      "Belanda mengakui wilayah Indonesia hanya Jawa, Madura, dan Sumatra"
+      "bentuk federal gagal karena ditolak Perserikatan Bangsa-Bangsa",
+      "Belanda menarik kembali pengakuan kedaulatan atas RIS",
+      "negara kesatuan dipilih karena sesuai cita-cita proklamasi dan kehendak rakyat",
+      "negara kesatuan dibentuk setelah Irian Barat kembali ke pangkuan Republik Indonesia",
+      "RIS bubar karena kalah dalam perang melawan Belanda"
     ],
-    "a": "B",
-    "e": "KMB menghasilkan penyerahan kedaulatan dari Belanda kepada RIS pada 27 Desember 1949, sedangkan masalah Irian Barat ditunda satu tahun. Pembagian wilayah Jawa, Madura, Sumatra adalah hasil Perjanjian Linggarjati.",
-    "r": "Konferensi Meja Bundar, Den Haag, 23 Agustus–2 November 1949"
+    "a": "C",
+    "e": "RIS bubar karena desakan rakyat di negara-negara bagian yang ingin kembali ke negara kesatuan sesuai cita-cita proklamasi, bukan karena PBB atau Belanda. Irian Barat baru kembali ke Indonesia pada 1963.",
+    "r": "Konferensi Meja Bundar 1949; pembentukan kembali NKRI 17 Agustus 1950"
   },
   {
     "t": "Bahasa Indonesia",
     "d": "mudah",
-    "q": "\"Bahasa Negara ialah Bahasa Indonesia.\" Ketentuan tersebut tercantum dalam UUD NRI Tahun 1945 ….",
-    "o": ["Pasal 32", "Pasal 35", "Pasal 36", "Pasal 36A", "Pasal 36B"],
-    "a": "C",
-    "e": "Pasal 36 UUD NRI Tahun 1945 menetapkan bahasa Indonesia sebagai bahasa negara.",
-    "r": "UUD NRI Tahun 1945 Pasal 36"
+    "q": "Sebuah perusahaan swasta Indonesia memasang papan nama gedung kantornya di Jakarta hanya dalam bahasa Inggris. Berdasarkan UU No. 24 Tahun 2009, papan nama itu seharusnya ….",
+    "o": [
+      "tetap berbahasa Inggris karena perusahaan itu swasta",
+      "menggunakan bahasa Indonesia, dan boleh disertai bahasa asing",
+      "menggunakan bahasa daerah setempat agar sesuai budaya",
+      "menggunakan bahasa Inggris dengan terjemahan yang lebih kecil",
+      "menggunakan bahasa Inggris karena pengunjungnya beragam"
+    ],
+    "a": "B",
+    "e": "Sebagai bahasa negara (Pasal 36 UUD), bahasa Indonesia wajib dipakai untuk nama bangunan atau gedung milik warga negara atau badan hukum Indonesia (Pasal 36 ayat 3 UU No. 24 Tahun 2009). Bahasa daerah atau asing boleh menyertainya, tetapi tidak menggantikannya.",
+    "r": "UUD NRI Tahun 1945 Pasal 36; UU No. 24 Tahun 2009 Pasal 36 dan Pasal 38"
   },
   {
     "t": "Bahasa Indonesia",

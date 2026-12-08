@@ -56,16 +56,16 @@
   {
     "t": "Silogisme",
     "d": "sedang",
-    "q": "Semua atlet nasional menjalani tes kebugaran. Semua yang menjalani tes kebugaran memiliki stamina baik. Budi tidak memiliki stamina baik. Kesimpulan yang tepat adalah ….",
+    "q": "Semua peserta yang lolos tes kebugaran memiliki stamina baik. Budi tidak memiliki stamina baik. Kesimpulan yang tepat adalah ….",
     "o": [
-      "Budi atlet nasional yang belum menjalani tes kebugaran.",
-      "Budi menjalani tes kebugaran.",
-      "Budi bukan atlet nasional.",
-      "Budi mungkin atlet nasional.",
-      "Tidak dapat disimpulkan."
+      "Budi lolos tes kebugaran, tetapi staminanya sedang menurun.",
+      "Budi belum pernah mengikuti tes kebugaran.",
+      "Budi tidak lolos tes kebugaran.",
+      "Semua yang tidak lolos tes kebugaran tidak memiliki stamina baik.",
+      "Tidak dapat ditarik kesimpulan."
     ],
     "a": "C",
-    "e": "Rantainya: atlet nasional → tes kebugaran → stamina baik. Budi tidak memiliki stamina baik, sehingga (modus tollens) Budi tidak menjalani tes kebugaran, dan karena itu Budi bukan atlet nasional. Kesimpulan yang menyatakan Budi menjalani tes atau mungkin atlet nasional bertentangan dengan rantai tersebut."
+    "e": "Polanya: semua yang lolos tes → stamina baik. Budi tidak berstamina baik, sehingga (modus tollens) Budi tidak lolos tes kebugaran. Premis tidak menyebut apakah Budi pernah mengikuti tes, dan pernyataan \"semua yang tidak lolos tidak berstamina baik\" membalik arah pernyataan pertama sehingga tidak sah."
   },
   {
     "t": "Silogisme",
@@ -92,10 +92,10 @@
   {
     "t": "Penalaran Analitis",
     "d": "mudah",
-    "q": "Hari ini hari Senin. Seratus hari lagi adalah hari ….",
-    "o": ["Jumat", "Kamis", "Rabu", "Selasa", "Senin"],
-    "a": "C",
-    "e": "100 dibagi 7 sisa 2. Dua hari setelah Senin adalah Rabu."
+    "q": "Lima pegawai (Ani, Budi, Citra, Dodi, dan Eka) mendapat jadwal piket Senin sampai Jumat, satu orang setiap hari. Ani piket hari Rabu. Budi piket tepat sehari setelah Dodi. Citra tidak piket pada hari Senin maupun Jumat. Eka piket hari Jumat. Siapa yang piket hari Senin?",
+    "o": ["Ani", "Budi", "Citra", "Dodi", "Eka"],
+    "a": "D",
+    "e": "Rabu milik Ani dan Jumat milik Eka, sehingga tersisa Senin, Selasa, dan Kamis untuk Budi, Citra, dan Dodi. Dodi–Budi harus dua hari berurutan, dan di antara hari yang tersisa hanya Senin–Selasa yang berurutan. Jadi Dodi piket Senin, Budi Selasa, dan Citra Kamis."
   },
   {
     "t": "Penalaran Analitis",
@@ -108,10 +108,10 @@
   {
     "t": "Penalaran Analitis",
     "d": "sedang",
-    "q": "Rapat tim diadakan setiap 4 hari sekali, sedangkan piket kebersihan setiap 6 hari sekali. Keduanya jatuh bersamaan pada 1 Maret. Kapan keduanya jatuh bersamaan lagi untuk pertama kalinya?",
-    "o": ["7 Maret", "10 Maret", "13 Maret", "19 Maret", "25 Maret"],
-    "a": "C",
-    "e": "KPK dari 4 dan 6 adalah 12. Dua belas hari setelah 1 Maret adalah 13 Maret."
+    "q": "Enam map (P, Q, R, S, T, dan U) ditumpuk dari bawah ke atas pada posisi 1 sampai 6. P tepat di atas R. S berada paling atas atau paling bawah. T berada di bawah Q. U tidak bersebelahan dengan P. Jika R berada di posisi 2, pernyataan yang pasti benar adalah ….",
+    "o": ["Q berada di atas P.", "T berada tepat di atas P.", "S berada paling bawah.", "U berada di atas Q.", "T berada di bawah R."],
+    "a": "A",
+    "e": "R di posisi 2 dan P di posisi 3. U tidak boleh di posisi 2 atau 4, jadi U di posisi 1, 5, atau 6. Kemungkinan susunannya (bawah ke atas): S-R-P-T-U-Q, S-R-P-T-Q-U, U-R-P-T-Q-S, dan T-R-P-Q-U-S. Di keempat susunan itu Q selalu di atas P, sedangkan pernyataan lain hanya benar pada sebagian susunan."
   },
   {
     "t": "Aritmetika",
