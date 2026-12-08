@@ -47,7 +47,7 @@ describe('prompts carry the aims', () => {
 
   it('asks TWK for applying values, not only recalling them', () => {
     const p = buildPrompt({ subtest: 'TWK', items: [{ topic: 'Bahasa Indonesia', difficulty: 'sedang' }] });
-    expect(p).toContain('pengetahuan DAN kemampuan menerapkannya');
+    expect(p).toContain('SETIAP soal berbentuk studi kasus atau stimulus');
     expect(p).toContain('bahasa persatuan');
   });
 
@@ -70,8 +70,11 @@ describe('prompts carry the aims', () => {
     expect(p).toContain('Tujuan dan bentuk soal per topik');
   });
 
-  it('adds nothing for topics without an aim', () => {
-    expect(topicAims('TIU', ['Ruang dan Kubus'])).toBe('');
+  it('gives the whole grid, and no aim for a figural topic of the app', () => {
+    const a = topicAims('TIU', ['Ruang dan Kubus']);
+    expect(a).toContain('Kisi-kisi SKD terbaru untuk TIU');
+    expect(a).not.toContain('Tujuan dan bentuk soal per topik');
+    expect(a).not.toContain('tidak disebut di kisi-kisi');
   });
 });
 

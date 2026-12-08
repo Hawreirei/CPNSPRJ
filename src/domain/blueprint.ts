@@ -41,6 +41,26 @@ export const TOPICS: Record<Subtest, string[]> = {
   TKP: ['Pelayanan Publik', 'Jejaring Kerja', 'Sosial Budaya', 'Teknologi Informasi & Komunikasi', 'Profesionalisme', 'Anti Radikalisme'],
 };
 
+/**
+ * Topics the app made before the newest SKD grid, and the current topic that now trains what they
+ * did. New questions are never made for an old topic: a variant set, a retry set or "more like
+ * this" of an old question asks for the current one instead. Questions already in the bank keep
+ * their topic.
+ */
+export const LEGACY_TOPICS: Partial<Record<Subtest, Record<string, string>>> = {
+  TIU: { Sinonim: 'Analogi Verbal', Antonim: 'Analogi Verbal' },
+  TKP: {
+    'Integritas Diri': 'Profesionalisme',
+    'Semangat Berprestasi': 'Profesionalisme',
+    'Kreativitas & Inovasi': 'Profesionalisme',
+    'Pengendalian Diri': 'Profesionalisme',
+    'Orientasi pada Orang Lain': 'Pelayanan Publik',
+  },
+};
+export const isLegacyTopic = (subtest: Subtest, topic: string) => !!LEGACY_TOPICS[subtest]?.[topic];
+/** The topic new questions are made for: the current one for an old topic, else the topic itself. */
+export const currentTopic = (subtest: Subtest, topic: string): string => LEGACY_TOPICS[subtest]?.[topic] ?? topic;
+
 /** Topics generated in-app (no AI cost, always verifiable): figural, and data analysis from tables and charts. */
 export const PROCEDURAL_TOPICS = new Set([
   'Deret Figural',

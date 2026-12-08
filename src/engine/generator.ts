@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from 'react';
 import { db, getSetQuestions, getSettings } from '../db';
 import { endOfGroup } from '../domain/groups';
-import { easier } from '../domain/blueprint';
+import { currentTopic, easier, isLegacyTopic } from '../domain/blueprint';
 import { buildMultiPrompt, buildPassagePrompt, buildPrompt, buildRewritePrompt, SYSTEM_PROMPT } from '../domain/prompts';
 import { parseAiQuestions, salvageQuestions } from '../domain/schemas';
 import { loadMath, validateQuestion } from '../domain/validators';
@@ -514,12 +514,15 @@ export async function moreLikeThis(setId: string, q: Question, count: number, ke
     });
   } else {
     const session = await openSession(keyId);
-    const items = Array.from({ length: count }, () => ({ topic: q.topic, difficulty }));
+    // A question of an old topic gets new ones of the topic that now trains it.
+    const items = Array.from({ length: count }, () => ({ topic: currentTopic(q.subtest, q.topic), difficulty }));
     const prompt = buildPrompt({
       subtest: q.subtest,
       items,
       avoid: [q.stem],
-      instruction: `Semua soal meniru gaya dan jenis soal contoh ini${opts.easier ? ', tetapi lebih mudah' : ', dengan tingkat kesulitan yang sama'}, dengan isi, angka, dan konteks berbeda: "${q.stem.slice(0, 600)}"`,
+      instruction: isLegacyTopic(q.subtest, q.topic)
+        ? `Soal contoh ini bertopik "${q.topic}", yang tidak ada lagi di kisi-kisi SKD terbaru. Buat soal bertopik "${currentTopic(q.subtest, q.topic)}" sesuai kisi-kisi terbaru${opts.easier ? ' yang lebih mudah' : ''}, dengan isi dan konteks berbeda: "${q.stem.slice(0, 600)}"`
+        : `Semua soal meniru gaya dan jenis soal contoh ini${opts.easier ? ', tetapi lebih mudah' : ', dengan tingkat kesulitan yang sama'}, dengan isi, angka, dan konteks berbeda: "${q.stem.slice(0, 600)}"`,
     });
     const ctrl = new AbortController();
     questions = await callAndParse(session, prompt, { subtest: q.subtest, items, setId }, ctrl.signal, (i, o) => addUsage(setId, i, o));

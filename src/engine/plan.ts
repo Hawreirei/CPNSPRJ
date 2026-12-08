@@ -1,4 +1,4 @@
-import { PASSAGE_TOPIC, PROCEDURAL_TOPICS } from '../domain/blueprint';
+import { currentTopic, isLegacyTopic, PASSAGE_TOPIC, PROCEDURAL_TOPICS } from '../domain/blueprint';
 import { isGraded } from '../domain/examPackage';
 import { withModels } from '../domain/questionModels';
 import { DEFAULT_PRICES, FALLBACK_PRICE } from '../providers/types';
@@ -7,6 +7,13 @@ import { uid } from '../lib/id';
 import type { BatchItem, Blueprint, Difficulty, KeyLimits, PlanBatch, Settings, Subtest } from '../domain/types';
 
 const MIX: Difficulty[] = ['sedang', 'mudah', 'sedang', 'sulit', 'sedang', 'mudah', 'sulit', 'sedang', 'sedang', 'mudah'];
+
+/**
+ * Every question is HOTS (src/domain/prompts.ts). AI questions get that from the prompt at every
+ * level; questions the app draws itself (figures, tables) have no prompt, and their "mudah" is a
+ * single plain rule, so they are drawn at "sedang" at least, with more rules and larger steps.
+ */
+export const atLeastHots = (topic: string, level: Difficulty): Difficulty => (PROCEDURAL_TOPICS.has(topic) && level === 'mudah' ? 'sedang' : level);
 
 export const isProcedural = (b: Pick<PlanBatch, 'items'>) => b.items.length > 0 && b.items.every((i) => PROCEDURAL_TOPICS.has(i.topic));
 
@@ -29,8 +36,10 @@ export function balancedSizes(n: number, size: number): number[] {
 }
 
 /** Chunk items into batches: procedural topics alone (no AI), the rest mixed up to `batchSize`. */
-export function chunkItems(subtest: Subtest, items: BatchItem[], batchSize: number, basedOn?: string[]): PlanBatch[] {
+export function chunkItems(subtest: Subtest, wanted: BatchItem[], batchSize: number, basedOn?: string[]): PlanBatch[] {
   const batches: PlanBatch[] = [];
+  // New questions follow the newest SKD grid, whatever topic the request came with.
+  const items = wanted.map((it) => (isLegacyTopic(subtest, it.topic) ? { ...it, topic: currentTopic(subtest, it.topic) } : it));
   const procedural = items.filter((i) => PROCEDURAL_TOPICS.has(i.topic));
   const groups = new Map<string, BatchItem[]>();
   for (const it of procedural) groups.set(`${it.topic}|${it.difficulty}`, [...(groups.get(`${it.topic}|${it.difficulty}`) ?? []), it]);
@@ -87,11 +96,12 @@ export function planBatches(blueprint: Blueprint, batchSize: number): PlanBatch[
   for (const sec of blueprint.sections) {
     if (!sec.count || !sec.topics.length) continue;
     const sequence = topicSequence(sec.topics, sec.count, sec.weights);
-    const items: BatchItem[] = Array.from({ length: sec.count }, (_, i) => ({
-      topic: sequence[i],
+    const items: BatchItem[] = Array.from({ length: sec.count }, (_, i) => {
+      const topic = sequence[i];
       // Rotate the mix per topic round so a topic doesn't always get the same difficulty.
-      difficulty: sec.difficulty === 'campuran' ? MIX[(i + Math.floor(i / sec.topics.length) * 3) % MIX.length] : sec.difficulty,
-    }));
+      const level = sec.difficulty === 'campuran' ? MIX[(i + Math.floor(i / sec.topics.length) * 3) % MIX.length] : sec.difficulty;
+      return { topic, difficulty: atLeastHots(topic, level) };
+    });
     batches.push(...chunkItems(sec.subtest, items, batchSize));
   }
   return batches;

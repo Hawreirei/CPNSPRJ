@@ -38,7 +38,7 @@ function evaluate(expr: string): unknown {
 export function parseNumeric(raw: string): number | null {
   let s = raw
     .replace(/\$/g, '')
-    .replace(/\\frac\{([^}]*)\}\{([^}]*)\}/g, '($1)/($2)')
+    .replace(/\\[dt]?frac\{([^}]*)\}\{([^}]*)\}/g, '($1)/($2)')
     .replace(/\\times|×/g, '*')
     .replace(/\\div|÷/g, '/')
     // "717 × 32 : 38": a colon between spaces divides ("08:30" stays a time).
