@@ -51,7 +51,7 @@ test('storage use shows in Settings, warns on the dashboard when nearly full, an
 test('no warning below the threshold', async ({ page }) => {
   await fakeEstimate(page, 0.5 * 1024 ** 3);
   await page.goto('#/');
-  await expect(page.getByRole('heading', { name: 'Beranda' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: /ambang batas/ })).toBeVisible();
   await page.waitForTimeout(300);
   await expect(page.getByText('Penyimpanan hampir penuh')).toHaveCount(0);
 });

@@ -34,7 +34,7 @@ test('API key, generate a set, take the exam, and see the report and progress', 
 
   await page.waitForURL(/#\/results\//);
   await expect(page.getByRole('heading', { name: 'Laporan Skor' })).toBeVisible();
-  const twk = page.locator('.card', { hasText: 'Tes Wawasan Kebangsaan' });
+  const twk = page.locator('li', { hasText: 'Wawasan Kebangsaan' }).first();
   await expect(twk).toContainText('50');
   await expect(twk).toContainText('10 benar');
   await expect(page.getByText('soal yang salah, kosong, atau ragu-ragu masuk')).toBeVisible();
@@ -56,7 +56,7 @@ test('the exam submits itself when time runs out', async ({ page }) => {
   await page.getByRole('button', { name: 'Mulai ujian' }).click();
   await page.waitForURL(/#\/cat\//);
   await page.keyboard.press(KEY.toLowerCase());
-  await expect(page.locator('header .font-mono')).toHaveText(/0[12]:\d\d/);
+  await expect(page.getByRole('timer')).toHaveText(/0[12]:\d\d/);
 
   await page.clock.fastForward('02:01');
   await page.waitForURL(/#\/results\//);

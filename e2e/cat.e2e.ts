@@ -96,7 +96,7 @@ test('Mode CAT: full screen, a locked sub-test order and tab switches recorded, 
   await expect(report).toContainText('Meninggalkan halaman ujian 1 kali, total 7d.');
   await expect(report).toContainText('Urutan sub-tes dikunci.');
   await expect(report).toContainText('nilai tidak dikurangi');
-  await expect(page.locator('.card', { hasText: 'Tes Wawasan Kebangsaan' })).toContainText('10 benar');
+  await expect(page.locator('li', { hasText: 'Wawasan Kebangsaan' }).first()).toContainText('10 benar');
 });
 
 test('an ordinary exam keeps free navigation and records nothing', async ({ page }) => {

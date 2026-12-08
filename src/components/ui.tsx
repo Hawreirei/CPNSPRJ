@@ -1,14 +1,11 @@
 import { useEffect, useId, useRef, type ReactNode } from 'react';
 import type { Flag, Subtest } from '../domain/types';
+import { subtestClass } from './subtest';
 
-const SUBTEST_STYLE: Record<Subtest, string> = {
-  TWK: 'bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-200',
-  TIU: 'bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-200',
-  TKP: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200',
-};
 
+/** The sub-test's name in its colour: text, not a pill. */
 export function SubtestBadge({ subtest }: { subtest: Subtest }) {
-  return <span className={`badge ${SUBTEST_STYLE[subtest] ?? 'bg-slate-100 text-slate-800 dark:bg-slate-800 dark:text-slate-200'}`}>{subtest}</span>;
+  return <span className={`st text-xs ${subtestClass(subtest)}`}>{subtest}</span>;
 }
 
 export function Badge({ children, tone = 'slate' }: { children: ReactNode; tone?: 'slate' | 'amber' | 'green' | 'red' | 'blue' }) {

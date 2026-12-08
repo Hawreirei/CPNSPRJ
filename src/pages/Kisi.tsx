@@ -11,6 +11,7 @@ import { topicMastery, type TopicMastery } from '../engine/analytics';
 import { startGeneration } from '../engine/generator';
 import { createRemedialSet } from '../engine/sets';
 import { Badge, PageHeader, ProgressBar, Tabs } from '../components/ui';
+import { subtestClass } from '../components/subtest';
 
 /** Questions in a "Latihan" set made from one sub-material. */
 const PRACTICE_SIZE = 10;
@@ -91,8 +92,8 @@ export default function Kisi() {
         </h2>
         <table className="w-full text-sm">
           <thead>
-            <tr className="text-left text-xs text-slate-500 dark:text-slate-400">
-              <th className="py-1 pr-3">Sub-tes</th>
+            <tr className="border-b border-slate-200 text-left text-xs text-slate-600 dark:border-slate-800 dark:text-slate-400">
+              <th className="py-2 pr-3">Sub-tes</th>
               <th className="pr-3 text-right">Soal</th>
               <th className="pr-3 text-right">Nilai maks.</th>
               <th className="pr-3 text-right">Ambang batas</th>
@@ -101,13 +102,13 @@ export default function Kisi() {
           </thead>
           <tbody>
             {SUBTESTS.map((s) => (
-              <tr key={s} className="border-t border-slate-100 dark:border-slate-800">
-                <td className="py-1.5 pr-3">
-                  <b>{s}</b> <span className="muted text-xs">{SUBTEST_NAMES[s]}</span>
+              <tr key={s} className="border-t border-slate-200 first:border-t-0 dark:border-slate-800">
+                <td className="py-2.5 pr-3">
+                  <span className={`st ${subtestClass(s)}`}>{s}</span> <span className="text-[13px] text-slate-600 dark:text-slate-400">{SUBTEST_NAMES[s]}</span>
                 </td>
                 <td className="pr-3 text-right tabular-nums">{settings.counts[s]}</td>
                 <td className="pr-3 text-right tabular-nums">{settings.counts[s] * 5}</td>
-                <td className="pr-3 text-right tabular-nums">{settings.passing[s]}</td>
+                <td className="pr-3 text-right font-extrabold tabular-nums">{settings.passing[s]}</td>
                 <td className="text-xs">{SCORING[s]}</td>
               </tr>
             ))}
@@ -124,7 +125,7 @@ export default function Kisi() {
 
       <Tabs
         label="Sub-tes"
-        tabs={SUBTESTS.map((s) => [s, `${s} · ${SUBTEST_NAMES[s]}`] as const)}
+        tabs={SUBTESTS.map((s) => [s, `${s}, ${SUBTEST_NAMES[s]}`] as const)}
         value={sub}
         onChange={(s) => setParams(s === 'TWK' ? {} : { sub: s }, { replace: true })}
       />
@@ -170,7 +171,7 @@ function MateriCard({ m, mastery, busy, disabled, onPractise }: { m: SubMateri; 
   return (
     <article className="card space-y-3" aria-labelledby={`materi-${m.id}`}>
       <div className="flex flex-wrap items-start justify-between gap-2">
-        <h3 id={`materi-${m.id}`} className="font-semibold">
+        <h3 id={`materi-${m.id}`} className="text-base font-extrabold">
           {m.name.charAt(0).toUpperCase() + m.name.slice(1)}
         </h3>
         {total ? (
@@ -183,22 +184,21 @@ function MateriCard({ m, mastery, busy, disabled, onPractise }: { m: SubMateri; 
       </div>
       {total && <ProgressBar value={total.pct} max={1} tone={total.pct < WEAK ? 'red' : 'green'} />}
       <p className="text-sm leading-relaxed">
-        <span className="muted">Tujuan:</span> {m.aim}
+        <span className="font-semibold">Tujuan:</span> {m.aim}
       </p>
-      <div>
-        <div className="label">Topik latihan</div>
-        <ul className="flex flex-wrap gap-1.5 text-xs">
-          {m.topics.map((t) => {
-            const x = mastery.get(`${m.subtest}|${t}`);
-            return (
-              <li key={t} className="rounded-full border border-slate-300 px-2.5 py-0.5 dark:border-slate-700">
-                {t}
-                {x && x.n > 0 && <span className={`ml-1 tabular-nums ${x.pct < WEAK ? 'text-red-700 dark:text-red-300' : 'muted'}`}>{Math.round(x.pct * 100)}%</span>}
-              </li>
-            );
-          })}
-        </ul>
-      </div>
+      <p className="text-[13px] text-slate-600 dark:text-slate-400">
+        Topik latihan:{' '}
+        {m.topics.map((t, i) => {
+          const x = mastery.get(`${m.subtest}|${t}`);
+          return (
+            <span key={t}>
+              {i > 0 && ', '}
+              <span className="font-semibold text-navy dark:text-slate-100">{t}</span>
+              {x && x.n > 0 && <span className={`tabular-nums ${x.pct < WEAK ? 'text-red-700 dark:text-red-300' : ''}`}> ({Math.round(x.pct * 100)}%)</span>}
+            </span>
+          );
+        })}
+      </p>
       <div className="flex flex-wrap items-center gap-2">
         <button className="btn btn-sm btn-primary" disabled={disabled} onClick={onPractise}>
           {busy ? 'Menyiapkan…' : `Latihan ${PRACTICE_SIZE} soal`}

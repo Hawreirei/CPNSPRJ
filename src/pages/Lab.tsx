@@ -98,7 +98,7 @@ export default function Lab() {
             {FIGURAL_TOPICS.map((t) => (
               <button
                 key={t}
-                className={`btn btn-sm ${t === topic ? 'btn-primary' : ''}`}
+                className="chip"
                 aria-pressed={t === topic}
                 onClick={() => {
                   setTopic(t);
@@ -121,7 +121,7 @@ export default function Lab() {
                   key={a.id}
                   aria-pressed={a.id === arch?.id}
                   onClick={() => pickRecipe(a.id)}
-                  className={`rounded-lg border px-3 py-2 text-left text-sm ${a.id === arch?.id ? 'border-brand-500 bg-brand-50 dark:bg-slate-800' : 'border-slate-200 hover:border-slate-400 dark:border-slate-700'}`}
+                  className={`rounded-lg border px-3 py-2 text-left text-sm ${a.id === arch?.id ? 'border-navy bg-white ring-1 ring-navy dark:border-slate-100 dark:bg-slate-800 dark:ring-slate-100' : 'border-slate-200 bg-white hover:border-slate-400 dark:border-slate-700 dark:bg-slate-900'}`}
                 >
                   <span className="font-semibold">{a.name}</span>
                   <span className="muted block text-xs">{a.about}</span>
@@ -135,7 +135,7 @@ export default function Lab() {
           {LEVELS.map((d) => (
             <button
               key={d}
-              className={`btn btn-sm ${d === level ? 'btn-primary' : ''}`}
+              className="chip"
               aria-pressed={d === level}
               disabled={!!arch && !arch.levels.includes(d)}
               onClick={() => setLevel(d)}
@@ -153,7 +153,7 @@ export default function Lab() {
                 return (
                   <button
                     key={f.id}
-                    className={`btn btn-sm ${on ? 'btn-primary' : ''}`}
+                    className="chip"
                     aria-pressed={on}
                     onClick={() => setFamilies(on ? families.filter((x) => x !== f.id) : [...families, f.id])}
                   >

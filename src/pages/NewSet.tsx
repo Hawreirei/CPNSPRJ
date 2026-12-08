@@ -201,23 +201,21 @@ function NewSetForm() {
         key={id}
         onClick={() => applyPreset(id)}
         aria-pressed={on}
-        className={`relative flex h-full flex-col rounded-xl border bg-white p-4 text-left shadow-sm transition dark:bg-slate-900 ${
-          on ? 'border-brand-500 ring-2 ring-brand-100 dark:ring-brand-700' : 'border-slate-200 hover:border-slate-400 dark:border-slate-800 dark:hover:border-slate-600'
-        }`}
+        className={`flex w-full items-center gap-3.5 px-4 py-3.5 text-left transition ${on ? 'bg-canvas dark:bg-slate-800' : 'hover:bg-slate-50 dark:hover:bg-slate-800/60'}`}
       >
         <span
-          className={`absolute top-4 right-4 flex h-5 w-5 items-center justify-center rounded-full border text-xs ${
-            on ? 'border-brand-600 bg-brand-600 text-white' : 'border-slate-300 dark:border-slate-600'
-          }`}
           aria-hidden
+          className={`flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full border-2 ${on ? 'border-navy dark:border-slate-100' : 'border-slate-300 dark:border-slate-600'}`}
         >
-          {on ? '✓' : ''}
+          {on && <span className="h-2 w-2 rounded-full bg-navy dark:bg-slate-100" />}
         </span>
-        <span className={`pr-7 font-semibold ${big ? 'text-lg' : ''}`}>{p.name}</span>
-        <span className="muted mt-1 flex-1 text-sm">{p.description}</span>
-        <span className="mt-3 flex flex-wrap gap-1.5 text-xs">
-          <span className="rounded-full bg-slate-100 px-2 py-0.5 font-medium text-slate-700 dark:bg-slate-800 dark:text-slate-300">{n} soal</span>
-          <span className="rounded-full bg-slate-100 px-2 py-0.5 font-medium text-slate-700 dark:bg-slate-800 dark:text-slate-300">{b.durationMinutes} menit</span>
+        <span className="min-w-0 flex-1">
+          <span className={`block font-bold ${big ? 'text-base' : 'text-sm'}`}>{p.name}</span>
+          <span className="block text-[13px] text-slate-600 dark:text-slate-400">{p.description}</span>
+        </span>
+        <span className="shrink-0 text-right text-[13px] font-semibold text-slate-600 tabular-nums sm:flex sm:gap-5 dark:text-slate-400">
+          <span className="block">{n} soal</span>
+          <span className="block">{b.durationMinutes} menit</span>
         </span>
       </button>
     );
@@ -226,7 +224,7 @@ function NewSetForm() {
   return (
     <div className="max-w-6xl space-y-6">
       <div>
-        <h1>Buat Soal Baru</h1>
+        <h1>Buat soal baru</h1>
         <p className="muted mt-1">Pilih paket soal dan tingkat kesulitan, lalu klik "Buat Soal".</p>
       </div>
 
@@ -242,7 +240,7 @@ function NewSetForm() {
                     role="radio"
                     aria-checked={p.id === pkg.id}
                     onClick={() => pickPackage(p.id)}
-                    className={`rounded-lg border px-3 py-2 text-left ${p.id === pkg.id ? 'border-brand-500 bg-brand-50 dark:bg-slate-800' : 'border-slate-300 dark:border-slate-700'}`}
+                    className={`rounded-lg border px-3 py-2 text-left ${p.id === pkg.id ? 'border-navy bg-white ring-1 ring-navy dark:border-slate-100 dark:bg-slate-800 dark:ring-slate-100' : 'border-slate-300 bg-white dark:border-slate-700 dark:bg-slate-900'}`}
                   >
                     <span className="block font-semibold">{p.name}</span>
                     <span className="muted block text-xs">{p.subtests.map((s) => s.name).join(', ')}</span>
@@ -273,13 +271,15 @@ function NewSetForm() {
             <h2>
               <StepNo n={1} /> Pilih paket soal
             </h2>
-            <div className="grid gap-3 sm:grid-cols-2">{(['mini', 'full'] as const).map((id) => presetCard(id, true))}</div>
-            {skd && (
-              <>
-                <div className="muted pt-1 text-xs font-medium tracking-wide uppercase">Atau latihan satu bagian saja</div>
-                <div className="grid gap-3 sm:grid-cols-3">{(['twk', 'tiu', 'tkp'] as const).map((id) => presetCard(id))}</div>
-              </>
-            )}
+            <div className="rows overflow-hidden rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
+              {(['mini', 'full'] as const).map((id) => presetCard(id, true))}
+              {skd && (
+                <>
+                  <div className="bg-slate-50 px-4 py-2 text-xs font-bold text-slate-600 dark:bg-slate-950/40 dark:text-slate-400">Atau latih satu sub-tes saja</div>
+                  {(['twk', 'tiu', 'tkp'] as const).map((id) => presetCard(id))}
+                </>
+              )}
+            </div>
           </section>
 
           <section className="space-y-3">
@@ -296,11 +296,11 @@ function NewSetForm() {
                     aria-pressed={on}
                     className={`rounded-xl border p-3 text-left transition ${
                       on
-                        ? 'border-brand-500 bg-brand-50 ring-2 ring-brand-100 dark:bg-slate-800 dark:ring-brand-700'
+                        ? 'border-navy bg-white ring-1 ring-navy dark:border-slate-100 dark:bg-slate-800 dark:ring-slate-100'
                         : 'border-slate-200 bg-white hover:border-slate-400 dark:border-slate-800 dark:bg-slate-900'
                     }`}
                   >
-                    <span className={`block text-sm font-semibold ${on ? 'text-brand-700 dark:text-brand-100' : ''}`}>{d.label}</span>
+                    <span className="block text-sm font-bold">{d.label}</span>
                     <span className="muted mt-0.5 block text-xs">{d.hint}</span>
                   </button>
                 );
@@ -308,10 +308,10 @@ function NewSetForm() {
             </div>
           </section>
 
-          <details className="group rounded-xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
+          <details className="group rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
             <summary className="flex cursor-pointer list-none items-center gap-3 p-4 [&::-webkit-details-marker]:hidden">
               <span className="flex-1">
-                <span className="block font-medium">Sesuaikan lebih lanjut (opsional)</span>
+                <span className="block font-bold">Sesuaikan lebih lanjut (opsional)</span>
                 <span className="muted block text-xs">Nama set, waktu ujian, jumlah soal dan topik tiap bagian, nilai minimal lulus.</span>
               </span>
               <span className="muted text-sm transition group-open:rotate-180" aria-hidden>
@@ -391,7 +391,7 @@ function NewSetForm() {
                                 key={t}
                                 aria-pressed={on}
                                 onClick={() => setSection(s, { topics: on ? sec.topics.filter((x) => x !== t) : [...sec.topics, t] })}
-                                className={`rounded-full border px-2.5 py-1 text-xs ${on ? 'border-brand-500 bg-brand-50 text-brand-700 dark:bg-slate-800 dark:text-brand-100' : 'border-slate-300 text-slate-500 dark:text-slate-400 dark:border-slate-700'}`}
+                                className="chip font-medium"
                               >
                                 {on ? '✓ ' : ''}
                                 {t}
@@ -578,5 +578,5 @@ function NewSetForm() {
 }
 
 function StepNo({ n }: { n: number }) {
-  return <span className="mr-1.5 inline-flex h-6 w-6 items-center justify-center rounded-full bg-brand-600 align-[0.1em] text-xs font-bold text-white">{n}</span>;
+  return <span className="mr-1.5 inline-flex h-6 w-6 items-center justify-center rounded-full bg-navy align-[0.1em] text-xs font-extrabold text-white dark:bg-slate-100 dark:text-slate-950">{n}</span>;
 }

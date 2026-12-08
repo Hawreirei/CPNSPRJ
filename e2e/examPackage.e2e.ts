@@ -64,10 +64,10 @@ test('an imported exam package: questions from a job title, an exam without pass
   await expect(page.getByText('kelulusan ditentukan peringkat')).toBeVisible();
   await expect(page.getByText('Memenuhi semua ambang batas')).toHaveCount(0);
   await expect(page.getByText('Belum memenuhi ambang batas')).toHaveCount(0);
-  const teknis = page.locator('.card', { hasText: 'Kompetensi teknis' }).first();
-  await expect(teknis).toContainText('5/ 50');
-  const sikap = page.locator('.card', { hasText: 'Sikap kerja' }).first();
-  await expect(sikap).toContainText('4/ 40');
+  const teknis = page.locator('li', { hasText: 'Kompetensi teknis' }).first();
+  await expect(teknis).toContainText('5 dari 50');
+  const sikap = page.locator('li', { hasText: 'Sikap kerja' }).first();
+  await expect(sikap).toContainText('4 dari 40');
   await expect(sikap).toContainText('1 opsi skor 4');
   expect(await seriousViolations(page)).toEqual([]);
 

@@ -11,9 +11,9 @@ export interface TrendPoint {
 
 /** Line colour per sub-test (light, dark) and a marker shape, so the series never relies on colour alone. */
 const SERIES: Record<Subtest, { line: string; fill: string; shape: 'circle' | 'square' | 'diamond' }> = {
-  TWK: { line: 'stroke-rose-600 dark:stroke-rose-400', fill: 'fill-rose-600 dark:fill-rose-400', shape: 'circle' },
-  TIU: { line: 'stroke-sky-600 dark:stroke-sky-400', fill: 'fill-sky-600 dark:fill-sky-400', shape: 'square' },
-  TKP: { line: 'stroke-emerald-600 dark:stroke-emerald-400', fill: 'fill-emerald-600 dark:fill-emerald-400', shape: 'diamond' },
+  TWK: { line: 'stroke-twk', fill: 'fill-twk', shape: 'circle' },
+  TIU: { line: 'stroke-tiu', fill: 'fill-tiu', shape: 'square' },
+  TKP: { line: 'stroke-tkp', fill: 'fill-tkp', shape: 'diamond' },
 };
 const seriesOf = (s: Subtest) => SERIES[s] ?? { line: 'stroke-brand-500', fill: 'fill-brand-500', shape: 'circle' as const };
 

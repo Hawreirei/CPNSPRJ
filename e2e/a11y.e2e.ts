@@ -142,7 +142,7 @@ test('a whole exam can be taken with the keyboard alone, with focus always visib
   await tabTo(page, submit);
   await page.keyboard.press('Enter');
   await page.waitForURL(/#\/results\//);
-  await expect(page.locator('.card', { hasText: 'Tes Wawasan Kebangsaan' })).toContainText('5 benar');
+  await expect(page.locator('li', { hasText: 'Wawasan Kebangsaan' }).first()).toContainText('5 benar');
 });
 
 test('reduced motion turns transitions off, and the text size setting scales the page', async ({ page }) => {

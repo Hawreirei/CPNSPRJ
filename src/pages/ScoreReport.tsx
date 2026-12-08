@@ -21,9 +21,11 @@ import { opensGroup, passageLabel } from '../domain/groups';
 import { FeedbackDialog } from '../components/FeedbackDialog';
 import { BackupButtons } from '../components/BackupButtons';
 import { Badge, Empty, ProgressBar, SubtestBadge } from '../components/ui';
+import { BigScore, ScoreBoard } from '../components/ScoreBoard';
+import { resultRows } from '../components/subtest';
 import { tabAwaySummary } from '../domain/catMode';
 import type { TabAway } from '../domain/types';
-import { isGraded, maxPerQuestion, specOf } from '../domain/examPackage';
+import { isGraded, maxPerQuestion } from '../domain/examPackage';
 import { fmtDate } from '../lib/format';
 
 /** Figural mistakes by kind of question, each with practice of just that kind (made on the device, no AI). */
@@ -49,7 +51,7 @@ function FiguralCard({ questions, answers }: { questions: Question[]; answers: R
         {misses.slice(0, 6).map((m) => (
           <li key={m.archetype} className="flex flex-wrap items-center gap-2 text-sm">
             <span className="mr-auto">
-              {m.name} <span className="muted">· {m.topic}</span>
+              {m.name} <span className="muted">({m.topic})</span>
             </span>
             <span className="muted text-xs">
               {m.wrong} dari {m.total} salah
@@ -124,12 +126,12 @@ export default function ScoreReport() {
         <div>
           <h1>Laporan Skor {practice && <Badge tone="blue">Latihan</Badge>}</h1>
           <p className="muted mt-1">
-            {a.setName} · {fmtDate(a.startedAt)} · durasi {fmtSec(durationMs)}
+            {a.setName}, dikerjakan {fmtDate(a.startedAt)}, durasi {fmtSec(durationMs)}
           </p>
         </div>
         <div className="flex gap-2">
           <Link className="btn" to={`/simulation?set=${a.setId}${practice ? '&mode=practice' : ''}`}>
-            Ulangi
+            {practice ? 'Ulangi latihan' : 'Ulangi ujian'}
           </Link>
           <Link className="btn" to="/progress">
             Progres
@@ -141,52 +143,42 @@ export default function ScoreReport() {
 
       {a.catMode && <CatModeCard aways={a.tabAways} lockedOrder={!!a.lockedOrder} />}
 
-      <div className={`card ${practice || r.passedAll === undefined ? '' : `border-2 ${r.passedAll ? 'border-green-500' : 'border-red-400'}`}`}>
-        <div className="flex flex-wrap items-center gap-4">
-          <div className="text-4xl font-bold">{r.total}</div>
-          <div className="muted">dari {r.maxTotal}</div>
-          {!practice && r.passedAll !== undefined && (
-            <Badge tone={r.passedAll ? 'green' : 'red'}>{r.passedAll ? 'Memenuhi semua ambang batas' : 'Belum memenuhi ambang batas'}</Badge>
-          )}
-        </div>
-        <p className="muted mt-2 text-xs">
-          {practice
-            ? 'Hasil latihan: kunci tampil setiap selesai menjawab, jadi skor ini tidak masuk grafik skor ujian di Progres.'
-            : r.passedAll === undefined
-              ? 'Ujian ini tidak memakai ambang batas: kelulusan ditentukan peringkat nilai di antara peserta.'
-              : 'Kelulusan SKD mensyaratkan setiap sub-tes mencapai ambang batasnya masing-masing.'}
-        </p>
-        {inNotebook > 0 && (
-          <p className="mt-2 text-sm">
-            {inNotebook} soal yang salah, kosong, atau ragu-ragu masuk{' '}
-            <Link className="text-brand-600 dark:text-brand-300 underline" to="/review">
-              Buku Kesalahan
-            </Link>{' '}
-            untuk diulang terjadwal.
-          </p>
-        )}
-      </div>
-
-      <div className="grid gap-3 md:grid-cols-3">
-        {r.perSubtest.map((s) => (
-          <div key={s.subtest} className="card space-y-2">
-            <div className="flex items-center gap-2">
-              <SubtestBadge subtest={s.subtest} />
-              <span className="text-sm font-medium">{specOf(s.subtest).name}</span>
-            </div>
-            <div className="flex items-baseline gap-2">
-              <span className="text-2xl font-semibold">{s.score}</span>
-              <span className="muted">/ {s.max}</span>
-              {s.passed !== undefined && <Badge tone={s.passed ? 'green' : 'red'}>{s.passed ? 'lulus' : 'belum'}</Badge>}
-            </div>
-            <ProgressBar value={s.score} max={s.max} tone={s.passed === undefined ? 'brand' : s.passed ? 'green' : 'red'} />
-            <div className="muted text-xs">
-              {s.passing !== undefined && `Ambang ${s.passing} · `}
-              {isGraded(s.subtest) ? `${s.correct} opsi skor ${maxPerQuestion(s.subtest)}` : `${s.correct} benar`} · {s.answered}/{s.total} dijawab
-            </div>
-          </div>
+      <ScoreBoard
+        id="total-title"
+        label="Skor total"
+        total={<BigScore value={r.total} max={`/${r.maxTotal}`} />}
+        status={
+          <>
+            {!practice && r.passedAll !== undefined && (
+              <p className={`font-bold ${r.passedAll ? 'text-lulus' : 'text-red-700 dark:text-red-400'}`}>
+                {r.passedAll ? '✓ Lulus semua ambang batas' : `Belum lulus ambang batas ${r.perSubtest.filter((s) => s.passed === false).map((s) => s.subtest).join(' dan ')}`}
+              </p>
+            )}
+            <p className="mt-1.5 text-[13px] text-slate-600 dark:text-slate-400">
+              {practice
+                ? 'Hasil latihan: kunci tampil setiap selesai menjawab, jadi skor ini tidak masuk grafik skor ujian di Progres.'
+                : r.passedAll === undefined
+                  ? 'Ujian ini tidak memakai ambang batas: kelulusan ditentukan peringkat nilai di antara peserta.'
+                  : 'Kelulusan SKD mensyaratkan setiap sub-tes mencapai ambang batasnya, bukan hanya total.'}
+            </p>
+            {inNotebook > 0 && (
+              <p className="mt-3 text-[13px]">
+                {inNotebook} soal yang salah, kosong, atau ragu-ragu masuk{' '}
+                <Link className="text-brand-600 underline dark:text-brand-300" to="/review">
+                  Buku Kesalahan
+                </Link>{' '}
+                untuk diulang terjadwal.
+              </p>
+            )}
+          </>
+        }
+        caption={r.perSubtest.some((s) => s.passing !== undefined) ? <span>Garis tegak adalah ambang batas tiap sub-tes</span> : undefined}
+        rows={resultRows(r, (s) => (
+          <>
+            {isGraded(s.subtest) ? `${s.correct} opsi skor ${maxPerQuestion(s.subtest)}` : `${s.correct} benar`}, {s.answered}/{s.total} dijawab
+          </>
         ))}
-      </div>
+      />
 
       {!practice && earlier.length > 0 && <CompareCard a={a} earlier={earlier} questions={questions} />}
 
@@ -239,14 +231,14 @@ export default function ScoreReport() {
       <section className="space-y-3">
         <div className="flex flex-wrap items-center gap-2">
           <h2 className="mr-auto">Tinjau jawaban</h2>
-          <button className={`btn btn-sm ${review === 'wrong' ? 'btn-primary' : ''}`} onClick={() => setReview('wrong')}>
+          <button className="chip" aria-pressed={review === 'wrong'} onClick={() => setReview('wrong')}>
             Salah / kosong
           </button>
-          <button className={`btn btn-sm ${review === 'all' ? 'btn-primary' : ''}`} onClick={() => setReview('all')}>
+          <button className="chip" aria-pressed={review === 'all'} onClick={() => setReview('all')}>
             Semua
           </button>
           {review !== 'none' && (
-            <button className="btn btn-sm" onClick={() => setReview('none')}>
+            <button className="chip" onClick={() => setReview('none')}>
               Sembunyikan
             </button>
           )}
@@ -267,7 +259,7 @@ export default function ScoreReport() {
                 onFeedback={() => setFeedbackFor(q)}
                 actions={
                   <Badge tone={isCorrect(q, ans) ? 'green' : 'red'}>
-                    Jawaban Anda: {ans ?? '—'} · skor {scoreQuestion(q, ans)}
+                    Jawaban Anda: {ans ?? '—'}, skor {scoreQuestion(q, ans)}
                   </Badge>
                 }
               />
