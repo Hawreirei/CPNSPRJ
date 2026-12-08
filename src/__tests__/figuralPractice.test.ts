@@ -4,6 +4,7 @@ import { db } from '../db';
 import { ARCHETYPES, makeWith } from '../domain/figural';
 import { FIGURAL_RECIPES, FIGURAL_TOPICS, figuralMisses } from '../domain/figuralNames';
 import { TOPICS } from '../domain/blueprint';
+import { FIGURAL_EXTRA } from '../data/materiSkd';
 import { createFiguralSet } from '../engine/sets';
 import { seeded } from './figuralHelpers';
 
@@ -11,9 +12,9 @@ describe('recipe names for pages that do not load the generators', () => {
   it('match the recipes', () => {
     expect(Object.fromEntries(ARCHETYPES.map((a) => [a.id, { name: a.name, topic: a.topic }]))).toEqual(FIGURAL_RECIPES);
   });
-  it('cover every figural topic, all offered in TIU', () => {
+  it('cover every figural topic; new TIU sets offer those of the SKD grid only', () => {
     expect(new Set(Object.values(FIGURAL_RECIPES).map((r) => r.topic))).toEqual(new Set(FIGURAL_TOPICS));
-    for (const t of FIGURAL_TOPICS) expect(TOPICS.TIU).toContain(t);
+    for (const t of FIGURAL_TOPICS) expect(TOPICS.TIU.includes(t), t).toBe(!FIGURAL_EXTRA.includes(t));
   });
 });
 

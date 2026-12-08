@@ -20,7 +20,7 @@ const DIR = 'scripts/starter';
  * Raise it whenever the questions change. Accounts that already have the sets get the new edition
  * beside the old one (src/auth/starter.ts), so its name has to tell them apart.
  */
-const EDITION = 3;
+const EDITION = 4;
 
 /** Hand-written choice question (TWK, TIU). */
 interface Choice {
@@ -50,7 +50,7 @@ const FIGURAL: [string, Difficulty][] = [
   ['Analogi Figural', 'sulit'],
   ['Figural Berbeda', 'sedang'],
   ['Figural Berbeda', 'sulit'],
-  ['Ruang dan Kubus', 'sedang'],
+  ['Matriks Figural', 'sedang'],
 ];
 
 let n = 0;

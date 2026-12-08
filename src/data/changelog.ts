@@ -17,6 +17,14 @@ export interface Release {
 
 export const CHANGELOG: Release[] = [
   {
+    version: '1.20.0',
+    date: '2026-12-08',
+    items: [
+      'Set SKD baru hanya memakai topik kisi-kisi SKD terbaru. Ruang dan Kubus serta Gabungan Gambar tidak lagi dimasukkan karena bukan sub-materi figural kisi-kisi (analogi, ketidaksamaan, serial). Keduanya tetap bisa dicoba di Lab Pola.',
+      'Tryout Perdana Edisi 4 otomatis ditambahkan ke setiap akun. Soal TWK yang berupa hafalan tanggal, tokoh, atau letak pasal kini berupa studi kasus. Penalaran analitis berupa soal syarat berlapis, silogisme selalu dari dua pernyataan, dan soal Ruang dan Kubus diganti Matriks Figural. Jumlah soal per topik tetap sama, dan set edisi sebelumnya tetap ada beserta riwayat ujiannya.',
+    ],
+  },
+  {
     version: '1.19.0',
     date: '2026-12-08',
     items: [

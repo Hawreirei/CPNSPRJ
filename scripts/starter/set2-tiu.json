@@ -92,28 +92,26 @@
   {
     "t": "Penalaran Analitis",
     "d": "mudah",
-    "q": "Jika KAMI disandikan menjadi LBNJ, maka KITA disandikan menjadi ….",
-    "o": ["LJUB", "LIUB", "JHSZ", "LJUC", "MKVC"],
-    "a": "A",
-    "e": "Setiap huruf digeser satu ke huruf berikutnya: K→L, I→J, T→U, A→B, sehingga KITA menjadi LJUB."
+    "q": "Dalam lomba lari, Rudi finis sebelum Sari. Tono finis setelah Sari, tetapi sebelum Wati. Hana finis tepat setelah Rudi. Tidak ada yang finis bersamaan. Siapa yang finis di urutan ketiga?",
+    "o": ["Hana", "Rudi", "Sari", "Tono", "Wati"],
+    "a": "C",
+    "e": "Dari syarat pertama dan kedua: Rudi, lalu Sari, Tono, dan Wati berurutan sesudahnya. Hana tepat setelah Rudi, sehingga urutannya Rudi, Hana, Sari, Tono, Wati. Urutan ketiga adalah Sari."
   },
   {
     "t": "Penalaran Analitis",
     "d": "sedang",
-    "q": "Dari 40 pegawai, 25 orang mahir mengolah lembar kerja, 18 orang mahir desain grafis, dan 8 orang mahir keduanya. Berapa pegawai yang tidak mahir keduanya?",
-    "o": ["3", "5", "7", "8", "13"],
+    "q": "Seorang auditor mengunjungi lima kantor cabang (K, L, M, N, dan O) dalam lima hari berturut-turut, satu kantor per hari. K dikunjungi pada hari keempat. M dikunjungi sebelum K. N dikunjungi tepat sehari sebelum O. L tidak dikunjungi pada hari pertama. Kantor yang dikunjungi pada hari kelima adalah ….",
+    "o": ["K", "L", "M", "N", "O"],
     "a": "B",
-    "e": "Yang mahir salah satu atau keduanya: 25 + 18 − 8 = 35. Yang tidak mahir keduanya: 40 − 35 = 5.",
-    "m": "40-(25+18-8)"
+    "e": "Hari keempat milik K, jadi pasangan N–O hanya muat di hari 1–2 atau 2–3. Jika N–O di hari 1–2, M harus di hari 3 (sebelum K) dan L di hari 5. Jika N–O di hari 2–3, L tidak boleh di hari 1, sehingga M di hari 1 dan L di hari 5. Pada kedua kemungkinan, hari kelima adalah L."
   },
   {
     "t": "Penalaran Analitis",
     "d": "sulit",
-    "q": "Sudut terkecil yang dibentuk jarum jam dan jarum menit pada pukul 03.30 adalah ….",
-    "o": ["60 derajat", "75 derajat", "90 derajat", "105 derajat", "120 derajat"],
-    "a": "B",
-    "e": "Jarum menit di angka 6 (180°). Jarum jam bergerak 30° per jam dan 0,5° per menit: 3 × 30 + 30 × 0,5 = 105°. Selisihnya 180 − 105 = 75°.",
-    "m": "180-(3*30+30*0.5)"
+    "q": "Enam peserta rapat (P, Q, R, S, T, dan U) duduk mengelilingi meja bundar dengan jarak sama. P duduk berhadapan dengan S. Q duduk bersebelahan dengan P. T duduk bersebelahan dengan S. R tidak duduk bersebelahan dengan Q. U tidak duduk bersebelahan dengan P. Pernyataan yang pasti benar adalah ….",
+    "o": ["R duduk bersebelahan dengan P.", "T duduk berhadapan dengan Q.", "U duduk bersebelahan dengan Q.", "R duduk berhadapan dengan T.", "Q duduk bersebelahan dengan S."],
+    "a": "A",
+    "e": "Beri nomor kursi 1–6 melingkar: P di 1, S di 4 (berhadapan), Q di 2. Kursi 3, 5, dan 6 untuk R, T, dan U. T bersebelahan dengan S, jadi T di 3 atau 5. R tidak bersebelahan dengan Q, jadi R tidak di 3. U tidak bersebelahan dengan P, jadi U tidak di 6. Kemungkinannya hanya T-3, U-5, R-6 atau U-3, T-5, R-6. R selalu di kursi 6, yang bersebelahan dengan P. Pernyataan tentang T, U, dan R berhadapan hanya benar pada salah satu susunan, dan Q tidak pernah bersebelahan dengan S."
   },
   {
     "t": "Aritmetika",
