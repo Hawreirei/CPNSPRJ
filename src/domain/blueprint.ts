@@ -11,6 +11,9 @@ import { isSkd, packageOf, SKD_CPNS, specOf, type ExamPackage } from './examPack
  * numeric or figural abilities. The numeric part also has topics for the question models of recent
  * TIU papers (equal pairs, nearest value, difference of squares, work and taps, distance and speed),
  * so every full set has them; src/domain/questionModels.ts rotates the forms within a topic.
+ * Ruang dan Kubus and Gabungan Gambar (FIGURAL_EXTRA) are not among the grid's figural sub-materials
+ * (analogy, difference, series), so new sets leave them out; Lab Pola still draws them and questions
+ * in the bank keep them.
  */
 export const TOPICS: Record<Subtest, string[]> = {
   TWK: ['Pancasila', 'UUD 1945', 'NKRI', 'Bhinneka Tunggal Ika', 'Nasionalisme', 'Integritas', 'Bela Negara', 'Sejarah Indonesia', 'Bahasa Indonesia', 'Pilar Negara'],
@@ -34,8 +37,6 @@ export const TOPICS: Record<Subtest, string[]> = {
     'Matriks Figural',
     'Transformasi Figural',
     'Figural Berbeda',
-    'Ruang dan Kubus',
-    'Gabungan Gambar',
     'Analisis Data',
   ],
   TKP: ['Pelayanan Publik', 'Jejaring Kerja', 'Sosial Budaya', 'Teknologi Informasi & Komunikasi', 'Profesionalisme', 'Anti Radikalisme'],

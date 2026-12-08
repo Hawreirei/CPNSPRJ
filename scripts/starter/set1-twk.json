@@ -2,35 +2,41 @@
   {
     "t": "Pancasila",
     "d": "mudah",
-    "q": "Dalam lambang negara Garuda Pancasila, sila keempat Pancasila dilambangkan dengan ….",
+    "q": "Warga dua dusun berselisih soal pembagian air irigasi. Kepala desa mempertemukan wakil kedua dusun, mendengarkan alasan masing-masing, lalu mengajak mereka menyepakati jadwal pembagian bersama. Langkah kepala desa itu mencerminkan sila Pancasila yang dalam lambang Garuda Pancasila dilambangkan dengan ….",
     "o": ["bintang tunggal", "rantai emas", "pohon beringin", "kepala banteng", "padi dan kapas"],
     "a": "D",
-    "e": "Lima perisai pada dada Garuda melambangkan lima sila: bintang (sila 1), rantai (sila 2), pohon beringin (sila 3), kepala banteng (sila 4), serta padi dan kapas (sila 5).",
-    "r": "UU No. 24 Tahun 2009, Pasal 48 ayat (2)"
+    "e": "Mempertemukan pihak yang berselisih dan memutuskan bersama adalah musyawarah untuk mufakat, inti sila keempat, yang dilambangkan kepala banteng. Pohon beringin (sila ketiga) menggoda karena tujuannya rukun, tetapi yang ditonjolkan di sini adalah cara memutuskannya.",
+    "r": "UU No. 24 Tahun 2009, Pasal 48 ayat (2); sila keempat Pancasila"
   },
   {
     "t": "Pancasila",
     "d": "sedang",
-    "q": "Tanggal 1 Juni ditetapkan sebagai Hari Lahir Pancasila sekaligus hari libur nasional. Penetapan tersebut dilakukan melalui ….",
+    "q": "Seorang kepala dinas membagikan bantuan alat pertanian hanya kepada kelompok tani yang mendukungnya saat pilkada, padahal kelompok tani lain juga memenuhi syarat. Kebijakan tersebut paling bertentangan dengan sila ….",
     "o": [
-      "Ketetapan MPR Nomor II/MPR/1978",
-      "Keputusan Presiden Nomor 24 Tahun 2016",
-      "Undang-Undang Nomor 12 Tahun 2011",
-      "Peraturan Presiden Nomor 7 Tahun 2017",
-      "Instruksi Presiden Nomor 12 Tahun 1968"
+      "Ketuhanan Yang Maha Esa",
+      "Kemanusiaan yang adil dan beradab",
+      "Persatuan Indonesia",
+      "Kerakyatan yang dipimpin oleh hikmat kebijaksanaan dalam permusyawaratan/perwakilan",
+      "Keadilan sosial bagi seluruh rakyat Indonesia"
     ],
-    "a": "B",
-    "e": "Presiden menetapkan 1 Juni sebagai Hari Lahir Pancasila melalui Keppres No. 24 Tahun 2016, merujuk pada pidato Ir. Soekarno di sidang BPUPKI 1 Juni 1945.",
-    "r": "Keputusan Presiden Nomor 24 Tahun 2016 tentang Hari Lahir Pancasila"
+    "a": "E",
+    "e": "Bantuan pemerintah adalah sumber daya negara yang harus dibagi adil kepada semua yang berhak. Membaginya berdasarkan dukungan politik melanggar keadilan sosial (sila kelima). Sila kedua menyangkut perlakuan yang beradab terhadap martabat manusia, sedangkan persoalan di sini adalah pembagian kesejahteraan.",
+    "r": "Sila kelima Pancasila; Ketetapan MPR No. I/MPR/2003, butir pengamalan sila kelima"
   },
   {
     "t": "Pancasila",
     "d": "sedang",
-    "q": "Rumusan sila pertama dalam Piagam Jakarta diubah menjadi \"Ketuhanan Yang Maha Esa\" demi menjaga persatuan bangsa. Perubahan itu disepakati dan disahkan dalam sidang PPKI pada tanggal ….",
-    "o": ["22 Juni 1945", "17 Agustus 1945", "18 Agustus 1945", "19 Agustus 1945", "29 Mei 1945"],
+    "q": "Sebuah pemerintah daerah ingin memakai aplikasi layanan publik buatan negara lain yang terbukti efisien. Namun, salah satu fiturnya membagikan data pribadi warga kepada pengiklan. Sikap yang paling sesuai dengan Pancasila sebagai ideologi terbuka adalah ….",
+    "o": [
+      "menolak seluruh aplikasi itu karena dibuat oleh negara lain",
+      "memakai aplikasi itu apa adanya karena efisiensinya sudah terbukti di banyak negara",
+      "memakai aplikasi itu setelah fitur yang melanggar nilai Pancasila diubah",
+      "menunda keputusan sampai ada aplikasi serupa buatan dalam negeri",
+      "menyerahkan keputusan kepada penyedia aplikasi karena lebih memahami sistemnya"
+    ],
     "a": "C",
-    "e": "Pada sidang PPKI 18 Agustus 1945, UUD beserta Pembukaannya disahkan; tujuh kata dalam sila pertama Piagam Jakarta dihapus sehingga menjadi \"Ketuhanan Yang Maha Esa\".",
-    "r": "Risalah sidang PPKI 18 Agustus 1945; Pembukaan UUD 1945 alinea keempat"
+    "e": "Ideologi terbuka berarti nilai dasar Pancasila tetap, tetapi pelaksanaannya terbuka terhadap perkembangan dan gagasan dari luar selama sesuai dengan nilai itu. Menolak semua hal dari luar adalah sikap tertutup; menerima tanpa menyaring mengabaikan perlindungan martabat warga.",
+    "r": "Pancasila sebagai ideologi terbuka; sila kedua Pancasila"
   },
   {
     "t": "Pancasila",
@@ -50,83 +56,107 @@
   {
     "t": "UUD 1945",
     "d": "mudah",
-    "q": "Ketentuan \"Negara Indonesia adalah negara hukum\" tercantum dalam UUD NRI Tahun 1945 pada ….",
-    "o": ["Pasal 1 ayat (1)", "Pasal 1 ayat (2)", "Pasal 1 ayat (3)", "Pasal 3 ayat (1)", "Pasal 27 ayat (1)"],
+    "q": "Seorang bupati menolak melaksanakan putusan pengadilan tata usaha negara yang sudah berkekuatan hukum tetap, dengan alasan kebijakannya didukung mayoritas warga. Sikap bupati tersebut paling bertentangan dengan ketentuan UUD NRI Tahun 1945 bahwa ….",
+    "o": [
+      "Negara Indonesia ialah negara kesatuan yang berbentuk republik",
+      "kedaulatan berada di tangan rakyat dan dilaksanakan menurut UUD",
+      "Negara Indonesia adalah negara hukum",
+      "NKRI dibagi atas daerah provinsi, kabupaten, dan kota",
+      "Presiden memegang kekuasaan pemerintahan menurut UUD"
+    ],
     "a": "C",
-    "e": "Pasal 1 ayat (3), hasil Perubahan Ketiga UUD 1945, berbunyi \"Negara Indonesia adalah negara hukum.\" Ayat (1) tentang bentuk negara kesatuan berbentuk republik, ayat (2) tentang kedaulatan rakyat.",
-    "r": "UUD NRI Tahun 1945 Pasal 1 ayat (3)"
+    "e": "Dalam negara hukum (Pasal 1 ayat 3), semua pejabat tunduk pada putusan pengadilan. Dukungan mayoritas tidak membenarkan sikap itu: kedaulatan rakyat pun \"dilaksanakan menurut Undang-Undang Dasar\", bukan menurut suara terbanyak semata.",
+    "r": "UUD NRI Tahun 1945 Pasal 1 ayat (2) dan (3)"
   },
   {
     "t": "UUD 1945",
     "d": "sedang",
-    "q": "Pembatasan masa jabatan Presiden dan Wakil Presiden, yaitu lima tahun dan sesudahnya dapat dipilih kembali dalam jabatan yang sama hanya untuk satu kali masa jabatan, diatur dalam Pasal 7 UUD NRI Tahun 1945 hasil perubahan ….",
-    "o": ["pertama tahun 1999", "kedua tahun 2000", "ketiga tahun 2001", "keempat tahun 2002", "Dekret Presiden 5 Juli 1959"],
-    "a": "A",
-    "e": "Perubahan Pertama UUD 1945 (1999) mengubah Pasal 7 sehingga masa jabatan Presiden dan Wakil Presiden dibatasi paling banyak dua periode.",
-    "r": "UUD NRI Tahun 1945 Pasal 7 (Perubahan Pertama, 1999)"
+    "q": "Dalam sebuah diskusi muncul usulan agar presiden yang sudah menjabat dua periode boleh mencalonkan diri lagi karena kinerjanya dinilai sangat baik. Tanggapan yang paling sesuai dengan UUD NRI Tahun 1945 adalah usulan itu ….",
+    "o": [
+      "tidak dapat dilaksanakan kecuali disetujui rakyat melalui referendum",
+      "dapat dilaksanakan melalui undang-undang yang dibuat DPR bersama Presiden",
+      "tidak dapat dilaksanakan tanpa perubahan Pasal 7 oleh MPR",
+      "dapat dilaksanakan bila calon itu diusung oleh partai yang berbeda",
+      "dapat dilaksanakan bila Mahkamah Konstitusi memberi izin"
+    ],
+    "a": "C",
+    "e": "Pasal 7 membatasi presiden memegang jabatan yang sama paling lama dua periode. Ketentuan UUD tidak dapat dikesampingkan oleh survei, undang-undang, atau putusan lembaga lain; perubahannya hanya dapat dilakukan MPR (Pasal 3 ayat 1 dan Pasal 37). UUD juga tidak mengenal referendum sebagai cara mengubahnya.",
+    "r": "UUD NRI Tahun 1945 Pasal 3 ayat (1), Pasal 7, dan Pasal 37"
   },
   {
     "t": "UUD 1945",
     "d": "sulit",
-    "q": "Berikut ini yang BUKAN merupakan kewenangan Mahkamah Konstitusi menurut UUD NRI Tahun 1945 adalah ….",
+    "q": "Warga menilai sebuah peraturan daerah bertentangan dengan undang-undang. Pada waktu yang sama, serikat pekerja menilai sebuah undang-undang bertentangan dengan UUD NRI Tahun 1945. Lembaga yang berwenang menguji peraturan daerah itu dan undang-undang itu secara berturut-turut adalah ….",
     "o": [
-      "menguji undang-undang terhadap Undang-Undang Dasar",
-      "memutus sengketa kewenangan lembaga negara yang kewenangannya diberikan oleh UUD",
-      "memutus pembubaran partai politik",
-      "memutus perselisihan tentang hasil pemilihan umum",
-      "menguji peraturan perundang-undangan di bawah undang-undang terhadap undang-undang"
+      "Mahkamah Agung dan Mahkamah Konstitusi",
+      "Mahkamah Konstitusi dan Mahkamah Agung",
+      "Mahkamah Konstitusi untuk keduanya",
+      "Mahkamah Agung untuk keduanya",
+      "DPRD dan DPR"
     ],
-    "a": "E",
-    "e": "Menguji peraturan di bawah undang-undang terhadap undang-undang adalah wewenang Mahkamah Agung (Pasal 24A ayat 1). Empat pilihan lainnya adalah wewenang MK menurut Pasal 24C ayat (1).",
+    "a": "A",
+    "e": "Mahkamah Agung menguji peraturan di bawah undang-undang terhadap undang-undang (Pasal 24A ayat 1), termasuk peraturan daerah. Mahkamah Konstitusi menguji undang-undang terhadap UUD (Pasal 24C ayat 1). DPRD dan DPR membentuk peraturan, bukan mengujinya secara yudisial.",
     "r": "UUD NRI Tahun 1945 Pasal 24A ayat (1) dan Pasal 24C ayat (1)"
   },
   {
     "t": "UUD 1945",
     "d": "sedang",
-    "q": "Menurut UUD NRI Tahun 1945, negara memprioritaskan anggaran pendidikan sekurang-kurangnya … dari APBN serta APBD.",
-    "o": ["10 persen", "15 persen", "20 persen", "25 persen", "30 persen"],
+    "q": "Dalam pembahasan APBD, sebuah kabupaten berencana menurunkan anggaran pendidikan menjadi 12 persen dari APBD untuk membiayai pembangunan alun-alun. Penilaian yang paling sesuai dengan UUD NRI Tahun 1945 adalah rencana itu ….",
+    "o": [
+      "sah, karena penyusunan APBD sepenuhnya kewenangan pemerintah daerah",
+      "sah, selama anggaran pendidikan dalam APBN tetap minimal 20 persen secara nasional",
+      "bertentangan dengan kewajiban anggaran pendidikan minimal 20 persen APBD",
+      "sah, bila disetujui DPRD dan ditetapkan dengan peraturan daerah",
+      "bertentangan dengan UUD karena alun-alun bukan kebutuhan pokok warga"
+    ],
     "a": "C",
-    "e": "Pasal 31 ayat (4) mewajibkan negara memprioritaskan anggaran pendidikan sekurang-kurangnya dua puluh persen dari APBN serta APBD.",
+    "e": "Pasal 31 ayat (4) mewajibkan negara memprioritaskan anggaran pendidikan sekurang-kurangnya 20 persen dari APBN dan juga dari APBD. Persetujuan DPRD tidak dapat mengesampingkan ketentuan UUD, dan alasan \"bukan kebutuhan pokok\" tidak ada dasarnya dalam UUD.",
     "r": "UUD NRI Tahun 1945 Pasal 31 ayat (4)"
   },
   {
     "t": "NKRI",
     "d": "sedang",
-    "q": "UUD NRI Tahun 1945 memuat ketentuan bahwa terdapat satu hal yang tidak dapat dilakukan perubahan, yaitu ….",
+    "q": "Sekelompok tokoh mengusulkan agar Indonesia diubah menjadi negara federal melalui perubahan UUD supaya daerah lebih mandiri. Berdasarkan UUD NRI Tahun 1945, usulan tersebut ….",
     "o": [
-      "Pembukaan UUD 1945 yang memuat dasar negara",
-      "bentuk Negara Kesatuan Republik Indonesia",
-      "sistem pemerintahan presidensial Indonesia",
-      "dasar negara Pancasila dalam UUD 1945",
-      "lambang negara Garuda Pancasila dan semboyannya"
+      "dapat diproses bila diajukan sekurang-kurangnya sepertiga anggota MPR",
+      "tidak dapat dilakukan karena bentuk NKRI tidak dapat diubah",
+      "dapat diputuskan melalui referendum yang diselenggarakan KPU",
+      "tidak dapat dilakukan karena hanya Presiden yang berhak mengusulkannya",
+      "dapat diwujudkan melalui undang-undang otonomi khusus"
     ],
     "a": "B",
-    "e": "Pasal 37 ayat (5) menyatakan: \"Khusus mengenai bentuk Negara Kesatuan Republik Indonesia tidak dapat dilakukan perubahan.\" Pembukaan tidak diubah berdasarkan kesepakatan MPR, tetapi yang tertulis dalam pasal adalah bentuk NKRI.",
-    "r": "UUD NRI Tahun 1945 Pasal 37 ayat (5)"
+    "e": "Pasal 37 ayat (5) menyatakan bentuk Negara Kesatuan Republik Indonesia tidak dapat diubah. Syarat sepertiga anggota MPR (Pasal 37 ayat 1) hanya berlaku untuk mengusulkan perubahan pasal lain, sehingga tidak dapat dipakai untuk mengubah bentuk negara. Usul perubahan pasal UUD pun diajukan anggota MPR, bukan Presiden.",
+    "r": "UUD NRI Tahun 1945 Pasal 37 ayat (1) dan (5)"
   },
   {
     "t": "NKRI",
     "d": "sedang",
-    "q": "Deklarasi Djuanda 13 Desember 1957 penting bagi keutuhan wilayah NKRI karena ….",
+    "q": "Sebelum 1957, laut teritorial Indonesia hanya 3 mil dari garis pantai setiap pulau, sehingga di antara pulau-pulau terdapat laut bebas yang dapat dilayari kapal asing tanpa izin. Makna Deklarasi Djuanda 13 Desember 1957 yang paling tepat bagi keutuhan NKRI adalah ….",
     "o": [
-      "menetapkan batas laut teritorial sejauh 3 mil dari garis pantai setiap pulau Indonesia",
-      "menyatakan laut di antara pulau-pulau Indonesia sebagai satu kesatuan wilayah",
-      "menegaskan Irian Barat sebagai bagian dari wilayah Indonesia yang sah secara hukum",
-      "menetapkan wilayah udara di atas kepulauan Indonesia sebagai wilayah kedaulatan",
-      "menetapkan zona ekonomi eksklusif Indonesia sejauh 200 mil dari garis pangkal"
+      "laut di antara pulau menjadi pemisah yang dikelola tiap provinsi",
+      "laut di antara pulau menjadi penyatu wilayah, bukan pemisah",
+      "batas laut teritorial setiap pulau diperlebar menjadi 6 mil",
+      "wilayah udara di atas laut bebas menjadi milik Indonesia",
+      "zona ekonomi eksklusif ditetapkan sejauh 200 mil"
     ],
     "a": "B",
-    "e": "Deklarasi Djuanda menyatakan bahwa laut di sekitar, di antara, dan di dalam kepulauan Indonesia merupakan satu kesatuan wilayah NKRI, sehingga laut menjadi pemersatu, bukan pemisah. Tanggal ini diperingati sebagai Hari Nusantara.",
+    "e": "Deklarasi Djuanda menyatakan laut di sekitar, di antara, dan di dalam kepulauan Indonesia sebagai satu kesatuan wilayah NKRI. Dengan begitu laut menjadi pemersatu pulau-pulau, bukan lagi celah laut bebas. Zona ekonomi eksklusif adalah ketentuan lain yang datang belakangan.",
     "r": "Deklarasi Djuanda 13 Desember 1957; UU No. 6 Tahun 1996 tentang Perairan Indonesia"
   },
   {
     "t": "Bhinneka Tunggal Ika",
     "d": "mudah",
-    "q": "Semboyan Bhinneka Tunggal Ika diambil dari kitab Sutasoma yang dikarang oleh ….",
-    "o": ["Mpu Prapanca", "Mpu Tantular", "Mpu Sedah", "Mpu Kanwa", "Mpu Panuluh"],
+    "q": "Di sebuah kelurahan, warga dari berbagai suku dan agama bergotong royong membangun rumah ibadah salah satu agama, sementara umat agama lain menjaga keamanan dan menyiapkan konsumsi. Peristiwa itu paling tepat menggambarkan makna Bhinneka Tunggal Ika, yaitu ….",
+    "o": [
+      "perbedaan budaya perlu dilebur menjadi satu budaya nasional",
+      "perbedaan tidak menghalangi warga untuk bersatu mencapai tujuan bersama",
+      "kerukunan tercapai bila setiap kelompok tinggal di wilayahnya sendiri secara terpisah",
+      "kelompok mayoritas wajib menanggung kebutuhan kelompok minoritas",
+      "warga yang berbeda agama sebaiknya menyeragamkan cara beribadah"
+    ],
     "a": "B",
-    "e": "Frasa \"Bhinneka tunggal ika tan hana dharma mangrwa\" berasal dari Kakawin Sutasoma karya Mpu Tantular pada masa Majapahit. Mpu Prapanca menulis Negarakertagama.",
-    "r": "Kakawin Sutasoma karya Mpu Tantular; UU No. 24 Tahun 2009 Pasal 46"
+    "e": "Bhinneka Tunggal Ika berarti berbeda-beda tetapi tetap satu. Perbedaan dipertahankan, bukan dilebur atau diseragamkan, dan warga tetap bersatu untuk tujuan bersama.",
+    "r": "Kakawin Sutasoma karya Mpu Tantular; UUD NRI Tahun 1945 Pasal 36A"
   },
   {
     "t": "Bhinneka Tunggal Ika",
@@ -146,16 +176,16 @@
   {
     "t": "Nasionalisme",
     "d": "mudah",
-    "q": "Contoh sikap chauvinisme yang bertentangan dengan nasionalisme Pancasila adalah ….",
+    "q": "Dalam pertandingan sepak bola internasional, sebagian suporter Indonesia menyoraki lagu kebangsaan tim lawan dan menghina para pemainnya. Sikap suporter tersebut mencerminkan ….",
     "o": [
-      "bangga memakai batik dan produk budaya bangsa sendiri pada acara resmi",
-      "mengutamakan produk dalam negeri walaupun harganya sedikit lebih mahal",
-      "menganggap bangsa sendiri paling unggul dan merendahkan bangsa lain",
-      "menolak budaya asing yang tidak sesuai dengan nilai-nilai Pancasila",
-      "menyanyikan lagu kebangsaan dengan penuh semangat di setiap upacara"
+      "chauvinisme yang bertentangan dengan nasionalisme Pancasila",
+      "patriotisme yang wajar karena mendukung tim nasional dalam pertandingan",
+      "nasionalisme yang tinggi terhadap tim kebanggaan",
+      "kosmopolitanisme karena melibatkan bangsa lain",
+      "sportivitas karena dilakukan secara bersama-sama"
     ],
-    "a": "C",
-    "e": "Chauvinisme adalah cinta tanah air yang berlebihan sehingga merendahkan bangsa lain. Nasionalisme Pancasila mencintai bangsa sendiri sambil tetap menghormati bangsa lain (sila kedua dan ketiga).",
+    "a": "A",
+    "e": "Chauvinisme adalah cinta bangsa yang berlebihan sampai merendahkan bangsa lain. Nasionalisme Pancasila mencintai bangsa sendiri sambil tetap menghormati bangsa lain, sesuai sila kedua dan ketiga.",
     "r": "Sila kedua dan ketiga Pancasila"
   },
   {
@@ -163,7 +193,7 @@
     "d": "sedang",
     "q": "Di grup percakapan warga beredar video provokatif yang menyebut satu suku sebagai biang keributan di daerah lain. Banyak anggota grup mulai ikut memaki. Tindakan yang paling tepat adalah ….",
     "o": [
-      "membagikan video itu disertai imbauan agar warga tetap waspada dan tidak terpancing",
+      "membagikan video itu disertai imbauan agar warga tetap waspada dan tidak mudah terpancing emosi",
       "menghapus video itu dari ponsel dan tidak menanggapi percakapan di grup tersebut",
       "mengingatkan anggota grup agar tidak ikut menyebarkan dan mencari klarifikasi dari sumber resmi",
       "membalas dengan video lain yang menunjukkan sisi positif suku tersebut agar seimbang",
@@ -193,7 +223,7 @@
     "d": "sulit",
     "q": "Andi sedang mengikuti pertukaran pelajar di luar negeri. Dalam diskusi kelas, seorang teman menyebut Indonesia hanya dikenal karena masalah korupsi dan bencana. Respons Andi yang paling mencerminkan nasionalisme adalah ….",
     "o": [
-      "menyampaikan keberatan kepada guru karena pernyataan itu merendahkan bangsa Indonesia",
+      "menyampaikan keberatan kepada guru karena pernyataan itu merendahkan martabat bangsa Indonesia",
       "mengakui pendapat itu benar agar diskusi tetap berjalan tanpa perdebatan yang panjang",
       "menjelaskan secara santun dan berbasis data tentang upaya perbaikan serta prestasi Indonesia",
       "membalas dengan menyebutkan masalah serupa yang juga terjadi di negara teman tersebut",
@@ -206,11 +236,17 @@
   {
     "t": "Integritas",
     "d": "sedang",
-    "q": "Menurut UU Pemberantasan Tindak Pidana Korupsi, pegawai negeri yang menerima gratifikasi wajib melaporkannya kepada KPK paling lambat … sejak tanggal gratifikasi diterima.",
-    "o": ["7 hari kerja", "14 hari kerja", "30 hari kerja", "60 hari kerja", "90 hari kalender"],
+    "q": "Seorang ASN menerima parsel bernilai jutaan rupiah dari rekanan proyek di unitnya dan tidak sempat menolaknya. Tindakan yang paling tepat agar pemberian itu tidak dianggap suap adalah ….",
+    "o": [
+      "mengembalikannya diam-diam setelah proyek selesai",
+      "membagikan isinya kepada seluruh rekan satu unit",
+      "melaporkannya kepada KPK paling lambat 30 hari kerja sejak diterima",
+      "menyimpannya sampai ada pemeriksaan dari inspektorat",
+      "menyumbangkannya ke panti asuhan atas nama rekanan itu agar tidak dinikmati sendiri"
+    ],
     "a": "C",
-    "e": "Pasal 12C ayat (2) UU No. 20 Tahun 2001 menyatakan laporan gratifikasi wajib disampaikan kepada KPK paling lambat 30 hari kerja sejak gratifikasi diterima.",
-    "r": "UU No. 20 Tahun 2001 Pasal 12C ayat (2)"
+    "e": "Menurut Pasal 12C UU No. 20 Tahun 2001, gratifikasi tidak dianggap suap bila dilaporkan kepada KPK paling lambat 30 hari kerja sejak diterima. Membagikan, menyimpan, atau menyumbangkannya tidak menghapus kewajiban melapor.",
+    "r": "UU No. 20 Tahun 2001 Pasal 12B dan 12C"
   },
   {
     "t": "Integritas",
@@ -230,10 +266,10 @@
   {
     "t": "Integritas",
     "d": "mudah",
-    "q": "Core values ASN \"BerAKHLAK\" terdiri atas Berorientasi Pelayanan, Akuntabel, Kompeten, Harmonis, Loyal, Adaptif, dan ….",
-    "o": ["Kreatif", "Kolaboratif", "Komunikatif", "Konsisten", "Kritis"],
-    "a": "B",
-    "e": "Huruf terakhir pada BerAKHLAK adalah K untuk Kolaboratif.",
+    "q": "Tiga unit kerja selama ini menyimpan data penduduk sendiri-sendiri, sehingga warga harus menyerahkan dokumen yang sama berulang kali. Seorang ASN mengusulkan agar ketiga unit berbagi satu basis data dan membagi tugas pemeliharaannya. Nilai BerAKHLAK yang paling menonjol dalam usulan itu adalah ….",
+    "o": ["Adaptif", "Harmonis", "Kolaboratif", "Kompeten", "Loyal"],
+    "a": "C",
+    "e": "Kolaboratif berarti membangun kerja sama yang sinergis: terbuka bekerja sama dan berbagi sumber daya untuk tujuan bersama. Usulan itu intinya menyatukan kerja tiga unit. Adaptif lebih menekankan penyesuaian terhadap perubahan.",
     "r": "SE Menteri PANRB No. 20 Tahun 2021 tentang Implementasi Core Values dan Employer Branding ASN"
   },
   {
@@ -254,35 +290,47 @@
   {
     "t": "Bela Negara",
     "d": "mudah",
-    "q": "\"Setiap warga negara berhak dan wajib ikut serta dalam upaya pembelaan negara.\" Ketentuan tersebut tercantum dalam UUD NRI Tahun 1945 ….",
-    "o": ["Pasal 27 ayat (3)", "Pasal 28 ayat (1)", "Pasal 30 ayat (2)", "Pasal 31 ayat (1)", "Pasal 33 ayat (3)"],
-    "a": "A",
-    "e": "Pasal 27 ayat (3) mengatur hak dan kewajiban warga negara dalam upaya pembelaan negara. Pasal 30 mengatur usaha pertahanan dan keamanan negara.",
-    "r": "UUD NRI Tahun 1945 Pasal 27 ayat (3)"
+    "q": "Pasal 27 ayat (3) UUD NRI Tahun 1945 menyatakan setiap warga negara berhak dan wajib ikut serta dalam upaya pembelaan negara. Wujud ketentuan itu yang paling tepat bagi seorang pegawai kantor pelayanan pajak adalah ….",
+    "o": [
+      "mengikuti latihan baris-berbaris setiap pekan di kantornya",
+      "memasang bendera merah putih kecil di meja kerjanya",
+      "melayani wajib pajak secara jujur dan menolak setiap suap",
+      "melayani hanya wajib pajak yang berkewarganegaraan Indonesia",
+      "menyimpan data wajib pajak di perangkat pribadi agar lebih aman"
+    ],
+    "a": "C",
+    "e": "Bela negara juga diwujudkan melalui pengabdian sesuai profesi. Bagi pegawai pajak, pelayanan yang jujur menjaga penerimaan negara. Latihan fisik dan simbol tidak salah, tetapi bukan wujud utama dalam tugasnya, sedangkan menyimpan data di perangkat pribadi justru membahayakan keamanan data.",
+    "r": "UUD NRI Tahun 1945 Pasal 27 ayat (3); UU No. 3 Tahun 2002 Pasal 9 ayat (2)"
   },
   {
     "t": "Bela Negara",
     "d": "sedang",
-    "q": "Tanggal 19 Desember diperingati sebagai Hari Bela Negara untuk mengenang ….",
+    "q": "Ketika Yogyakarta diduduki Belanda pada 19 Desember 1948 dan para pemimpin ditawan, Syafruddin Prawiranegara membentuk Pemerintahan Darurat Republik Indonesia di Sumatra Barat. Nilai bela negara yang paling menonjol dari peristiwa yang kini diperingati sebagai Hari Bela Negara itu adalah ….",
     "o": [
-      "Pertempuran 10 November 1945 di Surabaya melawan pasukan Sekutu",
-      "berdirinya Pemerintahan Darurat Republik Indonesia (PDRI) tahun 1948",
-      "Serangan Umum 1 Maret 1949 yang berhasil menduduki Yogyakarta",
-      "pembentukan Badan Keamanan Rakyat (BKR) pada 22 Agustus 1945",
-      "penandatanganan hasil Konferensi Meja Bundar di Den Haag tahun 1949"
+      "mengutamakan perjuangan bersenjata di atas jalur diplomasi",
+      "menjaga keberlangsungan pemerintahan negara dalam keadaan apa pun",
+      "kesetiaan kepada para pemimpin Republik yang sedang ditawan oleh pihak musuh",
+      "keberanian mengambil alih kekuasaan secara sepihak",
+      "kebanggaan terhadap daerah asal para pejuang"
     ],
     "a": "B",
-    "e": "Hari Bela Negara ditetapkan melalui Keppres No. 28 Tahun 2006 untuk memperingati pembentukan PDRI di Bukittinggi pada 19 Desember 1948, saat ibu kota Yogyakarta diduduki Belanda.",
+    "e": "Pembentukan PDRI menunjukkan bahwa Republik tetap ada walaupun ibu kota diduduki dan pemimpinnya ditawan. Itulah yang diperingati melalui Hari Bela Negara (Keppres No. 28 Tahun 2006): kesadaran menjaga keberlangsungan negara.",
     "r": "Keputusan Presiden No. 28 Tahun 2006 tentang Hari Bela Negara"
   },
   {
     "t": "Bela Negara",
     "d": "sedang",
-    "q": "Sistem pertahanan dan keamanan rakyat semesta, dengan TNI dan Polri sebagai kekuatan utama dan rakyat sebagai kekuatan pendukung, diatur dalam UUD NRI Tahun 1945 ….",
-    "o": ["Pasal 27 ayat (3)", "Pasal 30 ayat (2)", "Pasal 28J ayat (2)", "Pasal 18 ayat (1)", "Pasal 35"],
-    "a": "B",
-    "e": "Pasal 30 ayat (2) menyatakan usaha pertahanan dan keamanan negara dilaksanakan melalui sistem pertahanan dan keamanan rakyat semesta oleh TNI dan Polri sebagai kekuatan utama, dan rakyat sebagai kekuatan pendukung.",
-    "r": "UUD NRI Tahun 1945 Pasal 30 ayat (2)"
+    "q": "Saat terjadi ancaman militer di wilayah perbatasan, TNI menjadi kekuatan utama, sementara warga desa membantu logistik dan menjaga keamanan lingkungan. Pembagian peran tersebut sesuai dengan ….",
+    "o": [
+      "sistem pertahanan dan keamanan rakyat semesta",
+      "wajib militer bagi seluruh warga laki-laki dewasa",
+      "darurat militer yang menempatkan warga di bawah komando TNI",
+      "otonomi daerah dalam urusan pertahanan",
+      "komponen cadangan yang wajib diikuti seluruh warga"
+    ],
+    "a": "A",
+    "e": "Pasal 30 ayat (2) menyatakan usaha pertahanan dan keamanan negara dilaksanakan melalui sistem pertahanan dan keamanan rakyat semesta, dengan TNI dan Polri sebagai kekuatan utama dan rakyat sebagai kekuatan pendukung. Pertahanan bukan urusan otonomi daerah, dan komponen cadangan bersifat sukarela.",
+    "r": "UUD NRI Tahun 1945 Pasal 30 ayat (2); UU No. 23 Tahun 2019"
   },
   {
     "t": "Bela Negara",
@@ -302,43 +350,61 @@
   {
     "t": "Sejarah Indonesia",
     "d": "mudah",
-    "q": "Butir ketiga Sumpah Pemuda 28 Oktober 1928 berbunyi ….",
+    "q": "Butir ketiga Sumpah Pemuda 1928 berbunyi \"menjunjung bahasa persatuan, bahasa Indonesia\", bukan \"mengaku berbahasa yang satu\". Makna rumusan tersebut yang paling tepat adalah ….",
     "o": [
-      "Kami putra dan putri Indonesia mengaku bertumpah darah yang satu, tanah Indonesia",
-      "Kami putra dan putri Indonesia mengaku berbangsa yang satu, bangsa Indonesia",
-      "Kami putra dan putri Indonesia menjunjung bahasa persatuan, bahasa Indonesia",
-      "Kami putra dan putri Indonesia berjanji membela negara Indonesia",
-      "Kami putra dan putri Indonesia mengaku berbahasa yang satu, bahasa Melayu"
+      "seluruh bahasa daerah harus diganti secara bertahap dengan bahasa Indonesia di semua daerah",
+      "bahasa Indonesia dijunjung sebagai pemersatu tanpa menghapus bahasa daerah",
+      "bahasa Indonesia hanya wajib dipakai dalam urusan pemerintahan",
+      "bahasa Melayu ditetapkan sebagai bahasa resmi seluruh daerah jajahan",
+      "setiap pemuda wajib menguasai lebih dari satu bahasa daerah"
     ],
-    "a": "C",
-    "e": "Butir ketiga Sumpah Pemuda menyatakan menjunjung bahasa persatuan, bahasa Indonesia. Butir pertama tentang tanah air, butir kedua tentang bangsa.",
+    "a": "B",
+    "e": "Para pemuda memilih kata \"menjunjung\", bukan \"berbahasa satu\": bahasa Indonesia ditempatkan sebagai bahasa persatuan, sementara bahasa daerah tetap hidup dan dihormati.",
     "r": "Putusan Kongres Pemuda II, 28 Oktober 1928"
   },
   {
     "t": "Sejarah Indonesia",
     "d": "sedang",
-    "q": "BPUPKI dibentuk pemerintah pendudukan Jepang pada 29 April 1945 dan diketuai oleh ….",
-    "o": ["Soekarno", "Mohammad Hatta", "Radjiman Wedyodiningrat", "Raden Pandji Soeroso", "Soepomo"],
+    "q": "Perlawanan terhadap penjajah sebelum abad ke-20 umumnya bersifat kedaerahan dan bertumpu pada pemimpin setempat, sehingga mudah dipatahkan. Sejak berdirinya organisasi seperti Budi Utomo pada 1908, cara perjuangan berubah. Ciri perjuangan baru yang membuatnya lebih efektif adalah ….",
+    "o": [
+      "mengandalkan pemimpin kharismatik dari kalangan bangsawan",
+      "dipusatkan pada perlawanan bersenjata di wilayah pedesaan",
+      "bersifat nasional dan terorganisasi, dengan pendidikan sebagai sarana",
+      "bergantung pada bantuan negara lain yang memusuhi Belanda",
+      "dilakukan secara rahasia oleh kelompok-kelompok kecil di setiap daerah jajahan"
+    ],
     "a": "C",
-    "e": "BPUPKI (Dokuritsu Junbi Cosakai) diketuai dr. K.R.T. Radjiman Wedyodiningrat dengan wakil Ichibangase Yosio dan R.P. Soeroso. Soekarno kemudian memimpin PPKI.",
-    "r": "Sejarah persiapan kemerdekaan: pembentukan BPUPKI 29 April 1945"
+    "e": "Masa pergerakan nasional ditandai organisasi modern yang berwawasan kebangsaan, tidak bergantung pada satu tokoh, dan memakai pendidikan serta pers untuk membangun kesadaran. Karena itu perjuangan tidak lagi mudah dipatahkan per daerah.",
+    "r": "Kebangkitan Nasional, 20 Mei 1908"
   },
   {
     "t": "Sejarah Indonesia",
     "d": "sedang",
-    "q": "Panitia Sembilan yang dipimpin Ir. Soekarno menghasilkan rancangan Pembukaan UUD yang dikenal sebagai Piagam Jakarta. Piagam tersebut ditandatangani pada tanggal ….",
-    "o": ["1 Juni 1945", "22 Juni 1945", "10 Juli 1945", "7 Agustus 1945", "18 Agustus 1945"],
+    "q": "Piagam Jakarta yang ditandatangani Panitia Sembilan pada 22 Juni 1945 merupakan kompromi antara golongan kebangsaan dan golongan Islam. Pernyataan yang paling tepat tentang hubungan Piagam Jakarta dengan Pembukaan UUD 1945 adalah ….",
+    "o": [
+      "Piagam Jakarta disahkan BPUPKI sebagai Pembukaan UUD tanpa perubahan apa pun",
+      "Piagam Jakarta menjadi rancangan Pembukaan dengan perubahan sila pertama",
+      "Piagam Jakarta dibatalkan dan Pembukaan disusun ulang dari awal",
+      "Piagam Jakarta berlaku sebagai dasar negara sampai tahun 1959",
+      "Piagam Jakarta hanya memuat batang tubuh UUD, bukan pembukaannya"
+    ],
     "a": "B",
-    "e": "Piagam Jakarta (Jakarta Charter) disepakati dan ditandatangani Panitia Sembilan pada 22 Juni 1945, kemudian menjadi dasar Pembukaan UUD 1945 yang disahkan PPKI pada 18 Agustus 1945.",
-    "r": "Piagam Jakarta 22 Juni 1945"
+    "e": "Piagam Jakarta menjadi rancangan Pembukaan UUD. Pada sidang PPKI 18 Agustus 1945, tujuh kata dalam sila pertamanya dihapus sehingga menjadi \"Ketuhanan Yang Maha Esa\", lalu Pembukaan disahkan. Yang mengesahkan adalah PPKI, bukan BPUPKI.",
+    "r": "Piagam Jakarta 22 Juni 1945; sidang PPKI 18 Agustus 1945"
   },
   {
     "t": "Bahasa Indonesia",
     "d": "mudah",
-    "q": "Menurut undang-undang, bahasa Indonesia wajib digunakan dalam pidato resmi Presiden, Wakil Presiden, dan pejabat negara lain yang disampaikan ….",
-    "o": ["hanya di dalam negeri", "hanya di forum internasional", "di dalam atau di luar negeri", "hanya di depan DPR", "hanya bila tidak ada penerjemah"],
+    "q": "Seorang menteri akan menyampaikan pidato resmi dalam sidang Perserikatan Bangsa-Bangsa di New York. Berdasarkan UU No. 24 Tahun 2009, bahasa yang wajib dipakai dalam pidato itu adalah ….",
+    "o": [
+      "bahasa Inggris, karena forumnya bersifat internasional",
+      "bahasa resmi PBB yang paling dikuasai menteri tersebut",
+      "bahasa Indonesia, dan dapat disertai terjemahan",
+      "bahasa Indonesia, hanya bila tidak tersedia penerjemah",
+      "bahasa daerah menteri untuk menonjolkan budaya bangsa"
+    ],
     "a": "C",
-    "e": "Pasal 28 UU No. 24 Tahun 2009 mewajibkan penggunaan bahasa Indonesia dalam pidato resmi Presiden, Wakil Presiden, dan pejabat negara yang lain yang disampaikan di dalam atau di luar negeri.",
+    "e": "Pasal 28 UU No. 24 Tahun 2009 mewajibkan bahasa Indonesia dalam pidato resmi Presiden, Wakil Presiden, dan pejabat negara lainnya, baik di dalam maupun di luar negeri. Terjemahan atau juru bahasa boleh menyertai agar pendengar memahaminya.",
     "r": "UU No. 24 Tahun 2009 Pasal 28"
   },
   {

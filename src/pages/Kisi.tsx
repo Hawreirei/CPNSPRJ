@@ -149,7 +149,7 @@ export default function Kisi() {
         ))}
         {sub === 'TIU' && (
           <p className="muted text-xs">
-            Pelengkap figural: {FIGURAL_EXTRA.join(' dan ')} juga melatih kemampuan figural, walau tidak disebut sebagai sub-materi tersendiri. Coba di{' '}
+            Latihan tambahan: {FIGURAL_EXTRA.join(' dan ')} tidak termasuk kisi-kisi SKD, sehingga tidak dimasukkan ke set baru. Tetap bisa dicoba di{' '}
             <Link className="underline" to="/lab">
               Lab Pola
             </Link>
