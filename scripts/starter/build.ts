@@ -20,7 +20,7 @@ const DIR = 'scripts/starter';
  * Raise it whenever the questions change. Accounts that already have the sets get the new edition
  * beside the old one (src/auth/starter.ts), so its name has to tell them apart.
  */
-const EDITION = 2;
+const EDITION = 3;
 
 /** Hand-written choice question (TWK, TIU). */
 interface Choice {

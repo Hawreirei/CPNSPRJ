@@ -2,6 +2,10 @@
 
 Perubahan yang terasa bagi pengguna, per versi. Berkas ini dibuat dari `src/data/changelog.ts` dengan `npm run changelog`; jangan diedit langsung.
 
+## 1.18.1 (2026-12-08)
+
+- Tryout Perdana Edisi 3 otomatis ditambahkan ke setiap akun. Soal nilai paling mendekati kini ditulis sebagai pecahan bersusun. Soal aljabar x + y dan soal tambahan pekerja diganti model terbaru: selisih dua kuadrat dalam kurung dan kerja bergantian. Set edisi sebelumnya tetap ada beserta riwayat ujiannya.
+
 ## 1.18.0 (2026-12-08)
 
 - Semua soal yang dibuat AI kini bertipe HOTS: menganalisis, mengevaluasi, atau mencipta, bukan hafalan. Tingkat kesulitan kini mengatur kedalaman penalarannya: Mudah = HOTS dasar, Sedang = HOTS setara SKD terbaru, Sulit = HOTS tinggi.
