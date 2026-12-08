@@ -106,11 +106,9 @@ describe('odd one out', () => {
 });
 
 describe('figural topics', () => {
-  it('are offered in TIU and drawn by the app', () => {
-    for (const t of ['Deret Figural', 'Analogi Figural', 'Matriks Figural', 'Transformasi Figural', 'Figural Berbeda']) {
-      expect(TOPICS.TIU).toContain(t);
-      expect(PROCEDURAL_TOPICS.has(t)).toBe(true);
-    }
+  it('are drawn by the app, and the grid’s three are offered in TIU', () => {
+    for (const t of ['Deret Figural', 'Analogi Figural', 'Matriks Figural', 'Transformasi Figural', 'Figural Berbeda']) expect(PROCEDURAL_TOPICS.has(t)).toBe(true);
+    for (const t of ['Deret Figural', 'Analogi Figural', 'Matriks Figural']) expect(TOPICS.TIU).toContain(t);
   });
 
   it('generates the requested count of distinct questions with distinct patterns', () => {

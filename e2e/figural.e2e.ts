@@ -2,7 +2,8 @@ import { readFile } from 'node:fs/promises';
 import type { Page } from '@playwright/test';
 import { expect, seriousViolations, test } from './fixtures';
 
-const NEW_TOPICS = ['Matriks Figural', 'Transformasi Figural', 'Figural Berbeda'];
+/** The grid's figural sub-materials: analogy, series and matrix. */
+const GRID_FIGURAL = ['Analogi Figural', 'Deret Figural', 'Matriks Figural'];
 
 async function download(page: Page, format: 'PDF' | 'Word') {
   await page.getByRole('button', { name: /Unduh PDF \/ Word/ }).click();
@@ -14,14 +15,16 @@ async function download(page: Page, format: 'PDF' | 'Word') {
   return readFile((await file.path())!);
 }
 
-test('matrix, transform and odd-one-out figures are drawn by the app and work everywhere', async ({ page }) => {
-  // TIU with only the new figural topics: no AI, so no API key is needed.
+test('analogy, series and matrix figures are drawn by the app and work everywhere', async ({ page }) => {
+  // TIU with only the figural topics: no AI, so no API key is needed.
   await page.goto('#/new');
   await page.getByRole('button', { name: /TIU saja/ }).click();
   await page.getByText('Sesuaikan lebih lanjut (opsional)').click();
+  // The figural topics the grid does not have are not offered for new sets.
+  for (const t of ['Transformasi Figural', 'Figural Berbeda', 'Ruang dan Kubus', 'Gabungan Gambar']) await expect(page.getByRole('button', { name: new RegExp(t) })).toHaveCount(0);
   const pressed = page.locator('button[aria-pressed="true"]', { hasText: /^✓ / });
   for (const name of (await pressed.allTextContents()).map((t) => t.replace(/^✓ /, '').replace(/ \(gratis\)$/, ''))) {
-    if (!NEW_TOPICS.includes(name)) await page.getByRole('button', { name: new RegExp(`^✓ ${name}( \\(gratis\\))?$`) }).click();
+    if (!GRID_FIGURAL.includes(name)) await page.getByRole('button', { name: new RegExp(`^✓ ${name}( \\(gratis\\))?$`) }).click();
   }
   await expect(pressed).toHaveCount(3);
   await page.getByLabel('Jumlah').fill('6');
@@ -33,10 +36,11 @@ test('matrix, transform and odd-one-out figures are drawn by the app and work ev
 
   // Stem figures and options are described for screen readers.
   await expect(page.getByRole('img', { name: /^Baris 1: .*Baris 3: .*tanda tanya$/ }).first()).toBeVisible();
-  // A transform shows its source figure; folding paper shows its steps instead.
-  await expect(page.locator('article', { hasText: 'Transformasi Figural' }).first().locator('[role="img"][aria-label]').first()).toBeVisible();
-  const odd = page.locator('article', { has: page.getByText('Figural Berbeda', { exact: true }) }).first();
-  await expect(odd.locator('[role="img"][aria-label]')).toHaveCount(5);
+  // Every figural question draws its stem figure and its five options.
+  for (const t of GRID_FIGURAL) {
+    const q = page.locator('article', { has: page.getByText(t, { exact: true }) }).first();
+    await expect(q.locator('[role="img"][aria-label]').first(), t).toBeVisible();
+  }
   for (const scheme of ['light', 'dark'] as const) {
     await page.emulateMedia({ colorScheme: scheme });
     expect(await seriousViolations(page), scheme).toEqual([]);

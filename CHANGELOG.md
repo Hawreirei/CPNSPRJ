@@ -2,6 +2,14 @@
 
 Perubahan yang terasa bagi pengguna, per versi. Berkas ini dibuat dari `src/data/changelog.ts` dengan `npm run changelog`; jangan diedit langsung.
 
+## 1.22.0 (2026-12-08)
+
+- Set SKD baru mengikuti kisi-kisi SKD terbaru, termasuk jumlah soalnya: TWK 30 soal (Nasionalisme 6, Bela Negara 5, Integritas 6, 4 Konsensus Kebangsaan 8, Bahasa Indonesia 5) dan TIU 35 soal (misalnya Silogisme 3, Penalaran Induktif 3, Perbandingan Kuantitatif 4, Analogi Gambar 4). TKP dibagi sebanding per aspek.
+- Topik yang tidak ada di kisi-kisi terbaru tidak dibuat lagi: Analogi Verbal, Pemahaman Bacaan, Jarak-Waktu-Kecepatan, Sejarah Indonesia, Figural Berbeda, dan Transformasi Figural. Set varian dan latihan ulang dari soal lama memakai topik penggantinya. Soal lama di Bank Soal tetap ada, dan soal gambar lama tetap bisa dicoba di Lab Pola.
+- Topik baru Penalaran Induktif, perbandingan kuantitatif model kecukupan data, silogisme dua atau tiga premis, dan "operasi setara" (pasangan pecahan, desimal, dan persen yang bernilai sama) yang jawabannya diperiksa otomatis.
+- Soal TWK mengikuti bentuk soal kisi-kisi: tantangan era digital untuk Nasionalisme, sembilan nilai antikorupsi dan teladan pahlawan untuk Integritas, wewenang lembaga negara untuk UUD 1945, serta ide pokok, kesimpulan, dan kalimat efektif untuk Bahasa Indonesia.
+- Halaman Kisi-kisi SKD menampilkan jumlah soal dan bentuk soal setiap sub-materi.
+
 ## 1.21.0 (2026-12-08)
 
 - Tampilan baru. Beranda dan Laporan Skor kini dibuka dengan papan skor: total besar, lalu satu batang per sub-tes dengan garis ambang batas, jadi jarak ke setiap ambang terlihat sekilas. Di Beranda juga ada "Target hari ini" dan kenaikan skor dari ujian sebelumnya.

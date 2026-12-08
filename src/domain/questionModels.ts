@@ -5,10 +5,10 @@ import type { BatchItem, Subtest } from './types';
  * Question models: the forms a topic is asked in on recent SKD papers. Left to itself the AI
  * writes the form it knows best (a topic's "Soal Cerita" is nearly always speed or shared work), so
  * each question of a topic is given the next model in turn and its description goes into the
- * prompt. The models of equal pairs, nearest value, difference of squares, syllogism, work and taps,
- * and distance and speed follow the product owner's table of recent TIU models ("Rekap soal TIU
- * model baru"), with its examples and main tricks; Soal Cerita's are the app's own. None of this is
- * official BKN material.
+ * prompt. The models of equal pairs, nearest value, difference of squares, syllogism, and work and
+ * taps follow the product owner's table of recent TIU models ("Rekap soal TIU model baru"), with
+ * its examples and main tricks; the rest follow the question forms of the newest SKD grid
+ * (src/data/materiSkd.ts) in the app's own words. None of this is official BKN material.
  */
 
 export interface QuestionModel {
@@ -19,8 +19,77 @@ export interface QuestionModel {
 }
 
 export const QUESTION_MODELS: Partial<Record<Subtest, Record<string, QuestionModel[]>>> = {
+  TWK: {
+    Nasionalisme: [
+      {
+        name: 'hoaks dan isu SARA',
+        form: 'studi kasus pesan berantai, unggahan, atau video yang memuat hoaks atau isu SARA di media sosial; tanya sikap yang paling mencerminkan nasionalisme.',
+      },
+      {
+        name: 'UMKM digital dan produk dalam negeri',
+        form: 'studi kasus pilihan berbelanja atau berjualan daring, produk lokal melawan produk impor, atau UMKM yang masuk lokapasar; tanya sikap yang paling mencerminkan nasionalisme.',
+      },
+      {
+        name: 'budaya di ruang siber',
+        form: 'studi kasus budaya daerah diklaim pihak lain, konten budaya yang viral, atau tren asing yang menggeser budaya lokal di media sosial; tanya sikap yang tepat.',
+      },
+      {
+        name: 'kedaulatan data',
+        form: 'studi kasus data pribadi atau data instansi yang diminta, dibocorkan, atau disimpan di layanan asing; tanya sikap yang menjaga kedaulatan data.',
+      },
+    ],
+    Integritas: [
+      {
+        name: 'nilai antikorupsi dalam kasus',
+        form: 'studi kasus gratifikasi, konflik kepentingan, atau kecurangan; tanya sikap yang tepat atau nilai antikorupsi KPK yang paling tercermin.',
+      },
+      {
+        name: 'teladan pahlawan',
+        form: 'kisah singkat sikap seorang pahlawan nasional (misalnya Mohammad Hatta yang hidup sederhana); tanya nilai integritas yang diteladani dan penerapannya sekarang.',
+      },
+    ],
+    'Bela Negara': [
+      { name: 'nilai dasar bela negara', form: 'situasi nyata, lalu tanya nilai dasar bela negara (UU 23/2019) yang paling tercermin dari sikap tokohnya.' },
+      { name: 'wujud bela negara sesuai profesi', form: 'situasi kerja atau kehidupan sehari-hari; tanya wujud bela negara nonmiliter yang paling tepat sesuai profesi tokohnya.' },
+    ],
+    'UUD 1945': [
+      {
+        name: 'wewenang lembaga negara',
+        form: 'kasus singkat (sengketa hasil pemilu, uji undang-undang, pemeriksaan keuangan negara, usul pemberhentian presiden); tanya lembaga negara yang berwenang menurut UUD 1945.',
+      },
+      { name: 'hak dan kewajiban warga negara', form: 'situasi nyata; tanya hak atau kewajiban warga negara yang tercermin, sesuai pasal UUD 1945.' },
+    ],
+    'Bahasa Indonesia': [
+      { name: 'ide pokok paragraf', form: 'satu paragraf 4 sampai 6 kalimat; tanya ide pokoknya. Pengecoh: kalimat penjelas.' },
+      { name: 'kesimpulan bacaan', form: 'satu paragraf atau pengumuman; tanya kesimpulan yang tepat. Pengecoh: simpulan yang melampaui isi teks.' },
+      { name: 'kalimat efektif', form: 'lima kalimat bertema sama; tanya kalimat yang paling efektif. Pengecoh: kata mubazir, rancu, atau subjek ganda.' },
+    ],
+  },
   TIU: {
+    'Penalaran Induktif': [
+      { name: 'generalisasi', form: 'tiga atau empat fakta khusus yang sejenis (hasil pengamatan atau data); tanya kesimpulan umum yang paling mungkin.' },
+      { name: 'sebab akibat', form: 'beberapa kejadian dengan akibat yang sama; tanya dugaan sebab yang paling mungkin.' },
+    ],
+    'Penalaran Analitis': [
+      { name: 'urutan', form: 'lima orang atau benda dengan syarat urutan (tinggi, kedatangan, peringkat); tanya yang PASTI benar.' },
+      { name: 'analisis tabel', form: 'syarat jadwal atau pembagian tugas yang disusun dalam tabel; tanya yang PASTI benar.' },
+      { name: 'tempat duduk', form: 'enam orang duduk di meja bundar atau dua baris dengan syarat bersebelahan atau berhadapan; tanya yang PASTI benar.' },
+    ],
+    'Perbandingan Kuantitatif': [
+      {
+        name: 'hubungan X dan Y',
+        form: 'dua besaran dari informasi yang diberikan, dinamai P dan Q, lalu "Hubungan P dan Q yang tepat adalah …" dengan opsi baku P > Q, P < Q, P = Q, dan "Hubungan P dan Q tidak dapat ditentukan".',
+      },
+      {
+        name: 'kecukupan data',
+        form: 'sebuah pertanyaan dengan dua pernyataan (1) dan (2); opsi: "Pernyataan (1) saja cukup, (2) saja tidak cukup", "Pernyataan (2) saja cukup, (1) saja tidak cukup", "Pernyataan (1) dan (2) bersama-sama cukup, tetapi satu pernyataan saja tidak cukup", "Pernyataan (1) saja cukup dan (2) saja juga cukup", "Pernyataan (1) dan (2) tidak cukup". Kosongkan "mathExpression".',
+      },
+    ],
     [EQUAL_PAIRS]: [
+      {
+        name: 'operasi setara pecahan, desimal, dan persen',
+        form: 'TANPA cerita: "Pasangan yang menghasilkan nilai yang sama adalah …". Kelima opsi berupa dua bentuk yang dihubungkan "dan", masing-masing operasi campuran pecahan, desimal, dan persen (contoh kunci: "0,475 + 1/8 dan 85% − 1/4", keduanya 0,6; pengecoh: "30% + 7/25 dan 0,75 − 0,15"). Tepat satu pasangan bernilai sama. Kosongkan "mathExpression". Trik di pembahasan: ubah semua ke desimal atau pecahan berpenyebut sama.',
+      },
       {
         name: 'perkalian bersilang a × b = c × d',
         form: 'soal cerita singkat (susunan kursi, kardus, paket, atau petak) lalu "Pasangan yang bernilai sama adalah …". Kelima opsi berupa persamaan "a × b = c × d" dengan bilangan dua digit (contoh kunci: "26 × 36 = 24 × 39", keduanya 936), tepat satu yang benar; pengecoh hampir benar (beda satu faktor prima). Kosongkan "mathExpression". Trik di pembahasan: banding silang dan faktor prima yang hanya ada di satu sisi, bukan menghitung hasil kali penuh.',
@@ -68,30 +137,15 @@ export const QUESTION_MODELS: Partial<Record<Subtest, Record<string, QuestionMod
         form: 'kran pengisi dan saluran pembuang dibuka bersamaan; berapa jam bak penuh (contoh: kran A mengisi penuh 6 jam dan saluran buang mengosongkan 12 jam, bak penuh dalam 12 jam). Trik di pembahasan: total pekerjaan = KPK waktu, lalu kecepatan pengisi dikurangi kecepatan pembuang.',
       },
     ],
-    'Jarak, Waktu, Kecepatan': [
-      {
-        name: 'kecepatan rata-rata pergi-pulang',
-        form: 'pergi dengan kecepatan v₁ dan pulang v₂ pada jarak sama (contoh: 60 dan 40 km/jam, rata-ratanya 48 km/jam, bukan 50). Trik di pembahasan: rata-rata = total jarak : total waktu.',
-      },
-      {
-        name: 'berpapasan',
-        form: 'dua kendaraan berangkat dari dua kota berlawanan arah, mungkin pada jam berbeda; kapan atau di mana berpapasan. Trik: waktu = jarak : jumlah kecepatan.',
-      },
-      {
-        name: 'menyusul',
-        form: 'kendaraan kedua berangkat belakangan dari tempat yang sama dengan kecepatan lebih tinggi; kapan menyusul. Trik: waktu = jarak awal : selisih kecepatan.',
-      },
-      {
-        name: 'kereta melewati terowongan atau jembatan',
-        form: 'kereta melewati terowongan atau jembatan (contoh: waktunya 40 detik). Trik di pembahasan: jarak = panjang kereta + panjang terowongan, lalu waktu = total jarak : kecepatan.',
-      },
-    ],
     'Soal Cerita': [
-      { name: 'untung, rugi, dan diskon', form: 'harga beli, harga jual, persentase untung atau rugi, atau diskon bertingkat.' },
-      { name: 'umur', form: 'perbandingan atau selisih umur sekarang, beberapa tahun lalu, dan beberapa tahun lagi.' },
-      { name: 'campuran dan konsentrasi', form: 'mencampur dua bahan dengan harga atau kadar berbeda.' },
-      { name: 'perbandingan senilai dan berbalik nilai', form: 'resep, bahan bakar, atau jumlah pekerja dan waktu.' },
-      { name: 'himpunan dua kelompok', form: 'peserta yang menyukai A, B, keduanya, atau tidak keduanya (irisan himpunan).' },
+      { name: 'optimasi biaya', form: 'dua atau tiga pilihan paket, tarif, atau rencana pembelian; tanya biaya termurah atau pilihan paling hemat untuk kebutuhan tertentu.' },
+      { name: 'soal tabel', form: 'tabel kecil (harga, stok, atau pemakaian) di dalam soal; tanya hasil hitungan dari beberapa baris tabel.' },
+      {
+        name: 'perbandingan senilai dan berbalik nilai',
+        form: 'resep atau bahan (senilai), atau jumlah pekerja dan waktu, termasuk tambahan pekerja agar selesai tepat waktu (berbalik nilai).',
+      },
+      { name: 'diskon bertingkat', form: 'harga dengan dua diskon berturut-turut (misalnya 20% + 10%), bukan dijumlahkan; tanya harga akhir atau potongan total.' },
+      { name: 'untung dan rugi', form: 'harga beli, harga jual, dan persentase untung atau rugi.' },
     ],
     Silogisme: [
       {
@@ -105,6 +159,10 @@ export const QUESTION_MODELS: Partial<Record<Subtest, Record<string, QuestionMod
       {
         name: 'semua dan sebagian tidak',
         form: 'premis "Semua A adalah B." dan "Sebagian C tidak B.", lalu tanya simpulan. Kunci: "Sebagian C bukan A." Pengecoh menaikkan "sebagian" menjadi "semua" atau menukar A dan B.',
+      },
+      {
+        name: 'tiga premis berantai',
+        form: 'tiga premis, misalnya "Jika A maka B.", "Jika B maka C.", dan "Tidak C.", lalu tanya simpulan. Kunci: "Tidak A." Pengecoh membalik arah panah atau menegaskan akibat.',
       },
     ],
   },

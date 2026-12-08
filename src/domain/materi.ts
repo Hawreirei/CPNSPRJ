@@ -3,57 +3,55 @@ import { EQUAL_PAIRS, NEAREST_VALUE } from './blueprint';
 import type { Subtest } from './types';
 
 /*
- * What each SKD topic is meant to measure, for the AI writing the questions: the aim of the decree
- * sub-material the topic trains (src/data/materiSkd.ts, quoted from the newest SKD decree), then
- * the question form. Every SKD sub-test there assesses "penguasaan pengetahuan dan kemampuan
- * mengimplementasikan" its materials, so TWK questions test applying a value as well as knowing it.
+ * What each SKD topic is meant to measure, for the AI writing the questions: the aim of the grid's
+ * sub-material the topic trains (src/data/materiSkd.ts), then the question form. Every SKD
+ * sub-test assesses "penguasaan pengetahuan dan kemampuan mengimplementasikan" its materials, so
+ * TWK questions test applying a value as well as knowing it.
  *
- * Only the aims come from the decree. The forms are the app's own wording of how those aims are
- * usually tested.
- */
+ * The forms are the app's own wording of the grid's question forms. */
 
-const BAHASA_NEGARA =
-  'kedudukan dan fungsi bahasa Indonesia sebagai bahasa negara (UUD 1945 Pasal 36) dan bahasa persatuan (Sumpah Pemuda), kewajiban memakai bahasa Indonesia dalam dokumen resmi dan pelayanan publik, serta penerapannya: kalimat efektif, kata baku, dan ejaan dalam surat atau pengumuman instansi.';
+const BAHASA =
+  'teks pendek (paragraf berita, pengumuman, atau surat instansi), lalu tanya ide pokok paragraf, kesimpulan isi bacaan, atau kalimat yang paling efektif. Pengecoh: gagasan penjelas yang dikira ide pokok, simpulan yang melampaui isi teks, kalimat yang boros kata atau rancu.';
 
 /** How each topic is asked, after its aim. */
 const FORMS: Partial<Record<Subtest, Record<string, string>>> = {
   TWK: {
     Nasionalisme:
-      'studi kasus sikap yang mengutamakan kepentingan nasional di atas kepentingan pribadi atau golongan, menjaga identitas nasional (budaya, bahasa, produk dalam negeri), dan makna peristiwa pergerakan nasional.',
-    'Sejarah Indonesia':
-      'kaitkan peristiwa sejarah dengan nilai nasionalisme dan identitas nasional, misalnya Kebangkitan Nasional, Sumpah Pemuda, Proklamasi, dan sidang BPUPK/PPKI.',
-    Integritas: 'studi kasus gratifikasi, konflik kepentingan, kecurangan, dan nilai antikorupsi; konsistensi antara ucapan dan tindakan.',
-    'Bela Negara': 'hak dan kewajiban bela negara dalam UUD 1945, nilai dasar bela negara, dan wujud bela negara nonmiliter sesuai profesi dalam kehidupan sehari-hari.',
-    'Pilar Negara': 'pengamalan nilai keempat pilar dalam situasi nyata ("sikap yang mencerminkan ..."), serta kedudukan dan fungsi tiap pilar.',
-    Pancasila: 'bagian dari pilar negara: makna dan butir pengamalan tiap sila, Pancasila sebagai dasar negara dan ideologi, serta sejarah perumusannya.',
-    'UUD 1945': 'bagian dari pilar negara: isi pasal (hak dan kewajiban warga negara, lembaga negara), alinea Pembukaan, dan perubahan UUD 1945.',
-    NKRI: 'bagian dari pilar negara: bentuk negara kesatuan, wilayah dan kedaulatan, otonomi daerah dalam kerangka NKRI, dan ancaman terhadap keutuhan NKRI.',
-    'Bhinneka Tunggal Ika':
-      'bagian dari pilar negara: sikap menghargai keberagaman suku, agama, ras, dan budaya, toleransi, serta asal semboyan dan kedudukannya pada lambang negara.',
-    'Bahasa Indonesia': BAHASA_NEGARA,
-    'Bahasa Negara': BAHASA_NEGARA,
+      'studi kasus tantangan nasionalisme di era digital: hoaks dan isu SARA di media sosial, UMKM digital dan bangga memakai produk dalam negeri, pelestarian budaya di ruang siber (klaim budaya, konten budaya), dan kedaulatan data pribadi maupun negara. Opsi berupa sikap atau tindakan.',
+    Integritas:
+      'studi kasus yang menguji salah satu dari sembilan nilai antikorupsi KPK (jujur, disiplin, tanggung jawab, adil, berani, peduli, kerja keras, mandiri, sederhana), misalnya gratifikasi, konflik kepentingan, atau kecurangan, atau teladan integritas tokoh pahlawan nasional.',
+    'Bela Negara':
+      'sikap dasar bela negara dan lima nilai dasar bela negara (UU Nomor 23 Tahun 2019 Pasal 7 ayat (3): cinta tanah air, sadar berbangsa dan bernegara, setia pada Pancasila sebagai ideologi negara, rela berkorban untuk bangsa dan negara, kemampuan awal bela negara) dalam situasi nyata, termasuk wujud bela negara nonmiliter sesuai profesi.',
+    Pancasila:
+      'bagian dari 4 konsensus kebangsaan: implementasi nilai tiap sila dalam situasi nyata ("sikap yang mencerminkan sila ke-…"), Pancasila sebagai dasar negara dan ideologi.',
+    'UUD 1945':
+      'bagian dari 4 konsensus kebangsaan: isi pasal (hak dan kewajiban warga negara) dan lembaga negara beserta wewenangnya (MPR, DPR, DPD, Presiden, MA, MK, KY, BPK), misalnya lembaga yang berwenang dalam suatu kasus.',
+    NKRI: 'bagian dari 4 konsensus kebangsaan: bentuk negara kesatuan, wilayah dan kedaulatan, otonomi daerah dalam kerangka NKRI, dan ancaman terhadap keutuhan NKRI.',
+    'Bhinneka Tunggal Ika': 'bagian dari 4 konsensus kebangsaan: sikap menghargai keberagaman suku, agama, ras, dan budaya, serta toleransi dalam situasi nyata.',
+    'Bahasa Indonesia': BAHASA,
+    'Bahasa Negara': BAHASA,
   },
   TIU: {
-    'Analogi Verbal':
-      '"A : B = C : ..." atau "A : B = ... : ..."; hubungan misalnya alat-fungsi, bagian-keseluruhan, sebab-akibat, pelaku-hasil, atau tingkatan. Hanya satu opsi yang hubungannya sama persis.',
-    Silogisme: 'dua premis (semua/sebagian/tidak ada, atau jika-maka), lalu pilih kesimpulan yang PASTI benar; sertakan opsi "tidak dapat ditarik kesimpulan" bila cocok.',
+    Silogisme:
+      'dua atau tiga premis (semua/sebagian/tidak ada, atau jika-maka), lalu pilih kesimpulan yang PASTI benar; sertakan opsi "tidak dapat ditarik kesimpulan" bila cocok.',
+    'Penalaran Induktif':
+      'beberapa fakta khusus (hasil pengamatan, data, atau kejadian), lalu "Kesimpulan yang paling mungkin adalah …". Kunci adalah generalisasi atau dugaan sebab yang didukung SEMUA fakta; pengecoh menyimpulkan berlebihan, hanya didukung sebagian fakta, atau tidak berkaitan.',
     'Penalaran Analitis':
-      'beberapa syarat tentang urutan, posisi duduk, jadwal, atau pembagian tugas, lalu pertanyaan yang jawabannya PASTI. Periksa semua susunan yang memenuhi syarat agar tepat satu opsi benar.',
-    Aritmetika: 'operasi bilangan bulat, pecahan, desimal, persen, pangkat, dan akar yang bisa dihitung tanpa kalkulator.',
-    'Deret Angka': 'deret dengan pola tambah/kali bertingkat, deret selang-seling, atau dua deret bergabung; tanyakan suku berikutnya atau suku yang hilang.',
-    'Perbandingan Kuantitatif': `WAJIB dua besaran P dan Q (dari informasi yang diberikan), lalu "Hubungan P dan Q yang tepat adalah ...". Empat opsi PERSIS berbunyi "P > Q", "P < Q", "P = Q", dan "Hubungan P dan Q tidak dapat ditentukan" (posisinya boleh diacak); opsi kelima berupa hubungan khusus yang SALAH, misalnya "P = 2Q".
-Untuk soal ini "mathExpression" adalah P - Q (contoh: "0.25 * 80 - 0.8 * 25"), BUKAN nilai salah satu opsi. Bila jawabannya "tidak dapat ditentukan", kosongkan "mathExpression".`,
-    'Soal Cerita': 'masalah sehari-hari (untung-rugi, umur, campuran, perbandingan senilai/berbalik nilai, himpunan) yang perlu beberapa langkah.',
-    [EQUAL_PAIRS]: `soal cerita singkat, lalu pilih pasangan perkalian atau pembagian yang bernilai sama. Dikerjakan dengan banding silang atau faktor prima, tanpa menghitung hasil penuh.
-Bila opsi berupa persamaan ("26 × 36 = 24 × 39" atau "84 ÷ 12 = 42 ÷ 6"), tepat satu persamaan benar dan "mathExpression" dikosongkan. Bila opsi berupa perkalian tanpa hasil, "mathExpression" adalah perkalian di soal.`,
+      'beberapa syarat tentang urutan, posisi tempat duduk, atau isi sebuah tabel (jadwal, pembagian tugas), lalu pertanyaan yang jawabannya PASTI. Periksa semua susunan yang memenuhi syarat agar tepat satu opsi benar.',
+    Aritmetika: 'operasi campuran pecahan, desimal, dan persen (juga pangkat dan akar) yang bisa dihitung tanpa kalkulator.',
+    'Deret Angka': 'deret dengan pola tambah/kali bertingkat, deret selang-seling, atau dua deret bergabung; tanyakan suku berikutnya, suku yang hilang, atau suku ke-n.',
+    'Perbandingan Kuantitatif': `dua besaran X dan Y dari informasi yang diberikan, lalu hubungan keduanya; atau kecukupan data (apakah pernyataan (1), (2), keduanya, atau tidak satu pun cukup untuk menjawab pertanyaan).
+Untuk hubungan X dan Y, empat opsi PERSIS berbunyi "P > Q", "P < Q", "P = Q", dan "Hubungan P dan Q tidak dapat ditentukan" (posisinya boleh diacak; besaran dinamai P dan Q); opsi kelima berupa hubungan khusus yang SALAH, misalnya "P = 2Q". "mathExpression" adalah P - Q (contoh: "0.25 * 80 - 0.8 * 25"), BUKAN nilai salah satu opsi. Bila jawabannya "tidak dapat ditentukan", atau soalnya kecukupan data, kosongkan "mathExpression".`,
+    'Soal Cerita':
+      'masalah sehari-hari yang perlu beberapa langkah: optimasi biaya (memilih paket atau rencana termurah), soal dengan tabel harga atau data, perbandingan senilai dan berbalik nilai (tambahan pekerja), diskon bertingkat, serta untung dan rugi.',
+    [EQUAL_PAIRS]: `operasi setara: pilih pasangan bentuk yang bernilai sama, misalnya pasangan operasi campuran pecahan, desimal, dan persen, atau pasangan perkalian atau pembagian (banding silang atau faktor prima, tanpa menghitung hasil penuh).
+Bila opsi berupa dua bentuk yang dihubungkan "dan" ("0,475 + 1/8 dan 85% − 1/4"), tepat satu pasangan bernilai sama dan "mathExpression" dikosongkan. Bila opsi berupa persamaan ("26 × 36 = 24 × 39" atau "84 ÷ 12 = 42 ÷ 6"), tepat satu persamaan benar dan "mathExpression" dikosongkan. Bila opsi berupa perkalian tanpa hasil, "mathExpression" adalah perkalian di soal.`,
     [NEAREST_VALUE]: `hitungan perkiraan dengan bilangan yang tidak bulat; peserta membulatkan dengan cerdik (ke kelipatan pembagi) lalu memilih opsi terdekat. Pembagian ditulis sebagai pecahan LaTeX bersusun, misalnya $\\dfrac{717 \\times 32}{38}$, bukan dengan ":" atau "÷".
 Untuk soal ini "mathExpression" adalah hitungan PERSIS soal itu (contoh: "717 * 32 / 38"), BUKAN nilai opsi. Kunci adalah opsi yang paling dekat dengan hasilnya, dan opsi terdekat kedua harus jelas lebih jauh.`,
     'Selisih Kuadrat & Aljabar':
       'bilangan besar atau bentuk aljabar yang diselesaikan dengan sifat aljabar (a² − b² = (a + b)(a − b), (a + b)² = a² + 2ab + b²), bukan dihitung langsung. "mathExpression" tetap hitungan langsungnya, misalnya "65432^2 - 65431 * 65433".',
     'Pekerjaan & Kran':
       'kerja bersama, bergantian, atau tambahan pekerja, serta kran pengisi dan saluran buang. Pembahasan memakai total pekerjaan = KPK waktu lalu menjumlahkan kecepatan kerja.',
-    'Jarak, Waktu, Kecepatan':
-      'kecepatan rata-rata (total jarak : total waktu), berpapasan, menyusul, dan kereta melewati terowongan atau jembatan. Opsi berupa angka dengan satuan di belakangnya (km/jam, menit, jam), bukan "pukul …".',
   },
   TKP: {
     'Anti Radikalisme': `situasi misalnya ajakan atau konten di media sosial dan grup percakapan yang menolak Pancasila atau membenarkan kekerasan, hoaks yang memecah belah, rekan atau warga yang mulai bersikap intoleran, atau kegiatan yang mengatasnamakan kelompok tertentu.

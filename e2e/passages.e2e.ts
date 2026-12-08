@@ -1,6 +1,6 @@
 import { readFile } from 'node:fs/promises';
 import type { Page } from '@playwright/test';
-import { addGeminiKey, expect, seriousViolations, test } from './fixtures';
+import { expect, seriousViolations, test } from './fixtures';
 
 async function download(page: Page, format: 'PDF' | 'Word') {
   await page.getByRole('button', { name: /Unduh PDF \/ Word/ }).click();
@@ -19,24 +19,77 @@ async function passageAt(page: Page, n: number) {
   return (await region.count()) ? (await region.getAttribute('aria-label'))! : null;
 }
 
+const LABELS = ['A', 'B', 'C', 'D', 'E'] as const;
+
+/**
+ * A shared set file with two reading passages (3 and 2 questions) and three hard TKP questions.
+ * The newest SKD grid has no reading topic, so new sets no longer make passages; questions that
+ * have them still come from the bank, older sets and shared files.
+ */
+function passageSetFile(): string {
+  const reading = [3, 2].flatMap((count, p) => {
+    const ids = Array.from({ length: count }, (_, k) => `bacaan-${p + 1}-${k + 1}`);
+    const passage = {
+      id: `wacana-${p + 1}`,
+      title: `Wacana uji ${p + 1}`,
+      text: `Ini wacana uji nomor ${p + 1} tentang pelayanan publik di desa. Kantor desa membuka layanan daring agar warga tidak perlu antre. Sebagian warga lanjut usia masih memilih datang langsung, sehingga petugas tetap berjaga di loket.`,
+      questionIds: ids,
+    };
+    return ids.map((id, k) => ({
+      id,
+      subtest: 'TIU',
+      topic: 'Pemahaman Bacaan',
+      difficulty: 'sulit',
+      stem: `Pertanyaan ${k + 1} tentang wacana uji ${p + 1}: apa gagasan yang tepat?`,
+      options: LABELS.map((label) => ({ label, text: `Pernyataan ${label} untuk wacana ${p + 1} soal ${k + 1}`, score: label === 'A' ? 5 : 0 })),
+      answer: 'A',
+      explanation: `Kalimat kedua wacana ${p + 1} mendukung pernyataan A. Jawaban: A.`,
+      passage,
+      flags: [],
+      source: 'ai',
+    }));
+  });
+  const tkp = [1, 2, 3].map((n) => ({
+    id: `tkp-${n}`,
+    subtest: 'TKP',
+    topic: 'Pelayanan Publik',
+    difficulty: 'sulit',
+    stem: `Situasi uji ${n}: seorang warga meminta bantuan di luar jam layanan. Apa yang Anda lakukan?`,
+    options: LABELS.map((label, i) => ({
+      label,
+      text: `Tindakan ${label} untuk situasi ${n}`,
+      score: 5 - i,
+      rationale: `Alasan skor ${5 - i} untuk tindakan ${label} situasi ${n}`,
+    })),
+    explanation: `Tindakan A paling sesuai dengan nilai pelayanan publik (situasi ${n}).`,
+    flags: [],
+    source: 'ai',
+  }));
+  return JSON.stringify({
+    app: 'cpns-skd-builder',
+    kind: 'set',
+    version: 1,
+    set: {
+      name: 'Set wacana uji',
+      blueprint: {
+        sections: [
+          { subtest: 'TIU', count: 5, topics: ['Pemahaman Bacaan'], difficulty: 'sulit' },
+          { subtest: 'TKP', count: 3, topics: ['Pelayanan Publik'], difficulty: 'sulit' },
+        ],
+        durationMinutes: 10,
+        passing: { TWK: 0, TIU: 0, TKP: 0 },
+      },
+    },
+    questions: [...reading, ...tkp],
+  });
+}
+
 test('reading passages keep their questions together everywhere, and hard TKP explains every score', async ({ page }) => {
-  await addGeminiKey(page);
-  // TIU with five reading questions (passages of 3 and 2), plus three hard TKP questions.
-  await page.goto('#/new');
-  await page.getByRole('button', { name: /TIU saja/ }).click();
-  await page.getByRole('button', { name: /^Sulit/ }).click();
-  await page.getByText('Sesuaikan lebih lanjut (opsional)').click();
-  const pressed = page.locator('button[aria-pressed="true"]', { hasText: /^✓ / });
-  for (const name of (await pressed.allTextContents()).map((t) => t.replace(/^✓ /, '').replace(/ \(gratis\)$/, ''))) {
-    if (name !== 'Pemahaman Bacaan') await page.getByRole('button', { name: new RegExp(`^✓ ${name}( \\(gratis\\))?$`) }).click();
-  }
-  await page.getByLabel('Jumlah').fill('5');
-  await page.getByRole('checkbox', { name: /TKP/ }).check();
-  await page.getByLabel('Jumlah').nth(1).fill('3');
-  await page.getByRole('button', { name: 'Buat Soal', exact: true }).first().click();
+  await page.goto('#/import');
+  await page.getByLabel('Pilih berkas set (.cpnsset.json)').setInputFiles({ name: 'wacana.cpnsset.json', mimeType: 'application/json', buffer: Buffer.from(passageSetFile()) });
+  await page.getByRole('button', { name: 'Impor set' }).click();
   await page.waitForURL(/#\/sets\/[\w-]+$/);
-  await expect(page.getByText('Semua soal selesai dibuat')).toBeVisible({ timeout: 60_000 });
-  await expect(page.getByText('(8 dari 8 soal)')).toBeVisible();
+  await expect(page.locator('article')).toHaveCount(8);
   const setId = page.url().split('/').pop();
 
   // Set page: each passage in full above its first question, folded on the others.

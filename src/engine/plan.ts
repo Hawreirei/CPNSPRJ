@@ -70,14 +70,17 @@ export function chunkItems(subtest: Subtest, wanted: BatchItem[], batchSize: num
  * weights each topic gets its share (largest remainder), still interleaved so a short set
  * covers as many topics as it can.
  */
-export function topicSequence(topics: string[], count: number, weights?: Record<string, number>): string[] {
+export function topicSequence(topics: string[], count: number, weights?: Record<string, number>, random: () => number = Math.random): string[] {
   const w = topics.map((t) => Math.max(0, weights?.[t] ?? 1));
   const total = w.reduce((a, b) => a + b, 0);
   if (!weights || !total || w.every((x) => x === w[0])) return Array.from({ length: count }, (_, i) => topics[i % topics.length]);
   const exact = w.map((x) => (count * x) / total);
   const left = exact.map(Math.floor);
-  const byRemainder = exact.map((x, i) => ({ i, r: x - Math.floor(x) })).sort((a, b) => b.r - a.r || a.i - b.i);
-  for (let k = 0; k < count - left.reduce((a, b) => a + b, 0); k++) left[byRemainder[k].i]++;
+  // Topics with equal remainders take the spare questions in a random order, so a short set does
+  // not always leave out the same topics.
+  const byRemainder = exact.map((x, i) => ({ i, r: Math.round((x - Math.floor(x)) * 1e9), t: random() })).sort((a, b) => b.r - a.r || a.t - b.t);
+  const spare = count - left.reduce((a, b) => a + b, 0);
+  for (let k = 0; k < spare; k++) left[byRemainder[k].i]++;
   const out: string[] = [];
   while (out.length < count) {
     topics.forEach((t, i) => {

@@ -1,5 +1,4 @@
 import { describe, expect, it } from 'vitest';
-import { SEKOLAH_KEDINASAN_2026 } from '../data/kisiSekolahKedinasan2026';
 import { FIGURAL_EXTRA, MATERI_SKD, materiOf } from '../data/materiSkd';
 import { MATERI_TWK } from '../data/materiTwk';
 import uudJson from '../data/uud1945.json';
@@ -10,19 +9,19 @@ import { SUBTESTS } from '../domain/types';
 
 const uud = uudJson as UudData;
 
-describe('Kisi-kisi SKD data (Diktum KEDUA)', () => {
-  it('has the decree’s sub-materials: 5 TWK, 3 + 4 + 3 TIU, 6 TKP', () => {
+describe('Kisi-kisi SKD data (the newest grid)', () => {
+  it('has the grid’s sub-materials: 5 TWK, 3 + 4 + 3 TIU, 6 TKP', () => {
     const of = (s: string, g?: string) => MATERI_SKD.filter((m) => m.subtest === s && (g === undefined || m.group === g)).length;
     expect([of('TWK'), of('TIU', 'Kemampuan verbal'), of('TIU', 'Kemampuan numerik'), of('TIU', 'Kemampuan figural'), of('TKP')]).toEqual([5, 3, 4, 3, 6]);
     expect(new Set(MATERI_SKD.map((m) => m.id)).size).toBe(MATERI_SKD.length);
     for (const m of MATERI_SKD) expect(m.aim, m.id).toMatch(/^[A-Z].+\.$/);
   });
 
-  it('agrees with the profile kept from the same decree', () => {
-    const P = SEKOLAH_KEDINASAN_2026.topics;
-    for (const s of SUBTESTS) {
-      for (const t of P[s]) expect(materiOf(s, t.name === 'Bahasa Negara' ? 'Bahasa Indonesia' : t.name), `${s} ${t.name}`).toBeDefined();
-    }
+  it('has the grid’s number of questions: 30 TWK and 35 TIU (TKP’s add up to 46 in the grid)', () => {
+    const total = (s: string) => MATERI_SKD.filter((m) => m.subtest === s).reduce((n, m) => n + m.count, 0);
+    expect([total('TWK'), total('TIU'), total('TKP')]).toEqual([30, 35, 46]);
+    for (const m of MATERI_SKD) expect(m.form, m.id).toMatch(/^[A-Z0-9].+\.$/);
+    expect(materiOf('TWK', 'Bahasa Indonesia')?.id).toBe('twk-bahasa');
   });
 
   it('places every built-in topic under exactly one sub-material, apart from the figural extras', () => {
