@@ -2,6 +2,11 @@
 
 Perubahan yang terasa bagi pengguna, per versi. Berkas ini dibuat dari `src/data/changelog.ts` dengan `npm run changelog`; jangan diedit langsung.
 
+## 1.19.0 (2026-12-08)
+
+- Berlangganan kini lewat Lynk.id: pilih paket bulanan atau akses selamanya, bayar dengan QRIS, e-wallet, atau transfer bank, dan paket aktif otomatis begitu pembayaran masuk. Isi email akun Anda saat checkout.
+- Sudah bayar di Lynk.id dengan email lain? Aktifkan dari dialog bayar dengan nomor pesanan dan email yang dipakai saat membayar.
+
 ## 1.18.1 (2026-12-08)
 
 - Tryout Perdana Edisi 3 otomatis ditambahkan ke setiap akun. Soal nilai paling mendekati kini ditulis sebagai pecahan bersusun. Soal aljabar x + y dan soal tambahan pekerja diganti model terbaru: selisih dua kuadrat dalam kurung dan kerja bergantian. Set edisi sebelumnya tetap ada beserta riwayat ujiannya.

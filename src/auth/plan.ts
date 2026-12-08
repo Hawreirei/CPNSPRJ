@@ -17,6 +17,10 @@ export interface PlanOffer {
   name: string;
   price: number;
   days: number | null;
+  /** The plan's product page on Lynk.id, where it is paid. */
+  lynk_url: string | null;
+  /** The price shown struck through beside the price, if any. */
+  list_price: number | null;
 }
 
 /** Whether the profile may create new sets and use AI: lifetime, or a monthly plan not yet expired. */
