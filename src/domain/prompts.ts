@@ -93,7 +93,7 @@ Jika Anda tidak yakin fakta atau nomor pasal benar, isi "confidence": "low". Jan
     return `Sub-tes: TIU (Tes Intelegensia Umum). Topik: ${list}.
 Hanya satu opsi benar.
 ${KEYED_OPTION_RULES}
-Analogi memakai hubungan kata yang tidak langsung tampak (fungsi, sebab-akibat, proses, atau tingkatan), dengan pengecoh yang hubungannya mirip tetapi tidak sejajar. Silogisme tetap dari dua pernyataan sesuai kisi-kisi, tetapi dengan kuantor atau negasi yang menjebak (sebagian, tidak ada, bukan) dan kesimpulan yang harus diuji, bukan disalin. Penalaran analitis memakai tiga syarat atau lebih. Soal hitungan dibungkus dalam konteks dan memerlukan dua operasi atau lebih, bukan satu operasi langsung; deret angka memakai pola berlapis (dua pola selang-seling, pola tingkat dua, atau gabungan operasi).
+Analogi memakai hubungan kata yang tidak langsung tampak (fungsi, sebab-akibat, proses, atau tingkatan), dengan pengecoh yang hubungannya mirip tetapi tidak sejajar. Silogisme tetap dari dua pernyataan sesuai kisi-kisi, tetapi dengan kuantor atau negasi yang menjebak (sebagian, tidak ada, bukan) dan kesimpulan yang harus diuji, bukan disalin. Penalaran analitis memakai tiga syarat atau lebih. Soal hitungan tanpa model yang ditetapkan dibungkus dalam konteks dan memerlukan dua operasi atau lebih, bukan satu operasi langsung (soal yang menyebut modelnya mengikuti bentuk model itu, misalnya hitungan perkiraan dan selisih kuadrat tanpa cerita); deret angka memakai pola berlapis (dua pola selang-seling, pola tingkat dua, atau gabungan operasi).
 Untuk soal hitungan, pengecoh adalah hasil dari kesalahan hitung yang umum (lupa satu langkah, salah urutan operasi, salah satuan), bukan angka acak.${
       numeric.length
         ? `
