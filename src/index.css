@@ -23,9 +23,45 @@
   /* Kuning: ornaments, buttons, price; never text on white. Kuning pucat for soft fills. */
   --color-kuning: #ffc93c;
   --color-kuning-pucat: #ffedb5;
-  /* Page background (Kartu #f3f6ff), so white cards lift off it. */
-  --color-canvas: #f3f6ff;
+  /* Page background: a neutral paper grey, so the one white panel on a page stands out. */
+  --color-canvas: #f6f7fa;
+  /* One colour per SKD sub-test, used for its tag, score bar, tab and question-grid heading.
+     All three keep at least 5:1 on white and on the canvas; .dark swaps in lighter ones. */
+  --color-twk: #b93a2b;
+  --color-tiu: #0e7783;
+  --color-tkp: #6a4cbf;
+  /* Pass, as text: 5:1 on white. */
+  --color-lulus: #1d7f47;
+  /* Notice strips (backup, storage) in dark mode: an earthy brown instead of a loud orange. */
+  --color-tanah: #3a3222;
+  --color-tanah-garis: #574a28;
+  --color-tanah-teks: #f2e2b3;
   --font-sans: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Dark mode is "arang" (charcoal): a warm, neutral grey with no blue in it. Tailwind's slate is
+   blue-black (#020617, #0f172a), the dark theme of countless template apps, so inside .dark the
+   whole slate scale is remapped to warm greys of the same lightness. Every dark:*-slate-* class
+   in the app follows without being touched; contrast stays at or above what slate gave. */
+.dark {
+  --color-slate-50: #f7f6f3;
+  --color-slate-100: #eeede9;
+  --color-slate-200: #e2e0da;
+  --color-slate-300: #cfcdc6;
+  --color-slate-400: #aba9a2;
+  --color-slate-500: #8a8882;
+  --color-slate-600: #5f5d58;
+  --color-slate-700: #42413d;
+  --color-slate-800: #2f2f2c;
+  --color-slate-900: #232322;
+  --color-slate-950: #1a1a19;
+  /* Sub-test and pass colours, lightened to stay 5.9:1 or more on charcoal. */
+  --color-twk: #f0826f;
+  --color-tiu: #3fbfc7;
+  --color-tkp: #a88ff2;
+  --color-lulus: #5cc98b;
+  /* Links: light blue, 8:1 on charcoal. */
+  --color-brand-300: #8db4f7;
 }
 
 @layer base {
@@ -35,18 +71,21 @@
   body {
     @apply bg-canvas text-navy antialiased dark:bg-slate-950 dark:text-slate-100;
   }
-  /* Brand type scale: 800 for titles, 700 for subtitles and buttons, 500 for body. */
+  /* Type scale: page titles large and tight, section titles 800, body 500. */
   h1 {
-    @apply text-2xl font-extrabold tracking-tight;
+    @apply text-[1.75rem] leading-tight font-extrabold tracking-[-0.025em] md:text-[2.125rem];
   }
   h2 {
-    @apply text-lg font-bold;
+    @apply text-lg font-extrabold tracking-[-0.01em];
   }
   h3 {
     @apply font-bold;
   }
   ::selection {
     @apply bg-kuning-pucat text-navy;
+  }
+  kbd {
+    @apply inline-block min-w-[1.4em] rounded border border-b-2 border-slate-300 bg-white px-1 text-center font-sans text-[11px] leading-[1.5] font-bold text-navy dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100;
   }
   /* The browser's file picker is about 380 px wide and does not shrink; on a 360 px phone it made
      the page scroll sideways (#69). */
@@ -77,31 +116,53 @@
 }
 
 @layer components {
+  /* A panel: white on the canvas, a hairline border, no shadow. Pages keep few of them; lists
+     inside use hairlines (.rows) instead of more boxes. */
   .card {
-    @apply rounded-3xl border border-brand-100 bg-white p-4 shadow-[0_2px_10px_rgba(34,89,189,0.06)] dark:border-slate-800 dark:bg-slate-900 dark:shadow-none;
+    @apply rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900;
   }
-  /* The one card on a page that says what to do next: a faint brand tint and border, and the
-     SKORIN yellow marker on its top edge. */
+  /* The card that says what to do next: set apart by a firmer border, not by decoration. */
   .card-focus {
-    @apply relative border-2 border-brand-100 bg-gradient-to-b from-brand-50/70 to-white to-40% dark:border-brand-700 dark:from-slate-800 dark:to-slate-900;
+    @apply border-slate-300 dark:border-slate-700;
   }
-  .card-focus::before {
-    content: '';
-    @apply pointer-events-none absolute -top-[3px] left-7 h-1.5 w-12 rounded-full bg-kuning;
+  /* Rows separated by hairlines, for lists that would otherwise be a stack of cards. */
+  .rows > * + * {
+    @apply border-t border-slate-200 dark:border-slate-800;
+  }
+  /* Sub-test names in their own colour: text, not a pill. */
+  .st {
+    @apply font-extrabold tracking-[0.01em];
+  }
+  .st-twk {
+    @apply text-twk;
+  }
+  .st-tiu {
+    @apply text-tiu;
+  }
+  .st-tkp {
+    @apply text-tkp;
+  }
+  /* A selectable chip (topic, level, rule): square-ish, filled when chosen. */
+  .chip {
+    @apply inline-flex min-h-8 items-center rounded-md border border-slate-300 bg-white px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800;
+  }
+  .chip[aria-pressed='true'],
+  .chip-on {
+    @apply border-navy bg-navy text-white hover:bg-navy dark:border-slate-100 dark:bg-slate-100 dark:text-slate-950 dark:hover:bg-slate-100;
   }
   /* Title row of a card: heading on the left, a quiet link or small button on the right. */
   .card-head {
     @apply mb-3 flex items-center justify-between gap-2;
   }
   .card-head > h2 {
-    @apply text-[15px] font-bold;
+    @apply text-base font-extrabold;
   }
   .card-link {
     @apply text-xs font-bold text-brand-600 hover:underline dark:text-brand-300;
   }
   /* One-line notices (backup, storage) stacked above the dashboard instead of full cards. */
   .strip {
-    @apply flex flex-wrap items-center gap-x-3 gap-y-2 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-900 dark:border-amber-900 dark:bg-amber-950 dark:text-amber-100;
+    @apply flex flex-wrap items-center gap-x-3 gap-y-2 rounded-xl border border-kuning/60 bg-kuning-pucat/60 px-3 py-2 text-sm text-navy dark:border-tanah-garis dark:bg-tanah dark:text-tanah-teks;
   }
   /* Segmented control: a row of mutually exclusive buttons on a grey track. */
   .seg {
@@ -114,7 +175,7 @@
     @apply bg-white text-slate-900 shadow-sm dark:bg-slate-700 dark:text-white;
   }
   .btn {
-    @apply inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700;
+    @apply inline-flex items-center justify-center gap-1.5 rounded-[10px] border border-slate-300 bg-white px-3 py-1.5 text-sm font-bold text-slate-700 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700;
   }
   .btn-primary {
     @apply border-brand-600 bg-brand-600 font-bold text-white hover:bg-brand-700 dark:border-brand-500 dark:bg-brand-600 dark:text-white dark:hover:bg-brand-700;
@@ -129,13 +190,13 @@
     @apply px-2 py-1 text-xs;
   }
   .input {
-    @apply w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100 dark:border-slate-700 dark:bg-slate-900 dark:focus:ring-brand-700;
+    @apply w-full rounded-md border border-slate-300 bg-white px-3 py-1.5 text-sm outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100 dark:border-slate-700 dark:bg-slate-900 dark:focus:ring-brand-700;
   }
   .label {
     @apply mb-1 block text-xs font-medium text-slate-600 dark:text-slate-400;
   }
   .badge {
-    @apply inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium;
+    @apply inline-flex items-center rounded-md px-1.5 py-0.5 text-xs font-semibold;
   }
   /* slate-600, not 500: secondary text must stay ≥ 4.5:1 on tinted cards (brand-50), not just on white. */
   .muted {
@@ -145,7 +206,7 @@
     @apply -mb-px border-b-2 border-transparent px-3 py-2 text-sm font-medium text-slate-600 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200;
   }
   .tab-active {
-    @apply border-brand-600 text-brand-700 dark:text-brand-100;
+    @apply border-navy font-bold text-navy dark:border-slate-100 dark:text-slate-100;
   }
 }
 

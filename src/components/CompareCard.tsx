@@ -7,14 +7,30 @@ import type { Attempt, Question } from '../domain/types';
 import { fmtSec } from '../engine/analytics';
 import { startAttempt } from '../engine/attempts';
 import { errorText } from '../engine/storage';
+import { subtestClass } from './subtest';
 import { SubtestBadge } from './ui';
 import { fmtDate } from '../lib/format';
 
 const GROUPS: { change: Change; title: string; tone: string }[] = [
   { change: 'worsened', title: 'Memburuk', tone: 'text-red-700 dark:text-red-300' },
-  { change: 'still-wrong', title: 'Tetap salah', tone: 'text-amber-700 dark:text-amber-300' },
-  { change: 'improved', title: 'Membaik', tone: 'text-green-700 dark:text-green-300' },
+  { change: 'still-wrong', title: 'Tetap salah', tone: 'text-amber-800 dark:text-amber-300' },
+  { change: 'improved', title: 'Membaik', tone: 'text-lulus' },
 ];
+
+/** The four counts, in reading order: good news first. */
+const TALLY: { change: Change; title: string; tone: string }[] = [
+  { change: 'improved', title: 'Membaik', tone: 'text-lulus' },
+  { change: 'still-right', title: 'Tetap benar', tone: '' },
+  { change: 'still-wrong', title: 'Tetap salah', tone: 'text-amber-800 dark:text-amber-300' },
+  { change: 'worsened', title: 'Memburuk', tone: 'text-red-700 dark:text-red-300' },
+];
+
+/** A change in points, signed and coloured; zero stays plain. */
+function Delta({ d }: { d: number }) {
+  return (
+    <td className={`py-2 pl-3 text-right font-bold ${d > 0 ? 'text-lulus' : d < 0 ? 'text-red-700 dark:text-red-400' : 'text-slate-600 dark:text-slate-400'}`}>{signed(d)}</td>
+  );
+}
 
 /** What happened to one question between the two exams, in words. */
 function describe(c: QuestionChange): string {
@@ -48,7 +64,7 @@ export function CompareCard({ a, earlier, questions }: { a: Attempt; earlier: At
   }
 
   return (
-    <section className="card space-y-3" aria-labelledby="compare-title">
+    <section className="card space-y-3 md:p-6" aria-labelledby="compare-title">
       <div className="flex flex-wrap items-end justify-between gap-2">
         <h2 id="compare-title">Dibanding percobaan sebelumnya</h2>
         {earlier.length > 1 && (
@@ -59,7 +75,7 @@ export function CompareCard({ a, earlier, questions }: { a: Attempt; earlier: At
             <select id="compare-with" className="input w-auto" value={before.id} onChange={(e) => setWithId(e.target.value)}>
               {earlier.map((x) => (
                 <option key={x.id} value={x.id}>
-                  {fmtDate(x.startedAt)} · skor {x.result!.total}
+                  {fmtDate(x.startedAt)}, skor {x.result!.total}
                 </option>
               ))}
             </select>
@@ -68,33 +84,64 @@ export function CompareCard({ a, earlier, questions }: { a: Attempt; earlier: At
       </div>
       <p className="muted text-sm">Ujian {fmtDate(before.startedAt)} dibanding ujian ini, pada set yang sama.</p>
 
-      <ul className="grid gap-2 text-sm sm:grid-cols-2 lg:grid-cols-4">
-        <li>
-          <div className="muted text-xs">Skor total</div>
-          <div className="font-medium">
-            {c.total.before} → {c.total.after} ({signed(c.total.after - c.total.before)})
-          </div>
-        </li>
-        {c.perSubtest.map((s) => (
-          <li key={s.subtest}>
-            <div className="muted text-xs">{specOf(s.subtest).name}</div>
-            <div className="font-medium">
-              {s.before} → {s.after} ({signed(s.after - s.before)})
-            </div>
+      <div className="overflow-x-auto">
+        <table className="w-full text-sm tabular-nums">
+          <thead>
+            <tr className="border-b border-slate-200 text-left text-xs text-slate-600 dark:border-slate-800 dark:text-slate-400">
+              <th scope="col" className="py-2 pr-3 font-semibold">
+                Sub-tes
+              </th>
+              <th scope="col" className="px-3 py-2 text-right font-semibold">
+                Sebelumnya
+              </th>
+              <th scope="col" className="px-3 py-2 text-right font-semibold">
+                Sekarang
+              </th>
+              <th scope="col" className="py-2 pl-3 text-right font-semibold">
+                Perubahan
+              </th>
+            </tr>
+          </thead>
+          <tbody className="rows">
+            {c.perSubtest.map((s) => (
+              <tr key={s.subtest}>
+                <th scope="row" className="py-2 pr-3 text-left font-normal">
+                  <span className={`st ${subtestClass(s.subtest)}`}>{s.subtest}</span>
+                  <span className="sr-only"> {specOf(s.subtest).name}</span>
+                </th>
+                <td className="px-3 py-2 text-right text-slate-600 dark:text-slate-400">{s.before}</td>
+                <td className="px-3 py-2 text-right font-bold">{s.after}</td>
+                <Delta d={s.after - s.before} />
+              </tr>
+            ))}
+            <tr className="border-t-2 border-slate-300 dark:border-slate-600">
+              <th scope="row" className="py-2 pr-3 text-left font-extrabold">
+                Skor total
+              </th>
+              <td className="px-3 py-2 text-right text-slate-600 dark:text-slate-400">{c.total.before}</td>
+              <td className="px-3 py-2 text-right font-extrabold">{c.total.after}</td>
+              <Delta d={c.total.after - c.total.before} />
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p className="muted text-[13px]">
+        Durasi {fmtSec(c.durationMs.before)} menjadi {fmtSec(c.durationMs.after)}. Set yang sama, jadi soalnya bisa dibandingkan satu per satu.
+      </p>
+
+      <h3 className="pt-2 text-sm font-extrabold">Perubahan per soal</h3>
+      <ul aria-hidden className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-slate-200 bg-slate-200 sm:grid-cols-4 dark:border-slate-800 dark:bg-slate-800">
+        {TALLY.map((t) => (
+          <li key={t.change} className="bg-white px-3 py-2.5 dark:bg-slate-900">
+            <div className={`text-2xl font-extrabold tabular-nums ${t.tone}`}>{count(t.change)}</div>
+            <div className="text-xs text-slate-600 dark:text-slate-400">{t.title}</div>
           </li>
         ))}
-        <li>
-          <div className="muted text-xs">Durasi</div>
-          <div className="font-medium">
-            {fmtSec(c.durationMs.before)} → {fmtSec(c.durationMs.after)}
-          </div>
-        </li>
       </ul>
-
-      <p className="text-sm">
-        {count('improved')} membaik · {count('worsened')} memburuk · {count('still-wrong')} tetap salah · {count('still-right')} tetap benar.
-        {c.notInBoth > 0 && <span className="muted"> {c.notInBoth} soal hanya ada di salah satu percobaan (set diubah) dan tidak dibandingkan.</span>}
+      <p className="sr-only">
+        {count('improved')} membaik, {count('worsened')} memburuk, {count('still-wrong')} tetap salah, {count('still-right')} tetap benar.
       </p>
+      {c.notInBoth > 0 && <p className="muted text-sm">{c.notInBoth} soal hanya ada di salah satu percobaan (set diubah) dan tidak dibandingkan.</p>}
       {c.changes.some((x) => isGraded(x.subtest)) && (
         <p className="muted text-xs">Soal TKP dan soal bertingkat lain dibandingkan dari skornya: naik berarti membaik, dan "tetap salah" berarti belum mendapat skor tertinggi.</p>
       )}

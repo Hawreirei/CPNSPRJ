@@ -51,7 +51,7 @@ export default function Kamus() {
               key={t}
               to={kamusPath(t)}
               aria-current={t === wanted ? 'true' : undefined}
-              className={`flex items-center justify-between gap-2 rounded-full border px-3 py-1 lg:rounded-lg lg:border-0 lg:py-1.5 ${t === wanted ? 'border-brand-500 bg-brand-50 font-semibold text-brand-700 dark:bg-slate-800 dark:text-brand-100' : 'border-slate-300 text-slate-600 hover:bg-white dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-900'}`}
+              className={`flex items-center justify-between gap-2 rounded-full border px-3 py-1 lg:rounded-lg lg:border-0 lg:py-1.5 ${t === wanted ? 'border-navy bg-white font-bold text-navy dark:border-slate-100 dark:bg-slate-800 dark:text-slate-100' : 'border-slate-300 text-slate-600 hover:bg-white dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-900'}`}
             >
               {t}
               <span className="muted hidden text-xs tabular-nums lg:inline">{count(t)}</span>

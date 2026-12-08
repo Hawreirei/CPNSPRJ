@@ -2,6 +2,15 @@
 
 Perubahan yang terasa bagi pengguna, per versi. Berkas ini dibuat dari `src/data/changelog.ts` dengan `npm run changelog`; jangan diedit langsung.
 
+## 1.21.0 (2026-12-08)
+
+- Tampilan baru. Beranda dan Laporan Skor kini dibuka dengan papan skor: total besar, lalu satu batang per sub-tes dengan garis ambang batas, jadi jarak ke setiap ambang terlihat sekilas. Di Beranda juga ada "Target hari ini" dan kenaikan skor dari ujian sebelumnya.
+- Mode gelap kini berwarna abu-abu arang yang lebih nyaman di mata, bukan biru tua.
+- TWK, TIU, dan TKP punya warna sendiri di seluruh aplikasi: merah bata, teal, dan ungu.
+- Saat ujian, bagian atas menunjukkan jumlah soal terjawab per sub-tes, dan nomor soal dikelompokkan per sub-tes: navy untuk terjawab, kuning untuk ragu-ragu.
+- Perbandingan dengan ujian sebelumnya kini berupa tabel per sub-tes, ditambah jumlah soal yang membaik, tetap benar, tetap salah, dan memburuk.
+- Di ponsel ada bilah navigasi di bawah layar: Beranda, Latihan, Kesalahan, dan Menu. Menu samping menampilkan jumlah set dan soal di bank.
+
 ## 1.20.0 (2026-12-08)
 
 - Set SKD baru hanya memakai topik kisi-kisi SKD terbaru. Ruang dan Kubus serta Gabungan Gambar tidak lagi dimasukkan karena bukan sub-materi figural kisi-kisi (analogi, ketidaksamaan, serial). Keduanya tetap bisa dicoba di Lab Pola.

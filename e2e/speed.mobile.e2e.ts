@@ -95,7 +95,7 @@ type Ready = 'dashboard' | 'question';
 
 /**
  * Runs in the page (no eval: the build's CSP forbids it). The time the page became usable, or
- * false: the dashboard with its "+ Buat soal" link, or question 1 with an option that can be chosen.
+ * false: the dashboard with its "Buat soal" link, or question 1 with an option that can be chosen.
  */
 function isReady(ready: Ready): number | false {
   const ok =

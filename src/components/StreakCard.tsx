@@ -81,14 +81,14 @@ export function StreakCard({
       </div>
       <div>
         <p className="text-sm">
-          <b className="text-3xl font-bold tracking-tight text-brand-700 tabular-nums dark:text-brand-100">{s.days}</b> hari beruntun
+          <b className="text-3xl font-extrabold tracking-tight tabular-nums">{s.days}</b> hari beruntun
         </p>
         <p className="muted text-xs">{status}</p>
       </div>
       <ol className="flex justify-between gap-1" aria-label="Tujuh hari terakhir">
         {week.map(({ t, on }) => (
           <li key={t} className="flex flex-col items-center gap-1 text-[10px] text-slate-500 dark:text-slate-400">
-            <span aria-hidden className={`h-5 w-5 rounded-full ${on ? 'bg-brand-500' : 'bg-slate-200 dark:bg-slate-700'}`} />
+            <span aria-hidden className={`h-5 w-5 rounded-[5px] ${on ? 'bg-navy dark:bg-slate-100' : 'bg-slate-100 dark:bg-slate-800'}`} />
             <span aria-hidden>{WEEKDAY_LETTER[new Date(t).getDay()]}</span>
             <span className="sr-only">
               {new Date(t).toLocaleDateString('id-ID', { weekday: 'long' })}: {on ? 'belajar' : 'tidak ada aktivitas'}
@@ -100,7 +100,7 @@ export function StreakCard({
       {/* Always rendered, so screen readers hear new badges; no animation. */}
       <div role="status" aria-live="polite">
         {news.length > 0 && (
-          <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-green-600 p-2 text-xs">
+          <div className="strip flex flex-wrap items-center justify-between gap-2 rounded-lg border p-2 text-xs">
             <span>Lencana baru: {news.map(badgeLabel).join(', ')}.</span>
             <button className="btn btn-sm" onClick={() => setNews([])}>
               Tutup
@@ -115,7 +115,7 @@ export function StreakCard({
           <div className="muted mb-1 text-xs">Lencana{earned.length > shown.length && ` (${shown.length} terbaru dari ${earned.length})`}</div>
           <ul className="flex flex-wrap gap-1.5">
             {shown.map((e) => (
-              <li key={e.id} className="rounded-full border border-slate-300 px-2.5 py-0.5 text-xs dark:border-slate-600">
+              <li key={e.id} className="badge border border-slate-300 dark:border-slate-600">
                 {badgeLabel(e.id)}
               </li>
             ))}

@@ -43,7 +43,7 @@ test('PPPK is built in: a set from the job title, an exam scored 5/0 and 1–4, 
   await page.waitForURL(/#\/results\//);
 
   await expect(page.getByText('kelulusan ditentukan peringkat')).toBeVisible();
-  await expect(page.locator('.card', { hasText: 'Kompetensi Teknis' }).first()).toContainText('5/ 50');
-  await expect(page.locator('.card', { hasText: 'Kompetensi Manajerial' }).first()).toContainText('4/ 40');
-  await expect(page.locator('.card', { hasText: 'Wawancara' }).first()).toContainText('0/ 40');
+  await expect(page.locator('li', { hasText: 'Kompetensi Teknis' }).first()).toContainText('5 dari 50');
+  await expect(page.locator('li', { hasText: 'Kompetensi Manajerial' }).first()).toContainText('4 dari 40');
+  await expect(page.locator('li', { hasText: 'Wawancara' }).first()).toContainText('0 dari 40');
 });

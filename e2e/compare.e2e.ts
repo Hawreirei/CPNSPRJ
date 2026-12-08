@@ -49,7 +49,7 @@ test('a second exam on a set shows what improved and what got worse, and practis
   // Question 1 right → wrong, 2 stays right, 3 wrong → right; the other 27 stay empty.
   await exam(page, setId, [wrong, key, key]);
   const card = page.locator('section', { has: page.getByRole('heading', { name: 'Dibanding percobaan sebelumnya' }) });
-  await expect(card).toContainText('1 membaik · 1 memburuk · 27 tetap salah · 1 tetap benar.');
+  await expect(card).toContainText('1 membaik, 1 memburuk, 27 tetap salah, 1 tetap benar.');
   await expect(card).toContainText('Skor total');
   await card.getByText('Memburuk (1)').click();
   await expect(card).toContainText(`Soal 1: jawaban ${KEY} → ${wrong.toUpperCase()}.`);
@@ -72,9 +72,9 @@ test('a second exam on a set shows what improved and what got worse, and practis
   // A third exam can be compared with either earlier one.
   // Against the second (wrong, right, right): 1 improved, 3 worse. Against the first (right, right, wrong): no change.
   await exam(page, setId, [key, key, wrong]);
-  await expect(card).toContainText('1 membaik · 1 memburuk · 27 tetap salah · 1 tetap benar.');
+  await expect(card).toContainText('1 membaik, 1 memburuk, 27 tetap salah, 1 tetap benar.');
   const choose = page.getByLabel('Bandingkan dengan');
   await expect(choose.locator('option')).toHaveCount(2);
   await choose.selectOption({ index: 1 });
-  await expect(card).toContainText('0 membaik · 0 memburuk · 28 tetap salah · 2 tetap benar.');
+  await expect(card).toContainText('0 membaik, 0 memburuk, 28 tetap salah, 2 tetap benar.');
 });
