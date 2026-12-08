@@ -5,6 +5,7 @@ Perubahan yang terasa bagi pengguna, per versi. Berkas ini dibuat dari `src/data
 ## 1.17.2 (2026-12-08)
 
 - Halaman baru Paket dan Harga yang bisa dibuka tanpa akun: semua paket dan harganya, isi fitur, contoh soal TWK, TIU, dan TKP dari paket trial, serta cara membeli. Tautannya ada di layar Masuk.
+- Layar Masuk, Syarat, dan Kebijakan Privasi kini juga menyebut latihan SKD sekolah kedinasan, yang memakai sub-tes TWK, TIU, dan TKP yang sama.
 
 ## 1.17.1 (2026-12-06)
 

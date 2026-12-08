@@ -71,7 +71,7 @@ export default function Login() {
           <h1>
             <Logo className="h-10" />
           </h1>
-          <p className="muted">Satu web, semua latihan. Latihan SKD CPNS dan PPPK dengan simulasi CAT.</p>
+          <p className="muted">Satu web, semua latihan. Latihan SKD CPNS, sekolah kedinasan, dan PPPK dengan simulasi CAT.</p>
         </div>
 
         <div className="card space-y-4">

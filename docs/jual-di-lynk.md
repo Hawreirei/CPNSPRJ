@@ -12,18 +12,18 @@ Pembeli di Lynk tidak membayar lewat menu Akun, jadi aksesnya diaktifkan pengelo
 
 **Platform:** Other → `https://skorin.pages.dev`
 
-**Gambar:** sampul 1080 × 1080 dengan logo, judul "Latihan SKD CPNS dan PPPK dengan simulasi CAT", dan harga. Tambahkan tangkapan layar simulasi CAT, Laporan Skor, dan Buku Kesalahan.
+**Gambar:** sampul 1080 × 1080 dengan logo, judul "Latihan SKD CPNS, Kedinasan, dan PPPK dengan simulasi CAT", dan harga. Tambahkan tangkapan layar simulasi CAT, Laporan Skor, dan Buku Kesalahan.
 
 ### Judul
 
 ```
-SKORIN Akses Selamanya: Latihan SKD CPNS & PPPK, Simulasi CAT, Kunci & Pembahasan
+SKORIN Akses Selamanya: Latihan SKD CPNS, Kedinasan & PPPK, Simulasi CAT, Kunci & Pembahasan
 ```
 
 ### Deskripsi
 
 ```
-Latihan SKD CPNS dan PPPK dalam satu web: soal, kunci jawaban, pembahasan, dan simulasi CAT seperti ujian sungguhan. Sekali bayar, dipakai selamanya.
+Latihan SKD CPNS, sekolah kedinasan, dan PPPK dalam satu web: soal, kunci jawaban, pembahasan, dan simulasi CAT seperti ujian sungguhan. Sekali bayar, dipakai selamanya.
 
 Yang kamu dapat
 • Akses selamanya ke SKORIN untuk 1 akun, tanpa biaya bulanan
@@ -36,6 +36,7 @@ Fitur
 • Mode Latihan: kunci dan pembahasan langsung tampil setelah menjawab
 • Laporan Skor per sub-tes dibanding ambang batas, plus saran latihan berikutnya
 • Buku Kesalahan: soal yang salah atau ragu-ragu diulang terjadwal
+• Cocok untuk SKD CPNS dan SKD sekolah kedinasan: sub-tes TWK, TIU, TKP dan sistem CAT yang sama
 • Mengikuti kisi-kisi SKD terbaru, termasuk aspek TKP Anti Radikalisme
 • Soal TIU gambar dan tabel angka dibuat aplikasi, kuncinya diperiksa otomatis
 • Kartu Hafalan TWK (Pancasila dan UUD 1945) dan Kamus Rumus TIU
@@ -64,7 +65,7 @@ Perlu diketahui
 **Judul:**
 
 ```
-SKORIN 1 Bulan: Latihan SKD CPNS & PPPK, Simulasi CAT, Kunci & Pembahasan
+SKORIN 1 Bulan: Latihan SKD CPNS, Kedinasan & PPPK, Simulasi CAT, Kunci & Pembahasan
 ```
 
 **Deskripsi:** sama dengan produk 1, dengan tiga perubahan:
