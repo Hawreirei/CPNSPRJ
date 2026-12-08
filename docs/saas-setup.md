@@ -11,7 +11,6 @@ Mode akun aktif bila aplikasi dibangun dengan `VITE_SUPABASE_URL` dan `VITE_SUPA
 | Edge Function `ai` | Memanggil Gemini dengan API key pemilik aplikasi, hanya untuk akun berlangganan, dengan batas wajar token per bulan |
 | Edge Function `lynk-webhook` | Dipanggil Lynk.id untuk setiap pesanan selesai: mencatat pesanan dan mengaktifkan paket untuk akun dengan email pembeli |
 | Edge Function `billing` | `claim`: memberikan pesanan Lynk.id ke akun yang memanggil, baik yang dibayar dengan emailnya maupun dengan email lain (nomor pesanan dan email) |
-| Mayar (cadangan) | `billing` (`checkout`, `verify`) dan `mayar-webhook` masih ada bila suatu saat ingin kembali ke Mayar, tetapi tidak dipakai aplikasi |
 | Migrasi | `supabase/migrations/` |
 
 Pengguna hanya bisa membaca datanya sendiri (row-level security).
