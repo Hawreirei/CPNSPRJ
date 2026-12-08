@@ -74,7 +74,7 @@ describe('the models follow the reference table', () => {
     const p = buildPrompt({ subtest: 'TIU', items: [{ topic: NEAREST_VALUE, difficulty: 'sedang', model: 'pecahan a × b per c, penyebut satu digit' }] });
     expect(p).toContain('Pembagian WAJIB ditulis sebagai pecahan LaTeX bersusun');
     // No division sign is left in the model's own words.
-    for (const m of modelsOf('TIU', NEAREST_VALUE)) expect(m.form, m.name).not.toMatch(/\d \: \d|÷/);
+    for (const m of modelsOf('TIU', NEAREST_VALUE)) expect(m.form, m.name).not.toMatch(/\d : \d|÷/);
     // The checks read such a fraction, from the stem or an option.
     expect(parseNumeric('$\\dfrac{717 \\times 32}{38}$')).toBeCloseTo(603.789, 3);
     expect(parseNumeric('\\frac{309 \\times 24}{9}')).toBe(824);
