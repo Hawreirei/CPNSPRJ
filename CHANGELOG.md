@@ -2,6 +2,11 @@
 
 Perubahan yang terasa bagi pengguna, per versi. Berkas ini dibuat dari `src/data/changelog.ts` dengan `npm run changelog`; jangan diedit langsung.
 
+## 1.25.0 (2026-12-09)
+
+- Set Tryout Premium 3 sampai 6 diganti soal baru yang jauh lebih sulit (Edisi 2). Pilihan pengecohnya sengaja dibuat mirip satu sama lain, dan banyak soal tidak bisa diselesaikan dengan trik cepat. Soal bergambar dan tabel di keempat set itu semuanya tingkat sulit.
+- Pelanggan yang sudah punya set premium 3 sampai 6 mendapat Edisi 2 di samping set lama, sehingga riwayat pengerjaan set lama tetap ada.
+
 ## 1.24.0 (2026-12-09)
 
 - Kartu Hafalan TWK kini dibagi empat tab: Dasar negara (lima sila berjajar dan empat alinea Pembukaan), Pasal UUD 1945 (peta bab dengan pasal yang dibuka di sampingnya), Lembaga negara (dikelompokkan per cabang kekuasaan), dan Materi TWK. Di atasnya ada tumpukan "kartu untuk hari ini" dan kemajuan setiap kelompok.

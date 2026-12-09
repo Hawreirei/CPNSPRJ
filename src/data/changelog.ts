@@ -17,6 +17,14 @@ export interface Release {
 
 export const CHANGELOG: Release[] = [
   {
+    version: '1.25.0',
+    date: '2026-12-09',
+    items: [
+      'Set Tryout Premium 3 sampai 6 diganti soal baru yang jauh lebih sulit (Edisi 2). Pilihan pengecohnya sengaja dibuat mirip satu sama lain, dan banyak soal tidak bisa diselesaikan dengan trik cepat. Soal bergambar dan tabel di keempat set itu semuanya tingkat sulit.',
+      'Pelanggan yang sudah punya set premium 3 sampai 6 mendapat Edisi 2 di samping set lama, sehingga riwayat pengerjaan set lama tetap ada.',
+    ],
+  },
+  {
     version: '1.24.0',
     date: '2026-12-09',
     items: [
