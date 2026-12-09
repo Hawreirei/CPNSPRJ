@@ -4,15 +4,28 @@ test('Kamus Rumus TIU: searchable, formulas typeset, and linked from TIU explana
   await page.goto('#/');
   await page.getByRole('link', { name: 'Kamus Rumus TIU' }).first().click();
   await expect(page.getByRole('heading', { name: 'Kamus Rumus TIU', level: 1 })).toBeVisible();
-  for (const topic of ['Deret Angka', 'Aritmetika', 'Soal Cerita', 'Perbandingan Kuantitatif', 'Silogisme'])
-    await expect(page.getByRole('heading', { name: topic, level: 2 })).toBeVisible();
+  // One topic at a time, the first one to start with; the others are a link away.
+  await expect(page.getByRole('heading', { name: 'Deret Angka', level: 2 })).toBeVisible();
+  await expect(page.getByRole('link', { name: /^Deret Angka/ })).toHaveAttribute('aria-current', 'page');
   // KaTeX loads with the first formula.
   await expect(page.locator('.katex').first()).toBeVisible();
+  // An example's answer stays hidden until asked for.
+  const aritmetika = page.getByRole('article', { name: 'Deret aritmetika (beda tetap)' });
+  await expect(aritmetika).not.toContainText('Jawab:');
+  await aritmetika.getByRole('button', { name: /^Lihat jawaban/ }).click();
+  await expect(aritmetika).toContainText('Jawab:');
 
+  await page.getByRole('link', { name: /^Silogisme/ }).click();
+  await expect(page).toHaveURL(/#\/kamus\?topik=Silogisme$/);
+  await expect(page.getByRole('heading', { name: 'Silogisme', level: 2 })).toBeVisible();
+  await expect(page.getByText('6 pola penalaran')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Deret Angka', level: 2 })).toHaveCount(0);
+
+  // The search spans every topic.
   await page.getByRole('searchbox', { name: 'Cari rumus' }).fill('diskon');
-  await expect(page.locator('article')).toHaveCount(1);
-  const diskon = page.locator('article', { hasText: 'Diskon bertingkat' });
-  await diskon.getByText('Contoh').click();
+  await expect(page.getByRole('article')).toHaveCount(1);
+  const diskon = page.getByRole('article', { name: 'Diskon bertingkat' });
+  await diskon.getByRole('button', { name: /^Lihat jawaban/ }).click();
   await expect(diskon).toContainText('Jawab:');
   await page.getByRole('searchbox', { name: 'Cari rumus' }).fill('tidak ada rumus seperti ini');
   await expect(page.getByText('Tidak ada rumus yang cocok')).toBeVisible();

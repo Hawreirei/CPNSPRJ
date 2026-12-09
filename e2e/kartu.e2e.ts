@@ -4,7 +4,7 @@ test('Kartu Hafalan TWK: learn Pancasila from the official text with the keyboar
   await page.goto('#/');
   await page.getByRole('link', { name: 'Kartu Hafalan TWK' }).first().click();
   await expect(page.getByRole('heading', { name: 'Kartu Hafalan TWK', level: 1 })).toBeVisible();
-  await expect(page.getByText('Pilih materi di daftar Materi TWK, Pancasila dan UUD 1945, atau Lembaga negara untuk mulai menghafal.')).toBeVisible();
+  await expect(page.getByText('Pilih materi di bawah lalu tekan Pelajari untuk mulai menghafal.')).toBeVisible();
   await expect(
     page.getByText(/Sumber: Undang-Undang Dasar Negara Republik Indonesia Tahun 1945 Dalam Satu Naskah, Sekretariat Jenderal Majelis Permusyawaratan Rakyat/),
   ).toBeVisible();
@@ -15,8 +15,9 @@ test('Kartu Hafalan TWK: learn Pancasila from the official text with the keyboar
   await page.emulateMedia({ colorScheme: 'light' });
 
   await page.getByRole('button', { name: 'Pelajari Pancasila' }).click();
-  await expect(page.getByText('Pancasila · 5 kartu, 5 dipelajari')).toBeVisible();
-  await page.getByRole('button', { name: 'Mulai ulangan (5 kartu)' }).click();
+  await expect(page.getByRole('region', { name: 'Pancasila' })).toContainText('5 kartu, semua dipelajari');
+  await expect(page.getByRole('heading', { name: '5 kartu untuk hari ini' })).toBeVisible();
+  await page.getByRole('button', { name: 'Mulai ulangan' }).click();
 
   const sila = [
     'Ketuhanan Yang Maha Esa',
@@ -38,7 +39,7 @@ test('Kartu Hafalan TWK: learn Pancasila from the official text with the keyboar
 
   // An article, from the official text, as a TWK reference opens it.
   await page.goto('#/kartu?pasal=28I');
-  const article = page.locator('section', { has: page.getByRole('heading', { name: 'UUD 1945 Pasal 28I' }) });
+  const article = page.getByRole('region', { name: 'UUD 1945 Pasal 28I' });
   await expect(article.locator('li')).toHaveCount(5);
   await expect(article).toContainText('BAB XA · Hak Asasi Manusia');
   await expect(article).toContainText('Perubahan Kedua');
@@ -47,7 +48,7 @@ test('Kartu Hafalan TWK: learn Pancasila from the official text with the keyboar
   // Or typed into the box at the top of the page.
   await page.getByRole('searchbox', { name: 'Buka pasal UUD 1945' }).fill('Pasal 28I');
   await page.getByRole('button', { name: 'Buka', exact: true }).click();
-  await expect(page).toHaveURL(/#\/kartu\?pasal=28I$/);
+  await expect(page).toHaveURL(/#\/kartu\?tab=uud&pasal=28I$/);
   await expect(article.locator('li')).toHaveCount(5);
 
   // Stopping removes the schedule.
@@ -77,9 +78,12 @@ test('a TWK explanation whose reference cites the Constitution links to the offi
 test('Lembaga negara: a deck of quoted ayat with their source, learned with the keyboard and scheduled for later', async ({ page }) => {
   await page.clock.install();
   await page.goto('#/kartu');
-  const lembaga = page.locator('section', { has: page.getByRole('heading', { name: 'Lembaga negara', level: 2 }) });
+  await page.getByRole('tab', { name: /^Lembaga negara/ }).click();
+  await expect(page).toHaveURL(/#\/kartu\?tab=lembaga$/);
+  const lembaga = page.getByRole('tabpanel');
   await expect(lembaga.getByRole('listitem')).toHaveCount(7);
-  await expect(lembaga).toContainText('Mahkamah Konstitusi (MK) · 5 kartu');
+  const mk = lembaga.getByRole('listitem').filter({ hasText: 'Mahkamah Konstitusi' });
+  await expect(mk).toContainText('Pasal 24C · 5 kartu');
   for (const scheme of ['light', 'dark'] as const) {
     await page.emulateMedia({ colorScheme: scheme });
     expect(await seriousViolations(page)).toEqual([]);
@@ -87,8 +91,8 @@ test('Lembaga negara: a deck of quoted ayat with their source, learned with the 
   await page.emulateMedia({ colorScheme: 'light' });
 
   await lembaga.getByRole('button', { name: 'Pelajari Mahkamah Konstitusi (MK)' }).click();
-  await expect(lembaga).toContainText('Mahkamah Konstitusi (MK) · 5 kartu, 5 dipelajari');
-  await page.getByRole('button', { name: 'Mulai ulangan (5 kartu)' }).click();
+  await expect(mk).toContainText('5 kartu, semua dipelajari');
+  await page.getByRole('button', { name: 'Mulai ulangan' }).click();
 
   const fronts = [
     'Wewenang Mahkamah Konstitusi',
@@ -115,6 +119,7 @@ test('Lembaga negara: a deck of quoted ayat with their source, learned with the 
   // Tomorrow only the forgotten card is due.
   await page.clock.setSystemTime(Date.now() + 26 * 3_600_000);
   await page.reload();
-  await page.getByRole('button', { name: 'Mulai ulangan (1 kartu)' }).click();
+  await expect(page.getByRole('heading', { name: '1 kartu untuk hari ini' })).toBeVisible();
+  await page.getByRole('button', { name: 'Mulai ulangan' }).click();
   await expect(page.getByRole('heading', { name: 'Wewenang Mahkamah Konstitusi' })).toBeVisible();
 });

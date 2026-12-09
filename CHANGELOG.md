@@ -2,6 +2,13 @@
 
 Perubahan yang terasa bagi pengguna, per versi. Berkas ini dibuat dari `src/data/changelog.ts` dengan `npm run changelog`; jangan diedit langsung.
 
+## 1.22.0 (2026-12-09)
+
+- Kartu Hafalan TWK kini dibagi empat tab: Dasar negara (lima sila berjajar dan empat alinea Pembukaan), Pasal UUD 1945 (peta bab dengan pasal yang dibuka di sampingnya), Lembaga negara (dikelompokkan per cabang kekuasaan), dan Materi TWK. Di atasnya ada tumpukan "kartu untuk hari ini" dan kemajuan setiap kelompok.
+- Ulangan kartu kini satu kartu besar per layar dengan bilah kemajuan, empat tombol nilai yang menyebut kapan kartu muncul lagi, dan tautan ke seluruh pasalnya.
+- Kamus Rumus TIU kini menampilkan satu topik per halaman. Rumus ditulis di papan tersendiri, pola silogisme berupa premis dan kesimpulan, deret bertingkat digambar dengan selisihnya, dan jawaban contoh baru terlihat setelah menekan "Lihat jawaban". Setiap topik punya tombol "Latihan 10 soal".
+- Lab Pola dibuka dengan galeri delapan jenis soal bergambar. Pilihan jawaban kini berupa ubin A sampai E, dan hasilnya langsung menyebut jawaban Anda dan jawaban yang benar di atas pembahasan.
+
 ## 1.21.1 (2026-12-08)
 
 - Halaman ujian kini mirip CAT di lokasi tes: bilah atas biru tua dengan sisa waktu besar, soal tanpa kotak, pilihan jawaban berbentuk bulatan, dan tombol "Tandai ragu-ragu" berwarna kuning.

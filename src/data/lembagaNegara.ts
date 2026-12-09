@@ -22,12 +22,15 @@ export interface Lembaga {
   name: string;
   /** The articles of its own chapter (or section) in the Constitution; every reference must fall in it. */
   pasal: string[];
+  /** The power it holds, to group the institutions on the Kartu Hafalan page. */
+  cabang?: 'legislatif' | 'yudikatif' | 'pemeriksa';
   refs: LembagaRef[];
 }
 
 export const LEMBAGA_NEGARA: Lembaga[] = [
   {
     id: 'mpr',
+    cabang: 'legislatif',
     name: 'Majelis Permusyawaratan Rakyat (MPR)',
     pasal: ['2', '3'],
     refs: [
@@ -41,6 +44,7 @@ export const LEMBAGA_NEGARA: Lembaga[] = [
   },
   {
     id: 'dpr',
+    cabang: 'legislatif',
     name: 'Dewan Perwakilan Rakyat (DPR)',
     pasal: ['19', '20', '20A', '21', '22', '22A', '22B'],
     refs: [
@@ -62,6 +66,7 @@ export const LEMBAGA_NEGARA: Lembaga[] = [
   },
   {
     id: 'dpd',
+    cabang: 'legislatif',
     name: 'Dewan Perwakilan Daerah (DPD)',
     pasal: ['22C', '22D'],
     refs: [
@@ -76,6 +81,7 @@ export const LEMBAGA_NEGARA: Lembaga[] = [
   },
   {
     id: 'bpk',
+    cabang: 'pemeriksa',
     name: 'Badan Pemeriksa Keuangan (BPK)',
     pasal: ['23E', '23F', '23G'],
     refs: [
@@ -89,6 +95,7 @@ export const LEMBAGA_NEGARA: Lembaga[] = [
   },
   {
     id: 'ma',
+    cabang: 'yudikatif',
     name: 'Mahkamah Agung (MA)',
     pasal: ['24A'],
     refs: [
@@ -100,6 +107,7 @@ export const LEMBAGA_NEGARA: Lembaga[] = [
   },
   {
     id: 'ky',
+    cabang: 'yudikatif',
     name: 'Komisi Yudisial (KY)',
     pasal: ['24B'],
     refs: [
@@ -110,6 +118,7 @@ export const LEMBAGA_NEGARA: Lembaga[] = [
   },
   {
     id: 'mk',
+    cabang: 'yudikatif',
     name: 'Mahkamah Konstitusi (MK)',
     pasal: ['24C'],
     refs: [
