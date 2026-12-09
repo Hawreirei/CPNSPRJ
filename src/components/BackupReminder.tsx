@@ -4,9 +4,10 @@ import { Link } from 'react-router-dom';
 import { db, requestPersistence } from '../db';
 import { getBackupState, snoozeBackupReminder } from '../db/backup';
 import { backupReminder, persistTip } from '../domain/backupReminder';
-import { autoBackupNow, chooseBackupFile, downloadBackup, isAutoBackupSupported, lastChangeAt } from '../lib/autoBackup';
+import { autoBackupNow, chooseBackupFile, downloadBackup, lastChangeAt } from '../lib/autoBackup';
 import { isInstalled, promptInstall, useCanInstall } from '../lib/pwa';
 import { BackupButtons } from './BackupButtons';
+import { TopStrip } from './TopStrip';
 import { SAAS } from '../lib/supabase';
 
 /**
@@ -55,7 +56,7 @@ function FileBackupReminder() {
         ? { label: 'Pilih berkas lagi', run: chooseBackupFile }
         : { label: err.kind === 'permission' ? 'Izinkan lagi' : 'Coba lagi', run: () => autoBackupNow({ request: true }) };
     return (
-      <div className="strip">
+      <TopStrip label="Cadangan">
         <div className="min-w-0 flex-1 basis-64">
           <b>Cadangan otomatis tertunda.</b> <span>{err.message}</span>
           {msg && <div className="mt-1 text-red-700 dark:text-red-300">{msg}</div>}
@@ -68,7 +69,7 @@ function FileBackupReminder() {
             Unduh manual
           </button>
         </div>
-      </div>
+      </TopStrip>
     );
   }
 
@@ -85,22 +86,9 @@ function FileBackupReminder() {
           ? `Cadangan terakhir ${r.days} hari lalu`
           : 'Data Anda belum pernah dicadangkan';
   return (
-    <div className="strip">
+    <TopStrip label="Cadangan">
       <div className="min-w-0 flex-1 basis-64">
-        <b>{title}.</b>{' '}
-        <span>
-          Set, bank soal, riwayat, dan Buku Kesalahan hanya tersimpan di browser ini dan bisa hilang bila data situs dibersihkan.
-          {isAutoBackupSupported() && !state.auto && (
-            <>
-              {' '}
-              Bisa juga{' '}
-              <Link className="underline" to="/settings">
-                disimpan otomatis ke berkas
-              </Link>
-              .
-            </>
-          )}
-        </span>
+        <b>{title}.</b> <span className="max-sm:hidden">Datanya hanya tersimpan di browser ini.</span>
         {msg && <div className="mt-1 text-red-700 dark:text-red-300">{msg}</div>}
       </div>
       <div className="flex flex-wrap gap-2">
@@ -109,7 +97,7 @@ function FileBackupReminder() {
           Nanti
         </button>
       </div>
-    </div>
+    </TopStrip>
   );
 }
 

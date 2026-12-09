@@ -369,7 +369,10 @@ export async function addGeminiKey(page: Page, { unlimited = false } = {}) {
 export async function createMiniSet(page: Page): Promise<string> {
   await page.goto('#/new');
   await page.getByRole('button', { name: /Latihan Singkat/ }).click();
-  await page.getByRole('button', { name: 'Buat Soal', exact: true }).first().click();
+  await page
+    .getByRole('button', { name: /^Buat \d+ soal$/ })
+    .first()
+    .click();
   await page.waitForURL(/#\/sets\/[\w-]+$/);
   await expect(page.getByText('Semua soal selesai dibuat')).toBeVisible({ timeout: 60_000 });
   await expect(page.getByText('(30 dari 30 soal)')).toBeVisible();
@@ -380,7 +383,7 @@ export async function createMiniSet(page: Page): Promise<string> {
 export async function createSetFromBank(page: Page): Promise<string> {
   await page.goto('#/new');
   await page.getByRole('button', { name: /Latihan Singkat/ }).click();
-  await page.getByRole('button', { name: 'Ambil dari Bank Soal (tanpa AI)' }).click();
+  await page.getByRole('button', { name: 'Ambil dari Bank Soal, tanpa AI' }).click();
   await page.waitForURL(/#\/sets\/[\w-]+$/);
   return page.url();
 }

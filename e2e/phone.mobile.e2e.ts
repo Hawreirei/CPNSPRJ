@@ -103,7 +103,9 @@ test('every main page fits a 360 px phone screen and has no serious WCAG violati
   await page.goto('#/');
   const strip = page.locator('.strip').filter({ hasText: 'belum dicadangkan' });
   await expect(strip).toBeVisible();
-  const [text, buttons] = await Promise.all([strip.locator('> div').first().boundingBox(), strip.locator('> div').last().boundingBox()]);
+  // The top strip wraps its text and buttons in one inner row.
+  const row = strip.locator('> div');
+  const [text, buttons] = await Promise.all([row.locator('> div').first().boundingBox(), row.locator('> div').last().boundingBox()]);
   expect(text!.width).toBeGreaterThan(250);
   expect(buttons!.y).toBeGreaterThanOrEqual(text!.y + text!.height - 1);
 });
@@ -135,7 +137,7 @@ test('an exam, a practice and the notebook are done by tapping, with targets big
   // Every option of a question can be hit with a finger: at least 44 px tall.
   expect((await smallest(options(page))).height).toBeGreaterThanOrEqual(44);
   await option(page, 'B').tap();
-  await page.getByRole('button', { name: 'Berikutnya →' }).tap();
+  await page.getByRole('button', { name: 'Berikutnya', exact: true }).tap();
   await expect(page.getByText('Soal 2', { exact: true })).toBeVisible();
   await option(page, KEY).tap();
   await page.getByRole('button', { name: 'Ragu-ragu' }).tap();

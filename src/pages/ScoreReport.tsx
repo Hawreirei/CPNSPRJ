@@ -20,13 +20,14 @@ import { QuestionCard } from '../components/QuestionCard';
 import { opensGroup, passageLabel } from '../domain/groups';
 import { FeedbackDialog } from '../components/FeedbackDialog';
 import { BackupButtons } from '../components/BackupButtons';
+import { TopStrip } from '../components/TopStrip';
 import { Badge, Empty, ProgressBar, SubtestBadge } from '../components/ui';
 import { BigScore, ScoreBoard } from '../components/ScoreBoard';
 import { resultRows } from '../components/subtest';
 import { tabAwaySummary } from '../domain/catMode';
 import type { TabAway } from '../domain/types';
 import { isGraded, maxPerQuestion } from '../domain/examPackage';
-import { fmtDate } from '../lib/format';
+import { fmtWhen, passedWord } from '../lib/format';
 
 /** Figural mistakes by kind of question, each with practice of just that kind (made on the device, no AI). */
 function FiguralCard({ questions, answers }: { questions: Question[]; answers: Record<string, OptionLabel> }) {
@@ -122,24 +123,25 @@ export default function ScoreReport() {
 
   return (
     <div className="space-y-6">
+      {/* First, so its strip sits flush at the top of the page. */}
+      <BackupNudge finishedAt={a.finishedAt} />
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1>Laporan Skor {practice && <Badge tone="blue">Latihan</Badge>}</h1>
+          <h1>Laporan skor {practice && <Badge tone="blue">Latihan</Badge>}</h1>
           <p className="muted mt-1">
-            {a.setName}, dikerjakan {fmtDate(a.startedAt)}, durasi {fmtSec(durationMs)}
+            {a.setName}, dikerjakan {fmtWhen(a.startedAt)}
+            <span className="sr-only">, durasi {fmtSec(durationMs)}</span>
           </p>
         </div>
         <div className="flex gap-2">
-          <Link className="btn" to={`/simulation?set=${a.setId}${practice ? '&mode=practice' : ''}`}>
-            {practice ? 'Ulangi latihan' : 'Ulangi ujian'}
-          </Link>
           <Link className="btn" to="/progress">
             Progres
           </Link>
+          <Link className="btn btn-primary" to={`/simulation?set=${a.setId}${practice ? '&mode=practice' : ''}`}>
+            {practice ? 'Ulangi latihan' : 'Ulangi ujian'}
+          </Link>
         </div>
       </div>
-
-      <BackupNudge finishedAt={a.finishedAt} />
 
       {a.catMode && <CatModeCard aways={a.tabAways} lockedOrder={!!a.lockedOrder} />}
 
@@ -152,7 +154,7 @@ export default function ScoreReport() {
             {!practice && r.passedAll !== undefined && (
               <p className={`font-bold ${r.passedAll ? 'text-lulus' : 'text-red-700 dark:text-red-400'}`}>
                 {r.passedAll
-                  ? '✓ Lulus semua ambang batas'
+                  ? `✓ Lulus ${passedWord(r.perSubtest.length)} ambang batas`
                   : `Belum lulus ambang batas ${r.perSubtest
                       .filter((s) => s.passed === false)
                       .map((s) => s.subtest)
@@ -177,7 +179,6 @@ export default function ScoreReport() {
             )}
           </>
         }
-        caption={r.perSubtest.some((s) => s.passing !== undefined) ? <span>Garis tegak adalah ambang batas tiap sub-tes</span> : undefined}
         rows={resultRows(r, (s) => (
           <>
             {isGraded(s.subtest) ? `${s.correct} opsi skor ${maxPerQuestion(s.subtest)}` : `${s.correct} benar`}, {s.answered}/{s.total} dijawab
@@ -286,13 +287,13 @@ function BackupNudge({ finishedAt }: { finishedAt?: number }) {
   if ((state.lastBackupAt ?? 0) >= finishedAt) return null;
   if (state.auto && !state.auto.error) return null;
   return (
-    <div className="strip" role="region" aria-label="Cadangan">
+    <TopStrip label="Cadangan">
       <div className="min-w-0 flex-1 basis-64">
-        <b>Hasil ini baru tersimpan di browser ini.</b> Simpan cadangan agar riwayat, progres, dan Buku Kesalahan tidak hilang bila data browser terhapus.
+        <b>Hasil ini baru tersimpan di browser ini.</b> Unduh cadangan agar riwayat dan Buku Kesalahan tidak hilang.
       </div>
       <div className="flex flex-wrap gap-2">
         <BackupButtons small />
       </div>
-    </div>
+    </TopStrip>
   );
 }

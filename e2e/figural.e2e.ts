@@ -19,7 +19,7 @@ test('analogy, series and matrix figures are drawn by the app and work everywher
   // TIU with only the figural topics: no AI, so no API key is needed.
   await page.goto('#/new');
   await page.getByRole('button', { name: /TIU saja/ }).click();
-  await page.getByText('Sesuaikan lebih lanjut (opsional)').click();
+  await page.getByText('Atur nama set, waktu, topik, dan nilai minimal').click();
   // The figural topics the grid does not have are not offered for new sets.
   for (const t of ['Transformasi Figural', 'Figural Berbeda', 'Ruang dan Kubus', 'Gabungan Gambar']) await expect(page.getByRole('button', { name: new RegExp(t) })).toHaveCount(0);
   const pressed = page.locator('button[aria-pressed="true"]', { hasText: /^✓ / });
@@ -29,7 +29,10 @@ test('analogy, series and matrix figures are drawn by the app and work everywher
   await expect(pressed).toHaveCount(3);
   await page.getByLabel('Jumlah').fill('6');
   await expect(page.getByText('Tidak memakai kuota AI.')).toBeVisible();
-  await page.getByRole('button', { name: 'Buat Soal', exact: true }).first().click();
+  await page
+    .getByRole('button', { name: /^Buat \d+ soal$/ })
+    .first()
+    .click();
   await page.waitForURL(/#\/sets\/[\w-]+$/);
   await expect(page.getByText('(6 dari 6 soal)')).toBeVisible({ timeout: 30_000 });
   const setUrl = page.url();

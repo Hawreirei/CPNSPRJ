@@ -58,7 +58,7 @@ test('practice shows the key after each answer, locks it, and stays off the exam
   await page.getByRole('button', { name: 'Selesai', exact: true }).click();
   await page.getByRole('button', { name: 'Lihat hasil', exact: true }).click();
   await page.waitForURL(/#\/results\//);
-  await expect(page.getByRole('heading', { name: /Laporan Skor/ })).toContainText('Latihan');
+  await expect(page.getByRole('heading', { name: /Laporan skor/ })).toContainText('Latihan');
   await expect(page.getByText('tidak masuk grafik skor ujian', { exact: false })).toBeVisible();
   await expect(page.getByText('Belum memenuhi ambang batas')).toHaveCount(0);
 

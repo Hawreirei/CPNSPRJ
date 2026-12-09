@@ -10,6 +10,15 @@ Perubahan yang terasa bagi pengguna, per versi. Berkas ini dibuat dari `src/data
 - Soal TWK mengikuti bentuk soal kisi-kisi: tantangan era digital untuk Nasionalisme, sembilan nilai antikorupsi dan teladan pahlawan untuk Integritas, wewenang lembaga negara untuk UUD 1945, serta ide pokok, kesimpulan, dan kalimat efektif untuk Bahasa Indonesia.
 - Halaman Kisi-kisi SKD menampilkan jumlah soal dan bentuk soal setiap sub-materi.
 
+## 1.21.1 (2026-12-08)
+
+- Halaman ujian kini mirip CAT di lokasi tes: bilah atas biru tua dengan sisa waktu besar, soal tanpa kotak, pilihan jawaban berbentuk bulatan, dan tombol "Tandai ragu-ragu" berwarna kuning.
+- Beranda: pengingat cadangan kini berupa pita tipis di atas layar, streak jadi baris kecil di samping "Target hari ini", dan set yang siap bisa langsung dikerjakan dari daftar "Set terbaru". Pengguna baru bisa langsung mencoba 10 soal TIU bergambar tanpa API key.
+- Laporan skor: perbandingan dengan ujian sebelumnya kini berdampingan dengan satu batang "Perubahan per soal" (membaik, tetap benar, tetap salah, memburuk).
+- Buat Soal: pilihan CPNS atau PPPK kini berupa dua tombol berdampingan, daftar paket lebih ringkas, dan tombol utama menyebut jumlah soalnya, misalnya "Buat 30 soal".
+- Kisi-kisi SKD: setiap materi kini satu baris dengan batang penguasaan berwarna sub-tes dan tombol "Kartu hafalan".
+- Di ponsel, Beranda langsung dibuka dengan skor, tanggal pindah ke bilah atas, dan tombol menu bawah kini bernama "Lainnya".
+
 ## 1.21.0 (2026-12-08)
 
 - Tampilan baru. Beranda dan Laporan Skor kini dibuka dengan papan skor: total besar, lalu satu batang per sub-tes dengan garis ambang batas, jadi jarak ke setiap ambang terlihat sekilas. Di Beranda juga ada "Target hari ini" dan kenaikan skor dari ujian sebelumnya.

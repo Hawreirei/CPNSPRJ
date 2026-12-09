@@ -25,8 +25,8 @@ export default function Help() {
             terbaru, dan otomatis pindah ke model pengganti bila model lama dihentikan penyedia.
           </li>
           <li>
-            <b>Buat Soal</b>: pilih seleksi, CPNS atau PPPK, lalu paket (misalnya Latihan Singkat atau SKD Lengkap) dan tingkat kesulitan, lalu klik Buat Soal. Topik dan jumlah
-            soal bisa diatur di "Sesuaikan lebih lanjut".
+            <b>Buat Soal</b>: pilih seleksi, CPNS atau PPPK, lalu paket (misalnya Latihan Singkat atau SKD Lengkap) dan tingkat kesulitan, lalu klik tombol Buat. Topik dan jumlah
+            soal bisa diatur lewat "Atur nama set, waktu, topik, dan nilai minimal".
           </li>
           <li>
             <b>Tinjau</b>: tab Soal, Kunci & Skor, Pembahasan. Soal bertanda "perlu dicek" sebaiknya diperiksa. Tiap soal bisa diedit, ditulis ulang, dikunci, dibintangi, dipindah,

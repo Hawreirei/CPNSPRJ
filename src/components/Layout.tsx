@@ -1,6 +1,6 @@
 import { useEffect, useState, Suspense } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { NavLink, Outlet } from 'react-router-dom';
+import { NavLink, Outlet, useMatch } from 'react-router-dom';
 import { Icon, type IconName } from './icons';
 import { useUpdateWaiting } from '../lib/pwa';
 import { useStudyReminder } from '../lib/reminder';
@@ -68,6 +68,8 @@ const QUICK: NavItem[] = [
 
 export default function Layout() {
   const [open, setOpen] = useState(false);
+  const home = !!useMatch('/');
+  const [today] = useState(() => new Date().toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'short' }));
   const updateWaiting = useUpdateWaiting();
   const settings = useSettings();
   useStudyReminder(!!settings.studyPlan?.reminder?.enabled);
@@ -84,6 +86,7 @@ export default function Layout() {
     <div className="min-h-screen md:flex">
       <header className="no-print sticky top-0 z-30 flex items-center justify-between border-b border-slate-200 bg-white px-4 py-3 md:hidden dark:border-slate-800 dark:bg-slate-900">
         <Brand />
+        {home && <span className="text-sm text-slate-600 dark:text-slate-400">{today}</span>}
       </header>
       {/* Phones: the menu opens as a sheet above the bottom bar. Tablets and small laptops: icons
           only. From 1280 px: icons and labels. */}
@@ -164,7 +167,7 @@ export default function Layout() {
           className={`flex flex-col items-center justify-center gap-0.5 text-[11px] font-semibold ${open ? 'text-brand-600 dark:text-brand-300' : 'text-slate-600 dark:text-slate-300'}`}
         >
           <Icon name="menu" className="h-[22px] w-[22px]" />
-          Menu
+          Lainnya
         </button>
       </nav>
       <main className="min-w-0 flex-1 max-md:pb-16">

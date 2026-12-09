@@ -20,7 +20,7 @@ test('mistakes go to the notebook and come back on schedule', async ({ page }) =
   await expect(page.getByText('29 soal yang salah, kosong, atau ragu-ragu masuk')).toBeVisible();
 
   await page.goto('#/');
-  await expect(page.getByText('Ulangan hari ini: 20 soal')).toBeVisible();
+  await expect(page.getByText('Ulang 20 soal di Buku Kesalahan')).toBeVisible();
   await expect(page.getByText('(29 jatuh tempo, batas harian 20)', { exact: false })).toBeVisible();
 
   // A smaller daily limit.

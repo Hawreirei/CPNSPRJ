@@ -35,17 +35,21 @@ export function ScoreBoard({
   className?: string;
 }) {
   return (
-    <section className={`card grid p-0 md:grid-cols-[minmax(240px,300px)_1fr] ${className}`} aria-labelledby={id}>
-      <div className="flex flex-col p-5 max-md:pb-2 md:border-r md:border-slate-200 md:p-6 md:dark:border-slate-800">
+    // Phones: no card around it, the board sits on the page like the rest of the dashboard.
+    <section
+      className={`card grid p-0 max-md:rounded-none max-md:border-0 max-md:bg-transparent max-md:shadow-none md:grid-cols-[minmax(240px,300px)_1fr] dark:max-md:bg-transparent ${className}`}
+      aria-labelledby={id}
+    >
+      <div className="flex flex-col pb-2 md:border-r md:border-slate-200 md:p-6 md:dark:border-slate-800">
         <h2 id={id} className="text-sm font-medium text-slate-600 dark:text-slate-400">
           {label}
         </h2>
         <div className="mt-2">{total}</div>
         {status && <div className="mt-3 text-sm">{status}</div>}
-        {actions && <div className="mt-auto flex flex-wrap gap-2 pt-5">{actions}</div>}
+        {actions && <div className="mt-auto flex flex-wrap gap-2 pt-5 max-md:hidden">{actions}</div>}
       </div>
-      <div className="px-5 pt-2 pb-3 md:px-7 md:pt-6">
-        {caption && <div className="mb-3 flex flex-wrap justify-between gap-x-4 text-[13px] text-slate-600 dark:text-slate-400">{caption}</div>}
+      <div className="pt-2 pb-3 md:px-7 md:pt-6">
+        {caption && <div className="mb-3 flex flex-wrap justify-between gap-x-4 text-[13px] text-slate-600 max-md:hidden dark:text-slate-400">{caption}</div>}
         <ul className="rows">
           {rows.map((r) => (
             <BoardBar key={r.subtest} row={r} />
@@ -76,14 +80,16 @@ function BoardBar({ row }: { row: BoardRow }) {
         {passing !== undefined && (
           <div className="absolute -top-1.5 -bottom-1.5 border-l-2 border-navy dark:border-slate-100" style={{ left: pct(passing) }}>
             <span className="absolute top-6 left-0 -translate-x-1/2 text-[11px] font-semibold whitespace-nowrap text-slate-600 dark:text-slate-400">
-              {score === undefined ? `ambang ${passing} dari ${max}` : `ambang ${passing}`}
+              <span className="max-sm:hidden">ambang </span>
+              {passing}
+              {score === undefined && <span className="max-sm:hidden"> dari {max}</span>}
             </span>
           </div>
         )}
       </div>
       <div aria-hidden className={`text-right text-2xl font-extrabold tracking-tight tabular-nums ${score === undefined ? 'text-slate-300 dark:text-slate-600' : ''}`}>
         {score ?? 0}
-        {score !== undefined && <span className="text-[13px] font-semibold text-slate-500 dark:text-slate-400">/{max}</span>}
+        {score !== undefined && <span className="text-[13px] font-semibold text-slate-600 dark:text-slate-400">/{max}</span>}
       </div>
       {row.detail && <div className="col-start-2 col-end-4 mt-4 text-xs text-slate-600 dark:text-slate-400">{row.detail}</div>}
     </li>
@@ -95,7 +101,7 @@ export function BigScore({ value, max, muted }: { value: ReactNode; max: ReactNo
   return (
     <div className={`text-[4.5rem] leading-[0.95] font-extrabold tracking-[-0.045em] tabular-nums md:text-[5.5rem] ${muted ? 'text-slate-300 dark:text-slate-600' : ''}`}>
       {value}
-      <span className="ml-1.5 text-[1.375rem] font-semibold tracking-normal text-slate-500 dark:text-slate-400">{max}</span>
+      <span className="ml-1.5 text-[1.375rem] font-semibold tracking-normal text-slate-600 dark:text-slate-400">{max}</span>
     </div>
   );
 }
