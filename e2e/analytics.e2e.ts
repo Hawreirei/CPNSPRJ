@@ -36,13 +36,14 @@ test('the report explains the score and the progress page shows the trend', asyn
   await expect(page.getByRole('heading', { name: 'Ragu-ragu dan tebakan' })).toBeVisible();
   await expect(page.getByText('Butuh minimal 3 jawaban bertanda ragu-ragu', { exact: false })).toBeVisible();
 
-  // Every TWK topic has one question in this set, so the advice is about TWK as a whole.
-  await expect(advice).toContainText('Latih TWK: 6 dari 10 jawaban salah');
+  // TWK topics follow the grid's shares (some have two questions): the advice names a weak TWK
+  // topic, or TWK as a whole when every topic has one question.
+  await expect(advice).toContainText(/Latih (TWK|[^.]+ \(TWK\)): \d+ dari \d+ jawaban salah/);
 
   // The weak-topic advice opens practice mode on those topics.
   await advice.getByRole('link', { name: 'Latih sekarang' }).click();
   await expect(page.getByRole('radio', { name: /Latihan/ })).toHaveAttribute('aria-checked', 'true');
-  await expect(page.getByText('Topik yang dilatih (6 soal)')).toBeVisible();
+  await expect(page.getByText(/^Topik yang dilatih \(\d+ soal\)$/)).toBeVisible();
 
   // TWK went 0 → 5 → 4 right of 10: 0 → 75 → 60 on the full 150-point scale, a fitted +30 per exam.
   await page.goto('#/progress');

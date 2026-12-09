@@ -2,7 +2,7 @@ import 'fake-indexeddb/auto';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { SEKOLAH_KEDINASAN_2026 } from '../data/kisiSekolahKedinasan2026';
 import { db, getSettings, saveSettings } from '../db';
-import { activeProfile, allProfiles, BUILTIN_ID, DEFAULT_SETTINGS, isBuiltinProfile, NUMERIC_TOPICS, PROCEDURAL_TOPICS, TOPICS } from '../domain/blueprint';
+import { activeProfile, allProfiles, BUILTIN_ID, DEFAULT_SETTINGS, isBuiltinProfile, LEGACY_TOPICS, NUMERIC_TOPICS, PROCEDURAL_TOPICS, TOPICS } from '../domain/blueprint';
 import { hasKamus } from '../domain/kamus';
 import { parseProfile, profileFile } from '../domain/kisi';
 import type { Settings } from '../domain/types';
@@ -37,8 +37,8 @@ describe('SKD Sekolah Kedinasan 2026 data (Keputusan MenPAN-RB Nomor 406 Tahun 2
     ]);
     const tiu = P.topics.TIU.map((t) => t.name);
     expect(tiu).toHaveLength(10);
-    // Every TIU topic is one the app already knows, so numeric answers are recomputed and figural ones drawn.
-    for (const t of tiu) expect(TOPICS.TIU).toContain(t);
+    // Every TIU topic is one the app knows (some only as an older topic), so numeric answers are recomputed and figural ones drawn.
+    for (const t of tiu) expect([...TOPICS.TIU, ...Object.keys(LEGACY_TOPICS.TIU ?? {})]).toContain(t);
     expect(tiu.filter((t) => NUMERIC_TOPICS.has(t))).toEqual(['Aritmetika', 'Deret Angka', 'Perbandingan Kuantitatif', 'Soal Cerita']);
     expect(tiu.filter((t) => PROCEDURAL_TOPICS.has(t))).toEqual(['Analogi Figural', 'Figural Berbeda', 'Deret Figural']);
     expect(tiu.filter((t) => hasKamus('TIU', t))).toHaveLength(7);

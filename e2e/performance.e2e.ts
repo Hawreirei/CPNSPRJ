@@ -19,9 +19,12 @@ async function settle(page: Page) {
   await page.evaluate(() => new Promise((r) => requestIdleCallback(() => setTimeout(r, 500), { timeout: 6000 })));
 }
 
-/** A generated TIU arithmetic question: edit it to show a formula and an expression that disagrees with the key. */
+/**
+ * A generated TIU numeric question checked by its value (not an estimate, whose key is the nearest
+ * option): edit it to show a formula and an expression that disagrees with the key.
+ */
 async function editNumericQuestion(page: Page) {
-  const card = page.locator('article', { hasText: 'Soal hitung uji' }).first();
+  const card = page.locator('article', { hasText: /Soal hitung uji \d+ \((?!Nilai Paling Mendekati)/ }).first();
   await card.locator('summary', { hasText: '⋯' }).click();
   await page.getByRole('button', { name: 'Edit soal' }).click();
   const dialog = page.getByRole('dialog');

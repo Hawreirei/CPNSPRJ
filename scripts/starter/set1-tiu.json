@@ -1,51 +1,5 @@
 [
   {
-    "t": "Analogi Verbal",
-    "d": "mudah",
-    "q": "PETANI : CANGKUL = … : …",
-    "o": ["GURU : MURID", "DOKTER : PASIEN", "PENJAHIT : JARUM", "NELAYAN : IKAN", "PILOT : BANDARA"],
-    "a": "C",
-    "e": "Hubungannya adalah profesi dan alat kerjanya: petani bekerja dengan cangkul, penjahit bekerja dengan jarum. Pasangan lain berupa profesi dengan orang yang dilayani, hasil kerja, atau tempat kerja."
-  },
-  {
-    "t": "Analogi Verbal",
-    "d": "sedang",
-    "q": "AIR : HAUS = MAKANAN : …",
-    "o": ["KENYANG", "LAPAR", "NASI", "GIZI", "DAPUR"],
-    "a": "B",
-    "e": "Air menghilangkan rasa haus; makanan menghilangkan rasa lapar. \"Kenyang\" adalah keadaan setelahnya, bukan hal yang dihilangkan."
-  },
-  {
-    "t": "Analogi Verbal",
-    "d": "sedang",
-    "q": "BENIH : POHON = … : …",
-    "o": ["BATANG KAYU : MEJA", "TEPUNG TERIGU : ROTI", "KEPOMPONG : KUPU-KUPU", "AYAH : ANAK", "SUNGAI : LAUT"],
-    "a": "C",
-    "e": "Benih tumbuh secara alami menjadi pohon; kepompong berkembang secara alami menjadi kupu-kupu. Kayu menjadi meja dan tepung menjadi roti karena diolah manusia, bukan tumbuh."
-  },
-  {
-    "t": "Analogi Verbal",
-    "d": "sulit",
-    "q": "SEMUT : SERANGGA = … : …",
-    "o": ["KELELAWAR : BURUNG", "PAUS : MAMALIA", "IKAN : AIR", "BURUNG : SAYAP", "KATAK : KECEBONG"],
-    "a": "B",
-    "e": "Semut termasuk golongan serangga; paus termasuk golongan mamalia. Kelelawar bukan burung, melainkan mamalia, sehingga pasangan itu salah."
-  },
-  {
-    "t": "Silogisme",
-    "d": "mudah",
-    "q": "Semua pegawai yang disiplin mendapat tunjangan kinerja penuh. Sebagian pegawai bagian keuangan disiplin. Kesimpulan yang tepat adalah ….",
-    "o": [
-      "Semua pegawai bagian keuangan mendapat tunjangan kinerja penuh.",
-      "Sebagian pegawai bagian keuangan mendapat tunjangan kinerja penuh.",
-      "Sebagian pegawai bagian keuangan tidak disiplin.",
-      "Semua yang mendapat tunjangan kinerja penuh adalah pegawai bagian keuangan.",
-      "Tidak ada pegawai bagian keuangan yang mendapat tunjangan kinerja penuh."
-    ],
-    "a": "B",
-    "e": "Pegawai keuangan yang disiplin termasuk \"semua pegawai yang disiplin\", sehingga mereka pasti mendapat tunjangan penuh. Yang bisa disimpulkan hanya \"sebagian\", bukan \"semua\"."
-  },
-  {
     "t": "Silogisme",
     "d": "mudah",
     "q": "Jika hujan turun, jalan di depan kantor licin. Hari ini jalan di depan kantor tidak licin. Kesimpulan yang tepat adalah ….",
@@ -70,16 +24,58 @@
   {
     "t": "Silogisme",
     "d": "sulit",
-    "q": "Jika Andi rajin belajar, ia lulus ujian. Jika Andi lulus ujian, ia diterima bekerja. Kesimpulan yang sah adalah ….",
+    "q": "Jika Andi rajin belajar, ia lulus ujian. Jika Andi lulus ujian, ia diterima bekerja. Ternyata Andi tidak diterima bekerja. Kesimpulan yang sah adalah ….",
     "o": [
-      "Jika Andi diterima bekerja, ia rajin belajar.",
-      "Jika Andi tidak rajin belajar, ia tidak diterima bekerja.",
-      "Jika Andi rajin belajar, ia diterima bekerja.",
-      "Andi rajin belajar dan diterima bekerja.",
-      "Andi tidak lulus ujian."
+      "Andi lulus ujian, tetapi tidak rajin belajar.",
+      "Andi rajin belajar, tetapi tidak lulus ujian.",
+      "Andi tidak lulus ujian dan tidak rajin belajar.",
+      "Andi tidak lulus ujian, tetapi rajin belajar.",
+      "Andi rajin belajar dan lulus ujian."
     ],
     "a": "C",
-    "e": "Silogisme hipotetis: jika p maka q, jika q maka r, jadi jika p maka r. Kebalikan (jika r maka p) dan inversnya (jika bukan p maka bukan r) tidak sah."
+    "e": "Dari premis kedua dan ketiga (modus tollens): Andi tidak diterima bekerja, jadi Andi tidak lulus ujian. Dari premis pertama dan hasil itu (modus tollens lagi): Andi tidak rajin belajar. Pilihan lain bertentangan dengan salah satu langkah tersebut."
+  },
+  {
+    "t": "Penalaran Induktif",
+    "d": "mudah",
+    "q": "Sejak menerapkan antrean daring, rata-rata waktu tunggu warga di kantor Kecamatan A turun dari 90 menit menjadi 30 menit. Hal serupa terjadi di Kecamatan B dan C setelah menerapkan sistem yang sama. Kecamatan D akan menerapkan antrean daring bulan depan. Kesimpulan yang paling mungkin adalah ….",
+    "o": [
+      "waktu tunggu warga di Kecamatan D pasti turun tepat menjadi 30 menit",
+      "antrean daring tidak berpengaruh terhadap waktu tunggu warga di kecamatan",
+      "antrean daring kemungkinan besar mempersingkat waktu tunggu warga di Kecamatan D",
+      "Kecamatan D tidak memerlukan antrean daring karena warganya sedikit",
+      "semua layanan di Kecamatan D akan selesai tanpa antrean sama sekali"
+    ],
+    "a": "C",
+    "e": "Tiga kecamatan mengalami hasil yang sama, sehingga wajar menduga hal serupa terjadi di Kecamatan D. Namun, kesimpulan induktif hanya sebatas \"kemungkinan besar\"; angka tepat 30 menit atau layanan tanpa antrean sama sekali menyimpulkan berlebihan."
+  },
+  {
+    "t": "Penalaran Induktif",
+    "d": "sedang",
+    "q": "Sejak lampu ruang kerja di lantai 3 diganti dengan lampu yang lebih redup untuk menghemat listrik, banyak pegawai di lantai itu mengeluh sakit kepala dan mata cepat lelah. Pegawai di lantai lain yang lampunya tidak diganti tidak mengalami keluhan serupa. Kesimpulan yang paling mungkin adalah ….",
+    "o": [
+      "pegawai di lantai 3 memang lebih mudah sakit daripada pegawai di lantai lain",
+      "lampu hemat energi selalu menyebabkan sakit kepala pada setiap orang",
+      "keluhan pegawai lantai 3 disebabkan oleh beban kerja yang lebih berat",
+      "pencahayaan yang kurang terang kemungkinan menjadi penyebab keluhan di lantai 3",
+      "penghematan listrik di kantor itu harus dihentikan pada semua lantai"
+    ],
+    "a": "D",
+    "e": "Keluhan muncul setelah lampu diganti dan hanya di lantai yang lampunya diganti, sehingga penyebab yang paling mungkin adalah pencahayaan yang kurang terang. Beban kerja tidak disebut, dan \"selalu pada setiap orang\" terlalu luas."
+  },
+  {
+    "t": "Penalaran Induktif",
+    "d": "sulit",
+    "q": "Data lima tahun terakhir di sebuah kabupaten menunjukkan bahwa setiap kali curah hujan bulanan melampaui 300 mm, kasus demam berdarah meningkat pada bulan berikutnya. Curah hujan bulan ini tercatat 350 mm. Kesimpulan yang paling mungkin adalah ….",
+    "o": [
+      "kasus demam berdarah pasti naik dua kali lipat pada bulan depan",
+      "curah hujan tinggi tidak ada kaitannya dengan kasus demam berdarah",
+      "kasus demam berdarah akan turun karena hujan menghanyutkan jentik nyamuk",
+      "kasus demam berdarah hanya akan naik bila curah hujannya di atas 400 mm",
+      "kasus demam berdarah di kabupaten itu kemungkinan besar naik pada bulan depan"
+    ],
+    "a": "E",
+    "e": "Pola yang konsisten selama lima tahun (hujan di atas 300 mm diikuti kenaikan kasus) berlaku untuk curah hujan 350 mm, sehingga kasus kemungkinan besar naik bulan depan. Besarnya kenaikan tidak dapat dipastikan, dan batas 400 mm tidak didukung data."
   },
   {
     "t": "Penalaran Analitis",
@@ -100,14 +96,6 @@
   {
     "t": "Penalaran Analitis",
     "d": "sedang",
-    "q": "Ani lebih tinggi daripada Budi. Citra lebih pendek daripada Budi. Dodi lebih tinggi daripada Ani. Eka lebih tinggi daripada Citra, tetapi lebih pendek daripada Budi. Siapa yang tertinggi kedua?",
-    "o": ["Ani", "Budi", "Citra", "Dodi", "Eka"],
-    "a": "A",
-    "e": "Urutan dari yang tertinggi: Dodi, Ani, Budi, Eka, Citra. Tertinggi kedua adalah Ani."
-  },
-  {
-    "t": "Penalaran Analitis",
-    "d": "sedang",
     "q": "Enam map (P, Q, R, S, T, dan U) ditumpuk dari bawah ke atas pada posisi 1 sampai 6. P tepat di atas R. S berada paling atas atau paling bawah. T berada di bawah Q. U tidak bersebelahan dengan P. Jika R berada di posisi 2, pernyataan yang pasti benar adalah ….",
     "o": ["Q berada di atas P.", "T berada tepat di atas P.", "S berada paling bawah.", "U berada di atas Q.", "T berada di bawah R."],
     "a": "A",
@@ -123,21 +111,18 @@
     "m": "0.25*480+3/4*120"
   },
   {
-    "t": "Aritmetika",
-    "d": "mudah",
-    "q": "√144 + 2⁵ − 15 = ….",
-    "o": ["27", "29", "31", "33", "35"],
-    "a": "B",
-    "e": "√144 = 12 dan 2⁵ = 32, jadi 12 + 32 − 15 = 29.",
-    "m": "sqrt(144)+2^5-15"
-  },
-  {
     "t": "Pasangan Bernilai Sama",
     "d": "sedang",
-    "q": "Panitia menyusun kursi aula dalam beberapa susunan baris. Pasangan perkalian yang bernilai sama adalah ….",
-    "o": ["26 × 36 = 24 × 38", "18 × 54 = 27 × 35", "26 × 36 = 24 × 39", "28 × 15 = 14 × 31", "42 × 12 = 21 × 25"],
-    "a": "C",
-    "e": "Bandingkan faktor primanya, tanpa menghitung hasil kali penuh. 26 × 36 = (2 × 13) × (2² × 3²) = 2³ × 3² × 13 dan 24 × 39 = (2³ × 3) × (3 × 13) = 2³ × 3² × 13, sama-sama 936. Pasangan lain tidak sama: 24 × 38 memuat faktor 19 yang tidak ada di 26 × 36; 27 × 35 memuat faktor 5 dan 7 yang tidak ada di 18 × 54; 14 × 31 memuat faktor 31; 21 × 25 memuat 5²."
+    "q": "Pasangan operasi yang menghasilkan nilai sama adalah ….",
+    "o": [
+      "0,35 + $\\frac{1}{4}$ dan 75% − 0,2",
+      "45% + $\\frac{3}{20}$ dan 0,9 − $\\frac{1}{4}$",
+      "0,625 + 15% dan $\\frac{3}{5}$ + 0,2",
+      "$\\frac{7}{8}$ − 0,125 dan 40% + 0,35",
+      "1,2 − 35% dan $\\frac{3}{4}$ + 0,15"
+    ],
+    "a": "D",
+    "e": "Ubah semua bilangan ke desimal. $\\frac{7}{8}$ − 0,125 = 0,875 − 0,125 = 0,75 dan 40% + 0,35 = 0,4 + 0,35 = 0,75, jadi sama. Pasangan lain berbeda: 0,6 dan 0,55; 0,6 dan 0,65; 0,775 dan 0,8; 0,85 dan 0,9."
   },
   {
     "t": "Nilai Paling Mendekati",
@@ -209,6 +194,21 @@
     "e": "P = 8/12 + 9/12 = 17/12 ≈ 1,417, lebih besar daripada 1,4. Jadi P > Q."
   },
   {
+    "t": "Perbandingan Kuantitatif",
+    "d": "sedang",
+    "q": "Berapakah nilai x?\n(1) 2x + y = 14\n(2) x − y = 1\nPernyataan yang tepat adalah ….",
+    "o": [
+      "Pernyataan (1) saja cukup, tetapi pernyataan (2) saja tidak cukup",
+      "Pernyataan (2) saja cukup, tetapi pernyataan (1) saja tidak cukup",
+      "Kedua pernyataan bersama cukup, tetapi masing-masing saja tidak cukup",
+      "Pernyataan (1) saja cukup dan pernyataan (2) saja juga cukup",
+      "Pernyataan (1) dan (2) bersama-sama pun tidak cukup"
+    ],
+    "a": "C",
+    "e": "Pernyataan (1) saja memuat dua variabel sehingga x tidak dapat ditentukan; begitu pula pernyataan (2) saja. Dengan keduanya, jumlahkan persamaan: 3x = 15, jadi x = 5 (dan y = 4). Jadi kedua pernyataan bersama cukup, tetapi masing-masing saja tidak cukup.",
+    "f": true
+  },
+  {
     "t": "Soal Cerita",
     "d": "sedang",
     "q": "Harga sebuah tas Rp240.000. Toko memberi diskon 25%, lalu diskon tambahan 10% dari harga setelah diskon pertama. Harga yang harus dibayar adalah ….",
@@ -218,15 +218,6 @@
     "m": "240000*0.75*0.9"
   },
   {
-    "t": "Soal Cerita",
-    "d": "sulit",
-    "q": "Umur ayah sekarang empat kali umur anaknya. Lima tahun lagi, umur ayah tiga kali umur anaknya. Umur anak sekarang adalah ….",
-    "o": ["5 tahun", "8 tahun", "10 tahun", "12 tahun", "15 tahun"],
-    "a": "C",
-    "e": "Misalkan umur anak x, maka 4x + 5 = 3(x + 5), sehingga 4x + 5 = 3x + 15 dan x = 10.",
-    "m": "(15-5)/(4-3)"
-  },
-  {
     "t": "Pekerjaan & Kran",
     "d": "sedang",
     "q": "Sebuah bak air dapat diisi penuh oleh kran A dalam 4 jam, sedangkan saluran pembuang B dapat mengosongkan bak yang penuh dalam 6 jam. Jika bak kosong lalu kran A dan saluran B dibuka bersamaan, bak akan penuh dalam ….",
@@ -234,14 +225,5 @@
     "a": "D",
     "e": "Ambil isi bak = KPK(4, 6) = 12 bagian. Kran A mengisi 12 : 4 = 3 bagian per jam, saluran B membuang 12 : 6 = 2 bagian per jam, sehingga isi bak bertambah 3 − 2 = 1 bagian per jam. Bak penuh dalam 12 : 1 = 12 jam. Jawaban 2,4 jam keliru karena kecepatan saluran pembuang dijumlahkan, padahal harus dikurangkan.",
     "m": "1/(1/4-1/6)"
-  },
-  {
-    "t": "Jarak, Waktu, Kecepatan",
-    "d": "sedang",
-    "q": "Sebuah kereta api sepanjang 200 m melaju dengan kecepatan tetap 72 km per jam dan melewati terowongan sepanjang 400 m. Waktu sejak ujung depan kereta masuk terowongan sampai ujung belakangnya keluar adalah ….",
-    "o": ["10 detik", "20 detik", "30 detik", "40 detik", "60 detik"],
-    "a": "C",
-    "e": "72 km per jam = 72.000 m : 3.600 detik = 20 m per detik. Jarak yang ditempuh adalah panjang terowongan ditambah panjang kereta: 400 + 200 = 600 m. Waktunya 600 : 20 = 30 detik. Jawaban 20 detik lupa memasukkan panjang kereta.",
-    "m": "(200+400)/(72*1000/3600)"
   }
 ]

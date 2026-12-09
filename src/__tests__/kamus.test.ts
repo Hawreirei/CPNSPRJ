@@ -1,6 +1,6 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import { KAMUS_TIU } from '../data/kamusTiu';
-import { TOPICS } from '../domain/blueprint';
+import { LEGACY_TOPICS, TOPICS } from '../domain/blueprint';
 import { hasKamus, KAMUS_LOGIC, KAMUS_TOPICS, type KamusEntry } from '../domain/kamus';
 import { approxEqual, evaluateExpression, loadMath } from '../domain/numeric';
 
@@ -30,7 +30,8 @@ describe('Kamus Rumus TIU (#47)', () => {
   it('covers each of its topics, which are TIU topics of the syllabus, with unique ids and balanced math', () => {
     expect(new Set(KAMUS_TIU.map((e) => e.id)).size).toBe(KAMUS_TIU.length);
     for (const t of KAMUS_TOPICS) {
-      expect(TOPICS.TIU, t).toContain(t);
+      // A topic the newest grid dropped keeps its entries, for the questions already in the bank.
+      expect([...TOPICS.TIU, ...Object.keys(LEGACY_TOPICS.TIU ?? {})], t).toContain(t);
       expect(KAMUS_TIU.filter((e) => e.topic === t).length, t).toBeGreaterThanOrEqual(3);
     }
     for (const e of KAMUS_TIU) {

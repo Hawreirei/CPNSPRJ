@@ -1,194 +1,5 @@
 [
   {
-    "t": "Pancasila",
-    "d": "mudah",
-    "q": "Warga dua dusun berselisih soal pembagian air irigasi. Kepala desa mempertemukan wakil kedua dusun, mendengarkan alasan masing-masing, lalu mengajak mereka menyepakati jadwal pembagian bersama. Langkah kepala desa itu mencerminkan sila Pancasila yang dalam lambang Garuda Pancasila dilambangkan dengan ….",
-    "o": ["bintang tunggal", "rantai emas", "pohon beringin", "kepala banteng", "padi dan kapas"],
-    "a": "D",
-    "e": "Mempertemukan pihak yang berselisih dan memutuskan bersama adalah musyawarah untuk mufakat, inti sila keempat, yang dilambangkan kepala banteng. Pohon beringin (sila ketiga) menggoda karena tujuannya rukun, tetapi yang ditonjolkan di sini adalah cara memutuskannya.",
-    "r": "UU No. 24 Tahun 2009, Pasal 48 ayat (2); sila keempat Pancasila"
-  },
-  {
-    "t": "Pancasila",
-    "d": "sedang",
-    "q": "Seorang kepala dinas membagikan bantuan alat pertanian hanya kepada kelompok tani yang mendukungnya saat pilkada, padahal kelompok tani lain juga memenuhi syarat. Kebijakan tersebut paling bertentangan dengan sila ….",
-    "o": [
-      "Ketuhanan Yang Maha Esa",
-      "Kemanusiaan yang adil dan beradab",
-      "Persatuan Indonesia",
-      "Kerakyatan yang dipimpin oleh hikmat kebijaksanaan dalam permusyawaratan/perwakilan",
-      "Keadilan sosial bagi seluruh rakyat Indonesia"
-    ],
-    "a": "E",
-    "e": "Bantuan pemerintah adalah sumber daya negara yang harus dibagi adil kepada semua yang berhak. Membaginya berdasarkan dukungan politik melanggar keadilan sosial (sila kelima). Sila kedua menyangkut perlakuan yang beradab terhadap martabat manusia, sedangkan persoalan di sini adalah pembagian kesejahteraan.",
-    "r": "Sila kelima Pancasila; Ketetapan MPR No. I/MPR/2003, butir pengamalan sila kelima"
-  },
-  {
-    "t": "Pancasila",
-    "d": "sedang",
-    "q": "Sebuah pemerintah daerah ingin memakai aplikasi layanan publik buatan negara lain yang terbukti efisien. Namun, salah satu fiturnya membagikan data pribadi warga kepada pengiklan. Sikap yang paling sesuai dengan Pancasila sebagai ideologi terbuka adalah ….",
-    "o": [
-      "menolak seluruh aplikasi itu karena dibuat oleh negara lain",
-      "memakai aplikasi itu apa adanya karena efisiensinya sudah terbukti di banyak negara",
-      "memakai aplikasi itu setelah fitur yang melanggar nilai Pancasila diubah",
-      "menunda keputusan sampai ada aplikasi serupa buatan dalam negeri",
-      "menyerahkan keputusan kepada penyedia aplikasi karena lebih memahami sistemnya"
-    ],
-    "a": "C",
-    "e": "Ideologi terbuka berarti nilai dasar Pancasila tetap, tetapi pelaksanaannya terbuka terhadap perkembangan dan gagasan dari luar selama sesuai dengan nilai itu. Menolak semua hal dari luar adalah sikap tertutup; menerima tanpa menyaring mengabaikan perlindungan martabat warga.",
-    "r": "Pancasila sebagai ideologi terbuka; sila kedua Pancasila"
-  },
-  {
-    "t": "Pancasila",
-    "d": "sulit",
-    "q": "Rapat warga membahas penggunaan dana desa. Setelah musyawarah panjang belum tercapai mufakat, sehingga keputusan diambil melalui pemungutan suara. Usulan Pak Darto kalah suara. Sikap Pak Darto yang paling mencerminkan nilai sila keempat Pancasila adalah ….",
-    "o": [
-      "menerima keputusan, tetapi menunggu hasil pelaksanaan untuk membuktikan usulannya lebih baik",
-      "meminta musyawarah dilanjutkan sampai mufakat karena pemungutan suara kurang sesuai sila keempat",
-      "menerima keputusan dengan ikhlas dan ikut melaksanakannya dengan penuh tanggung jawab",
-      "menerima keputusan, tetapi memilih tidak terlibat dalam pelaksanaan karena usulannya kalah",
-      "mengajukan keberatan kepada camat agar keputusan rapat ditinjau ulang sesuai aturan"
-    ],
-    "a": "C",
-    "e": "Sila keempat mengutamakan musyawarah untuk mufakat; bila tidak tercapai, keputusan suara terbanyak diterima dan dilaksanakan dengan iktikad baik serta rasa tanggung jawab.",
-    "r": "Sila keempat Pancasila: Kerakyatan yang dipimpin oleh hikmat kebijaksanaan dalam permusyawaratan/perwakilan"
-  },
-  {
-    "t": "UUD 1945",
-    "d": "mudah",
-    "q": "Seorang bupati menolak melaksanakan putusan pengadilan tata usaha negara yang sudah berkekuatan hukum tetap, dengan alasan kebijakannya didukung mayoritas warga. Sikap bupati tersebut paling bertentangan dengan ketentuan UUD NRI Tahun 1945 bahwa ….",
-    "o": [
-      "Negara Indonesia ialah negara kesatuan yang berbentuk republik",
-      "kedaulatan berada di tangan rakyat dan dilaksanakan menurut UUD",
-      "Negara Indonesia adalah negara hukum",
-      "NKRI dibagi atas daerah provinsi, kabupaten, dan kota",
-      "Presiden memegang kekuasaan pemerintahan menurut UUD"
-    ],
-    "a": "C",
-    "e": "Dalam negara hukum (Pasal 1 ayat 3), semua pejabat tunduk pada putusan pengadilan. Dukungan mayoritas tidak membenarkan sikap itu: kedaulatan rakyat pun \"dilaksanakan menurut Undang-Undang Dasar\", bukan menurut suara terbanyak semata.",
-    "r": "UUD NRI Tahun 1945 Pasal 1 ayat (2) dan (3)"
-  },
-  {
-    "t": "UUD 1945",
-    "d": "sedang",
-    "q": "Dalam sebuah diskusi muncul usulan agar presiden yang sudah menjabat dua periode boleh mencalonkan diri lagi karena kinerjanya dinilai sangat baik. Tanggapan yang paling sesuai dengan UUD NRI Tahun 1945 adalah usulan itu ….",
-    "o": [
-      "tidak dapat dilaksanakan kecuali disetujui rakyat melalui referendum",
-      "dapat dilaksanakan melalui undang-undang yang dibuat DPR bersama Presiden",
-      "tidak dapat dilaksanakan tanpa perubahan Pasal 7 oleh MPR",
-      "dapat dilaksanakan bila calon itu diusung oleh partai yang berbeda",
-      "dapat dilaksanakan bila Mahkamah Konstitusi memberi izin"
-    ],
-    "a": "C",
-    "e": "Pasal 7 membatasi presiden memegang jabatan yang sama paling lama dua periode. Ketentuan UUD tidak dapat dikesampingkan oleh survei, undang-undang, atau putusan lembaga lain; perubahannya hanya dapat dilakukan MPR (Pasal 3 ayat 1 dan Pasal 37). UUD juga tidak mengenal referendum sebagai cara mengubahnya.",
-    "r": "UUD NRI Tahun 1945 Pasal 3 ayat (1), Pasal 7, dan Pasal 37"
-  },
-  {
-    "t": "UUD 1945",
-    "d": "sulit",
-    "q": "Warga menilai sebuah peraturan daerah bertentangan dengan undang-undang. Pada waktu yang sama, serikat pekerja menilai sebuah undang-undang bertentangan dengan UUD NRI Tahun 1945. Lembaga yang berwenang menguji peraturan daerah itu dan undang-undang itu secara berturut-turut adalah ….",
-    "o": [
-      "Mahkamah Agung dan Mahkamah Konstitusi",
-      "Mahkamah Konstitusi dan Mahkamah Agung",
-      "Mahkamah Konstitusi untuk keduanya",
-      "Mahkamah Agung untuk keduanya",
-      "DPRD dan DPR"
-    ],
-    "a": "A",
-    "e": "Mahkamah Agung menguji peraturan di bawah undang-undang terhadap undang-undang (Pasal 24A ayat 1), termasuk peraturan daerah. Mahkamah Konstitusi menguji undang-undang terhadap UUD (Pasal 24C ayat 1). DPRD dan DPR membentuk peraturan, bukan mengujinya secara yudisial.",
-    "r": "UUD NRI Tahun 1945 Pasal 24A ayat (1) dan Pasal 24C ayat (1)"
-  },
-  {
-    "t": "UUD 1945",
-    "d": "sedang",
-    "q": "Dalam pembahasan APBD, sebuah kabupaten berencana menurunkan anggaran pendidikan menjadi 12 persen dari APBD untuk membiayai pembangunan alun-alun. Penilaian yang paling sesuai dengan UUD NRI Tahun 1945 adalah rencana itu ….",
-    "o": [
-      "sah, karena penyusunan APBD sepenuhnya kewenangan pemerintah daerah",
-      "sah, selama anggaran pendidikan dalam APBN tetap minimal 20 persen secara nasional",
-      "bertentangan dengan kewajiban anggaran pendidikan minimal 20 persen APBD",
-      "sah, bila disetujui DPRD dan ditetapkan dengan peraturan daerah",
-      "bertentangan dengan UUD karena alun-alun bukan kebutuhan pokok warga"
-    ],
-    "a": "C",
-    "e": "Pasal 31 ayat (4) mewajibkan negara memprioritaskan anggaran pendidikan sekurang-kurangnya 20 persen dari APBN dan juga dari APBD. Persetujuan DPRD tidak dapat mengesampingkan ketentuan UUD, dan alasan \"bukan kebutuhan pokok\" tidak ada dasarnya dalam UUD.",
-    "r": "UUD NRI Tahun 1945 Pasal 31 ayat (4)"
-  },
-  {
-    "t": "NKRI",
-    "d": "sedang",
-    "q": "Sekelompok tokoh mengusulkan agar Indonesia diubah menjadi negara federal melalui perubahan UUD supaya daerah lebih mandiri. Berdasarkan UUD NRI Tahun 1945, usulan tersebut ….",
-    "o": [
-      "dapat diproses bila diajukan sekurang-kurangnya sepertiga anggota MPR",
-      "tidak dapat dilakukan karena bentuk NKRI tidak dapat diubah",
-      "dapat diputuskan melalui referendum yang diselenggarakan KPU",
-      "tidak dapat dilakukan karena hanya Presiden yang berhak mengusulkannya",
-      "dapat diwujudkan melalui undang-undang otonomi khusus"
-    ],
-    "a": "B",
-    "e": "Pasal 37 ayat (5) menyatakan bentuk Negara Kesatuan Republik Indonesia tidak dapat diubah. Syarat sepertiga anggota MPR (Pasal 37 ayat 1) hanya berlaku untuk mengusulkan perubahan pasal lain, sehingga tidak dapat dipakai untuk mengubah bentuk negara. Usul perubahan pasal UUD pun diajukan anggota MPR, bukan Presiden.",
-    "r": "UUD NRI Tahun 1945 Pasal 37 ayat (1) dan (5)"
-  },
-  {
-    "t": "NKRI",
-    "d": "sedang",
-    "q": "Sebelum 1957, laut teritorial Indonesia hanya 3 mil dari garis pantai setiap pulau, sehingga di antara pulau-pulau terdapat laut bebas yang dapat dilayari kapal asing tanpa izin. Makna Deklarasi Djuanda 13 Desember 1957 yang paling tepat bagi keutuhan NKRI adalah ….",
-    "o": [
-      "laut di antara pulau menjadi pemisah yang dikelola tiap provinsi",
-      "laut di antara pulau menjadi penyatu wilayah, bukan pemisah",
-      "batas laut teritorial setiap pulau diperlebar menjadi 6 mil",
-      "wilayah udara di atas laut bebas menjadi milik Indonesia",
-      "zona ekonomi eksklusif ditetapkan sejauh 200 mil"
-    ],
-    "a": "B",
-    "e": "Deklarasi Djuanda menyatakan laut di sekitar, di antara, dan di dalam kepulauan Indonesia sebagai satu kesatuan wilayah NKRI. Dengan begitu laut menjadi pemersatu pulau-pulau, bukan lagi celah laut bebas. Zona ekonomi eksklusif adalah ketentuan lain yang datang belakangan.",
-    "r": "Deklarasi Djuanda 13 Desember 1957; UU No. 6 Tahun 1996 tentang Perairan Indonesia"
-  },
-  {
-    "t": "Bhinneka Tunggal Ika",
-    "d": "mudah",
-    "q": "Di sebuah kelurahan, warga dari berbagai suku dan agama bergotong royong membangun rumah ibadah salah satu agama, sementara umat agama lain menjaga keamanan dan menyiapkan konsumsi. Peristiwa itu paling tepat menggambarkan makna Bhinneka Tunggal Ika, yaitu ….",
-    "o": [
-      "perbedaan budaya perlu dilebur menjadi satu budaya nasional",
-      "perbedaan tidak menghalangi warga untuk bersatu mencapai tujuan bersama",
-      "kerukunan tercapai bila setiap kelompok tinggal di wilayahnya sendiri secara terpisah",
-      "kelompok mayoritas wajib menanggung kebutuhan kelompok minoritas",
-      "warga yang berbeda agama sebaiknya menyeragamkan cara beribadah"
-    ],
-    "a": "B",
-    "e": "Bhinneka Tunggal Ika berarti berbeda-beda tetapi tetap satu. Perbedaan dipertahankan, bukan dilebur atau diseragamkan, dan warga tetap bersatu untuk tujuan bersama.",
-    "r": "Kakawin Sutasoma karya Mpu Tantular; UUD NRI Tahun 1945 Pasal 36A"
-  },
-  {
-    "t": "Bhinneka Tunggal Ika",
-    "d": "sulit",
-    "q": "Rina bekerja di kantor yang pegawainya berasal dari berbagai suku dan agama. Menjelang perayaan hari besar keagamaan rekan yang berbeda agama, kantor mengadakan acara kebersamaan. Sikap Rina yang paling mencerminkan semangat Bhinneka Tunggal Ika adalah ….",
-    "o": [
-      "hadir dan ikut serta dalam seluruh rangkaian acara, termasuk ritual ibadahnya",
-      "hadir dan membantu kelancaran acara tanpa mengikuti ritual ibadah agama lain",
-      "hadir sebagai tamu bila diundang secara resmi oleh panitia atau atasannya",
-      "mengusulkan agar acara kebersamaan diadakan tanpa unsur keagamaan apa pun",
-      "tidak hadir, tetapi mengirim ucapan selamat kepada rekan yang merayakannya"
-    ],
-    "a": "B",
-    "e": "Bhinneka Tunggal Ika berarti menghargai perbedaan sambil menjaga persatuan. Ikut membantu acara kebersamaan menunjukkan toleransi, sedangkan tidak mengikuti ritual agama lain tetap menghormati keyakinan masing-masing.",
-    "r": "Semboyan Bhinneka Tunggal Ika; sila ketiga Pancasila"
-  },
-  {
-    "t": "Nasionalisme",
-    "d": "mudah",
-    "q": "Dalam pertandingan sepak bola internasional, sebagian suporter Indonesia menyoraki lagu kebangsaan tim lawan dan menghina para pemainnya. Sikap suporter tersebut mencerminkan ….",
-    "o": [
-      "chauvinisme yang bertentangan dengan nasionalisme Pancasila",
-      "patriotisme yang wajar karena mendukung tim nasional dalam pertandingan",
-      "nasionalisme yang tinggi terhadap tim kebanggaan",
-      "kosmopolitanisme karena melibatkan bangsa lain",
-      "sportivitas karena dilakukan secara bersama-sama"
-    ],
-    "a": "A",
-    "e": "Chauvinisme adalah cinta bangsa yang berlebihan sampai merendahkan bangsa lain. Nasionalisme Pancasila mencintai bangsa sendiri sambil tetap menghormati bangsa lain, sesuai sila kedua dan ketiga.",
-    "r": "Sila kedua dan ketiga Pancasila"
-  },
-  {
     "t": "Nasionalisme",
     "d": "sedang",
     "q": "Di grup percakapan warga beredar video provokatif yang menyebut satu suku sebagai biang keributan di daerah lain. Banyak anggota grup mulai ikut memaki. Tindakan yang paling tepat adalah ….",
@@ -220,72 +31,63 @@
   },
   {
     "t": "Nasionalisme",
-    "d": "sulit",
-    "q": "Andi sedang mengikuti pertukaran pelajar di luar negeri. Dalam diskusi kelas, seorang teman menyebut Indonesia hanya dikenal karena masalah korupsi dan bencana. Respons Andi yang paling mencerminkan nasionalisme adalah ….",
-    "o": [
-      "menyampaikan keberatan kepada guru karena pernyataan itu merendahkan martabat bangsa Indonesia",
-      "mengakui pendapat itu benar agar diskusi tetap berjalan tanpa perdebatan yang panjang",
-      "menjelaskan secara santun dan berbasis data tentang upaya perbaikan serta prestasi Indonesia",
-      "membalas dengan menyebutkan masalah serupa yang juga terjadi di negara teman tersebut",
-      "menyangkal pendapat itu dan menegaskan bahwa korupsi di Indonesia sudah tidak ada lagi"
-    ],
-    "a": "C",
-    "e": "Nasionalisme yang dewasa ditunjukkan dengan menjaga nama baik bangsa secara santun dan objektif, tanpa menutupi masalah dan tanpa merendahkan bangsa lain.",
-    "r": "Sila ketiga Pancasila; nilai nasionalisme Indonesia"
-  },
-  {
-    "t": "Integritas",
-    "d": "sedang",
-    "q": "Seorang ASN menerima parsel bernilai jutaan rupiah dari rekanan proyek di unitnya dan tidak sempat menolaknya. Tindakan yang paling tepat agar pemberian itu tidak dianggap suap adalah ….",
-    "o": [
-      "mengembalikannya diam-diam setelah proyek selesai",
-      "membagikan isinya kepada seluruh rekan satu unit",
-      "melaporkannya kepada KPK paling lambat 30 hari kerja sejak diterima",
-      "menyimpannya sampai ada pemeriksaan dari inspektorat",
-      "menyumbangkannya ke panti asuhan atas nama rekanan itu agar tidak dinikmati sendiri"
-    ],
-    "a": "C",
-    "e": "Menurut Pasal 12C UU No. 20 Tahun 2001, gratifikasi tidak dianggap suap bila dilaporkan kepada KPK paling lambat 30 hari kerja sejak diterima. Membagikan, menyimpan, atau menyumbangkannya tidak menghapus kewajiban melapor.",
-    "r": "UU No. 20 Tahun 2001 Pasal 12B dan 12C"
-  },
-  {
-    "t": "Integritas",
-    "d": "sedang",
-    "q": "Atasan meminta Dewi menambahkan satu malam penginapan fiktif pada laporan perjalanan dinas dengan alasan \"semua juga begitu\". Sikap Dewi yang paling menunjukkan integritas adalah ….",
-    "o": [
-      "menuruti permintaan itu karena atasan yang bertanggung jawab atas laporan perjalanan",
-      "menuruti permintaan itu, lalu menyumbangkan kelebihan uangnya ke panti asuhan",
-      "menolak dengan santun, menjelaskan aturannya, dan menyusun laporan sesuai kenyataan",
-      "menolak, lalu mengunggah kejadian itu ke media sosial agar menjadi perhatian publik",
-      "meminta rekan lain yang menyusun laporan itu agar ia tidak terlibat secara langsung"
-    ],
-    "a": "C",
-    "e": "Integritas berarti jujur dan konsisten pada aturan meskipun ada tekanan. Menolak secara santun dan tetap melapor sesuai fakta adalah sikap yang akuntabel; menyebarkan di media sosial bukan cara yang tepat.",
-    "r": "Nilai dasar ASN: Akuntabel (SE MenPANRB No. 20 Tahun 2021)"
-  },
-  {
-    "t": "Integritas",
     "d": "mudah",
-    "q": "Tiga unit kerja selama ini menyimpan data penduduk sendiri-sendiri, sehingga warga harus menyerahkan dokumen yang sama berulang kali. Seorang ASN mengusulkan agar ketiga unit berbagi satu basis data dan membagi tugas pemeliharaannya. Nilai BerAKHLAK yang paling menonjol dalam usulan itu adalah ….",
-    "o": ["Adaptif", "Harmonis", "Kolaboratif", "Kompeten", "Loyal"],
-    "a": "C",
-    "e": "Kolaboratif berarti membangun kerja sama yang sinergis: terbuka bekerja sama dan berbagi sumber daya untuk tujuan bersama. Usulan itu intinya menyatukan kerja tiga unit. Adaptif lebih menekankan penyesuaian terhadap perubahan.",
-    "r": "SE Menteri PANRB No. 20 Tahun 2021 tentang Implementasi Core Values dan Employer Branding ASN"
+    "q": "Di kolom komentar sebuah unggahan berita, warganet dari dua daerah saling menghina dengan menyebut asal suku masing-masing. Sikap yang paling mencerminkan nasionalisme di ruang siber adalah ….",
+    "o": [
+      "ikut berkomentar membela daerah asal sendiri agar tidak terus-menerus direndahkan",
+      "menulis komentar santun yang mengajak berhenti saling menghina dan melaporkan komentar SARA",
+      "membuat tangkapan layar komentar paling kasar lalu membagikannya ke grup lain sebagai peringatan",
+      "menyukai komentar yang paling masuk akal tanpa menulis tanggapan apa pun",
+      "meminta pengelola akun berita menutup kolom komentarnya untuk selamanya"
+    ],
+    "a": "B",
+    "e": "Budaya ruang siber yang sehat berarti ikut meredam ujaran kebencian, bukan memperluasnya. Membela daerah sendiri memperpanjang pertikaian, dan membagikan tangkapan layar justru menyebarkan hinaan ke tempat lain. Mengajak berhenti dengan santun dan memakai fitur pelaporan menjaga persatuan di ruang digital.",
+    "r": "Sila ketiga Pancasila (Persatuan Indonesia); UU No. 1 Tahun 2024 tentang Perubahan Kedua atas UU No. 11 Tahun 2008 tentang Informasi dan Transaksi Elektronik"
   },
   {
-    "t": "Integritas",
-    "d": "sulit",
-    "q": "Setelah laporan keuangan diserahkan, Bima menyadari ada kesalahan input yang membuat angka belanja tampak lebih kecil. Belum ada yang menyadarinya, dan memperbaikinya akan membuat timnya terlihat kurang teliti. Tindakan yang paling tepat adalah ….",
+    "t": "Nasionalisme",
+    "d": "sedang",
+    "q": "Sebuah pemerintah daerah ditawari layanan penyimpanan data kependudukan secara gratis oleh perusahaan asing yang servernya berada di luar negeri. Pertimbangan yang paling sesuai dengan upaya menjaga kedaulatan data adalah ….",
     "o": [
-      "membiarkannya karena selisihnya kecil dan tidak memengaruhi kesimpulan laporan",
-      "memperbaiki angka itu secara diam-diam pada laporan periode berikutnya",
-      "segera melapor kepada atasan, mengakui kesalahan, dan mengajukan perbaikan",
-      "menunggu hasil pemeriksaan auditor agar perbaikan dilakukan sesuai temuan resmi",
-      "menjelaskan bahwa selisih itu terjadi karena kesalahan pada sistem aplikasi"
+      "menerima tawaran itu karena gratis sehingga dapat menghemat anggaran daerah",
+      "menyimpan data warga di pusat data yang tunduk pada hukum Indonesia dan diawasi pemerintah",
+      "menerima tawaran itu asalkan perusahaan menandatangani janji tidak membocorkan data",
+      "membagi data sehingga separuh disimpan di dalam negeri dan separuh di luar negeri",
+      "menunda digitalisasi data sampai Indonesia punya teknologi setara dengan negara maju"
+    ],
+    "a": "B",
+    "e": "Penyelenggara sistem elektronik lingkup publik wajib mengelola, memproses, dan menyimpan sistem serta data elektroniknya di wilayah Indonesia, kecuali teknologinya belum tersedia di dalam negeri. Data kependudukan adalah aset strategis; bila disimpan di bawah yurisdiksi asing, kendali atasnya ikut berpindah. Janji tertulis perusahaan tidak menggantikan perlindungan hukum Indonesia.",
+    "r": "PP No. 71 Tahun 2019 tentang Penyelenggaraan Sistem dan Transaksi Elektronik, Pasal 20; UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi"
+  },
+  {
+    "t": "Nasionalisme",
+    "d": "sedang",
+    "q": "Sebuah lokapasar daring dibanjiri produk impor yang dijual jauh di bawah harga wajar sehingga banyak UMKM lokal kalah bersaing. Sebagai konsumen, sikap yang paling mencerminkan nasionalisme adalah ….",
+    "o": [
+      "membeli produk impor itu karena konsumen berhak mencari harga yang paling murah",
+      "mengajak warganet memboikot semua produk buatan luar negeri tanpa kecuali",
+      "mengutamakan produk UMKM dalam negeri yang mutunya setara walaupun sedikit lebih mahal",
+      "membeli produk lokal hanya bila harganya sudah sama dengan harga produk impor",
+      "menunggu pemerintah melarang produk impor sebelum mengubah kebiasaan belanja"
     ],
     "a": "C",
-    "e": "Integritas menuntut kejujuran dan tanggung jawab atas kesalahan sendiri, meskipun tidak ada yang tahu. Melapor dan memperbaiki segera menjaga akurasi laporan dan kepercayaan.",
-    "r": "Nilai dasar ASN: Akuntabel"
+    "e": "Mencintai produk dalam negeri adalah wujud nasionalisme ekonomi: memilih produk UMKM yang mutunya setara ikut menjaga lapangan kerja dan kemandirian ekonomi bangsa. Memboikot semua produk luar negeri berlebihan dan tidak rasional, sedangkan menunggu larangan berarti belum ada kesadaran sendiri.",
+    "r": "Inpres No. 2 Tahun 2022 tentang Percepatan Peningkatan Penggunaan Produk Dalam Negeri dan Produk Usaha Mikro, Usaha Kecil, dan Koperasi"
+  },
+  {
+    "t": "Nasionalisme",
+    "d": "sulit",
+    "q": "Beredar video yang tampak seperti seorang tokoh nasional menghasut warga untuk menolak hasil pemilu. Gerak bibir dan suaranya terlihat janggal, dan video itu tidak dimuat oleh media arus utama mana pun. Langkah pertama yang paling tepat adalah ….",
+    "o": [
+      "menyebarkannya ke grup keluarga agar mereka waspada terhadap hasutan tokoh tersebut",
+      "memeriksanya lewat kanal cek fakta resmi dan tidak meneruskannya sebelum terbukti asli",
+      "mengunggah ulang video itu dengan keterangan bahwa isinya belum tentu benar",
+      "menulis komentar kecaman di akun media sosial milik tokoh tersebut",
+      "menyimpan video itu sebagai bukti sambil menunggu tokoh itu memberi klarifikasi"
+    ],
+    "a": "B",
+    "e": "Gerak bibir yang janggal dan tidak adanya pemberitaan di media kredibel adalah ciri video rekayasa (deepfake). Menyebarkan atau mengunggah ulang, meski diberi keterangan, tetap memperluas jangkauan hoaks yang dapat memecah belah bangsa. Langkah yang tepat adalah memeriksa fakta dan menghentikan penyebarannya di diri sendiri.",
+    "r": "UU No. 1 Tahun 2024 tentang Perubahan Kedua atas UU No. 11 Tahun 2008 tentang Informasi dan Transaksi Elektronik, Pasal 28 ayat (3)"
   },
   {
     "t": "Bela Negara",
@@ -348,93 +150,285 @@
     "r": "UU No. 23 Tahun 2019 tentang Pengelolaan Sumber Daya Nasional untuk Pertahanan Negara"
   },
   {
-    "t": "Sejarah Indonesia",
+    "t": "Bela Negara",
+    "d": "sedang",
+    "q": "Saat banjir besar melanda kecamatannya, seorang petugas BPBD tetap bertugas mengevakuasi warga walaupun rumahnya sendiri ikut terendam dan keluarganya harus mengungsi. Nilai dasar bela negara yang paling menonjol dari sikap petugas itu adalah ….",
+    "o": [
+      "cinta tanah air",
+      "sadar berbangsa dan bernegara",
+      "setia pada Pancasila sebagai ideologi negara",
+      "kemampuan awal bela negara",
+      "rela berkorban untuk bangsa dan negara"
+    ],
+    "a": "E",
+    "e": "Petugas itu mendahulukan keselamatan warga di atas kepentingan pribadi dan keluarganya, wujud nilai rela berkorban untuk bangsa dan negara. Kelima nilai dasar bela negara adalah cinta tanah air, sadar berbangsa dan bernegara, setia pada Pancasila sebagai ideologi negara, rela berkorban untuk bangsa dan negara, serta kemampuan awal bela negara.",
+    "r": "UU No. 23 Tahun 2019 tentang Pengelolaan Sumber Daya Nasional untuk Pertahanan Negara, Pasal 7 ayat (3)"
+  },
+  {
+    "t": "Integritas",
+    "d": "sedang",
+    "q": "Seorang ASN menerima parsel bernilai jutaan rupiah dari rekanan proyek di unitnya dan tidak sempat menolaknya. Tindakan yang paling tepat agar pemberian itu tidak dianggap suap adalah ….",
+    "o": [
+      "mengembalikannya diam-diam setelah proyek selesai",
+      "membagikan isinya kepada seluruh rekan satu unit",
+      "melaporkannya kepada KPK paling lambat 30 hari kerja sejak diterima",
+      "menyimpannya sampai ada pemeriksaan dari inspektorat",
+      "menyumbangkannya ke panti asuhan atas nama rekanan itu agar tidak dinikmati sendiri"
+    ],
+    "a": "C",
+    "e": "Menurut Pasal 12C UU No. 20 Tahun 2001, gratifikasi tidak dianggap suap bila dilaporkan kepada KPK paling lambat 30 hari kerja sejak diterima. Membagikan, menyimpan, atau menyumbangkannya tidak menghapus kewajiban melapor.",
+    "r": "UU No. 20 Tahun 2001 Pasal 12B dan 12C"
+  },
+  {
+    "t": "Integritas",
+    "d": "sedang",
+    "q": "Atasan meminta Dewi menambahkan satu malam penginapan fiktif pada laporan perjalanan dinas dengan alasan \"semua juga begitu\". Sikap Dewi yang paling menunjukkan integritas adalah ….",
+    "o": [
+      "menuruti permintaan itu karena atasan yang bertanggung jawab atas laporan perjalanan",
+      "menuruti permintaan itu, lalu menyumbangkan kelebihan uangnya ke panti asuhan",
+      "menolak dengan santun, menjelaskan aturannya, dan menyusun laporan sesuai kenyataan",
+      "menolak, lalu mengunggah kejadian itu ke media sosial agar menjadi perhatian publik",
+      "meminta rekan lain yang menyusun laporan itu agar ia tidak terlibat secara langsung"
+    ],
+    "a": "C",
+    "e": "Integritas berarti jujur dan konsisten pada aturan meskipun ada tekanan. Menolak secara santun dan tetap melapor sesuai fakta adalah sikap yang akuntabel; menyebarkan di media sosial bukan cara yang tepat.",
+    "r": "Nilai dasar ASN: Akuntabel (SE MenPANRB No. 20 Tahun 2021)"
+  },
+  {
+    "t": "Integritas",
+    "d": "sulit",
+    "q": "Setelah laporan keuangan diserahkan, Bima menyadari ada kesalahan input yang membuat angka belanja tampak lebih kecil. Belum ada yang menyadarinya, dan memperbaikinya akan membuat timnya terlihat kurang teliti. Tindakan yang paling tepat adalah ….",
+    "o": [
+      "membiarkannya karena selisihnya kecil dan tidak memengaruhi kesimpulan laporan",
+      "memperbaiki angka itu secara diam-diam pada laporan periode berikutnya",
+      "segera melapor kepada atasan, mengakui kesalahan, dan mengajukan perbaikan",
+      "menunggu hasil pemeriksaan auditor agar perbaikan dilakukan sesuai temuan resmi",
+      "menjelaskan bahwa selisih itu terjadi karena kesalahan pada sistem aplikasi"
+    ],
+    "a": "C",
+    "e": "Integritas menuntut kejujuran dan tanggung jawab atas kesalahan sendiri, meskipun tidak ada yang tahu. Melapor dan memperbaiki segera menjaga akurasi laporan dan kepercayaan.",
+    "r": "Nilai dasar ASN: Akuntabel"
+  },
+  {
+    "t": "Integritas",
+    "d": "sedang",
+    "q": "Mohammad Hatta lama menyimpan guntingan iklan sepatu Bally yang ingin ia beli, tetapi hingga wafat tabungannya tidak pernah cukup. Padahal, sebagai wakil presiden ia dapat saja meminta bantuan orang lain untuk membelinya. Nilai antikorupsi yang paling menonjol dari kisah itu adalah ….",
+    "o": ["berani", "sederhana", "adil", "kerja keras", "peduli"],
+    "a": "B",
+    "e": "Hatta tidak memanfaatkan jabatannya untuk memenuhi keinginan pribadi dan memilih hidup sesuai kemampuannya sendiri. Itulah nilai sederhana, salah satu dari sembilan nilai antikorupsi.",
+    "r": "KPK: sembilan nilai antikorupsi (jujur, peduli, mandiri, disiplin, tanggung jawab, kerja keras, sederhana, berani, adil)"
+  },
+  {
+    "t": "Integritas",
     "d": "mudah",
-    "q": "Butir ketiga Sumpah Pemuda 1928 berbunyi \"menjunjung bahasa persatuan, bahasa Indonesia\", bukan \"mengaku berbahasa yang satu\". Makna rumusan tersebut yang paling tepat adalah ….",
-    "o": [
-      "seluruh bahasa daerah harus diganti secara bertahap dengan bahasa Indonesia di semua daerah",
-      "bahasa Indonesia dijunjung sebagai pemersatu tanpa menghapus bahasa daerah",
-      "bahasa Indonesia hanya wajib dipakai dalam urusan pemerintahan",
-      "bahasa Melayu ditetapkan sebagai bahasa resmi seluruh daerah jajahan",
-      "setiap pemuda wajib menguasai lebih dari satu bahasa daerah"
-    ],
+    "q": "Seorang pegawai menolak permintaan rekannya untuk menitipkan absen, walaupun rekan itu sahabatnya sendiri, lalu ia tetap datang tepat waktu setiap hari. Nilai antikorupsi yang ditunjukkan pegawai itu adalah ….",
+    "o": ["peduli dan sederhana", "jujur dan disiplin", "adil dan mandiri", "kerja keras dan sederhana", "peduli dan mandiri"],
     "a": "B",
-    "e": "Para pemuda memilih kata \"menjunjung\", bukan \"berbahasa satu\": bahasa Indonesia ditempatkan sebagai bahasa persatuan, sementara bahasa daerah tetap hidup dan dihormati.",
-    "r": "Putusan Kongres Pemuda II, 28 Oktober 1928"
+    "e": "Menolak titip absen berarti tidak mau memalsukan kehadiran (jujur), sedangkan selalu datang tepat waktu menunjukkan ketaatan pada aturan jam kerja (disiplin).",
+    "r": "KPK: sembilan nilai antikorupsi (jujur, peduli, mandiri, disiplin, tanggung jawab, kerja keras, sederhana, berani, adil)"
   },
   {
-    "t": "Sejarah Indonesia",
+    "t": "Integritas",
+    "d": "sulit",
+    "q": "Dalam rapat, Rudi satu-satunya yang menyampaikan bahwa harga satuan dalam rencana anggaran jauh di atas harga pasar, padahal rencana itu disusun atasannya dan ia khawatir dinilai tidak loyal. Nilai antikorupsi yang paling menonjol dari sikap Rudi adalah ….",
+    "o": ["mandiri", "sederhana", "berani", "peduli", "kerja keras"],
+    "a": "C",
+    "e": "Rudi menyampaikan kebenaran yang berisiko bagi dirinya sendiri demi mencegah pemborosan anggaran. Itulah nilai berani: berani menyatakan yang benar dan menolak yang salah walaupun berhadapan dengan atasan.",
+    "r": "KPK: sembilan nilai antikorupsi (jujur, peduli, mandiri, disiplin, tanggung jawab, kerja keras, sederhana, berani, adil)"
+  },
+  {
+    "t": "Pancasila",
     "d": "sedang",
-    "q": "Perlawanan terhadap penjajah sebelum abad ke-20 umumnya bersifat kedaerahan dan bertumpu pada pemimpin setempat, sehingga mudah dipatahkan. Sejak berdirinya organisasi seperti Budi Utomo pada 1908, cara perjuangan berubah. Ciri perjuangan baru yang membuatnya lebih efektif adalah ….",
+    "q": "Seorang kepala dinas membagikan bantuan alat pertanian hanya kepada kelompok tani yang mendukungnya saat pilkada, padahal kelompok tani lain juga memenuhi syarat. Kebijakan tersebut paling bertentangan dengan sila ….",
     "o": [
-      "mengandalkan pemimpin kharismatik dari kalangan bangsawan",
-      "dipusatkan pada perlawanan bersenjata di wilayah pedesaan",
-      "bersifat nasional dan terorganisasi, dengan pendidikan sebagai sarana",
-      "bergantung pada bantuan negara lain yang memusuhi Belanda",
-      "dilakukan secara rahasia oleh kelompok-kelompok kecil di setiap daerah jajahan"
+      "Ketuhanan Yang Maha Esa",
+      "Kemanusiaan yang adil dan beradab",
+      "Persatuan Indonesia",
+      "Kerakyatan yang dipimpin oleh hikmat kebijaksanaan dalam permusyawaratan/perwakilan",
+      "Keadilan sosial bagi seluruh rakyat Indonesia"
+    ],
+    "a": "E",
+    "e": "Bantuan pemerintah adalah sumber daya negara yang harus dibagi adil kepada semua yang berhak. Membaginya berdasarkan dukungan politik melanggar keadilan sosial (sila kelima). Sila kedua menyangkut perlakuan yang beradab terhadap martabat manusia, sedangkan persoalan di sini adalah pembagian kesejahteraan.",
+    "r": "Sila kelima Pancasila; Ketetapan MPR No. I/MPR/2003, butir pengamalan sila kelima"
+  },
+  {
+    "t": "Pancasila",
+    "d": "sulit",
+    "q": "Rapat warga membahas penggunaan dana desa. Setelah musyawarah panjang belum tercapai mufakat, sehingga keputusan diambil melalui pemungutan suara. Usulan Pak Darto kalah suara. Sikap Pak Darto yang paling mencerminkan nilai sila keempat Pancasila adalah ….",
+    "o": [
+      "menerima keputusan, tetapi menunggu hasil pelaksanaan untuk membuktikan usulannya lebih baik",
+      "meminta musyawarah dilanjutkan sampai mufakat karena pemungutan suara kurang sesuai sila keempat",
+      "menerima keputusan dengan ikhlas dan ikut melaksanakannya dengan penuh tanggung jawab",
+      "menerima keputusan, tetapi memilih tidak terlibat dalam pelaksanaan karena usulannya kalah",
+      "mengajukan keberatan kepada camat agar keputusan rapat ditinjau ulang sesuai aturan"
     ],
     "a": "C",
-    "e": "Masa pergerakan nasional ditandai organisasi modern yang berwawasan kebangsaan, tidak bergantung pada satu tokoh, dan memakai pendidikan serta pers untuk membangun kesadaran. Karena itu perjuangan tidak lagi mudah dipatahkan per daerah.",
-    "r": "Kebangkitan Nasional, 20 Mei 1908"
+    "e": "Sila keempat mengutamakan musyawarah untuk mufakat; bila tidak tercapai, keputusan suara terbanyak diterima dan dilaksanakan dengan iktikad baik serta rasa tanggung jawab.",
+    "r": "Sila keempat Pancasila: Kerakyatan yang dipimpin oleh hikmat kebijaksanaan dalam permusyawaratan/perwakilan"
   },
   {
-    "t": "Sejarah Indonesia",
+    "t": "UUD 1945",
     "d": "sedang",
-    "q": "Piagam Jakarta yang ditandatangani Panitia Sembilan pada 22 Juni 1945 merupakan kompromi antara golongan kebangsaan dan golongan Islam. Pernyataan yang paling tepat tentang hubungan Piagam Jakarta dengan Pembukaan UUD 1945 adalah ….",
+    "q": "Dalam sebuah diskusi muncul usulan agar presiden yang sudah menjabat dua periode boleh mencalonkan diri lagi karena kinerjanya dinilai sangat baik. Tanggapan yang paling sesuai dengan UUD NRI Tahun 1945 adalah usulan itu ….",
     "o": [
-      "Piagam Jakarta disahkan BPUPKI sebagai Pembukaan UUD tanpa perubahan apa pun",
-      "Piagam Jakarta menjadi rancangan Pembukaan dengan perubahan sila pertama",
-      "Piagam Jakarta dibatalkan dan Pembukaan disusun ulang dari awal",
-      "Piagam Jakarta berlaku sebagai dasar negara sampai tahun 1959",
-      "Piagam Jakarta hanya memuat batang tubuh UUD, bukan pembukaannya"
+      "tidak dapat dilaksanakan kecuali disetujui rakyat melalui referendum",
+      "dapat dilaksanakan melalui undang-undang yang dibuat DPR bersama Presiden",
+      "tidak dapat dilaksanakan tanpa perubahan Pasal 7 oleh MPR",
+      "dapat dilaksanakan bila calon itu diusung oleh partai yang berbeda",
+      "dapat dilaksanakan bila Mahkamah Konstitusi memberi izin"
+    ],
+    "a": "C",
+    "e": "Pasal 7 membatasi presiden memegang jabatan yang sama paling lama dua periode. Ketentuan UUD tidak dapat dikesampingkan oleh survei, undang-undang, atau putusan lembaga lain; perubahannya hanya dapat dilakukan MPR (Pasal 3 ayat 1 dan Pasal 37). UUD juga tidak mengenal referendum sebagai cara mengubahnya.",
+    "r": "UUD NRI Tahun 1945 Pasal 3 ayat (1), Pasal 7, dan Pasal 37"
+  },
+  {
+    "t": "UUD 1945",
+    "d": "sulit",
+    "q": "Warga menilai sebuah peraturan daerah bertentangan dengan undang-undang. Pada waktu yang sama, serikat pekerja menilai sebuah undang-undang bertentangan dengan UUD NRI Tahun 1945. Lembaga yang berwenang menguji peraturan daerah itu dan undang-undang itu secara berturut-turut adalah ….",
+    "o": [
+      "Mahkamah Agung dan Mahkamah Konstitusi",
+      "Mahkamah Konstitusi dan Mahkamah Agung",
+      "Mahkamah Konstitusi untuk keduanya",
+      "Mahkamah Agung untuk keduanya",
+      "DPRD dan DPR"
+    ],
+    "a": "A",
+    "e": "Mahkamah Agung menguji peraturan di bawah undang-undang terhadap undang-undang (Pasal 24A ayat 1), termasuk peraturan daerah. Mahkamah Konstitusi menguji undang-undang terhadap UUD (Pasal 24C ayat 1). DPRD dan DPR membentuk peraturan, bukan mengujinya secara yudisial.",
+    "r": "UUD NRI Tahun 1945 Pasal 24A ayat (1) dan Pasal 24C ayat (1)"
+  },
+  {
+    "t": "NKRI",
+    "d": "sedang",
+    "q": "Sekelompok tokoh mengusulkan agar Indonesia diubah menjadi negara federal melalui perubahan UUD supaya daerah lebih mandiri. Berdasarkan UUD NRI Tahun 1945, usulan tersebut ….",
+    "o": [
+      "dapat diproses bila diajukan sekurang-kurangnya sepertiga anggota MPR",
+      "tidak dapat dilakukan karena bentuk NKRI tidak dapat diubah",
+      "dapat diputuskan melalui referendum yang diselenggarakan KPU",
+      "tidak dapat dilakukan karena hanya Presiden yang berhak mengusulkannya",
+      "dapat diwujudkan melalui undang-undang otonomi khusus"
     ],
     "a": "B",
-    "e": "Piagam Jakarta menjadi rancangan Pembukaan UUD. Pada sidang PPKI 18 Agustus 1945, tujuh kata dalam sila pertamanya dihapus sehingga menjadi \"Ketuhanan Yang Maha Esa\", lalu Pembukaan disahkan. Yang mengesahkan adalah PPKI, bukan BPUPKI.",
-    "r": "Piagam Jakarta 22 Juni 1945; sidang PPKI 18 Agustus 1945"
+    "e": "Pasal 37 ayat (5) menyatakan bentuk Negara Kesatuan Republik Indonesia tidak dapat diubah. Syarat sepertiga anggota MPR (Pasal 37 ayat 1) hanya berlaku untuk mengusulkan perubahan pasal lain, sehingga tidak dapat dipakai untuk mengubah bentuk negara. Usul perubahan pasal UUD pun diajukan anggota MPR, bukan Presiden.",
+    "r": "UUD NRI Tahun 1945 Pasal 37 ayat (1) dan (5)"
+  },
+  {
+    "t": "NKRI",
+    "d": "sedang",
+    "q": "Sebelum 1957, laut teritorial Indonesia hanya 3 mil dari garis pantai setiap pulau, sehingga di antara pulau-pulau terdapat laut bebas yang dapat dilayari kapal asing tanpa izin. Makna Deklarasi Djuanda 13 Desember 1957 yang paling tepat bagi keutuhan NKRI adalah ….",
+    "o": [
+      "laut di antara pulau menjadi pemisah yang dikelola tiap provinsi",
+      "laut di antara pulau menjadi penyatu wilayah, bukan pemisah",
+      "batas laut teritorial setiap pulau diperlebar menjadi 6 mil",
+      "wilayah udara di atas laut bebas menjadi milik Indonesia",
+      "zona ekonomi eksklusif ditetapkan sejauh 200 mil"
+    ],
+    "a": "B",
+    "e": "Deklarasi Djuanda menyatakan laut di sekitar, di antara, dan di dalam kepulauan Indonesia sebagai satu kesatuan wilayah NKRI. Dengan begitu laut menjadi pemersatu pulau-pulau, bukan lagi celah laut bebas. Zona ekonomi eksklusif adalah ketentuan lain yang datang belakangan.",
+    "r": "Deklarasi Djuanda 13 Desember 1957; UU No. 6 Tahun 1996 tentang Perairan Indonesia"
+  },
+  {
+    "t": "Bhinneka Tunggal Ika",
+    "d": "mudah",
+    "q": "Di sebuah kelurahan, warga dari berbagai suku dan agama bergotong royong membangun rumah ibadah salah satu agama, sementara umat agama lain menjaga keamanan dan menyiapkan konsumsi. Peristiwa itu paling tepat menggambarkan makna Bhinneka Tunggal Ika, yaitu ….",
+    "o": [
+      "perbedaan budaya perlu dilebur menjadi satu budaya nasional",
+      "perbedaan tidak menghalangi warga untuk bersatu mencapai tujuan bersama",
+      "kerukunan tercapai bila setiap kelompok tinggal di wilayahnya sendiri secara terpisah",
+      "kelompok mayoritas wajib menanggung kebutuhan kelompok minoritas",
+      "warga yang berbeda agama sebaiknya menyeragamkan cara beribadah"
+    ],
+    "a": "B",
+    "e": "Bhinneka Tunggal Ika berarti berbeda-beda tetapi tetap satu. Perbedaan dipertahankan, bukan dilebur atau diseragamkan, dan warga tetap bersatu untuk tujuan bersama.",
+    "r": "Kakawin Sutasoma karya Mpu Tantular; UUD NRI Tahun 1945 Pasal 36A"
+  },
+  {
+    "t": "Bhinneka Tunggal Ika",
+    "d": "sulit",
+    "q": "Rina bekerja di kantor yang pegawainya berasal dari berbagai suku dan agama. Menjelang perayaan hari besar keagamaan rekan yang berbeda agama, kantor mengadakan acara kebersamaan. Sikap Rina yang paling mencerminkan semangat Bhinneka Tunggal Ika adalah ….",
+    "o": [
+      "hadir dan ikut serta dalam seluruh rangkaian acara, termasuk ritual ibadahnya",
+      "hadir dan membantu kelancaran acara tanpa mengikuti ritual ibadah agama lain",
+      "hadir sebagai tamu bila diundang secara resmi oleh panitia atau atasannya",
+      "mengusulkan agar acara kebersamaan diadakan tanpa unsur keagamaan apa pun",
+      "tidak hadir, tetapi mengirim ucapan selamat kepada rekan yang merayakannya"
+    ],
+    "a": "B",
+    "e": "Bhinneka Tunggal Ika berarti menghargai perbedaan sambil menjaga persatuan. Ikut membantu acara kebersamaan menunjukkan toleransi, sedangkan tidak mengikuti ritual agama lain tetap menghormati keyakinan masing-masing.",
+    "r": "Semboyan Bhinneka Tunggal Ika; sila ketiga Pancasila"
   },
   {
     "t": "Bahasa Indonesia",
     "d": "mudah",
-    "q": "Seorang menteri akan menyampaikan pidato resmi dalam sidang Perserikatan Bangsa-Bangsa di New York. Berdasarkan UU No. 24 Tahun 2009, bahasa yang wajib dipakai dalam pidato itu adalah ….",
+    "q": "Bacalah paragraf berikut.\n\nLayanan administrasi daring memberi banyak kemudahan bagi warga. Warga kini dapat mengurus akta kelahiran, surat pindah, dan izin usaha tanpa datang ke kantor. Pengurusan yang dulu memakan waktu berhari-hari kini dapat selesai dalam hitungan jam. Biaya transportasi yang harus dikeluarkan warga pun berkurang.\n\nIde pokok paragraf tersebut adalah ….",
     "o": [
-      "bahasa Inggris, karena forumnya bersifat internasional",
-      "bahasa resmi PBB yang paling dikuasai menteri tersebut",
-      "bahasa Indonesia, dan dapat disertai terjemahan",
-      "bahasa Indonesia, hanya bila tidak tersedia penerjemah",
-      "bahasa daerah menteri untuk menonjolkan budaya bangsa"
-    ],
-    "a": "C",
-    "e": "Pasal 28 UU No. 24 Tahun 2009 mewajibkan bahasa Indonesia dalam pidato resmi Presiden, Wakil Presiden, dan pejabat negara lainnya, baik di dalam maupun di luar negeri. Terjemahan atau juru bahasa boleh menyertai agar pendengar memahaminya.",
-    "r": "UU No. 24 Tahun 2009 Pasal 28"
-  },
-  {
-    "t": "Bahasa Indonesia",
-    "d": "sedang",
-    "q": "Kalimat yang seluruh katanya baku adalah ….",
-    "o": [
-      "Hasil analisa tim menunjukkan resiko proyek cukup tinggi.",
-      "Hasil analisis tim menunjukkan risiko proyek cukup tinggi.",
-      "Hasil analisis tim menunjukan resiko proyek cukup tinggi.",
-      "Hasil analisa tim menunjukan risiko projek cukup tinggi.",
-      "Hasil analisis team menunjukkan risiko proyek cukup tinggi."
+      "jenis dokumen yang dapat diurus warga melalui aplikasi daring",
+      "kemudahan yang diberikan layanan administrasi daring bagi warga",
+      "waktu pengurusan dokumen kependudukan yang semakin singkat",
+      "berkurangnya biaya transportasi yang dikeluarkan oleh warga",
+      "kewajiban warga untuk datang langsung ke kantor pemerintahan"
     ],
     "a": "B",
-    "e": "Bentuk baku: analisis (bukan analisa), risiko (bukan resiko), menunjukkan (bukan menunjukan), proyek (bukan projek), dan tim (bukan team).",
-    "r": "Kamus Besar Bahasa Indonesia (KBBI) dan Ejaan Bahasa Indonesia yang Disempurnakan (EYD) Edisi V"
+    "e": "Ide pokok terletak pada kalimat pertama (paragraf deduktif): layanan administrasi daring memberi banyak kemudahan bagi warga. Kalimat-kalimat berikutnya hanya rincian kemudahan itu: jenis dokumen, waktu yang singkat, dan biaya yang berkurang.",
+    "r": "Pedoman membaca pemahaman: ide pokok dan simpulan paragraf"
   },
   {
     "t": "Bahasa Indonesia",
     "d": "sedang",
-    "q": "Penulisan kata depan dan imbuhan yang tepat terdapat pada kalimat ….",
+    "q": "Bacalah paragraf berikut.\n\nDalam sepuluh tahun terakhir, luas hutan bakau di pesisir utara sebuah kabupaten menyusut hampir separuhnya karena dijadikan tambak. Sejak itu, abrasi menggerus permukiman nelayan hingga puluhan meter. Hasil tangkapan kepiting dan udang alam juga terus menurun karena tempat berkembang biaknya hilang. Kerusakan hutan bakau ternyata merugikan warga pesisir dari berbagai sisi.\n\nIde pokok paragraf tersebut adalah ….",
     "o": [
-      "Berkas itu diletakkan dimeja kepala bagian.",
-      "Berkas itu di letakkan di meja kepala bagian.",
-      "Berkas itu diletakkan di meja kepala bagian.",
-      "Berkas itu di letakkan dimeja kepala bagian.",
-      "Berkas itu diletakkan di-meja kepala bagian."
+      "alih fungsi hutan bakau menjadi tambak di pesisir utara kabupaten",
+      "abrasi yang terus menggerus permukiman nelayan di pesisir utara",
+      "kerusakan hutan bakau merugikan warga pesisir dari berbagai sisi",
+      "menurunnya hasil tangkapan kepiting dan udang alam para nelayan",
+      "pentingnya menanam kembali hutan bakau yang telah rusak di pesisir"
     ],
     "a": "C",
-    "e": "\"di\" sebagai imbuhan ditulis serangkai dengan kata kerja (diletakkan), sedangkan \"di\" sebagai kata depan ditulis terpisah dari kata yang mengikutinya (di meja).",
-    "r": "Ejaan Bahasa Indonesia yang Disempurnakan (EYD) Edisi V, penulisan kata depan"
+    "e": "Paragraf ini induktif: rincian tentang penyusutan bakau, abrasi, dan turunnya tangkapan disimpulkan pada kalimat terakhir, yaitu kerusakan hutan bakau merugikan warga pesisir dari berbagai sisi. Ajakan menanam kembali tidak dinyatakan dalam paragraf.",
+    "r": "Pedoman membaca pemahaman: ide pokok dan simpulan paragraf"
+  },
+  {
+    "t": "Bahasa Indonesia",
+    "d": "sedang",
+    "q": "Bacalah paragraf berikut.\n\nSebuah survei terhadap 1.200 pegawai menunjukkan bahwa pegawai yang bekerja dengan jam kerja fleksibel lebih jarang mengambil cuti sakit. Mereka juga melaporkan tingkat stres yang lebih rendah. Namun, produktivitas mereka tidak berbeda jauh dengan pegawai yang bekerja dengan jam kerja tetap.\n\nSimpulan yang paling tepat berdasarkan paragraf tersebut adalah ….",
+    "o": [
+      "jam kerja fleksibel membuat produktivitas pegawai meningkat jauh lebih tinggi",
+      "pegawai dengan jam kerja tetap lebih produktif daripada pegawai berjam kerja fleksibel",
+      "pegawai berjam kerja fleksibel cenderung lebih sehat, sedangkan produktivitasnya relatif sama",
+      "semua instansi pemerintah harus segera menerapkan jam kerja yang fleksibel",
+      "tingkat stres pegawai tidak berkaitan dengan jumlah cuti sakit yang mereka ambil"
+    ],
+    "a": "C",
+    "e": "Paragraf menyebut dua hal: pegawai berjam kerja fleksibel lebih jarang sakit dan kurang stres, tetapi produktivitasnya tidak berbeda jauh. Simpulan yang tepat merangkum keduanya. Kenaikan produktivitas bertentangan dengan isi paragraf, dan kewajiban bagi semua instansi tidak dapat ditarik dari satu survei.",
+    "r": "Pedoman membaca pemahaman: ide pokok dan simpulan paragraf"
+  },
+  {
+    "t": "Bahasa Indonesia",
+    "d": "sulit",
+    "q": "Bacalah paragraf berikut.\n\nPada 2023 sebuah kota memasang lampu penerangan di 40 ruas jalan yang sebelumnya gelap. Setahun kemudian, laporan pencurian kendaraan di ruas-ruas tersebut turun 35%, sedangkan di ruas jalan lain yang tidak mendapat lampu baru hanya turun 5%. Pada periode yang sama, jumlah patroli polisi di seluruh kota tidak berubah.\n\nSimpulan yang paling tepat berdasarkan paragraf tersebut adalah ….",
+    "o": [
+      "turunnya pencurian kendaraan terutama disebabkan oleh bertambahnya patroli polisi",
+      "pencurian kendaraan di seluruh kota itu sudah tidak lagi menjadi masalah",
+      "lampu jalan baru kemungkinan ikut menekan pencurian kendaraan di ruas itu",
+      "lampu jalan pasti menghapus pencurian kendaraan di mana pun lampu itu dipasang",
+      "ruas jalan tanpa lampu baru tidak mengalami penurunan pencurian sama sekali"
+    ],
+    "a": "C",
+    "e": "Penurunan di ruas yang diberi lampu (35%) jauh lebih besar daripada di ruas lain (5%), sedangkan patroli tidak berubah, sehingga lampu jalan kemungkinan besar ikut berperan. Patroli tidak bertambah; ruas lain tetap turun 5%; dan kata \"pasti\" atau \"di mana pun\" menyimpulkan lebih jauh daripada datanya.",
+    "r": "Pedoman membaca pemahaman: ide pokok dan simpulan paragraf"
+  },
+  {
+    "t": "Bahasa Indonesia",
+    "d": "mudah",
+    "q": "Kalimat berikut yang paling efektif adalah ….",
+    "o": [
+      "Bagi peserta yang terlambat tidak diperkenankan masuk ruang ujian.",
+      "Para peserta-peserta yang terlambat tidak diperkenankan masuk ruang ujian.",
+      "Peserta yang terlambat tidak diperkenankan masuk ruang ujian.",
+      "Peserta yang terlambat datang tidak diperkenankan untuk masuk ke dalam ruang ujian.",
+      "Kepada peserta yang terlambat tidak diperkenankan masuk ruang ujian."
+    ],
+    "a": "C",
+    "e": "Kata \"bagi\" dan \"kepada\" di awal kalimat membuat kalimat kehilangan subjek; \"para peserta-peserta\" memakai dua penanda jamak; \"datang\", \"untuk\", dan \"ke dalam\" adalah pemborosan kata.",
+    "r": "Pedoman kalimat efektif; Ejaan Bahasa Indonesia yang Disempurnakan (EYD) Edisi V"
   }
 ]

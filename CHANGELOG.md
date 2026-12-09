@@ -2,12 +2,26 @@
 
 Perubahan yang terasa bagi pengguna, per versi. Berkas ini dibuat dari `src/data/changelog.ts` dengan `npm run changelog`; jangan diedit langsung.
 
-## 1.22.0 (2026-12-09)
+## 1.24.0 (2026-12-09)
 
 - Kartu Hafalan TWK kini dibagi empat tab: Dasar negara (lima sila berjajar dan empat alinea Pembukaan), Pasal UUD 1945 (peta bab dengan pasal yang dibuka di sampingnya), Lembaga negara (dikelompokkan per cabang kekuasaan), dan Materi TWK. Di atasnya ada tumpukan "kartu untuk hari ini" dan kemajuan setiap kelompok.
 - Ulangan kartu kini satu kartu besar per layar dengan bilah kemajuan, empat tombol nilai yang menyebut kapan kartu muncul lagi, dan tautan ke seluruh pasalnya.
 - Kamus Rumus TIU kini menampilkan satu topik per halaman. Rumus ditulis di papan tersendiri, pola silogisme berupa premis dan kesimpulan, deret bertingkat digambar dengan selisihnya, dan jawaban contoh baru terlihat setelah menekan "Lihat jawaban". Setiap topik punya tombol "Latihan 10 soal".
 - Lab Pola dibuka dengan galeri delapan jenis soal bergambar. Pilihan jawaban kini berupa ubin A sampai E, dan hasilnya langsung menyebut jawaban Anda dan jawaban yang benar di atas pembahasan.
+
+## 1.23.0 (2026-12-09)
+
+- Kini ada 10 set Tryout SKD: 2 set trial terbuka untuk semua akun, dan 8 set Tryout Premium untuk pelanggan bulanan atau lifetime. Akun trial melihat 8 set premium itu sebagai kartu terkunci.
+- Soal di set premium disusun agar jawaban tidak bisa ditebak dari panjang pilihannya, baik di TWK, TIU, maupun TKP.
+
+## 1.22.0 (2026-12-08)
+
+- Set SKD baru mengikuti kisi-kisi SKD terbaru, termasuk jumlah soalnya: TWK 30 soal (Nasionalisme 6, Bela Negara 5, Integritas 6, 4 Konsensus Kebangsaan 8, Bahasa Indonesia 5) dan TIU 35 soal (misalnya Silogisme 3, Penalaran Induktif 3, Perbandingan Kuantitatif 4, Analogi Gambar 4). TKP dibagi sebanding per aspek.
+- Topik yang tidak ada di kisi-kisi terbaru tidak dibuat lagi: Analogi Verbal, Pemahaman Bacaan, Jarak-Waktu-Kecepatan, Sejarah Indonesia, Figural Berbeda, dan Transformasi Figural. Set varian dan latihan ulang dari soal lama memakai topik penggantinya. Soal lama di Bank Soal tetap ada, dan soal gambar lama tetap bisa dicoba di Lab Pola.
+- Topik baru Penalaran Induktif, perbandingan kuantitatif model kecukupan data, silogisme dua atau tiga premis, dan "operasi setara" (pasangan pecahan, desimal, dan persen yang bernilai sama) yang jawabannya diperiksa otomatis.
+- Soal TWK mengikuti bentuk soal kisi-kisi: tantangan era digital untuk Nasionalisme, sembilan nilai antikorupsi dan teladan pahlawan untuk Integritas, wewenang lembaga negara untuk UUD 1945, serta ide pokok, kesimpulan, dan kalimat efektif untuk Bahasa Indonesia.
+- Halaman Kisi-kisi SKD menampilkan jumlah soal dan bentuk soal setiap sub-materi.
+- Tryout Perdana Edisi 5 otomatis ditambahkan ke setiap akun, dengan jumlah soal per sub-materi persis seperti kisi-kisi terbaru: soal Sejarah, Analogi Verbal, dan Jarak-Waktu-Kecepatan diganti soal era digital, nilai antikorupsi, ide pokok dan kesimpulan bacaan, penalaran induktif, kecukupan data, operasi setara, dan optimasi biaya. Set edisi sebelumnya tetap ada beserta riwayat ujiannya.
 
 ## 1.21.1 (2026-12-08)
 

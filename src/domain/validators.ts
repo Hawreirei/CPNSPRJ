@@ -1,4 +1,4 @@
-import { NEAREST_VALUE, NUMERIC_TOPICS } from './blueprint';
+import { EQUAL_PAIRS, NEAREST_VALUE, NUMERIC_TOPICS } from './blueprint';
 import { approxEqual, evaluateExpression, parseNumeric } from './numeric';
 import { reportFlag } from './quality';
 import type { Flag, OptionLabel, Question } from './types';
@@ -79,7 +79,7 @@ const GIVEAWAY_MIN_LENGTH = 25;
  */
 export function checkGiveaway(q: Question): Flag[] {
   if (q.source === 'import' || q.source === 'procedural' || q.options.length !== 5) return [];
-  if (q.options.some((o) => o.figure || parseNumeric(o.text) !== null || relationOf(o.text) || equationHolds(o.text) !== undefined)) return [];
+  if (q.options.some((o) => o.figure || parseNumeric(o.text) !== null || relationOf(o.text) || equationHolds(o.text, q.topic === EQUAL_PAIRS) !== undefined)) return [];
   const best = keyIndex(q);
   if (best < 0) return [];
   const len = q.options.map((o) => o.text.replace(/\s+/g, ' ').trim().length);
@@ -134,8 +134,9 @@ export function checkTkp(q: Question): Flag[] {
 /** Recompute the numerical answer with mathjs and compare it to the key. */
 export function checkMath(q: Question): { question: Question; flags: Flag[] } {
   // "26 × 36 = 24 × 39": each option is an equation, and only the key holds. No expression needed.
-  if (q.options.length && q.options.every((o) => equationHolds(o.text) !== undefined)) {
-    const matches = q.options.filter((o) => equationHolds(o.text)).map((o) => o.label);
+  const pairs = q.topic === EQUAL_PAIRS;
+  if (q.options.length && q.options.every((o) => equationHolds(o.text, pairs) !== undefined)) {
+    const matches = q.options.filter((o) => equationHolds(o.text, pairs)).map((o) => o.label);
     return settle(q, matches, {
       result: matches.length === 1 ? `hanya persamaan opsi ${matches[0]} yang benar` : '',
       many: 'Lebih dari satu persamaan di pilihan jawaban yang benar.',
@@ -235,8 +236,9 @@ function settle(q: Question, matches: OptionLabel[], text: { result: string; man
 }
 
 /** "26 × 36 = 24 × 39" as whether it holds; undefined when the text is not an equation of two numbers. */
-export function equationHolds(text: string): boolean | undefined {
-  const sides = text.replace(/\$/g, '').split('=');
+export function equationHolds(text: string, pairs = false): boolean | undefined {
+  // An equal-pairs option may also be two values joined by "dan" ("30% + 7/25 dan 0,75 − 0,15").
+  const sides = text.replace(/\$/g, '').split(pairs ? /=|\s+dan\s+/ : '=');
   if (sides.length !== 2) return undefined;
   const [a, b] = sides.map((x) => parseNumeric(x));
   return a === null || b === null ? undefined : approxEqual(a, b);
