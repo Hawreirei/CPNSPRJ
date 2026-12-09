@@ -1,202 +1,210 @@
 [
   {
     "t": "Silogisme",
-    "d": "mudah",
-    "q": "Tidak ada ikan yang bernapas dengan paru-paru. Semua mamalia laut bernapas dengan paru-paru. Lumba-lumba termasuk mamalia laut. Kesimpulan yang sah adalah ….",
-    "o": ["Lumba-lumba adalah ikan.", "Lumba-lumba bukan ikan.", "Sebagian ikan adalah mamalia laut.", "Lumba-lumba bernapas dengan insang.", "Tidak dapat disimpulkan."],
-    "a": "B",
-    "e": "Dari premis kedua dan ketiga: lumba-lumba bernapas dengan paru-paru. Karena tidak ada ikan yang bernapas dengan paru-paru, lumba-lumba pasti bukan ikan. Sebaliknya, tidak ada mamalia laut yang termasuk ikan."
-  },
-  {
-    "t": "Silogisme",
-    "d": "sedang",
-    "q": "Sebagian peserta pelatihan berasal dari kawasan timur Indonesia. Semua peserta pelatihan menerima sertifikat. Kesimpulan yang tepat adalah ….",
+    "d": "sulit",
+    "q": "Tidak ada pegawai yang terlambat mendapat tunjangan kinerja penuh. Sebagian pegawai bagian umum terlambat. Kesimpulan yang pasti benar adalah ….",
     "o": [
-      "Semua yang berasal dari kawasan timur menerima sertifikat.",
-      "Sebagian peserta pelatihan tidak menerima sertifikat.",
-      "Sebagian penerima sertifikat berasal dari kawasan timur Indonesia.",
-      "Semua penerima sertifikat berasal dari kawasan timur Indonesia.",
-      "Tidak ada penerima sertifikat yang berasal dari kawasan timur."
+      "Semua pegawai bagian umum tidak mendapat tunjangan kinerja penuh.",
+      "Sebagian pegawai bagian umum tidak mendapat tunjangan kinerja penuh.",
+      "Sebagian pegawai yang mendapat tunjangan penuh bukan pegawai bagian umum.",
+      "Semua pegawai yang tidak terlambat mendapat tunjangan kinerja penuh.",
+      "Tidak dapat ditarik kesimpulan."
     ],
-    "a": "C",
-    "e": "Peserta dari kawasan timur pasti menerima sertifikat karena semua peserta menerimanya. Jadi sebagian penerima sertifikat berasal dari kawasan timur. Tidak bisa disimpulkan tentang semua orang dari kawasan timur."
+    "a": "B",
+    "e": "Pegawai bagian umum yang terlambat pasti tidak mendapat tunjangan penuh, jadi sebagian pegawai bagian umum tidak mendapatkannya. Tidak ada keterangan tentang pegawai bagian umum lainnya atau tentang pegawai yang tidak terlambat."
   },
   {
     "t": "Silogisme",
     "d": "sulit",
-    "q": "Semua ASN wajib menjunjung kode etik. Sebagian pegawai kontrak bukan ASN. Kesimpulan yang tepat adalah ….",
+    "q": "Pernyataan yang setara (ekuivalen) dengan \"Jika laporan terlambat, tunjangan ditunda\" adalah ….",
     "o": [
-      "Sebagian pegawai kontrak tidak wajib menjunjung kode etik.",
-      "Semua pegawai kontrak wajib menjunjung kode etik.",
-      "Sebagian pegawai kontrak adalah ASN.",
-      "Tidak ada pegawai kontrak yang wajib menjunjung kode etik.",
-      "Tidak dapat ditarik kesimpulan yang pasti."
+      "Jika tunjangan ditunda, laporan terlambat.",
+      "Jika laporan tidak terlambat, tunjangan tidak ditunda.",
+      "Laporan tidak terlambat atau tunjangan ditunda.",
+      "Laporan terlambat dan tunjangan tidak ditunda.",
+      "Laporan terlambat atau tunjangan ditunda."
     ],
-    "a": "E",
-    "e": "Premis hanya mengatur ASN. Bagi yang bukan ASN, premis tidak menyatakan apa pun, sehingga \"tidak wajib\" tidak bisa disimpulkan. \"Sebagian bukan\" juga tidak menjamin \"sebagian adalah\". Maka tidak ada kesimpulan pasti."
-  },
-  {
-    "t": "Penalaran Induktif",
-    "d": "mudah",
-    "q": "Perpustakaan di Desa A, B, dan C menambah koleksi buku cerita anak dan mengadakan kegiatan mendongeng setiap pekan. Dalam setahun, jumlah anak yang berkunjung ke ketiga perpustakaan itu meningkat lebih dari dua kali lipat. Desa D berencana melakukan hal yang sama. Kesimpulan yang paling mungkin adalah ….",
-    "o": [
-      "kunjungan anak ke perpustakaan Desa D pasti naik tepat dua kali lipat",
-      "kegiatan mendongeng tidak memengaruhi minat anak datang ke perpustakaan",
-      "anak-anak di Desa D lebih suka bermain daripada datang ke perpustakaan",
-      "kunjungan anak ke perpustakaan Desa D kemungkinan besar meningkat",
-      "perpustakaan Desa D akan kekurangan buku karena terlalu banyak pengunjung"
-    ],
-    "a": "D",
-    "e": "Tiga desa yang melakukan langkah sama mengalami kenaikan kunjungan, sehingga Desa D kemungkinan besar mengalami hal serupa. Besarnya kenaikan tidak dapat dipastikan, dan pilihan lain tidak didukung fakta."
-  },
-  {
-    "t": "Penalaran Induktif",
-    "d": "sedang",
-    "q": "Dalam sebulan, 18 dari 20 pegawai yang terlambat masuk kantor tinggal di wilayah timur kota. Selama bulan itu, jalan utama dari wilayah timur menuju kantor sedang diperbaiki sehingga hanya satu lajur yang dapat dilalui. Pegawai dari wilayah lain jarang terlambat. Kesimpulan yang paling mungkin adalah ….",
-    "o": [
-      "pegawai yang tinggal di wilayah timur kota memang kurang disiplin",
-      "perbaikan jalan kemungkinan menjadi penyebab utama keterlambatan pegawai bulan itu",
-      "pegawai dari wilayah lain tidak pernah terlambat masuk kantor sama sekali",
-      "keterlambatan pegawai akan tetap tinggi walaupun perbaikan jalan sudah selesai",
-      "kantor perlu segera dipindahkan ke wilayah timur kota agar tidak ada yang terlambat"
-    ],
-    "a": "B",
-    "e": "Hampir semua yang terlambat melewati jalan yang sedang diperbaiki, sedangkan pegawai dari wilayah lain jarang terlambat, sehingga perbaikan jalan adalah penyebab yang paling mungkin. \"Kurang disiplin\" tidak didukung data, dan \"tidak pernah\" bertentangan dengan kata \"jarang\"."
-  },
-  {
-    "t": "Penalaran Induktif",
-    "d": "sulit",
-    "q": "Puskesmas mengirim pesan singkat pengingat jadwal imunisasi kepada orang tua balita di tiga desa. Di Desa A dan B, yang sinyal telepon selulernya baik, kehadiran imunisasi naik dari 60% menjadi 85%. Di Desa C, yang sebagian besar wilayahnya tidak terjangkau sinyal, kehadirannya tetap sekitar 60%. Kesimpulan yang paling mungkin adalah ….",
-    "o": [
-      "pesan pengingat tidak berpengaruh terhadap kehadiran imunisasi balita",
-      "orang tua di Desa C kurang peduli terhadap kesehatan anak-anaknya",
-      "kehadiran imunisasi di semua desa pasti naik menjadi 85% bila diberi pesan",
-      "imunisasi di Desa C sebaiknya dihentikan karena kehadirannya rendah",
-      "pesan pengingat kemungkinan efektif di desa yang pesannya dapat diterima"
-    ],
-    "a": "E",
-    "e": "Kehadiran naik hanya di desa yang sinyalnya baik, sehingga pesan pengingat kemungkinan efektif bila pesan itu sampai ke orang tua. Di Desa C pesan kemungkinan tidak diterima, jadi tidak dapat disimpulkan bahwa orang tuanya kurang peduli."
-  },
-  {
-    "t": "Penalaran Analitis",
-    "d": "mudah",
-    "q": "Dalam lomba lari, Rudi finis sebelum Sari. Tono finis setelah Sari, tetapi sebelum Wati. Hana finis tepat setelah Rudi. Tidak ada yang finis bersamaan. Siapa yang finis di urutan ketiga?",
-    "o": ["Hana", "Rudi", "Sari", "Tono", "Wati"],
     "a": "C",
-    "e": "Dari syarat pertama dan kedua: Rudi, lalu Sari, Tono, dan Wati berurutan sesudahnya. Hana tepat setelah Rudi, sehingga urutannya Rudi, Hana, Sari, Tono, Wati. Urutan ketiga adalah Sari."
+    "e": "\"Jika p, maka q\" setara dengan \"bukan p atau q\". Kebalikan dan invers tidak setara, sedangkan \"p dan bukan q\" adalah ingkarannya."
   },
   {
-    "t": "Penalaran Analitis",
-    "d": "sedang",
-    "q": "Seorang auditor mengunjungi lima kantor cabang (K, L, M, N, dan O) dalam lima hari berturut-turut, satu kantor per hari. K dikunjungi pada hari keempat. M dikunjungi sebelum K. N dikunjungi tepat sehari sebelum O. L tidak dikunjungi pada hari pertama. Kantor yang dikunjungi pada hari kelima adalah ….",
-    "o": ["K", "L", "M", "N", "O"],
+    "t": "Silogisme",
+    "d": "sulit",
+    "q": "Proposal didanai hanya jika lolos seleksi administrasi. Semua proposal dari kampus X tidak lolos seleksi administrasi. Kesimpulan yang pasti benar adalah ….",
+    "o": [
+      "Sebagian proposal dari kampus X didanai.",
+      "Tidak ada proposal dari kampus X yang didanai.",
+      "Semua proposal yang tidak didanai berasal dari kampus X.",
+      "Proposal yang lolos seleksi administrasi pasti didanai.",
+      "Tidak dapat ditarik kesimpulan."
+    ],
     "a": "B",
-    "e": "Hari keempat milik K, jadi pasangan N–O hanya muat di hari 1–2 atau 2–3. Jika N–O di hari 1–2, M harus di hari 3 (sebelum K) dan L di hari 5. Jika N–O di hari 2–3, L tidak boleh di hari 1, sehingga M di hari 1 dan L di hari 5. Pada kedua kemungkinan, hari kelima adalah L."
+    "e": "\"Didanai hanya jika lolos\" berarti setiap proposal yang didanai pasti lolos. Karena proposal kampus X tidak lolos, tidak ada yang didanai. Lolos seleksi tidak menjamin didanai."
+  },
+  {
+    "t": "Penalaran Induktif",
+    "d": "sulit",
+    "q": "Tiga kecamatan menambah jadwal pengangkutan sampah menjadi dua kali seminggu, dan tumpukan sampah liar di sana berkurang. Dua kecamatan lain tetap mengangkut sampah sekali seminggu tetapi menambah tong sampah, dan tumpukan sampah liarnya tidak berubah. Kesimpulan yang paling mungkin adalah ….",
+    "o": [
+      "tong sampah tidak berguna untuk mengurangi sampah liar di kecamatan",
+      "frekuensi pengangkutan lebih berpengaruh daripada jumlah tong sampah",
+      "warga di dua kecamatan itu tidak peduli pada kebersihan lingkungan",
+      "pengangkutan sampah sebaiknya dilakukan setiap hari di semua kecamatan",
+      "tumpukan sampah liar berkurang karena warga mendapat sanksi tegas"
+    ],
+    "a": "B",
+    "e": "Perubahan hanya terjadi di kecamatan yang menambah jadwal pengangkutan. Data tidak menunjukkan tong sampah sama sekali tidak berguna atau adanya sanksi."
+  },
+  {
+    "t": "Penalaran Induktif",
+    "d": "sulit",
+    "q": "Di lima sekolah, kelas yang memakai metode diskusi kelompok mencatat kenaikan nilai rata-rata pada mata pelajaran IPS, tetapi tidak pada matematika. Kelas yang tetap memakai ceramah tidak mencatat perubahan pada kedua mata pelajaran. Kesimpulan yang paling mungkin adalah ….",
+    "o": [
+      "metode diskusi kelompok selalu meningkatkan nilai siswa",
+      "manfaat diskusi kelompok tampaknya bergantung pada mata pelajarannya",
+      "matematika tidak dapat diajarkan dengan metode diskusi kelompok",
+      "guru matematika di lima sekolah itu kurang menguasai metode diskusi kelompok",
+      "metode ceramah sebaiknya dihapus dari semua mata pelajaran"
+    ],
+    "a": "B",
+    "e": "Kenaikan hanya terjadi pada IPS, sehingga pengaruh metode itu tampak berbeda menurut mata pelajaran. Data tidak menilai kemampuan guru."
+  },
+  {
+    "t": "Penalaran Induktif",
+    "d": "sulit",
+    "q": "Sebuah bank mengirim SMS pengingat tiga hari sebelum jatuh tempo cicilan. Nasabah yang sebelumnya sering terlambat menjadi lebih sering membayar tepat waktu, sedangkan nasabah yang sejak awal selalu tepat waktu tidak berubah. Kesimpulan yang paling mungkin adalah ….",
+    "o": [
+      "SMS pengingat membuat semua nasabah membayar cicilan tepat waktu",
+      "SMS pengingat terutama membantu nasabah yang biasa terlambat",
+      "nasabah yang selalu tepat waktu tidak membaca SMS dari bank",
+      "bank sebaiknya menghentikan SMS bagi nasabah yang tepat waktu",
+      "nasabah terlambat membayar karena tidak memiliki cukup uang"
+    ],
+    "a": "B",
+    "e": "Perubahan hanya terlihat pada nasabah yang sebelumnya sering terlambat. Nasabah yang selalu tepat waktu memang tidak punya ruang untuk berubah, bukan berarti tidak membaca SMS."
   },
   {
     "t": "Penalaran Analitis",
     "d": "sulit",
-    "q": "Enam peserta rapat (P, Q, R, S, T, dan U) duduk mengelilingi meja bundar dengan jarak sama. P duduk berhadapan dengan S. Q duduk bersebelahan dengan P. T duduk bersebelahan dengan S. R tidak duduk bersebelahan dengan Q. U tidak duduk bersebelahan dengan P. Pernyataan yang pasti benar adalah ….",
-    "o": ["R duduk bersebelahan dengan P.", "T duduk berhadapan dengan Q.", "U duduk bersebelahan dengan Q.", "R duduk berhadapan dengan T.", "Q duduk bersebelahan dengan S."],
+    "q": "Enam orang (F, G, H, I, J, dan K) duduk mengelilingi meja bundar dengan enam kursi berjarak sama.\n(1) F duduk berhadapan dengan I.\n(2) G duduk bersebelahan dengan F.\n(3) H tidak duduk bersebelahan dengan G.\n(4) J duduk bersebelahan dengan I.\n(5) K tidak duduk bersebelahan dengan J.\nJika K duduk bersebelahan dengan F, orang yang duduk berhadapan dengan G adalah ….",
+    "o": ["H", "I", "J", "K", "F"],
     "a": "A",
-    "e": "Beri nomor kursi 1–6 melingkar: P di 1, S di 4 (berhadapan), Q di 2. Kursi 3, 5, dan 6 untuk R, T, dan U. T bersebelahan dengan S, jadi T di 3 atau 5. R tidak bersebelahan dengan Q, jadi R tidak di 3. U tidak bersebelahan dengan P, jadi U tidak di 6. Kemungkinannya hanya T-3, U-5, R-6 atau U-3, T-5, R-6. R selalu di kursi 6, yang bersebelahan dengan P. Pernyataan tentang T, U, dan R berhadapan hanya benar pada salah satu susunan, dan Q tidak pernah bersebelahan dengan S."
+    "e": "Dua kursi di sebelah F diisi G dan K. Dua kursi di sebelah I diisi J dan H. K tidak boleh bersebelahan dengan J, sehingga K bersebelahan dengan H dan G bersebelahan dengan J. Susunannya F, G, J, I, H, K, sehingga G berhadapan dengan H."
+  },
+  {
+    "t": "Penalaran Analitis",
+    "d": "sulit",
+    "q": "Ani, Budi, Citra, dan Doni masing-masing pergi ke kota yang berbeda (Medan, Makassar, Kupang, Ambon) dengan kendaraan yang berbeda (pesawat, kapal, bus, kereta).\n(1) Ani tidak pergi ke Ambon.\n(2) Budi pergi ke Kupang atau Ambon.\n(3) Yang naik kapal pergi ke Makassar atau Ambon.\n(4) Yang naik kereta pergi ke Medan.\n(5) Citra dan Doni tidak naik kendaraan darat.\n(6) Doni tidak pergi ke Makassar.\n(7) Yang naik pesawat tidak pergi ke Ambon.\nPernyataan yang pasti benar adalah ….",
+    "o": ["Doni naik kapal ke Ambon", "Budi naik bus menuju Kupang", "Citra naik pesawat", "Citra pergi ke Makassar", "Doni pergi ke Ambon"],
+    "a": "D",
+    "e": "Citra dan Doni naik pesawat atau kapal, sehingga Ani dan Budi naik bus atau kereta. Budi tidak ke Medan, jadi Budi naik bus dan Ani naik kereta ke Medan. Ada dua kemungkinan: Citra (pesawat) ke Makassar dan Doni (kapal) ke Ambon, atau Citra (kapal) ke Makassar dan Doni (pesawat) ke Kupang. Hanya \"Citra pergi ke Makassar\" yang benar pada keduanya."
+  },
+  {
+    "t": "Penalaran Analitis",
+    "d": "sulit",
+    "q": "Lima pegawai (K, L, M, N, dan O) berusia berbeda dan semuanya bilangan bulat. K tiga tahun lebih tua daripada L. M lebih muda daripada L, tetapi lebih tua daripada N. O lebih tua daripada K, dan selisih usia O dengan N adalah 10 tahun. Jika N berusia 30 tahun, usia L yang tidak mungkin adalah ….",
+    "o": ["31 tahun", "32 tahun", "33 tahun", "35 tahun", "36 tahun"],
+    "a": "A",
+    "e": "Urutannya O > K > L > M > N, sehingga O = 40. L harus lebih tua daripada M yang lebih tua daripada 30, jadi L paling muda 32. K = L + 3 harus kurang dari 40, jadi L paling tua 36. L = 31 tidak mungkin."
   },
   {
     "t": "Aritmetika",
-    "d": "sedang",
-    "q": "15% dari 360 dikurangi 12,5% dari 160 adalah ….",
-    "o": ["20", "26", "28", "30", "34"],
-    "a": "E",
-    "e": "15% × 360 = 54 dan 12,5% × 160 = 20, sehingga 54 − 20 = 34.",
-    "m": "0.15*360-0.125*160"
+    "d": "sulit",
+    "q": "$\\sqrt{1{,}44}$ + $0{,}6^2$ × 25 − $3^{-1}$ × 27 = ….",
+    "o": ["0,8", "1,0", "1,2", "1,4", "1,6"],
+    "a": "C",
+    "e": "$\\sqrt{1{,}44}$ = 1,2; $0{,}6^2$ × 25 = 0,36 × 25 = 9; $3^{-1}$ × 27 = 9. Hasilnya 1,2 + 9 − 9 = 1,2.",
+    "m": "sqrt(1.44)+0.6^2*25-3^(-1)*27"
   },
   {
     "t": "Pasangan Bernilai Sama",
-    "d": "sedang",
-    "q": "Pasangan yang nilainya sama adalah ….",
+    "d": "sulit",
+    "q": "Pasangan yang kedua anggotanya bernilai sama adalah ….",
     "o": [
-      "0,4 + $\\frac{3}{8}$ dan 90% − 0,1",
-      "$\\frac{5}{8}$ + 0,2 dan 0,7 + 15%",
-      "1,25 − 60% dan $\\frac{2}{5}$ + 0,3",
-      "0,15 + $\\frac{3}{4}$ dan 1,1 − 20%",
-      "$\\frac{9}{20}$ + 25% dan 0,8 − 0,05"
+      "$\\sqrt{0{,}16}$ dan $0{,}2^2$",
+      "$\\sqrt[3]{0{,}008}$ dan 0,04 × 4",
+      "$\\sqrt{0{,}0081}$ dan $0{,}3^2$",
+      "$\\sqrt{0{,}0036}$ dan $0{,}06^2$",
+      "$\\sqrt[3]{0{,}064}$ dan 0,2 × 2,5"
     ],
-    "a": "D",
-    "e": "Ubah semua bilangan ke desimal. 0,15 + $\\frac{3}{4}$ = 0,15 + 0,75 = 0,9 dan 1,1 − 20% = 1,1 − 0,2 = 0,9, jadi sama. Pasangan lain berbeda: 0,775 dan 0,8; 0,825 dan 0,85; 0,65 dan 0,7; 0,7 dan 0,75."
+    "a": "C",
+    "e": "$\\sqrt{0{,}0081}$ = 0,09 dan $0{,}3^2$ = 0,09. Pasangan lain: 0,4 dan 0,04; 0,2 dan 0,16; 0,06 dan 0,0036; 0,4 dan 0,5."
   },
   {
     "t": "Nilai Paling Mendekati",
-    "d": "sedang",
-    "q": "Nilai yang paling mendekati $\\dfrac{254 \\times 23}{7}$ adalah ….",
-    "o": ["500", "600", "700", "800", "900"],
-    "a": "D",
-    "e": "Cara cepat: bulatkan 254 ke kelipatan 7 terdekat, yaitu 252 = 7 × 36, sehingga $\\dfrac{254 \\times 23}{7} \\approx \\dfrac{252 \\times 23}{7} = 36 \\times 23 = 828$. Nilai sebenarnya $\\dfrac{5.842}{7} \\approx 834{,}6$, paling dekat dengan 800.",
-    "m": "254*23/7"
+    "d": "sulit",
+    "q": "Nilai yang paling mendekati 39,8% × 1.507 + 2.995 : 6,02 adalah ….",
+    "o": ["1.000", "1.050", "1.100", "1.150", "1.200"],
+    "a": "C",
+    "e": "39,8% × 1.507 ≈ 40% × 1.500 = 600, dan 2.995 : 6,02 ≈ 3.000 : 6 = 500. Hasilnya sekitar 1.100 (tepatnya sekitar 1.097).",
+    "m": "0.398*1507+2995/6.02"
   },
   {
     "t": "Selisih Kuadrat & Aljabar",
-    "d": "sedang",
-    "q": "(234 − 13)² − (161 + 59)² = ….",
-    "o": ["1", "220", "441", "882", "48.841"],
+    "d": "sulit",
+    "q": "Jika $a^2 - b^2$ = 48 dan a − b = 4, nilai $a^2 + b^2$ adalah ….",
+    "o": ["64", "72", "80", "96", "144"],
     "a": "C",
-    "e": "Hitung isi kurung lebih dulu: 234 − 13 = 221 dan 161 + 59 = 220. Selisih kuadratnya tidak perlu dikuadratkan langsung: 221² − 220² = (221 + 220)(221 − 220) = 441 × 1 = 441. Jawaban 1 muncul bila bentuk ini disamakan dengan a² − (a − 1)(a + 1), padahal yang dikurangkan adalah kuadrat bilangan tetangganya.",
-    "m": "(234-13)^2-(161+59)^2"
-  },
-  {
-    "t": "Deret Angka",
-    "d": "sedang",
-    "q": "5, 9, 17, 33, 65, …",
-    "o": ["97", "113", "121", "129", "131"],
-    "a": "D",
-    "e": "Setiap suku dikali 2 lalu dikurangi 1: 65 × 2 − 1 = 129.",
-    "m": "65*2-1"
-  },
-  {
-    "t": "Deret Angka",
-    "d": "mudah",
-    "q": "2, 3, 5, 8, 13, 21, …",
-    "o": ["29", "31", "34", "36", "42"],
-    "a": "C",
-    "e": "Setiap suku adalah jumlah dua suku sebelumnya: 13 + 21 = 34.",
-    "m": "13+21"
+    "e": "a + b = 48 : 4 = 12. Dari a + b = 12 dan a − b = 4, diperoleh a = 8 dan b = 4, sehingga $a^2 + b^2$ = 64 + 16 = 80.",
+    "m": "8^2+4^2"
   },
   {
     "t": "Deret Angka",
     "d": "sulit",
-    "q": "3, 4, 8, 17, 33, …",
-    "o": ["49", "52", "56", "58", "66"],
+    "q": "7, 10, 16, 28, 52, …",
+    "o": ["76", "88", "96", "100", "104"],
     "a": "D",
-    "e": "Selisihnya adalah bilangan kuadrat: +1, +4, +9, +16, lalu +25. Jadi 33 + 25 = 58.",
-    "m": "33+25"
+    "e": "Selisihnya 3, 6, 12, 24 (dikali 2), sehingga selisih berikutnya 48: 52 + 48 = 100.",
+    "m": "52+48"
+  },
+  {
+    "t": "Deret Angka",
+    "d": "sulit",
+    "q": "120, 60, 80, 40, 60, 30, …",
+    "o": ["15", "40", "45", "50", "60"],
+    "a": "D",
+    "e": "Polanya bergantian dibagi 2 dan ditambah 20: 120 : 2 = 60, 60 + 20 = 80, 80 : 2 = 40, 40 + 20 = 60, 60 : 2 = 30, lalu 30 + 20 = 50.",
+    "m": "30+20"
+  },
+  {
+    "t": "Deret Angka",
+    "d": "sulit",
+    "q": "2, 3, 5, 9, 17, …, 65\nBilangan yang tepat untuk mengisi titik-titik adalah ….",
+    "o": ["25", "29", "31", "33", "35"],
+    "a": "D",
+    "e": "Selisihnya 1, 2, 4, 8, lalu 16 dan 32: 17 + 16 = 33, dan 33 + 32 = 65.",
+    "m": "17+16"
   },
   {
     "t": "Perbandingan Kuantitatif",
-    "d": "mudah",
-    "q": "P = 3/5 dari 85\nQ = 5/8 dari 80\nHubungan P dan Q adalah ….",
-    "o": ["P > Q", "P < Q", "P = Q", "P = 2Q", "Hubungan P dan Q tidak dapat ditentukan"],
+    "d": "sulit",
+    "q": "P = $\\frac{3}{8}$\nQ = 0,37\nHubungan P dan Q adalah ….",
+    "o": ["P > Q", "P < Q", "P = Q", "P = Q + 0,05", "Hubungan P dan Q tidak dapat ditentukan"],
     "a": "A",
-    "e": "P = 3/5 × 85 = 51 dan Q = 5/8 × 80 = 50, sehingga P > Q."
-  },
-  {
-    "t": "Perbandingan Kuantitatif",
-    "d": "sedang",
-    "q": "P = jumlah sudut dalam segi lima\nQ = 3 × 180°\nHubungan P dan Q adalah ….",
-    "o": ["P > Q", "P < Q", "P = Q", "P = 2Q", "Hubungan P dan Q tidak dapat ditentukan"],
-    "a": "C",
-    "e": "Jumlah sudut dalam segi-n adalah (n − 2) × 180°. Untuk segi lima: 3 × 180° = 540°, sama dengan Q."
+    "e": "$\\frac{3}{8}$ = 0,375, sehingga P > Q dengan selisih 0,005.",
+    "m": "3/8-0.37"
   },
   {
     "t": "Perbandingan Kuantitatif",
     "d": "sulit",
-    "q": "a dan b bilangan bulat positif dengan a + b = 10\nP = a × b\nQ = 25\nHubungan P dan Q adalah ….",
+    "q": "x bilangan bulat dengan −2 < x < 3.\nP = $x^2$\nQ = 2x\nHubungan P dan Q adalah ….",
     "o": ["P > Q", "P < Q", "P = Q", "P = 2Q", "Hubungan P dan Q tidak dapat ditentukan"],
     "a": "E",
-    "e": "Hasil kali terbesar 5 × 5 = 25 (P = Q), tetapi untuk pasangan lain, misalnya 1 dan 9, P = 9 < Q. Karena bisa sama atau lebih kecil, hubungannya tidak dapat ditentukan."
+    "e": "x dapat −1, 0, 1, atau 2. Untuk x = −1, P > Q; untuk x = 0 atau 2, P = Q; untuk x = 1, P < Q. Jadi hubungannya tidak dapat ditentukan."
   },
   {
     "t": "Perbandingan Kuantitatif",
-    "d": "sedang",
-    "q": "Berapakah umur Dina sekarang?\n(1) Lima tahun yang lalu umur Dina 12 tahun.\n(2) Umur Dina dua kali umur adiknya.\nPernyataan yang tepat adalah ….",
+    "d": "sulit",
+    "q": "P = besar satu sudut luar segi delapan beraturan\nQ = 50°\nHubungan P dan Q adalah ….",
+    "o": ["P > Q", "P < Q", "P = Q", "P = Q − 10°", "Hubungan P dan Q tidak dapat ditentukan"],
+    "a": "B",
+    "e": "Jumlah sudut luar setiap segi banyak 360°, sehingga satu sudut luar segi delapan beraturan 360° : 8 = 45°. Jadi P < Q.",
+    "m": "360/8-50"
+  },
+  {
+    "t": "Perbandingan Kuantitatif",
+    "d": "sulit",
+    "q": "Berapakah luas persegi ABCD?\n(1) Keliling ABCD adalah 24 cm.\n(2) Panjang diagonal ABCD adalah $6\\sqrt{2}$ cm.\nPernyataan yang tepat adalah ….",
     "o": [
       "Pernyataan (1) saja cukup, tetapi pernyataan (2) saja tidak cukup",
       "Pernyataan (2) saja cukup, tetapi pernyataan (1) saja tidak cukup",
@@ -204,26 +212,25 @@
       "Pernyataan (1) saja cukup dan pernyataan (2) saja juga cukup",
       "Pernyataan (1) dan (2) bersama-sama pun tidak cukup"
     ],
-    "a": "A",
-    "e": "Pernyataan (1) saja langsung memberi umur Dina sekarang: 12 + 5 = 17 tahun. Pernyataan (2) saja tidak cukup karena umur adiknya tidak diketahui.",
+    "a": "D",
+    "e": "Dari keliling saja, sisi = 6 cm dan luasnya 36 cm². Dari diagonal saja, sisi = $6\\sqrt{2}$ : $\\sqrt{2}$ = 6 cm, luasnya juga 36 cm². Jadi masing-masing pernyataan saja sudah cukup.",
     "f": true
   },
   {
     "t": "Soal Cerita",
     "d": "sulit",
-    "q": "Sebuah kantor akan mencetak 1.200 lembar brosur dan menerima tiga penawaran.\nPercetakan A: Rp250 per lembar.\nPercetakan B: Rp150.000 untuk 500 lembar pertama, lalu Rp180 per lembar berikutnya.\nPercetakan C: Rp230 per lembar dengan potongan Rp20.000 untuk seluruh pesanan.\nBiaya termurah yang dapat dibayar kantor itu adalah ….",
-    "o": ["Rp236.000", "Rp256.000", "Rp266.000", "Rp276.000", "Rp300.000"],
-    "a": "B",
-    "e": "A: 1.200 × 250 = Rp300.000. B: 150.000 + 700 × 180 = 150.000 + 126.000 = Rp276.000. C: 1.200 × 230 − 20.000 = 276.000 − 20.000 = Rp256.000. Biaya termurah Rp256.000 dari Percetakan C.",
-    "m": "1200*230-20000"
+    "q": "Sebuah toko menaikkan harga barang 25%, lalu memberikan diskon 20% dari harga baru. Dibandingkan harga awal, harga akhir barang itu ….",
+    "o": ["naik 5%", "naik 2,5%", "sama", "turun 2,5%", "turun 5%"],
+    "a": "C",
+    "e": "Harga akhir = 1,25 × 0,8 × harga awal = 1 × harga awal, sehingga harganya sama. Menghitung \"naik 25% lalu turun 20%\" sebagai naik 5% adalah jebakan."
   },
   {
     "t": "Pekerjaan & Kran",
     "d": "sulit",
-    "q": "Andi dapat menata seluruh arsip kantor sendirian dalam 6 hari, sedangkan Budi dalam 9 hari. Mereka bekerja bergantian, satu orang setiap hari, dimulai oleh Budi pada hari pertama. Penataan arsip selesai pada hari ke- ….",
-    "o": ["4", "6", "7", "8", "9"],
-    "a": "D",
-    "e": "Misalkan seluruh pekerjaan = KPK(6, 9) = 18 bagian. Andi mengerjakan 18 : 6 = 3 bagian per hari dan Budi 18 : 9 = 2 bagian per hari, sehingga satu putaran dua hari (Budi lalu Andi) menghasilkan 5 bagian. Setelah 3 putaran (hari ke-6) terkumpul 15 bagian. Hari ke-7 giliran Budi menambah 2 bagian menjadi 17, dan sisa 1 bagian diselesaikan Andi pada hari ke-8. Jawaban 7 muncul bila Andi yang memulai, dan 4 bila keduanya dianggap bekerja bersama setiap hari (18 : 5 = 3,6 hari).",
-    "m": "(18-3)/5*2+2"
+    "q": "Pompa A dapat mengosongkan sebuah kolam dalam 6 jam dan pompa B dalam 4 jam. Pompa A dinyalakan lebih dulu, dan satu jam kemudian pompa B ikut dinyalakan. Waktu yang diperlukan sejak pompa A dinyalakan sampai kolam kosong adalah ….",
+    "o": ["2,5 jam", "2,8 jam", "3 jam", "3,2 jam", "3,5 jam"],
+    "a": "C",
+    "e": "Ambil isi kolam 12 bagian: A 2 bagian per jam, B 3 bagian per jam. Satu jam pertama terkuras 2 bagian. Sisa 10 bagian dikuras bersama 5 bagian per jam selama 2 jam. Totalnya 3 jam.",
+    "m": "1+(1-1/6)/(1/6+1/4)"
   }
 ]

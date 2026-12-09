@@ -1,202 +1,204 @@
 [
   {
     "t": "Silogisme",
-    "d": "mudah",
-    "q": "Jika hujan turun, jalan di depan kantor licin. Hari ini jalan di depan kantor tidak licin. Kesimpulan yang tepat adalah ….",
-    "o": ["Hari ini hujan turun.", "Hari ini hujan tidak turun.", "Jalan licin karena hal lain.", "Besok hujan akan turun.", "Tidak dapat disimpulkan."],
-    "a": "B",
-    "e": "Pola modus tollens: jika p maka q; tidak q; jadi tidak p. Karena jalan tidak licin, hujan tidak turun."
+    "d": "sulit",
+    "q": "Semua peserta yang lulus SKD mengikuti SKB. Sebagian peserta yang mengikuti SKB berasal dari luar daerah. Kesimpulan yang pasti benar adalah ….",
+    "o": [
+      "Sebagian peserta yang lulus SKD berasal dari luar daerah.",
+      "Semua peserta dari luar daerah lulus SKD.",
+      "Sebagian peserta dari luar daerah tidak lulus SKD.",
+      "Sebagian peserta yang mengikuti SKB tidak lulus SKD.",
+      "Tidak dapat ditarik kesimpulan yang pasti."
+    ],
+    "a": "E",
+    "e": "Peserta SKB dari luar daerah belum tentu termasuk peserta yang lulus SKD, dan premis tidak menyatakan ada peserta SKB yang tidak lulus SKD. Keempat kesimpulan lain mungkin benar, tetapi tidak pasti."
   },
   {
     "t": "Silogisme",
-    "d": "sedang",
-    "q": "Semua peserta yang lolos tes kebugaran memiliki stamina baik. Budi tidak memiliki stamina baik. Kesimpulan yang tepat adalah ….",
+    "d": "sulit",
+    "q": "Jika anggaran disetujui, proyek dimulai bulan Maret. Proyek dimulai bulan Maret atau April. Proyek tidak dimulai bulan April. Kesimpulan yang pasti benar adalah ….",
     "o": [
-      "Budi lolos tes kebugaran, tetapi staminanya sedang menurun.",
-      "Budi belum pernah mengikuti tes kebugaran.",
-      "Budi tidak lolos tes kebugaran.",
-      "Semua yang tidak lolos tes kebugaran tidak memiliki stamina baik.",
+      "Anggaran disetujui.",
+      "Anggaran tidak disetujui.",
+      "Proyek dimulai bulan Maret.",
+      "Proyek dimulai bulan Maret karena anggaran disetujui.",
       "Tidak dapat ditarik kesimpulan."
     ],
     "a": "C",
-    "e": "Polanya: semua yang lolos tes → stamina baik. Budi tidak berstamina baik, sehingga (modus tollens) Budi tidak lolos tes kebugaran. Premis tidak menyebut apakah Budi pernah mengikuti tes, dan pernyataan \"semua yang tidak lolos tidak berstamina baik\" membalik arah pernyataan pertama sehingga tidak sah."
+    "e": "Dari \"Maret atau April\" dan \"tidak April\", proyek dimulai Maret. Namun, proyek yang dimulai Maret tidak membuktikan anggaran disetujui, karena itu berarti menegaskan akibat."
   },
   {
     "t": "Silogisme",
     "d": "sulit",
-    "q": "Jika Andi rajin belajar, ia lulus ujian. Jika Andi lulus ujian, ia diterima bekerja. Ternyata Andi tidak diterima bekerja. Kesimpulan yang sah adalah ….",
+    "q": "Ingkaran dari pernyataan \"Semua pegawai hadir dan sebagian rapat ditunda\" adalah ….",
     "o": [
-      "Andi lulus ujian, tetapi tidak rajin belajar.",
-      "Andi rajin belajar, tetapi tidak lulus ujian.",
-      "Andi tidak lulus ujian dan tidak rajin belajar.",
-      "Andi tidak lulus ujian, tetapi rajin belajar.",
-      "Andi rajin belajar dan lulus ujian."
+      "Semua pegawai tidak hadir atau semua rapat ditunda.",
+      "Ada pegawai yang tidak hadir atau tidak ada rapat yang ditunda.",
+      "Ada pegawai yang tidak hadir dan tidak ada satu pun rapat yang ditunda.",
+      "Semua pegawai tidak hadir dan semua rapat tidak ditunda.",
+      "Ada pegawai yang hadir atau sebagian rapat tidak ditunda."
     ],
-    "a": "C",
-    "e": "Dari premis kedua dan ketiga (modus tollens): Andi tidak diterima bekerja, jadi Andi tidak lulus ujian. Dari premis pertama dan hasil itu (modus tollens lagi): Andi tidak rajin belajar. Pilihan lain bertentangan dengan salah satu langkah tersebut."
-  },
-  {
-    "t": "Penalaran Induktif",
-    "d": "mudah",
-    "q": "Sejak menerapkan antrean daring, rata-rata waktu tunggu warga di kantor Kecamatan A turun dari 90 menit menjadi 30 menit. Hal serupa terjadi di Kecamatan B dan C setelah menerapkan sistem yang sama. Kecamatan D akan menerapkan antrean daring bulan depan. Kesimpulan yang paling mungkin adalah ….",
-    "o": [
-      "waktu tunggu warga di Kecamatan D pasti turun tepat menjadi 30 menit",
-      "antrean daring tidak berpengaruh terhadap waktu tunggu warga di kecamatan",
-      "antrean daring kemungkinan besar mempersingkat waktu tunggu warga di Kecamatan D",
-      "Kecamatan D tidak memerlukan antrean daring karena warganya sedikit",
-      "semua layanan di Kecamatan D akan selesai tanpa antrean sama sekali"
-    ],
-    "a": "C",
-    "e": "Tiga kecamatan mengalami hasil yang sama, sehingga wajar menduga hal serupa terjadi di Kecamatan D. Namun, kesimpulan induktif hanya sebatas \"kemungkinan besar\"; angka tepat 30 menit atau layanan tanpa antrean sama sekali menyimpulkan berlebihan."
-  },
-  {
-    "t": "Penalaran Induktif",
-    "d": "sedang",
-    "q": "Sejak lampu ruang kerja di lantai 3 diganti dengan lampu yang lebih redup untuk menghemat listrik, banyak pegawai di lantai itu mengeluh sakit kepala dan mata cepat lelah. Pegawai di lantai lain yang lampunya tidak diganti tidak mengalami keluhan serupa. Kesimpulan yang paling mungkin adalah ….",
-    "o": [
-      "pegawai di lantai 3 memang lebih mudah sakit daripada pegawai di lantai lain",
-      "lampu hemat energi selalu menyebabkan sakit kepala pada setiap orang",
-      "keluhan pegawai lantai 3 disebabkan oleh beban kerja yang lebih berat",
-      "pencahayaan yang kurang terang kemungkinan menjadi penyebab keluhan di lantai 3",
-      "penghematan listrik di kantor itu harus dihentikan pada semua lantai"
-    ],
-    "a": "D",
-    "e": "Keluhan muncul setelah lampu diganti dan hanya di lantai yang lampunya diganti, sehingga penyebab yang paling mungkin adalah pencahayaan yang kurang terang. Beban kerja tidak disebut, dan \"selalu pada setiap orang\" terlalu luas."
+    "a": "B",
+    "e": "Ingkaran \"p dan q\" adalah \"bukan p atau bukan q\". Ingkaran \"semua pegawai hadir\" adalah \"ada pegawai yang tidak hadir\", dan ingkaran \"sebagian rapat ditunda\" adalah \"tidak ada rapat yang ditunda\"."
   },
   {
     "t": "Penalaran Induktif",
     "d": "sulit",
-    "q": "Data lima tahun terakhir di sebuah kabupaten menunjukkan bahwa setiap kali curah hujan bulanan melampaui 300 mm, kasus demam berdarah meningkat pada bulan berikutnya. Curah hujan bulan ini tercatat 350 mm. Kesimpulan yang paling mungkin adalah ….",
+    "q": "Tiga puskesmas memperpanjang jam layanan sampai pukul 21.00. Jumlah kunjungan naik, terutama dari pasien berusia kerja, dan antrean pagi berkurang. Di puskesmas lain yang jam layanannya tetap, kunjungan dan antrean tidak berubah. Kesimpulan yang paling mungkin adalah ….",
     "o": [
-      "kasus demam berdarah pasti naik dua kali lipat pada bulan depan",
-      "curah hujan tinggi tidak ada kaitannya dengan kasus demam berdarah",
-      "kasus demam berdarah akan turun karena hujan menghanyutkan jentik nyamuk",
-      "kasus demam berdarah hanya akan naik bila curah hujannya di atas 400 mm",
-      "kasus demam berdarah di kabupaten itu kemungkinan besar naik pada bulan depan"
+      "semua puskesmas wajib buka sampai malam agar antrean pagi hilang",
+      "perpanjangan jam memudahkan warga yang bekerja pada siang hari",
+      "kunjungan naik karena layanan malam di puskesmas itu lebih murah",
+      "pasien berusia kerja lebih sering sakit daripada kelompok lain",
+      "antrean pagi berkurang karena jumlah dokter puskesmas ditambah"
     ],
-    "a": "E",
-    "e": "Pola yang konsisten selama lima tahun (hujan di atas 300 mm diikuti kenaikan kasus) berlaku untuk curah hujan 350 mm, sehingga kasus kemungkinan besar naik bulan depan. Besarnya kenaikan tidak dapat dipastikan, dan batas 400 mm tidak didukung data."
+    "a": "B",
+    "e": "Perubahan hanya terjadi di puskesmas yang memperpanjang jam layanan, dan tambahan pasiennya terutama berusia kerja. Data tidak menyebut biaya, jumlah dokter, atau kewajiban bagi semua puskesmas."
+  },
+  {
+    "t": "Penalaran Induktif",
+    "d": "sulit",
+    "q": "Setelah kamera tilang elektronik dipasang di lima persimpangan, pelanggaran lampu merah di persimpangan itu turun 60%. Di persimpangan lain di kota yang sama yang tidak dipasangi kamera, jumlah pelanggaran tetap. Kesimpulan yang paling mungkin adalah ….",
+    "o": [
+      "kamera tilang elektronik membuat pengendara di seluruh kota lebih tertib",
+      "pengaruh kamera terhadap pelanggaran terbatas pada persimpangan yang dipasangi",
+      "pelanggaran turun karena jumlah polisi yang berjaga di lima persimpangan itu ditambah",
+      "kamera tilang elektronik sebaiknya dipasang hanya di lima persimpangan",
+      "pengendara di persimpangan tanpa kamera tidak mengetahui aturan lalu lintas"
+    ],
+    "a": "B",
+    "e": "Penurunan hanya terjadi di persimpangan berkamera. Data tidak menunjukkan perubahan perilaku di seluruh kota atau penambahan polisi."
+  },
+  {
+    "t": "Penalaran Induktif",
+    "d": "sulit",
+    "q": "Pegawai yang mengikuti pelatihan daring menyelesaikan rata-rata 70% modul, sedangkan peserta pelatihan tatap muka menyelesaikan 95% modul. Namun, rata-rata nilai ujian akhir kedua kelompok sama. Kesimpulan yang paling mungkin adalah ….",
+    "o": [
+      "pelatihan daring lebih efektif daripada pelatihan tatap muka",
+      "penyelesaian modul daring lebih rendah, tetapi nilai ujiannya sama",
+      "peserta pelatihan daring kurang bersungguh-sungguh mengikuti pelatihan",
+      "modul pelatihan tatap muka terlalu banyak sehingga perlu dikurangi",
+      "ujian akhir pelatihan itu terlalu mudah bagi kedua kelompok"
+    ],
+    "a": "B",
+    "e": "Data hanya menunjukkan penyelesaian modul berbeda dan nilai ujian sama. Penilaian tentang efektivitas, kesungguhan, atau mutu ujian tidak didukung data."
   },
   {
     "t": "Penalaran Analitis",
-    "d": "sedang",
-    "q": "Lima peserta P, Q, R, S, dan T mengantre. R paling depan. Q tepat di belakang P. T tidak paling belakang dan tidak tepat di belakang R. S berada di belakang T. Siapa yang berada di urutan keempat?",
-    "o": ["P", "Q", "R", "S", "T"],
-    "a": "E",
-    "e": "R di urutan 1. T tidak di urutan 2 atau 5, jadi T di urutan 3 atau 4. Jika T di urutan 3, sisa tempat untuk P–Q tidak pernah berurutan. Maka T di urutan 4, S di urutan 5, P di urutan 2, dan Q di urutan 3: R, P, Q, T, S."
-  },
-  {
-    "t": "Penalaran Analitis",
-    "d": "mudah",
-    "q": "Lima pegawai (Ani, Budi, Citra, Dodi, dan Eka) mendapat jadwal piket Senin sampai Jumat, satu orang setiap hari. Ani piket hari Rabu. Budi piket tepat sehari setelah Dodi. Citra tidak piket pada hari Senin maupun Jumat. Eka piket hari Jumat. Siapa yang piket hari Senin?",
-    "o": ["Ani", "Budi", "Citra", "Dodi", "Eka"],
-    "a": "D",
-    "e": "Rabu milik Ani dan Jumat milik Eka, sehingga tersisa Senin, Selasa, dan Kamis untuk Budi, Citra, dan Dodi. Dodi–Budi harus dua hari berurutan, dan di antara hari yang tersisa hanya Senin–Selasa yang berurutan. Jadi Dodi piket Senin, Budi Selasa, dan Citra Kamis."
-  },
-  {
-    "t": "Penalaran Analitis",
-    "d": "sedang",
-    "q": "Enam map (P, Q, R, S, T, dan U) ditumpuk dari bawah ke atas pada posisi 1 sampai 6. P tepat di atas R. S berada paling atas atau paling bawah. T berada di bawah Q. U tidak bersebelahan dengan P. Jika R berada di posisi 2, pernyataan yang pasti benar adalah ….",
-    "o": ["Q berada di atas P.", "T berada tepat di atas P.", "S berada paling bawah.", "U berada di atas Q.", "T berada di bawah R."],
+    "d": "sulit",
+    "q": "Tujuh peserta (J, K, L, M, N, O, dan P) diwawancarai satu per satu pada urutan pertama sampai ketujuh dengan syarat:\n(1) K diwawancarai sebelum M, dan M sebelum P.\n(2) L diwawancarai tepat setelah J.\n(3) N tidak diwawancarai pertama atau terakhir.\n(4) O diwawancarai pada urutan genap.\n(5) P tidak diwawancarai terakhir.\nPeserta yang pasti diwawancarai pada urutan keenam adalah ….",
+    "o": ["J", "L", "N", "O", "P"],
     "a": "A",
-    "e": "R di posisi 2 dan P di posisi 3. U tidak boleh di posisi 2 atau 4, jadi U di posisi 1, 5, atau 6. Kemungkinan susunannya (bawah ke atas): S-R-P-T-U-Q, S-R-P-T-Q-U, U-R-P-T-Q-S, dan T-R-P-Q-U-S. Di keempat susunan itu Q selalu di atas P, sedangkan pernyataan lain hanya benar pada sebagian susunan."
+    "e": "Urutan ketujuh tidak dapat diisi N, O (ganjil), P, K, atau M (keduanya harus sebelum P), dan J (harus diikuti L). Jadi L ketujuh dan J keenam."
+  },
+  {
+    "t": "Penalaran Analitis",
+    "d": "sulit",
+    "q": "Enam pegawai (Q, R, S, T, U, dan V) dibagi ke dalam tim Alfa dan tim Beta, masing-masing tiga orang.\n(1) Q dan R tidak berada dalam tim yang sama.\n(2) S dan T berada dalam tim yang sama.\n(3) Jika U berada di tim Alfa, V berada di tim Beta.\n(4) Jika V berada di tim Beta, Q berada di tim Beta.\nPegawai yang pasti berada dalam satu tim dengan U adalah ….",
+    "o": ["Q dan V", "R dan S", "S dan T", "Q dan R", "R dan V"],
+    "a": "A",
+    "e": "S dan T bersama, sedangkan Q dan R terpisah, sehingga tim S–T diisi Q atau R dan tim lainnya diisi U dan V. Jika U–V di Alfa, syarat (3) dilanggar. Jadi U–V di Beta, dan syarat (4) menempatkan Q di Beta. Tim Beta: Q, U, V."
+  },
+  {
+    "t": "Penalaran Analitis",
+    "d": "sulit",
+    "q": "Salah satu dari lima pegawai (A, B, C, D, atau E) lupa mengunci ruang server. Mereka memberi keterangan:\nA: \"Pelakunya B atau C.\"\nB: \"Pelakunya bukan saya dan bukan E.\"\nC: \"Pelakunya D.\"\nD: \"Keterangan C salah.\"\nE: \"Pelakunya A.\"\nJika hanya satu keterangan yang benar, pelakunya adalah ….",
+    "o": ["A", "B", "C", "D", "E"],
+    "a": "E",
+    "e": "Keterangan C dan D selalu bertentangan, sehingga tepat satu dari keduanya benar. Maka keterangan A, B, dan E harus salah: pelakunya bukan B, C, atau A, dan pelakunya B atau E. Jadi pelakunya E, dan hanya keterangan D yang benar."
   },
   {
     "t": "Aritmetika",
-    "d": "mudah",
-    "q": "25% × 480 + 3/4 × 120 = ….",
-    "o": ["180", "195", "210", "225", "240"],
-    "a": "C",
-    "e": "25% × 480 = 120 dan 3/4 × 120 = 90, sehingga hasilnya 120 + 90 = 210.",
-    "m": "0.25*480+3/4*120"
+    "d": "sulit",
+    "q": "(0,75 × 3,2 + 1,6) : 0,08 − $2^3$ = ….",
+    "o": ["40", "42", "44", "46", "48"],
+    "a": "B",
+    "e": "0,75 × 3,2 = 2,4; 2,4 + 1,6 = 4; 4 : 0,08 = 50; 50 − 8 = 42.",
+    "m": "(0.75*3.2+1.6)/0.08-2^3"
   },
   {
     "t": "Pasangan Bernilai Sama",
-    "d": "sedang",
-    "q": "Pasangan operasi yang menghasilkan nilai sama adalah ….",
-    "o": [
-      "0,35 + $\\frac{1}{4}$ dan 75% − 0,2",
-      "45% + $\\frac{3}{20}$ dan 0,9 − $\\frac{1}{4}$",
-      "0,625 + 15% dan $\\frac{3}{5}$ + 0,2",
-      "$\\frac{7}{8}$ − 0,125 dan 40% + 0,35",
-      "1,2 − 35% dan $\\frac{3}{4}$ + 0,15"
-    ],
-    "a": "D",
-    "e": "Ubah semua bilangan ke desimal. $\\frac{7}{8}$ − 0,125 = 0,875 − 0,125 = 0,75 dan 40% + 0,35 = 0,4 + 0,35 = 0,75, jadi sama. Pasangan lain berbeda: 0,6 dan 0,55; 0,6 dan 0,65; 0,775 dan 0,8; 0,85 dan 0,9."
+    "d": "sulit",
+    "q": "Di antara pasangan bilangan berikut, pasangan yang kedua bilangannya bernilai sama adalah ….",
+    "o": ["45% dari 180 dan 0,8 × 100", "12,5% dari 640 dan 0,7 × 115", "35% dari 240 dan 0,6 × 140", "15% dari 520 dan 0,4 × 196", "22,5% dari 400 dan 0,45 × 198"],
+    "a": "C",
+    "e": "35% × 240 = 84 dan 0,6 × 140 = 84. Pasangan lain: 81 dan 80; 80 dan 80,5; 78 dan 78,4; 90 dan 89,1."
   },
   {
     "t": "Nilai Paling Mendekati",
-    "d": "sedang",
-    "q": "Nilai yang paling mendekati $\\dfrac{717 \\times 32}{38}$ adalah ….",
-    "o": ["500", "550", "600", "650", "700"],
+    "d": "sulit",
+    "q": "Nilai yang paling mendekati $(2{,}02)^3 \\times 12{,}4$ adalah ….",
+    "o": ["96", "100", "104", "108", "112"],
     "a": "C",
-    "e": "Cara cepat: bulatkan 717 ke kelipatan 38 terdekat, yaitu 722 = 38 × 19, sehingga $\\dfrac{717 \\times 32}{38} \\approx \\dfrac{722 \\times 32}{38} = 19 \\times 32 = 608$. Karena 717 sedikit lebih kecil dari 722, nilai sebenarnya sedikit di bawah 608, yaitu $\\dfrac{22.944}{38} \\approx 603{,}8$, paling dekat dengan 600.",
-    "m": "717*32/38"
+    "e": "$(2{,}02)^3$ ≈ 8,24, bukan 8, sehingga hasilnya ≈ 8,24 × 12,4 ≈ 102,2. Nilai itu lebih dekat ke 104 daripada ke 100. Membulatkan 2,02 menjadi 2 dan 12,4 menjadi 12,5 menghasilkan 100 yang menjebak.",
+    "m": "2.02^3*12.4"
   },
   {
     "t": "Selisih Kuadrat & Aljabar",
     "d": "sulit",
-    "q": "65432² − 65431 × 65433 = ….",
-    "o": ["0", "1", "2", "65432", "130865"],
-    "a": "B",
-    "e": "Misalkan a = 65432. Maka 65431 × 65433 = (a − 1)(a + 1) = a² − 1, sehingga a² − (a² − 1) = 1. Tidak perlu menghitung kuadrat bilangan lima digit.",
-    "m": "65432^2-65431*65433"
-  },
-  {
-    "t": "Deret Angka",
-    "d": "mudah",
-    "q": "3, 6, 11, 18, 27, …",
-    "o": ["34", "35", "36", "37", "38"],
-    "a": "E",
-    "e": "Selisihnya bertambah 2: +3, +5, +7, +9, lalu +11. Jadi 27 + 11 = 38.",
-    "m": "27+11"
-  },
-  {
-    "t": "Deret Angka",
-    "d": "mudah",
-    "q": "2, 6, 18, 54, …",
-    "o": ["162", "168", "180", "216", "240"],
-    "a": "A",
-    "e": "Setiap suku dikali 3. Jadi 54 × 3 = 162.",
-    "m": "54*3"
+    "q": "Jika x − $\\frac{1}{x}$ = 3, nilai $x^2 + \\frac{1}{x^2}$ adalah ….",
+    "o": ["7", "9", "10", "11", "13"],
+    "a": "D",
+    "e": "$(x - \\frac{1}{x})^2$ = $x^2 - 2 + \\frac{1}{x^2}$ = 9, sehingga $x^2 + \\frac{1}{x^2}$ = 9 + 2 = 11.",
+    "m": "3^2+2"
   },
   {
     "t": "Deret Angka",
     "d": "sulit",
-    "q": "1, 2, 6, 24, 120, …",
-    "o": ["240", "360", "600", "720", "840"],
-    "a": "D",
-    "e": "Pengalinya naik satu-satu: ×2, ×3, ×4, ×5, lalu ×6. Jadi 120 × 6 = 720.",
-    "m": "120*6"
-  },
-  {
-    "t": "Perbandingan Kuantitatif",
-    "d": "mudah",
-    "q": "P = 30% dari 70\nQ = 70% dari 30\nHubungan P dan Q adalah ….",
-    "o": ["P > Q", "P < Q", "P = Q", "P = 2Q", "Hubungan P dan Q tidak dapat ditentukan"],
+    "q": "2, 3, 7, 16, 32, 57, …",
+    "o": ["82", "89", "93", "97", "106"],
     "a": "C",
-    "e": "P = 0,3 × 70 = 21 dan Q = 0,7 × 30 = 21, sehingga P = Q."
+    "e": "Selisihnya 1, 4, 9, 16, 25 (bilangan kuadrat), sehingga selisih berikutnya 36: 57 + 36 = 93.",
+    "m": "57+36"
+  },
+  {
+    "t": "Deret Angka",
+    "d": "sulit",
+    "q": "4, 9, 6, 13, 8, 17, 10, …",
+    "o": ["12", "19", "21", "23", "25"],
+    "a": "C",
+    "e": "Suku ganjil 4, 6, 8, 10 bertambah 2, dan suku genap 9, 13, 17 bertambah 4. Suku berikutnya suku genap: 17 + 4 = 21.",
+    "m": "17+4"
+  },
+  {
+    "t": "Deret Angka",
+    "d": "sulit",
+    "q": "5, 6, 14, 41, 105, …",
+    "o": ["210", "221", "230", "236", "250"],
+    "a": "C",
+    "e": "Selisihnya 1, 8, 27, 64 (bilangan kubik), sehingga selisih berikutnya 125: 105 + 125 = 230.",
+    "m": "105+125"
   },
   {
     "t": "Perbandingan Kuantitatif",
-    "d": "sedang",
-    "q": "x² = 49\nP = x\nQ = 7\nHubungan P dan Q adalah ….",
-    "o": ["P > Q", "P < Q", "P = Q", "P = 2Q", "Hubungan P dan Q tidak dapat ditentukan"],
+    "d": "sulit",
+    "q": "$x^2$ = 49 dan $y^3$ = −27.\nP = x\nQ = y\nHubungan P dan Q adalah ….",
+    "o": ["P > Q", "P < Q", "P = Q", "P = Q − 4", "Hubungan P dan Q tidak dapat ditentukan"],
     "a": "E",
-    "e": "x bisa 7 atau −7. Bila x = 7 maka P = Q, bila x = −7 maka P < Q. Karena tidak pasti, hubungannya tidak dapat ditentukan."
+    "e": "x dapat 7 atau −7, sedangkan y = −3. Jika x = 7, P > Q; jika x = −7, P < Q. Jadi hubungannya tidak dapat ditentukan."
   },
   {
     "t": "Perbandingan Kuantitatif",
-    "d": "sedang",
-    "q": "P = 2/3 + 3/4\nQ = 1,4\nHubungan P dan Q adalah ….",
-    "o": ["P > Q", "P < Q", "P = Q", "P = 2Q", "Hubungan P dan Q tidak dapat ditentukan"],
-    "a": "A",
-    "e": "P = 8/12 + 9/12 = 17/12 ≈ 1,417, lebih besar daripada 1,4. Jadi P > Q."
+    "d": "sulit",
+    "q": "P = $(0{,}2)^{-2}$\nQ = $5^2$\nHubungan P dan Q adalah ….",
+    "o": ["P > Q", "P < Q", "P = Q", "P = 5Q", "Hubungan P dan Q tidak dapat ditentukan"],
+    "a": "C",
+    "e": "$(0{,}2)^{-2}$ = $(\\frac{1}{5})^{-2}$ = $5^2$ = 25, sehingga P = Q.",
+    "m": "0.2^(-2)-5^2"
   },
   {
     "t": "Perbandingan Kuantitatif",
-    "d": "sedang",
-    "q": "Berapakah nilai x?\n(1) 2x + y = 14\n(2) x − y = 1\nPernyataan yang tepat adalah ….",
+    "d": "sulit",
+    "q": "Rata-rata nilai empat siswa adalah 75. Setelah nilai siswa kelima ditambahkan, rata-ratanya menjadi 77.\nP = nilai siswa kelima\nQ = 90\nHubungan P dan Q adalah ….",
+    "o": ["P > Q", "P < Q", "P = Q", "P = Q − 10", "Hubungan P dan Q tidak dapat ditentukan"],
+    "a": "B",
+    "e": "Nilai siswa kelima = 5 × 77 − 4 × 75 = 385 − 300 = 85, sehingga P < Q.",
+    "m": "5*77-4*75-90"
+  },
+  {
+    "t": "Perbandingan Kuantitatif",
+    "d": "sulit",
+    "q": "Berapakah nilai x?\n(1) $x^2$ − 5x + 6 = 0\n(2) x > 2,5\nPernyataan yang tepat adalah ….",
     "o": [
       "Pernyataan (1) saja cukup, tetapi pernyataan (2) saja tidak cukup",
       "Pernyataan (2) saja cukup, tetapi pernyataan (1) saja tidak cukup",
@@ -205,25 +207,25 @@
       "Pernyataan (1) dan (2) bersama-sama pun tidak cukup"
     ],
     "a": "C",
-    "e": "Pernyataan (1) saja memuat dua variabel sehingga x tidak dapat ditentukan; begitu pula pernyataan (2) saja. Dengan keduanya, jumlahkan persamaan: 3x = 15, jadi x = 5 (dan y = 4). Jadi kedua pernyataan bersama cukup, tetapi masing-masing saja tidak cukup.",
+    "e": "Pernyataan (1) memberi x = 2 atau x = 3, dan pernyataan (2) saja tidak menentukan x. Bersama-sama, hanya x = 3 yang memenuhi.",
     "f": true
   },
   {
     "t": "Soal Cerita",
-    "d": "sedang",
-    "q": "Harga sebuah tas Rp240.000. Toko memberi diskon 25%, lalu diskon tambahan 10% dari harga setelah diskon pertama. Harga yang harus dibayar adalah ….",
-    "o": ["Rp144.000", "Rp150.000", "Rp156.000", "Rp160.000", "Rp162.000"],
-    "a": "E",
-    "e": "Setelah diskon 25%: 240.000 × 0,75 = 180.000. Setelah diskon 10%: 180.000 × 0,9 = 162.000. Diskon bertingkat tidak sama dengan diskon 35%.",
-    "m": "240000*0.75*0.9"
+    "d": "sulit",
+    "q": "Harga sebuah barang setelah didiskon 20%, lalu didiskon lagi 10% dari harga setelah diskon pertama, adalah Rp216.000. Harga barang itu sebelum diskon adalah ….",
+    "o": ["Rp280.000", "Rp290.000", "Rp300.000", "Rp308.000", "Rp320.000"],
+    "a": "C",
+    "e": "Harga akhir = 0,8 × 0,9 × harga awal = 0,72 × harga awal. Harga awal = 216.000 : 0,72 = Rp300.000. Diskon bertingkat 20% dan 10% bukan diskon 30%.",
+    "m": "216000/(0.8*0.9)"
   },
   {
     "t": "Pekerjaan & Kran",
-    "d": "sedang",
-    "q": "Sebuah bak air dapat diisi penuh oleh kran A dalam 4 jam, sedangkan saluran pembuang B dapat mengosongkan bak yang penuh dalam 6 jam. Jika bak kosong lalu kran A dan saluran B dibuka bersamaan, bak akan penuh dalam ….",
-    "o": ["2,4 jam", "5 jam", "10 jam", "12 jam", "24 jam"],
-    "a": "D",
-    "e": "Ambil isi bak = KPK(4, 6) = 12 bagian. Kran A mengisi 12 : 4 = 3 bagian per jam, saluran B membuang 12 : 6 = 2 bagian per jam, sehingga isi bak bertambah 3 − 2 = 1 bagian per jam. Bak penuh dalam 12 : 1 = 12 jam. Jawaban 2,4 jam keliru karena kecepatan saluran pembuang dijumlahkan, padahal harus dikurangkan.",
-    "m": "1/(1/4-1/6)"
+    "d": "sulit",
+    "q": "A dapat menyelesaikan sebuah pekerjaan dalam 12 hari dan B dalam 18 hari. Mereka bekerja bersama selama 4 hari, lalu A berhenti. Sisa pekerjaan diselesaikan B sendiri dalam waktu ….",
+    "o": ["6 hari", "7 hari", "8 hari", "9 hari", "10 hari"],
+    "a": "C",
+    "e": "Ambil pekerjaan 36 bagian: A 3 bagian per hari dan B 2 bagian per hari. Dalam 4 hari selesai 20 bagian, sisa 16 bagian dikerjakan B dalam 16 : 2 = 8 hari.",
+    "m": "(1-4*(1/12+1/18))*18"
   }
 ]
