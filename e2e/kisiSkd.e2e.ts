@@ -1,6 +1,6 @@
 import { expect, seriousViolations, test } from './fixtures';
 
-test('Kisi-kisi SKD: each sub-material with its aim, practice and study links', async ({ page }) => {
+test('Kisi-kisi SKD: each sub-material with its aim, count, form, practice and study links', async ({ page }) => {
   await page.goto('#/');
   await page.getByRole('link', { name: 'Kisi-kisi SKD' }).first().click();
   await expect(page.getByRole('heading', { name: 'Kisi-kisi SKD', level: 1 })).toBeVisible();
@@ -9,7 +9,10 @@ test('Kisi-kisi SKD: each sub-material with its aim, practice and study links', 
   // No decree number or year on screen (product owner's decision).
   await expect(page.getByRole('main').getByText(/Nomor 406|MenPAN|2026/)).toHaveCount(0);
 
-  await expect(page.getByRole('heading', { name: 'Bahasa negara', level: 3 })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Bahasa Indonesia', level: 3 })).toBeVisible();
+  const nasionalisme = page.getByRole('article').filter({ has: page.getByRole('heading', { name: 'Nasionalisme', level: 3 }) });
+  await expect(nasionalisme.getByText('6 soal')).toBeVisible();
+  await expect(nasionalisme.getByText(/tantangan era digital/)).toBeVisible();
   for (const scheme of ['light', 'dark'] as const) {
     await page.emulateMedia({ colorScheme: scheme });
     expect(await seriousViolations(page), scheme).toEqual([]);
@@ -22,6 +25,9 @@ test('Kisi-kisi SKD: each sub-material with its aim, practice and study links', 
 
   await page.getByRole('tab', { name: /TIU/ }).click();
   await expect(page.getByRole('heading', { name: 'Kemampuan numerik' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Penalaran induktif', level: 3 })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Penalaran matriks', level: 3 })).toBeVisible();
+  for (const gone of ['Analogi Verbal', 'Pemahaman Bacaan']) await expect(page.getByText(gone, { exact: true })).toHaveCount(0);
   await page.getByRole('link', { name: 'Kamus: Penalaran Analitis' }).click();
   await expect(page).toHaveURL(/#\/kamus\?topik=Penalaran/);
   await expect(page.getByRole('heading', { name: 'Penalaran Analitis', level: 2 })).toBeVisible();
@@ -34,8 +40,8 @@ test('Kisi-kisi SKD: each sub-material with its aim, practice and study links', 
 
 test('Kisi-kisi SKD: a practice set for one sub-material, from figures drawn by the app', async ({ page }) => {
   await page.goto('#/kisi?sub=TIU');
-  const card = page.getByRole('article').filter({ has: page.getByRole('heading', { name: 'Serial', level: 3 }) });
+  const card = page.getByRole('article').filter({ has: page.getByRole('heading', { name: 'Serial gambar', level: 3 }) });
   await card.getByRole('button', { name: 'Latihan 10 soal' }).click();
   await page.waitForURL(/#\/sets\//);
-  await expect(page.getByRole('heading', { name: /Latihan TIU figural serial/ })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /Latihan TIU figural serial gambar/ })).toBeVisible();
 });

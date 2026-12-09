@@ -152,7 +152,8 @@ export default function Kisi() {
       <div role="tabpanel" aria-labelledby={`tab-${sub}`} className="space-y-5">
         <p className="text-[15px] text-slate-700 dark:text-slate-300">
           {SUBTEST_AIM} materi berikut. {sub === 'TWK' && 'Selain hafal konsep, Anda perlu bisa memakainya dalam studi kasus.'}
-          {sub === 'TKP' && 'Setiap pilihan jawaban punya skor 1 sampai 5; yang dinilai adalah sikap dan tindakan yang paling tepat sebagai ASN.'}
+          {sub === 'TKP' &&
+            'Setiap pilihan jawaban punya skor 1 sampai 5; yang dinilai adalah sikap dan tindakan yang paling tepat sebagai ASN. Jumlah soal per aspek mengikuti kisi-kisi dan dibagi sebanding agar total tetap sesuai jumlah soal TKP.'}
         </p>
         {groups.map((g) => (
           <section key={g || sub} className="space-y-3" aria-label={g || `Materi ${sub}`}>
@@ -168,7 +169,8 @@ export default function Kisi() {
         ))}
         {sub === 'TIU' && (
           <p className="muted text-xs">
-            Latihan tambahan: {FIGURAL_EXTRA.join(' dan ')} tidak termasuk kisi-kisi SKD, sehingga tidak dimasukkan ke set baru. Tetap bisa dicoba di{' '}
+            Latihan tambahan: {FIGURAL_EXTRA.slice(0, -1).join(', ')}, dan {FIGURAL_EXTRA[FIGURAL_EXTRA.length - 1]} tidak termasuk kisi-kisi SKD, sehingga tidak dimasukkan ke set
+            baru. Tetap bisa dicoba di{' '}
             <Link className="underline" to="/lab">
               Lab Pola
             </Link>
@@ -178,7 +180,8 @@ export default function Kisi() {
       </div>
 
       <p className="muted text-xs">
-        Rumusan tujuan setiap materi dikutip dari ketentuan SKD terbaru. Soal, bentuk soal, dan materi pendukung di aplikasi disusun sendiri, bukan materi resmi BKN.
+        Sub-materi, jumlah soal, dan bentuk soal mengikuti kisi-kisi SKD terbaru; set SKD Lengkap membagi soal per topik sesuai jumlah itu. Soal dan materi pendukung di aplikasi
+        disusun sendiri, bukan materi resmi BKN.
       </p>
     </div>
   );
@@ -196,6 +199,9 @@ function MateriCard({ m, mastery, busy, disabled, onPractise }: { m: SubMateri; 
           {m.name.charAt(0).toUpperCase() + m.name.slice(1)}
         </h3>
         <p className="text-[15px] leading-relaxed text-slate-700 dark:text-slate-300">{m.aim}</p>
+        <p className="text-sm text-slate-700 dark:text-slate-300">
+          <span className="font-semibold tabular-nums">{m.count} soal.</span> Bentuk soal: {m.form}
+        </p>
         <p className="text-sm text-slate-600 dark:text-slate-400">
           Topik latihan:{' '}
           {m.topics.map((t, i) => {

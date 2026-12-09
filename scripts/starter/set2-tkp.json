@@ -249,19 +249,6 @@
   {
     "t": "Sosial Budaya",
     "d": "sedang",
-    "q": "Lingkungan tempat tinggal Anda mengadakan penggalangan dana untuk tetangga yang sakit. Anda ….",
-    "o": [
-      ["Ikut menyumbang sesuai kemampuan dan membantu mengoordinasikan bantuan bersama pengurus", 5],
-      ["Ikut menyumbang sesuai kemampuan Anda melalui pengurus lingkungan yang mengumpulkan dana tersebut", 4],
-      ["Menyumbang bila pengurus lingkungan datang ke rumah untuk meminta sumbangan secara langsung", 3],
-      ["Menanyakan lebih dulu berapa yang sudah disumbangkan warga lain agar jumlah sumbangan Anda sesuai", 2],
-      ["Mendoakan kesembuhannya saja karena Anda belum mengenal tetangga tersebut secara dekat", 1]
-    ],
-    "e": "Kepedulian sosial diwujudkan dengan partisipasi aktif membantu sesama."
-  },
-  {
-    "t": "Sosial Budaya",
-    "d": "sedang",
     "q": "Dalam grup percakapan kantor, seorang rekan membuat candaan yang menyinggung suku tertentu. Anda ….",
     "o": [
       ["Mengingatkannya secara santun di grup bahwa candaan itu tidak pantas dan dapat menyinggung", 5],
@@ -492,6 +479,19 @@
       ["Menerimanya karena pekerjaan sampingan itu dilakukan di luar jam kerja dan tidak mengganggu tugas", 1]
     ],
     "e": "ASN wajib menghindari konflik kepentingan; menerima pekerjaan dari pihak yang berurusan dengan instansi jelas tidak boleh."
+  },
+  {
+    "t": "Profesionalisme",
+    "d": "sedang",
+    "q": "Anda bertanggung jawab atas laporan bulanan unit. Sehari sebelum tenggat, Anda menemukan kesalahan data yang membuat sebagian laporan harus dikerjakan ulang. Anda ….",
+    "o": [
+      ["Memperbaiki laporan, memberi tahu atasan tentang koreksi itu, dan meminta tambahan waktu singkat bila perlu", 5],
+      ["Lembur memperbaiki sendiri seluruh kesalahan itu sampai selesai agar laporan tetap terkirim sesuai tenggat yang ditetapkan", 4],
+      ["Mengirim laporan sesuai tenggat lalu menyusulkan perbaikannya pada laporan bulan berikutnya", 3],
+      ["Meminta rekan satu tim memperbaiki sebagian laporan karena kesalahan datanya berasal dari input mereka", 2],
+      ["Mengirim laporan apa adanya karena kesalahan kecil biasanya tidak diperiksa teliti oleh atasan", 1]
+    ],
+    "e": "Profesional berarti bertanggung jawab atas mutu hasil kerja dan terbuka kepada atasan tentang kendala, bukan menyembunyikan kesalahan."
   },
   {
     "t": "Anti Radikalisme",

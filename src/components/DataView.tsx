@@ -25,9 +25,21 @@ export function StemMedia({ q }: { q: Pick<Question, 'figure' | 'data' | 'image'
 }
 
 function DataTable({ data, hidden }: { data: DataFigure; hidden?: boolean }) {
+  // A hidden table sits in an sr-only box: a table itself grows to its content whatever its width,
+  // and would make a phone page scroll sideways.
+  return hidden ? (
+    <div className="sr-only">
+      <Table data={data} hidden />
+    </div>
+  ) : (
+    <Table data={data} />
+  );
+}
+
+function Table({ data, hidden }: { data: DataFigure; hidden?: boolean }) {
   const unit = data.kind === 'pie' ? '%' : '';
   return (
-    <table className={hidden ? 'sr-only' : 'my-3 w-full max-w-md border-collapse text-sm'}>
+    <table className={hidden ? '' : 'my-3 w-full max-w-md border-collapse text-sm'}>
       <caption className={hidden ? '' : 'mb-1 text-left font-medium'}>{data.title}</caption>
       <thead>
         <tr className="border-b border-slate-300 dark:border-slate-600">

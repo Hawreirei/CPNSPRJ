@@ -3,53 +3,85 @@ import type { Blueprint, Difficulty, DifficultyChoice, ExamNumbers, KisiProfile,
 import { isSkd, packageOf, SKD_CPNS, specOf, type ExamPackage } from './examPackage';
 
 /**
- * The built-in topics for new SKD questions. They follow the sub-materials of the newest SKD decree
- * (KepMenPAN-RB 406/2026, Diktum KEDUA; see src/domain/materi.ts): TKP's six aspects, and TIU's
- * verbal part as analogy, syllogism and analysis, so the older Sinonim, Antonim and the five
- * pre-2021 TKP aspects are no longer made. Questions in the bank that carry them stay valid.
- * The app's drawn TIU topics, reading and data analysis stay: each tests one of the decree's verbal,
- * numeric or figural abilities. The numeric part also has topics for the question models of recent
- * TIU papers (equal pairs, nearest value, difference of squares, work and taps, distance and speed),
- * so every full set has them; src/domain/questionModels.ts rotates the forms within a topic.
- * Ruang dan Kubus and Gabungan Gambar (FIGURAL_EXTRA) are not among the grid's figural sub-materials
- * (analogy, difference, series), so new sets leave them out; Lab Pola still draws them and questions
- * in the bank keep them.
+ * The built-in topics for new SKD questions, following the newest SKD grid (src/data/materiSkd.ts):
+ * TWK's five sub-materials with the four national consensuses as their own topics, TIU's ten
+ * sub-materials (syllogism, inductive and analytical reasoning; arithmetic, number series,
+ * quantitative comparison, word problems; figural analogy, series and matrix) and TKP's six
+ * aspects. The numeric sub-materials have topics for the question models of recent TIU papers
+ * (equal pairs, nearest value, difference of squares, work and taps), and number tables count as
+ * number patterns, data tables as word problems. Questions in the bank with other topics stay
+ * valid; new ones are made for the topic in LEGACY_TOPICS.
  */
 export const TOPICS: Record<Subtest, string[]> = {
-  TWK: ['Pancasila', 'UUD 1945', 'NKRI', 'Bhinneka Tunggal Ika', 'Nasionalisme', 'Integritas', 'Bela Negara', 'Sejarah Indonesia', 'Bahasa Indonesia', 'Pilar Negara'],
+  TWK: ['Nasionalisme', 'Bela Negara', 'Integritas', 'Pancasila', 'UUD 1945', 'NKRI', 'Bhinneka Tunggal Ika', 'Bahasa Indonesia'],
   TIU: [
-    'Analogi Verbal',
-    'Pemahaman Bacaan',
+    'Silogisme',
+    'Penalaran Induktif',
+    'Penalaran Analitis',
     'Aritmetika',
     'Pasangan Bernilai Sama',
     'Nilai Paling Mendekati',
     'Selisih Kuadrat & Aljabar',
     'Deret Angka',
     'Tabel Angka',
+    'Perbandingan Kuantitatif',
     'Soal Cerita',
     'Pekerjaan & Kran',
-    'Jarak, Waktu, Kecepatan',
-    'Perbandingan Kuantitatif',
-    'Silogisme',
-    'Penalaran Analitis',
-    'Deret Figural',
-    'Analogi Figural',
-    'Matriks Figural',
-    'Transformasi Figural',
-    'Figural Berbeda',
     'Analisis Data',
+    'Analogi Figural',
+    'Deret Figural',
+    'Matriks Figural',
   ],
-  TKP: ['Pelayanan Publik', 'Jejaring Kerja', 'Sosial Budaya', 'Teknologi Informasi & Komunikasi', 'Profesionalisme', 'Anti Radikalisme'],
+  TKP: ['Pelayanan Publik', 'Profesionalisme', 'Jejaring Kerja', 'Sosial Budaya', 'Teknologi Informasi & Komunikasi', 'Anti Radikalisme'],
+};
+
+/**
+ * Questions per topic in a full set (30, 35 and 45), after the grid's count per sub-material:
+ * a sub-material with several topics shares its count among them. TKP's counts add up to 46
+ * in the grid, so its 45 questions are spread by these shares.
+ */
+export const TOPIC_WEIGHTS: Record<Subtest, Record<string, number>> = {
+  TWK: { Nasionalisme: 6, 'Bela Negara': 5, Integritas: 6, Pancasila: 2, 'UUD 1945': 2, NKRI: 2, 'Bhinneka Tunggal Ika': 2, 'Bahasa Indonesia': 5 },
+  TIU: {
+    Silogisme: 3,
+    'Penalaran Induktif': 3,
+    'Penalaran Analitis': 3,
+    Aritmetika: 1,
+    'Pasangan Bernilai Sama': 1,
+    'Nilai Paling Mendekati': 1,
+    'Selisih Kuadrat & Aljabar': 1,
+    'Deret Angka': 3,
+    'Tabel Angka': 1,
+    'Perbandingan Kuantitatif': 4,
+    'Soal Cerita': 1,
+    'Pekerjaan & Kran': 1,
+    'Analisis Data': 1,
+    'Analogi Figural': 4,
+    'Deret Figural': 4,
+    'Matriks Figural': 3,
+  },
+  TKP: { 'Pelayanan Publik': 8, Profesionalisme: 8, 'Jejaring Kerja': 8, 'Sosial Budaya': 7, 'Teknologi Informasi & Komunikasi': 8, 'Anti Radikalisme': 7 },
 };
 
 /**
  * Topics the app made before the newest SKD grid, and the current topic that now trains what they
  * did. New questions are never made for an old topic: a variant set, a retry set or "more like
  * this" of an old question asks for the current one instead. Questions already in the bank keep
- * their topic.
+ * their topic, and Lab Pola still draws the old figural ones.
  */
 export const LEGACY_TOPICS: Partial<Record<Subtest, Record<string, string>>> = {
-  TIU: { Sinonim: 'Analogi Verbal', Antonim: 'Analogi Verbal' },
+  TWK: { 'Sejarah Indonesia': 'Nasionalisme', 'Pilar Negara': 'Pancasila' },
+  TIU: {
+    Sinonim: 'Penalaran Induktif',
+    Antonim: 'Penalaran Induktif',
+    'Analogi Verbal': 'Penalaran Induktif',
+    'Pemahaman Bacaan': 'Penalaran Induktif',
+    'Jarak, Waktu, Kecepatan': 'Soal Cerita',
+    'Transformasi Figural': 'Analogi Figural',
+    'Figural Berbeda': 'Analogi Figural',
+    'Gabungan Gambar': 'Analogi Figural',
+    'Ruang dan Kubus': 'Deret Figural',
+  },
   TKP: {
     'Integritas Diri': 'Profesionalisme',
     'Semangat Berprestasi': 'Profesionalisme',
@@ -113,12 +145,12 @@ export const DEFAULT_SETTINGS: Settings = {
 
 export const BUILTIN_ID = 'bawaan';
 
-/** The topics the app has always used. */
+/** The app's own topics, with the grid's share of each. */
 export const BUILTIN_PROFILE: KisiProfile = {
   version: 1,
   id: BUILTIN_ID,
   name: 'Bawaan aplikasi',
-  topics: Object.fromEntries(SUBTESTS.map((s) => [s, TOPICS[s].map((name) => ({ name }))])) as Record<Subtest, KisiTopic[]>,
+  topics: Object.fromEntries(SUBTESTS.map((s) => [s, TOPICS[s].map((name) => ({ name, weight: TOPIC_WEIGHTS[s][name] }))])) as Record<Subtest, KisiTopic[]>,
   exam: { counts: DEFAULT_SETTINGS.counts, passing: DEFAULT_SETTINGS.passing, durationMinutes: DEFAULT_SETTINGS.durationMinutes },
 };
 
@@ -163,7 +195,7 @@ export type PresetId = 'full' | 'twk' | 'tiu' | 'tkp' | 'mini';
 export const PRESETS: { id: PresetId; name: string; description: string }[] = [
   { id: 'mini', name: 'Latihan Singkat', description: '10 soal tiap sub-tes. Cocok untuk mencoba.' },
   { id: 'full', name: 'SKD Lengkap', description: 'Seperti ujian sungguhan: TWK, TIU, dan TKP.' },
-  { id: 'twk', name: 'TWK saja', description: 'Pancasila, UUD 1945, sejarah, bela negara' },
+  { id: 'twk', name: 'TWK saja', description: 'Nasionalisme, bela negara, integritas, 4 konsensus, bahasa' },
   { id: 'tiu', name: 'TIU saja', description: 'Verbal, hitungan, logika, dan gambar' },
   { id: 'tkp', name: 'TKP saja', description: 'Sikap dan perilaku dalam situasi kerja' },
 ];

@@ -49,8 +49,8 @@ export function parseNumeric(raw: string): number | null {
     .replace(/rp\.?/gi, '')
     .trim();
 
-  const pct = /%\s*$/.test(s);
-  s = s.replace(/%/g, '');
+  // Every percentage is a hundredth, also inside a sum ("30% + 7/25").
+  s = s.replace(/(\d[\d.,]*)\s*%/g, '($1/100)').replace(/%/g, '');
   // Drop trailing unit words ("km", "orang", "hari") but keep the leading expression.
   s = s.replace(/[a-zA-ZÀ-ɏ\s]+$/u, '').trim();
   if (!s) return null;
@@ -67,7 +67,7 @@ export function parseNumeric(raw: string): number | null {
   try {
     const v = evaluate(s);
     if (typeof v !== 'number' || !Number.isFinite(v)) return null;
-    return pct ? v / 100 : v;
+    return v;
   } catch (e) {
     if (e instanceof MathNotLoadedError) throw e;
     return null;
