@@ -4,6 +4,10 @@
  * subscribers only (a trial account sees them locked). Every question goes through the same checks as
  * an AI-written one; the build stops on any warning.
  *
+ * The questions of sets 3–10 are not in this public repository: pull them first with
+ * `node scripts/starter/premium.mjs pull`, and push them back after changing them. Sets whose files
+ * are missing are skipped.
+ *
  *   npx vitest run --config scripts/starter/vitest.config.ts
  *
  * Every set is checked, but only the bundles whose file is not in scripts/starter/out yet are written,
