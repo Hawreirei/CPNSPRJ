@@ -25,6 +25,7 @@ export const CHANGELOG: Release[] = [
       'Topik baru Penalaran Induktif, perbandingan kuantitatif model kecukupan data, silogisme dua atau tiga premis, dan "operasi setara" (pasangan pecahan, desimal, dan persen yang bernilai sama) yang jawabannya diperiksa otomatis.',
       'Soal TWK mengikuti bentuk soal kisi-kisi: tantangan era digital untuk Nasionalisme, sembilan nilai antikorupsi dan teladan pahlawan untuk Integritas, wewenang lembaga negara untuk UUD 1945, serta ide pokok, kesimpulan, dan kalimat efektif untuk Bahasa Indonesia.',
       'Halaman Kisi-kisi SKD menampilkan jumlah soal dan bentuk soal setiap sub-materi.',
+      'Tryout Perdana Edisi 5 otomatis ditambahkan ke setiap akun, dengan jumlah soal per sub-materi persis seperti kisi-kisi terbaru: soal Sejarah, Analogi Verbal, dan Jarak-Waktu-Kecepatan diganti soal era digital, nilai antikorupsi, ide pokok dan kesimpulan bacaan, penalaran induktif, kecukupan data, operasi setara, dan optimasi biaya. Set edisi sebelumnya tetap ada beserta riwayat ujiannya.',
     ],
   },
   {

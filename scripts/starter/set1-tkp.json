@@ -235,19 +235,6 @@
   },
   {
     "t": "Sosial Budaya",
-    "d": "mudah",
-    "q": "Warga di sekitar tempat tinggal Anda mengadakan kerja bakti pada hari libur. Anda ….",
-    "o": [
-      ["Ikut serta dan membantu menyiapkan keperluan kegiatan bersama pengurus lingkungan", 5],
-      ["Ikut serta sesuai pembagian tugas dari panitia dan menyelesaikan bagian Anda sampai kegiatan berakhir", 4],
-      ["Ikut serta bila tidak ada acara keluarga, karena hari libur juga waktu penting untuk keluarga", 3],
-      ["Menyumbang makanan dan minuman untuk peserta karena Anda tidak bisa ikut bekerja sampai selesai", 2],
-      ["Beristirahat di rumah karena kerja bakti sudah cukup diikuti oleh warga lain yang lebih senggang", 1]
-    ],
-    "e": "Partisipasi aktif dalam kegiatan masyarakat mencerminkan kepedulian sosial."
-  },
-  {
-    "t": "Sosial Budaya",
     "d": "sulit",
     "q": "Dalam rapat RT terjadi perdebatan karena kelompok pendatang dan warga lama berbeda pendapat tentang aturan lingkungan. Anda ….",
     "o": [
@@ -492,6 +479,19 @@
       ["Tetap memakai prosedur lama yang lebih efisien sampai prosedur baru terbukti memberi hasil lebih baik", 1]
     ],
     "e": "Patuh pada keputusan organisasi sambil memberi masukan konstruktif melalui jalur yang benar."
+  },
+  {
+    "t": "Profesionalisme",
+    "d": "sedang",
+    "q": "Anda mendapati bahwa SOP pengarsipan di unit Anda masih mewajibkan satu langkah yang sudah tidak relevan sejak sistem baru dipakai, tetapi SOP itu belum direvisi. Anda ….",
+    "o": [
+      ["Tetap mengikuti SOP yang berlaku sambil mengusulkan revisi kepada atasan disertai alasan dan data", 5],
+      ["Tetap mengikuti SOP yang berlaku dan mencatat langkah yang tidak relevan itu untuk dibahas pada evaluasi tahunan unit", 4],
+      ["Menanyakan kepada rekan yang lebih senior apakah langkah itu boleh dilewati untuk sementara waktu", 3],
+      ["Melewati langkah itu diam-diam karena sistem baru sudah membuatnya tidak berguna lagi", 2],
+      ["Mengabaikan SOP sepenuhnya dan bekerja dengan cara yang menurut Anda paling cepat", 1]
+    ],
+    "e": "Profesional berarti patuh pada aturan yang berlaku sambil aktif memperbaikinya melalui jalur resmi, bukan melanggarnya diam-diam."
   },
   {
     "t": "Anti Radikalisme",

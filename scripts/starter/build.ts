@@ -10,7 +10,7 @@ import { expect, it } from 'vitest';
 import { generateProcedural } from '../../src/domain/procedural';
 import { parseBundle, toBundle, toShared } from '../../src/domain/share';
 import { loadMath, validateQuestion } from '../../src/domain/validators';
-import { buildPreset, DEFAULT_SETTINGS } from '../../src/domain/blueprint';
+import { buildPreset, DEFAULT_SETTINGS, TOPICS } from '../../src/domain/blueprint';
 import { hashText } from '../../src/lib/id';
 import type { Blueprint, Difficulty, OptionLabel, Question, Subtest } from '../../src/domain/types';
 
@@ -20,7 +20,7 @@ const DIR = 'scripts/starter';
  * Raise it whenever the questions change. Accounts that already have the sets get the new edition
  * beside the old one (src/auth/starter.ts), so its name has to tell them apart.
  */
-const EDITION = 4;
+const EDITION = 5;
 
 /** Hand-written choice question (TWK, TIU). */
 interface Choice {
@@ -32,6 +32,8 @@ interface Choice {
   e: string;
   r?: string;
   m?: string;
+  /** Options in a fixed order (kecukupan data), never shuffled. */
+  f?: boolean;
 }
 /** Hand-written TKP question: each option with its score 1–5. */
 interface Graded {
@@ -42,19 +44,25 @@ interface Graded {
   e: string;
 }
 
+/** Drawn by the app: the picture questions of the grid (4 analogi, 4 serial, 3 matriks), one number table and one data table. */
 const FIGURAL: [string, Difficulty][] = [
-  ['Deret Figural', 'mudah'],
-  ['Deret Figural', 'sedang'],
-  ['Deret Figural', 'sulit'],
+  ['Tabel Angka', 'sedang'],
+  ['Analisis Data', 'sedang'],
+  ['Analogi Figural', 'mudah'],
   ['Analogi Figural', 'sedang'],
   ['Analogi Figural', 'sulit'],
-  ['Figural Berbeda', 'sedang'],
-  ['Figural Berbeda', 'sulit'],
+  ['Analogi Figural', 'sulit'],
+  ['Deret Figural', 'mudah'],
+  ['Deret Figural', 'sedang'],
+  ['Deret Figural', 'sedang'],
+  ['Deret Figural', 'sulit'],
+  ['Matriks Figural', 'mudah'],
   ['Matriks Figural', 'sedang'],
+  ['Matriks Figural', 'sulit'],
 ];
 
 let n = 0;
-const now = Date.UTC(2026, 11, 4);
+const now = Date.UTC(2026, 11, 9);
 const base = (subtest: Subtest, topic: string, difficulty: Difficulty, stem: string) => ({
   id: `starter-${++n}`,
   subtest,
@@ -87,7 +95,7 @@ function choice(subtest: 'TWK' | 'TIU', c: Choice): Question {
   const key = LABELS.indexOf(c.a);
   let options = c.o;
   let answer = c.a;
-  if (!c.m && !ordered(c.o)) {
+  if (!c.m && !c.f && !ordered(c.o)) {
     const at = (slot[subtest] = (slot[subtest] ?? -1) + 1) % 5;
     options = place(c.o, key, at);
     answer = LABELS[at];
@@ -120,8 +128,9 @@ function buildSet(k: 1 | 2): { name: string; blueprint: Blueprint; questions: Qu
   const tiuText = read<Choice>(`set${k}-tiu.json`).map((c) => choice('TIU', c));
   const tkp = read<Graded>(`set${k}-tkp.json`).map(graded);
   const fig = FIGURAL.flatMap(([topic, d]) => generateProcedural(topic, d, 1).map((q) => ({ ...q, id: `starter-${++n}`, createdAt: now, updatedAt: now })));
-  // TIU in the usual order: verbal, numbers, then pictures.
-  const tiu = [...tiuText, ...fig];
+  // TIU in the order of the grid: reasoning, numbers, then pictures.
+  const rank = (q: Question) => TOPICS.TIU.indexOf(q.topic);
+  const tiu = [...tiuText, ...fig].sort((a, b) => rank(a) - rank(b));
   const questions = [...twk, ...tiu, ...tkp].map((q) => validateQuestion(q));
   const blueprint = buildPreset('full', DEFAULT_SETTINGS);
   // Topics as they appear in the set (TKP includes Anti Radikalisme, part of the current SKD grid).
