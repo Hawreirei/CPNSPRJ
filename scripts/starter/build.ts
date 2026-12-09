@@ -30,14 +30,14 @@ const DIR = 'scripts/starter';
  * Raise it whenever the questions of the trial sets change. Accounts that already have the sets get
  * the new edition beside the old one (src/auth/starter.ts), so its name has to tell them apart.
  */
-const EDITION = 5;
+const EDITION = 6;
 /** The same for the subscriber-only sets 3–10, per set: 3–6 were rewritten as harder sets in edition 2. */
 const PREMIUM_EDITION: Partial<Record<SetNo, number>> = { 3: 2, 4: 2, 5: 2, 6: 2 };
 const SETS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] as const;
 const TRIAL = 2;
 type SetNo = (typeof SETS)[number];
 /** Sets whose drawn questions (pictures and tables) are all of the hardest level. */
-const HARD: SetNo[] = [3, 4, 5, 6];
+const HARD: SetNo[] = [1, 2, 3, 4, 5, 6];
 const ONLY = process.env.SETS?.split(',').map(Number);
 const outFile = (k: SetNo) => `${DIR}/out/${k <= TRIAL ? 'skd-starter' : 'skd-premium'}-${k}.cpnsbundle.json`;
 

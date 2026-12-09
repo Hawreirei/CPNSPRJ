@@ -17,6 +17,14 @@ export interface Release {
 
 export const CHANGELOG: Release[] = [
   {
+    version: '1.26.0',
+    date: '2026-12-09',
+    items: [
+      'Dua set Tryout Perdana yang terbuka untuk semua akun diganti soal baru yang jauh lebih sulit (Edisi 6). Semua soal TWK, TIU, dan TKP kini tingkat sulit, termasuk soal bergambar dan tabel, dan pilihan pengecohnya sengaja dibuat mirip satu sama lain.',
+      'Akun yang sudah punya Tryout Perdana mendapat Edisi 6 di samping edisi lama, sehingga riwayat pengerjaan edisi lama tetap ada.',
+    ],
+  },
+  {
     version: '1.25.0',
     date: '2026-12-09',
     items: [
