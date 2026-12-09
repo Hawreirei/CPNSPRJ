@@ -31,11 +31,13 @@ const DIR = 'scripts/starter';
  * the new edition beside the old one (src/auth/starter.ts), so its name has to tell them apart.
  */
 const EDITION = 5;
-/** The same for the subscriber-only sets 3–10. */
-const PREMIUM_EDITION = 1;
+/** The same for the subscriber-only sets 3–10, per set: 3–6 were rewritten as harder sets in edition 2. */
+const PREMIUM_EDITION: Partial<Record<SetNo, number>> = { 3: 2, 4: 2, 5: 2, 6: 2 };
 const SETS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] as const;
 const TRIAL = 2;
 type SetNo = (typeof SETS)[number];
+/** Sets whose drawn questions (pictures and tables) are all of the hardest level. */
+const HARD: SetNo[] = [3, 4, 5, 6];
 const ONLY = process.env.SETS?.split(',').map(Number);
 const outFile = (k: SetNo) => `${DIR}/out/${k <= TRIAL ? 'skd-starter' : 'skd-premium'}-${k}.cpnsbundle.json`;
 
@@ -144,7 +146,9 @@ function buildSet(k: SetNo): { name: string; blueprint: Blueprint; questions: Qu
   const twk = read<Choice>(`set${k}-twk.json`).map((c) => choice('TWK', c));
   const tiuText = read<Choice>(`set${k}-tiu.json`).map((c) => choice('TIU', c));
   const tkp = read<Graded>(`set${k}-tkp.json`).map(graded);
-  const fig = FIGURAL.flatMap(([topic, d]) => generateProcedural(topic, d, 1).map((q) => ({ ...q, id: `starter-${++n}`, createdAt: now, updatedAt: now })));
+  const fig = FIGURAL.flatMap(([topic, d]) =>
+    generateProcedural(topic, HARD.includes(k) ? 'sulit' : d, 1).map((q) => ({ ...q, id: `starter-${++n}`, createdAt: now, updatedAt: now })),
+  );
   // TIU in the order of the grid: reasoning, numbers, then pictures.
   const rank = (q: Question) => TOPICS.TIU.indexOf(q.topic);
   const tiu = [...tiuText, ...fig].sort((a, b) => rank(a) - rank(b));
@@ -152,7 +156,7 @@ function buildSet(k: SetNo): { name: string; blueprint: Blueprint; questions: Qu
   const blueprint = buildPreset('full', DEFAULT_SETTINGS);
   // Topics as they appear in the set (TKP includes Anti Radikalisme, part of the current SKD grid).
   blueprint.sections = blueprint.sections.map((s) => ({ ...s, topics: [...new Set(questions.filter((q) => q.subtest === s.subtest).map((q) => q.topic))] }));
-  const [kind, edition] = k <= TRIAL ? ['Tryout Perdana', EDITION] : ['Tryout Premium', PREMIUM_EDITION];
+  const [kind, edition] = k <= TRIAL ? ['Tryout Perdana', EDITION] : ['Tryout Premium', PREMIUM_EDITION[k] ?? 1];
   return { name: `SKD Lengkap ${k}: ${kind}${edition > 1 ? ` (Edisi ${edition})` : ''}`, blueprint, questions };
 }
 
