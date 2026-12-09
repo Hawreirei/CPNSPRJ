@@ -17,6 +17,14 @@ export interface Release {
 
 export const CHANGELOG: Release[] = [
   {
+    version: '1.23.0',
+    date: '2026-12-09',
+    items: [
+      'Kini ada 10 set Tryout SKD: 2 set trial terbuka untuk semua akun, dan 8 set Tryout Premium untuk pelanggan bulanan atau lifetime. Akun trial melihat 8 set premium itu sebagai kartu terkunci.',
+      'Soal di set premium disusun agar jawaban tidak bisa ditebak dari panjang pilihannya, baik di TWK, TIU, maupun TKP.',
+    ],
+  },
+  {
     version: '1.22.0',
     date: '2026-12-08',
     items: [

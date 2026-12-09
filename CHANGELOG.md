@@ -2,6 +2,11 @@
 
 Perubahan yang terasa bagi pengguna, per versi. Berkas ini dibuat dari `src/data/changelog.ts` dengan `npm run changelog`; jangan diedit langsung.
 
+## 1.23.0 (2026-12-09)
+
+- Kini ada 10 set Tryout SKD: 2 set trial terbuka untuk semua akun, dan 8 set Tryout Premium untuk pelanggan bulanan atau lifetime. Akun trial melihat 8 set premium itu sebagai kartu terkunci.
+- Soal di set premium disusun agar jawaban tidak bisa ditebak dari panjang pilihannya, baik di TWK, TIU, maupun TKP.
+
 ## 1.22.0 (2026-12-08)
 
 - Set SKD baru mengikuti kisi-kisi SKD terbaru, termasuk jumlah soalnya: TWK 30 soal (Nasionalisme 6, Bela Negara 5, Integritas 6, 4 Konsensus Kebangsaan 8, Bahasa Indonesia 5) dan TIU 35 soal (misalnya Silogisme 3, Penalaran Induktif 3, Perbandingan Kuantitatif 4, Analogi Gambar 4). TKP dibagi sebanding per aspek.
