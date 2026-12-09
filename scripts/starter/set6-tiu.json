@@ -1,0 +1,319 @@
+[
+  {
+    "t": "Silogisme",
+    "d": "mudah",
+    "q": "Jika listrik di gedung padam, genset otomatis menyala. Pagi ini genset tidak menyala. Kesimpulan yang sah adalah ….",
+    "o": [
+      "Listrik di gedung padam.",
+      "Listrik di gedung tidak padam.",
+      "Genset sedang rusak.",
+      "Listrik padam, tetapi genset rusak.",
+      "Tidak dapat disimpulkan."
+    ],
+    "a": "B",
+    "e": "Bila listrik padam maka genset menyala. Genset tidak menyala, jadi listrik tidak padam (modus tollens)."
+  },
+  {
+    "t": "Silogisme",
+    "d": "sedang",
+    "q": "Semua buku di rak A berbahasa Indonesia. Sebagian buku berbahasa Indonesia adalah novel. Kesimpulan yang sah adalah ….",
+    "o": [
+      "Sebagian buku di rak A adalah novel.",
+      "Semua novel ada di rak A.",
+      "Semua buku di rak A adalah novel.",
+      "Tidak ada buku di rak A yang berupa novel.",
+      "Tidak dapat disimpulkan."
+    ],
+    "a": "E",
+    "e": "Novel yang berbahasa Indonesia belum tentu berada di rak A, sehingga hubungan buku di rak A dengan novel tidak dapat dipastikan."
+  },
+  {
+    "t": "Silogisme",
+    "d": "sulit",
+    "q": "Jika Tono ikut lomba, Rina juga ikut lomba. Jika Rina ikut lomba, Sari tidak ikut lomba. Ternyata Sari ikut lomba. Kesimpulan yang sah adalah ….",
+    "o": [
+      "Tono ikut lomba.",
+      "Rina ikut lomba.",
+      "Tono tidak ikut lomba.",
+      "Rina dan Tono ikut lomba.",
+      "Tidak dapat disimpulkan."
+    ],
+    "a": "C",
+    "e": "Sari ikut, jadi Rina tidak ikut (modus tollens premis kedua). Rina tidak ikut, jadi Tono tidak ikut (modus tollens premis pertama)."
+  },
+  {
+    "t": "Penalaran Induktif",
+    "d": "mudah",
+    "q": "Setiap kali petugas menambah tempat sampah di sebuah taman kota, sampah yang berserakan di taman itu berkurang. Hal ini sudah terjadi di empat taman. Kesimpulan yang paling mungkin adalah ….",
+    "o": [
+      "tempat sampah tidak berpengaruh terhadap kebersihan taman",
+      "tempat sampah tambahan mungkin mengurangi sampah",
+      "semua taman di Indonesia pasti bebas sampah bila diberi tempat sampah",
+      "sampah berserakan hanya disebabkan oleh kurangnya petugas",
+      "pengunjung taman tidak lagi membawa makanan dan minuman"
+    ],
+    "a": "B",
+    "e": "Pola yang berulang di empat taman memberi dugaan kuat bahwa tempat sampah tambahan mengurangi sampah berserakan, tanpa memastikan hasil yang sama di semua tempat."
+  },
+  {
+    "t": "Penalaran Induktif",
+    "d": "sedang",
+    "q": "Sebuah survei tentang kepuasan layanan air bersih di sebuah kota hanya mewawancarai 200 rumah tangga dari dua RT di pusat kota. Hasilnya, 90% responden puas. Kelemahan utama jika hasil itu dipakai untuk menyimpulkan kepuasan seluruh kota adalah ….",
+    "o": [
+      "jumlah responden 200 rumah tangga terlalu banyak",
+      "sampelnya hanya dari dua RT sehingga tidak mewakili",
+      "survei seharusnya dilakukan oleh perusahaan air minum daerah itu sendiri",
+      "tingkat kepuasan 90% terlalu tinggi untuk dipercaya",
+      "survei tidak menanyakan pendapat warga tentang listrik"
+    ],
+    "a": "B",
+    "e": "Generalisasi yang baik memerlukan sampel yang mewakili. Sampel dari dua RT di pusat kota belum menggambarkan wilayah pinggiran yang mungkin mendapat layanan berbeda."
+  },
+  {
+    "t": "Penalaran Induktif",
+    "d": "sulit",
+    "q": "Setelah kantin sekolah berhenti menjual minuman manis, jumlah siswa dengan berat badan berlebih turun dalam dua tahun. Pada periode yang sama, sekolah itu juga menambah jam olahraga. Kesimpulan yang paling tepat adalah ….",
+    "o": [
+      "penurunan itu pasti hanya disebabkan oleh berhentinya penjualan minuman manis",
+      "penurunan itu pasti hanya disebabkan oleh penambahan jam olahraga",
+      "penurunan bisa disebabkan salah satu atau kedua kebijakan itu",
+      "kedua kebijakan itu tidak berpengaruh terhadap berat badan siswa",
+      "siswa sekolah itu tidak lagi mengonsumsi minuman manis di rumah"
+    ],
+    "a": "C",
+    "e": "Dua perubahan terjadi bersamaan, sehingga penurunan tidak dapat dipastikan berasal dari satu penyebab saja."
+  },
+  {
+    "t": "Penalaran Analitis",
+    "d": "mudah",
+    "q": "Kotak A lebih berat daripada kotak B. Kotak C lebih ringan daripada kotak B. Kotak D lebih berat daripada kotak A. Kotak yang paling ringan adalah ….",
+    "o": [
+      "kotak A",
+      "kotak B",
+      "kotak C",
+      "kotak D",
+      "tidak dapat ditentukan"
+    ],
+    "a": "C",
+    "e": "Urutan dari yang terberat: D, A, B, C. Jadi kotak C paling ringan."
+  },
+  {
+    "t": "Penalaran Analitis",
+    "d": "sedang",
+    "q": "Jumlah pengunjung tiga posyandu selama tiga bulan:\nMelati: Januari 30, Februari 36, Maret 42.\nMawar: Januari 40, Februari 35, Maret 30.\nKenanga: Januari 25, Februari 40, Maret 45.\nPernyataan yang benar adalah ….",
+    "o": [
+      "Mawar memiliki jumlah pengunjung tiga bulan tertinggi.",
+      "Kenanga memiliki jumlah pengunjung tiga bulan tertinggi.",
+      "Pengunjung Melati turun setiap bulan.",
+      "Pada Februari, Mawar adalah posyandu teramai.",
+      "Jumlah pengunjung Melati sama dengan Mawar."
+    ],
+    "a": "B",
+    "e": "Jumlah tiga bulan: Melati 108, Mawar 105, Kenanga 110. Pengunjung Melati justru naik setiap bulan, dan pada Februari Kenanga (40) yang teramai."
+  },
+  {
+    "t": "Penalaran Analitis",
+    "d": "sulit",
+    "q": "Empat pegawai (P, Q, R, dan S) ditugaskan ke Medan, Makassar, Ambon, dan Kupang, masing-masing ke satu kota yang berbeda. P tidak ke Medan dan tidak ke Ambon. Q ke Makassar. R tidak ke Kupang. S tidak ke Ambon. Pegawai yang bertugas ke Ambon adalah ….",
+    "o": [
+      "P",
+      "Q",
+      "R",
+      "S",
+      "tidak dapat ditentukan"
+    ],
+    "a": "C",
+    "e": "Q ke Makassar. P tidak ke Medan atau Ambon, jadi P ke Kupang. S tidak ke Ambon, jadi S ke Medan. Tersisa R ke Ambon."
+  },
+  {
+    "t": "Aritmetika",
+    "d": "mudah",
+    "q": "12,5% × 64 + 0,75 × 48 − 2² = ….",
+    "o": [
+      "36",
+      "38",
+      "40",
+      "42",
+      "44"
+    ],
+    "a": "C",
+    "e": "12,5% × 64 = 8 dan 0,75 × 48 = 36, sehingga 8 + 36 − 4 = 40.",
+    "m": "0.125*64+0.75*48-2^2"
+  },
+  {
+    "t": "Pasangan Bernilai Sama",
+    "d": "sedang",
+    "q": "Di antara pasangan berikut, yang bernilai sama adalah ….",
+    "o": [
+      "20% × 45 dan $\\frac{1}{3}$ × 24",
+      "0,4 × 35 dan 70% × 20",
+      "$\\frac{3}{5}$ × 30 dan 0,25 × 68",
+      "15% × 80 dan $\\frac{2}{7}$ × 35",
+      "0,6 × 25 dan 35% × 40"
+    ],
+    "a": "B",
+    "e": "0,4 × 35 = 14 dan 70% × 20 = 14. Pasangan lain berbeda: 9 dan 8; 18 dan 17; 12 dan 10; 15 dan 14."
+  },
+  {
+    "t": "Nilai Paling Mendekati",
+    "d": "sedang",
+    "q": "Nilai yang paling mendekati 49,7 × 20,3 adalah ….",
+    "o": [
+      "900",
+      "950",
+      "1.000",
+      "1.050",
+      "1.100"
+    ],
+    "a": "C",
+    "e": "49,7 ≈ 50 dan 20,3 ≈ 20, sehingga hasilnya sekitar 1.000. Nilai tepatnya 1.008,91.",
+    "m": "49.7*20.3"
+  },
+  {
+    "t": "Selisih Kuadrat & Aljabar",
+    "d": "sedang",
+    "q": "Jika x − y = 4 dan xy = 21, nilai x² + y² adalah ….",
+    "o": [
+      "37",
+      "42",
+      "50",
+      "58",
+      "64"
+    ],
+    "a": "D",
+    "e": "x² + y² = (x − y)² + 2xy = 16 + 42 = 58.",
+    "m": "4^2+2*21"
+  },
+  {
+    "t": "Deret Angka",
+    "d": "mudah",
+    "q": "1, 4, 9, 16, 25, …",
+    "o": [
+      "30",
+      "34",
+      "36",
+      "42",
+      "49"
+    ],
+    "a": "C",
+    "e": "Deret bilangan kuadrat: 1², 2², 3², 4², 5², lalu 6² = 36.",
+    "m": "6^2"
+  },
+  {
+    "t": "Deret Angka",
+    "d": "sedang",
+    "q": "1, 3, 7, 15, 31, …",
+    "o": [
+      "47",
+      "55",
+      "61",
+      "63",
+      "64"
+    ],
+    "a": "D",
+    "e": "Setiap suku dikali 2 lalu ditambah 1: 31 × 2 + 1 = 63.",
+    "m": "31*2+1"
+  },
+  {
+    "t": "Deret Angka",
+    "d": "sulit",
+    "q": "4, 9, 8, 13, 16, 17, 32, …",
+    "o": [
+      "21",
+      "25",
+      "36",
+      "48",
+      "64"
+    ],
+    "a": "A",
+    "e": "Dua deret berselang-seling: 4, 8, 16, 32 (dikali 2) dan 9, 13, 17 (ditambah 4). Suku berikutnya berasal dari deret kedua: 17 + 4 = 21.",
+    "m": "17+4"
+  },
+  {
+    "t": "Perbandingan Kuantitatif",
+    "d": "mudah",
+    "q": "P = 40% dari 75\nQ = $\\frac{3}{5}$ dari 50\nHubungan P dan Q adalah ….",
+    "o": [
+      "P > Q",
+      "P < Q",
+      "P = Q",
+      "P = Q + 5",
+      "Hubungan P dan Q tidak dapat ditentukan"
+    ],
+    "a": "C",
+    "e": "P = 0,4 × 75 = 30 dan Q = 0,6 × 50 = 30. Jadi P = Q."
+  },
+  {
+    "t": "Perbandingan Kuantitatif",
+    "d": "sedang",
+    "q": "Sebuah segitiga siku-siku memiliki sisi tegak 6 cm dan 8 cm.\nP = panjang sisi miringnya\nQ = 11 cm\nHubungan P dan Q adalah ….",
+    "o": [
+      "P > Q",
+      "P < Q",
+      "P = Q",
+      "P = 2Q",
+      "Hubungan P dan Q tidak dapat ditentukan"
+    ],
+    "a": "B",
+    "e": "Sisi miring = √(6² + 8²) = √100 = 10 cm. Jadi P = 10 cm < Q = 11 cm."
+  },
+  {
+    "t": "Perbandingan Kuantitatif",
+    "d": "sulit",
+    "q": "x bilangan bulat dengan −2 < x < 2\nP = x²\nQ = x\nHubungan P dan Q adalah ….",
+    "o": [
+      "P > Q",
+      "P < Q",
+      "P = Q",
+      "P = 2Q",
+      "Hubungan P dan Q tidak dapat ditentukan"
+    ],
+    "a": "E",
+    "e": "x dapat bernilai −1, 0, atau 1. Bila x = −1, P = 1 > Q = −1; bila x = 0 atau 1, P = Q. Hubungannya tidak tetap, sehingga tidak dapat ditentukan."
+  },
+  {
+    "t": "Perbandingan Kuantitatif",
+    "d": "sedang",
+    "q": "Berapakah harga sebuah buku tulis?\n(1) Harga 3 buku tulis dan 2 pensil Rp21.000.\n(2) Harga sebuah buku tulis Rp3.000 lebih mahal daripada harga sebuah pensil.\nPernyataan yang tepat adalah ….",
+    "o": [
+      "Pernyataan (1) saja cukup, tetapi pernyataan (2) saja tidak cukup",
+      "Pernyataan (2) saja cukup, tetapi pernyataan (1) saja tidak cukup",
+      "Kedua pernyataan bersama cukup, tetapi masing-masing saja tidak cukup",
+      "Pernyataan (1) saja cukup dan pernyataan (2) saja juga cukup",
+      "Pernyataan (1) dan (2) bersama-sama pun tidak cukup"
+    ],
+    "a": "C",
+    "e": "Masing-masing pernyataan memuat dua bilangan yang belum diketahui. Bersama-sama: 3(p + 3.000) + 2p = 21.000, sehingga p = 2.400 dan harga buku tulis Rp5.400.",
+    "f": true
+  },
+  {
+    "t": "Soal Cerita",
+    "d": "sedang",
+    "q": "Sebuah mobil menempuh jarak 180 km dengan kecepatan rata-rata 60 km/jam, lalu kembali melalui jalan yang sama dengan kecepatan rata-rata 90 km/jam. Kecepatan rata-rata pulang-pergi mobil itu adalah ….",
+    "o": [
+      "70 km/jam",
+      "72 km/jam",
+      "75 km/jam",
+      "78 km/jam",
+      "80 km/jam"
+    ],
+    "a": "B",
+    "e": "Waktu pergi 180 : 60 = 3 jam dan waktu pulang 180 : 90 = 2 jam. Kecepatan rata-rata = total jarak : total waktu = 360 : 5 = 72 km/jam.",
+    "m": "360/5"
+  },
+  {
+    "t": "Pekerjaan & Kran",
+    "d": "sedang",
+    "q": "Kran A dapat mengisi penuh sebuah kolam dalam 3 jam, sedangkan kran B dalam 6 jam. Bila kedua kran dibuka bersamaan, kolam itu penuh dalam waktu ….",
+    "o": [
+      "1,5 jam",
+      "2 jam",
+      "2,5 jam",
+      "3 jam",
+      "4,5 jam"
+    ],
+    "a": "B",
+    "e": "Dalam 1 jam kedua kran mengisi 1/3 + 1/6 = 1/2 kolam, sehingga kolam penuh dalam 2 jam.",
+    "m": "1/(1/3+1/6)"
+  }
+]

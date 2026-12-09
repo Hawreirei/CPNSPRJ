@@ -1,0 +1,319 @@
+[
+  {
+    "t": "Silogisme",
+    "d": "mudah",
+    "q": "Semua pegawai yang lulus pelatihan mendapat sertifikat. Sebagian pegawai bagian umum lulus pelatihan. Kesimpulan yang sah adalah ….",
+    "o": [
+      "Semua pegawai bagian umum mendapat sertifikat.",
+      "Sebagian pegawai bagian umum mendapat sertifikat.",
+      "Sebagian pegawai bagian umum tidak lulus pelatihan.",
+      "Semua pegawai bersertifikat berasal dari bagian umum.",
+      "Tidak ada pegawai bagian umum yang bersertifikat."
+    ],
+    "a": "B",
+    "e": "Pegawai bagian umum yang lulus pelatihan termasuk \"semua yang lulus\", sehingga mereka mendapat sertifikat. Kesimpulannya hanya berlaku untuk sebagian. Bahwa sebagian lainnya tidak lulus tidak dapat dipastikan dari premis."
+  },
+  {
+    "t": "Silogisme",
+    "d": "sedang",
+    "q": "Jika jalan utama ditutup, bus melewati jalur alternatif. Jika bus melewati jalur alternatif, waktu tempuhnya bertambah 20 menit. Hari ini jalan utama ditutup. Kesimpulan yang sah adalah ….",
+    "o": [
+      "Waktu tempuh bus hari ini bertambah 20 menit.",
+      "Bus hari ini tetap melewati jalan utama.",
+      "Waktu tempuh bus hari ini tidak berubah.",
+      "Jalur alternatif hari ini juga ditutup.",
+      "Tidak dapat ditarik kesimpulan."
+    ],
+    "a": "A",
+    "e": "Dari premis pertama dan ketiga (modus ponens): bus melewati jalur alternatif. Dari hasil itu dan premis kedua: waktu tempuhnya bertambah 20 menit."
+  },
+  {
+    "t": "Silogisme",
+    "d": "sulit",
+    "q": "Tidak ada peserta yang membawa ponsel diizinkan masuk ruang ujian. Sebagian peserta gelombang pagi membawa ponsel. Kesimpulan yang sah adalah ….",
+    "o": [
+      "Semua peserta gelombang pagi tidak diizinkan masuk ruang ujian.",
+      "Sebagian peserta gelombang pagi tidak diizinkan masuk ruang ujian.",
+      "Semua peserta yang tidak membawa ponsel diizinkan masuk ruang ujian.",
+      "Sebagian peserta yang diizinkan masuk ruang ujian membawa ponsel.",
+      "Tidak ada peserta gelombang pagi yang diizinkan masuk ruang ujian."
+    ],
+    "a": "B",
+    "e": "Peserta gelombang pagi yang membawa ponsel termasuk yang tidak diizinkan masuk, sehingga sebagian peserta gelombang pagi tidak diizinkan masuk. Premis tidak menyatakan bahwa yang tidak membawa ponsel pasti diizinkan masuk."
+  },
+  {
+    "t": "Penalaran Induktif",
+    "d": "mudah",
+    "q": "Dalam tiga tahun terakhir, setiap kali harga cabai segar naik tajam menjelang Ramadan, penjualan cabai kering kemasan di pasar swalayan ikut naik. Tahun ini harga cabai segar diperkirakan naik tajam menjelang Ramadan. Kesimpulan yang paling mungkin adalah ….",
+    "o": [
+      "penjualan cabai kering kemasan pasti naik dua kali lipat tahun ini",
+      "harga cabai kering kemasan akan turun karena permintaan berkurang",
+      "penjualan cabai kering kemasan kemungkinan besar ikut naik tahun ini",
+      "penjualan cabai segar tidak berkaitan dengan cabai kering kemasan",
+      "warga akan berhenti membeli cabai segar sepanjang bulan Ramadan"
+    ],
+    "a": "C",
+    "e": "Pola yang sama berulang selama tiga tahun, sehingga wajar menduga penjualan cabai kering kemasan kembali naik. Besarnya kenaikan tidak dapat dipastikan, dan pilihan lain tidak didukung fakta."
+  },
+  {
+    "t": "Penalaran Induktif",
+    "d": "sedang",
+    "q": "Sejak sebuah pabrik beroperasi di tepi sungai, warga yang tinggal di hilir pabrik mengeluhkan gatal-gatal setelah mandi di sungai. Warga yang tinggal di hulu, sebelum lokasi pabrik, tidak mengalami keluhan itu. Kesimpulan yang paling mungkin adalah ….",
+    "o": [
+      "warga di hilir sungai memang memiliki kulit yang lebih sensitif",
+      "buangan pabrik kemungkinan mencemari air sungai di bagian hilir",
+      "air sungai di hulu dan di hilir pasti tercemar dengan kadar yang sama",
+      "gatal-gatal itu disebabkan oleh sabun yang dipakai warga di hilir",
+      "pabrik itu harus segera ditutup karena sudah terbukti melanggar hukum"
+    ],
+    "a": "B",
+    "e": "Keluhan muncul sejak pabrik beroperasi dan hanya dialami warga di hilir pabrik, sehingga penyebab yang paling mungkin adalah buangan pabrik. Pelanggaran hukum belum terbukti hanya dari keluhan warga."
+  },
+  {
+    "t": "Penalaran Induktif",
+    "d": "sulit",
+    "q": "Survei terhadap 50 pengunjung perpustakaan kota pada suatu Sabtu pagi menunjukkan 40 orang di antaranya gemar membaca novel. Kesimpulan yang paling tepat adalah ….",
+    "o": [
+      "80% warga kota itu gemar membaca novel",
+      "sebagian besar pengunjung yang disurvei gemar membaca novel",
+      "perpustakaan kota sebaiknya hanya menyediakan buku novel",
+      "warga yang tidak gemar novel tidak pernah datang ke perpustakaan",
+      "minat baca novel di kota itu lebih tinggi daripada kota lain"
+    ],
+    "a": "B",
+    "e": "Data hanya berasal dari 50 pengunjung pada satu pagi, sehingga kesimpulan hanya berlaku untuk mereka. Menggeneralisasi ke seluruh warga kota atau membandingkan dengan kota lain tidak didukung sampelnya."
+  },
+  {
+    "t": "Penalaran Analitis",
+    "d": "sedang",
+    "q": "Enam pegawai (A, B, C, D, E, dan F) mengantre di loket. C berada di urutan ketiga. A berada di depan C. B tepat di belakang D. E paling belakang. F tidak di urutan pertama. Pegawai di urutan kedua adalah ….",
+    "o": [
+      "A",
+      "B",
+      "D",
+      "E",
+      "F"
+    ],
+    "a": "E",
+    "e": "E di urutan 6 dan C di urutan 3. Pasangan D–B harus berurutan: bila di urutan 1–2, A tidak lagi bisa di depan C, jadi D di urutan 4 dan B di urutan 5. Sisa urutan 1 dan 2 untuk A dan F; F tidak di urutan pertama, jadi A pertama dan F kedua."
+  },
+  {
+    "t": "Penalaran Analitis",
+    "d": "sedang",
+    "q": "Jumlah pemohon izin usaha di tiga kecamatan:\nKecamatan P: Januari 40, Februari 55, Maret 70.\nKecamatan Q: Januari 65, Februari 60, Maret 50.\nKecamatan R: Januari 30, Februari 45, Maret 60.\nPernyataan yang benar adalah ….",
+    "o": [
+      "Pemohon di Kecamatan Q selalu paling banyak setiap bulan.",
+      "Total pemohon Februari lebih sedikit daripada total Januari.",
+      "Kenaikan pemohon dari Januari ke Maret di P sama dengan di R.",
+      "Pemohon R pada Maret paling banyak di antara ketiga kecamatan.",
+      "Rata-rata pemohon Q selama tiga bulan lebih dari 60 orang."
+    ],
+    "a": "C",
+    "e": "P naik 70 − 40 = 30 dan R naik 60 − 30 = 30, jadi sama. Pada Maret P (70) lebih banyak daripada Q (50) dan R (60); total Januari 135, Februari 160; rata-rata Q = 175 : 3 ≈ 58,3."
+  },
+  {
+    "t": "Penalaran Analitis",
+    "d": "sulit",
+    "q": "Lima orang (K, L, M, N, dan O) duduk berjajar di kursi nomor 1 sampai 5 dari kiri. M duduk di kursi tengah. K duduk di salah satu ujung. L duduk tepat di sebelah kanan M. N tidak duduk bersebelahan dengan M. Pernyataan yang pasti benar adalah ….",
+    "o": [
+      "K duduk di kursi nomor 1.",
+      "N duduk di kursi nomor 5.",
+      "O duduk di kursi nomor 2.",
+      "L duduk di kursi nomor 2.",
+      "O duduk bersebelahan dengan L."
+    ],
+    "a": "C",
+    "e": "M di kursi 3 dan L di kursi 4. N tidak bersebelahan dengan M, jadi N di kursi 1 atau 5; K juga di ujung, sehingga K dan N mengisi kursi 1 dan 5 (urutannya tidak pasti). Kursi yang tersisa, nomor 2, pasti ditempati O."
+  },
+  {
+    "t": "Aritmetika",
+    "d": "mudah",
+    "q": "0,125 × 64 + $\\frac{2}{5}$ × 45 = ….",
+    "o": [
+      "24",
+      "26",
+      "28",
+      "30",
+      "32"
+    ],
+    "a": "B",
+    "e": "0,125 × 64 = 8 dan $\\frac{2}{5}$ × 45 = 18, sehingga hasilnya 8 + 18 = 26.",
+    "m": "0.125*64+2/5*45"
+  },
+  {
+    "t": "Pasangan Bernilai Sama",
+    "d": "sedang",
+    "q": "Pasangan bilangan yang nilainya setara adalah ….",
+    "o": [
+      "$\\frac{2}{5}$ + 0,15 dan 60% − 0,1",
+      "0,3 + 35% dan $\\frac{3}{4}$ − 0,15",
+      "0,45 + $\\frac{1}{5}$ dan 80% − 0,15",
+      "1,5 − 65% dan $\\frac{3}{8}$ + 0,5",
+      "$\\frac{1}{8}$ + 0,5 dan 90% − 0,25"
+    ],
+    "a": "C",
+    "e": "Ubah ke desimal: 0,45 + $\\frac{1}{5}$ = 0,45 + 0,2 = 0,65 dan 80% − 0,15 = 0,8 − 0,15 = 0,65. Pasangan lain berbeda: 0,55 dan 0,5; 0,65 dan 0,6; 0,85 dan 0,875; 0,625 dan 0,65."
+  },
+  {
+    "t": "Nilai Paling Mendekati",
+    "d": "sedang",
+    "q": "Nilai yang paling mendekati $\\dfrac{489 \\times 21}{14}$ adalah ….",
+    "o": [
+      "600",
+      "650",
+      "700",
+      "750",
+      "800"
+    ],
+    "a": "D",
+    "e": "$\\dfrac{21}{14}$ = 1,5, sehingga hasilnya 489 × 1,5 = 733,5. Bilangan yang paling dekat adalah 750.",
+    "m": "489*21/14"
+  },
+  {
+    "t": "Selisih Kuadrat & Aljabar",
+    "d": "sedang",
+    "q": "(57 + 43)² − (57 − 43)² = ….",
+    "o": [
+      "9604",
+      "9804",
+      "9900",
+      "9996",
+      "10196"
+    ],
+    "a": "B",
+    "e": "Gunakan (a + b)² − (a − b)² = 4ab: 4 × 57 × 43 = 9804. Dapat dicek: 100² − 14² = 10.000 − 196 = 9804.",
+    "m": "(57+43)^2-(57-43)^2"
+  },
+  {
+    "t": "Deret Angka",
+    "d": "mudah",
+    "q": "2, 5, 10, 17, 26, …",
+    "o": [
+      "35",
+      "36",
+      "37",
+      "38",
+      "39"
+    ],
+    "a": "C",
+    "e": "Suku ke-n adalah n² + 1: 1 + 1, 4 + 1, 9 + 1, 16 + 1, 25 + 1, lalu 36 + 1 = 37. Selisihnya pun naik 2: +3, +5, +7, +9, +11.",
+    "m": "6^2+1"
+  },
+  {
+    "t": "Deret Angka",
+    "d": "sedang",
+    "q": "4, 7, 13, 25, 49, …",
+    "o": [
+      "73",
+      "85",
+      "91",
+      "97",
+      "98"
+    ],
+    "a": "D",
+    "e": "Selisihnya berlipat dua: +3, +6, +12, +24, lalu +48. Jadi 49 + 48 = 97.",
+    "m": "49+48"
+  },
+  {
+    "t": "Deret Angka",
+    "d": "sulit",
+    "q": "3, 10, 6, 20, 12, 40, …",
+    "o": [
+      "18",
+      "24",
+      "36",
+      "48",
+      "80"
+    ],
+    "a": "B",
+    "e": "Ada dua deret yang berselang-seling: suku ganjil 3, 6, 12 (dikali 2) dan suku genap 10, 20, 40 (dikali 2). Suku berikutnya adalah suku ganjil: 12 × 2 = 24.",
+    "m": "12*2"
+  },
+  {
+    "t": "Perbandingan Kuantitatif",
+    "d": "mudah",
+    "q": "P = $\\frac{3}{8}$ dari 96\nQ = 30% dari 110\nHubungan P dan Q adalah ….",
+    "o": [
+      "P > Q",
+      "P < Q",
+      "P = Q",
+      "P = Q + 5",
+      "Hubungan P dan Q tidak dapat ditentukan"
+    ],
+    "a": "A",
+    "e": "P = 96 : 8 × 3 = 36 dan Q = 0,3 × 110 = 33. Jadi P > Q (selisihnya 3, bukan 5)."
+  },
+  {
+    "t": "Perbandingan Kuantitatif",
+    "d": "sedang",
+    "q": "x bilangan bulat dengan 3 < x < 6\nP = 2x\nQ = 9\nHubungan P dan Q adalah ….",
+    "o": [
+      "P > Q",
+      "P < Q",
+      "P = Q",
+      "P = 2Q",
+      "Hubungan P dan Q tidak dapat ditentukan"
+    ],
+    "a": "E",
+    "e": "x bisa 4 atau 5, sehingga P bisa 8 (P < Q) atau 10 (P > Q). Karena bergantung pada nilai x, hubungannya tidak dapat ditentukan."
+  },
+  {
+    "t": "Perbandingan Kuantitatif",
+    "d": "sedang",
+    "q": "P = luas persegi yang kelilingnya 36 cm\nQ = luas persegi panjang berukuran 12 cm × 7 cm\nHubungan P dan Q adalah ….",
+    "o": [
+      "P > Q",
+      "P < Q",
+      "P = Q",
+      "P = Q + 5",
+      "Hubungan P dan Q tidak dapat ditentukan"
+    ],
+    "a": "B",
+    "e": "Sisi persegi = 36 : 4 = 9 cm, jadi P = 81 cm². Q = 12 × 7 = 84 cm². Jadi P < Q."
+  },
+  {
+    "t": "Perbandingan Kuantitatif",
+    "d": "sulit",
+    "q": "Berapakah luas sebuah persegi?\n(1) Kelilingnya 28 cm.\n(2) Panjang diagonalnya 7√2 cm.\nPernyataan yang tepat adalah ….",
+    "o": [
+      "Pernyataan (1) saja cukup, tetapi pernyataan (2) saja tidak cukup",
+      "Pernyataan (2) saja cukup, tetapi pernyataan (1) saja tidak cukup",
+      "Kedua pernyataan bersama cukup, tetapi masing-masing saja tidak cukup",
+      "Pernyataan (1) saja cukup dan pernyataan (2) saja juga cukup",
+      "Pernyataan (1) dan (2) bersama-sama pun tidak cukup"
+    ],
+    "a": "D",
+    "e": "Dari (1): sisi = 28 : 4 = 7 cm, luas 49 cm². Dari (2): diagonal persegi = sisi × √2, jadi sisi = 7 cm dan luas 49 cm². Masing-masing pernyataan sudah cukup.",
+    "f": true
+  },
+  {
+    "t": "Soal Cerita",
+    "d": "sedang",
+    "q": "Seorang pedagang membeli 50 kg jeruk seharga Rp600.000. Sebanyak 5 kg jeruk busuk dan dibuang, sedangkan sisanya laku dijual Rp16.000 per kg. Persentase keuntungan pedagang itu adalah ….",
+    "o": [
+      "10%",
+      "12%",
+      "15%",
+      "20%",
+      "25%"
+    ],
+    "a": "D",
+    "e": "Hasil penjualan 45 × 16.000 = Rp720.000. Untung 720.000 − 600.000 = Rp120.000, atau 120.000 : 600.000 = 20% dari modal.",
+    "m": "(45*16000-600000)/600000"
+  },
+  {
+    "t": "Pekerjaan & Kran",
+    "d": "sulit",
+    "q": "Pak Ali dapat menyelesaikan sebuah pekerjaan sendirian dalam 10 hari, sedangkan Pak Budi dalam 15 hari. Mereka bekerja bersama selama 3 hari, lalu Pak Ali berhenti. Sisa pekerjaan diselesaikan Pak Budi sendirian dalam ….",
+    "o": [
+      "5 hari",
+      "6 hari",
+      "7,5 hari",
+      "9 hari",
+      "10 hari"
+    ],
+    "a": "C",
+    "e": "Ambil pekerjaan = 30 bagian. Pak Ali 3 bagian per hari, Pak Budi 2 bagian per hari. Bersama 3 hari: 3 × 5 = 15 bagian, sisa 15 bagian. Pak Budi menyelesaikannya dalam 15 : 2 = 7,5 hari.",
+    "m": "(1-3*(1/10+1/15))/(1/15)"
+  }
+]

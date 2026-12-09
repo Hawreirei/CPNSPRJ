@@ -171,6 +171,20 @@ it('builds the starter bundle', async () => {
       return q.options.every((o) => o === best || o.text.length < best.text.length);
     });
     expect(bestLongest.length, `${s.name}: TKP best option is the longest`).toBeLessThanOrEqual(tkpQs.length / 4);
+    // Nor does any other length rank: always picking the n-th longest option scores 3.7 on average at most.
+    const byLength = tkpQs.map((q) => [...q.options].sort((a, b) => b.text.length - a.text.length).map((o) => o.score));
+    const rankMeans = [0, 1, 2, 3, 4].map((r) => byLength.reduce((sum, scores) => sum + scores[r], 0) / byLength.length);
+    expect(Math.max(...rankMeans), `${s.name}: TKP score by option length ${rankMeans.map((m) => m.toFixed(2))}`).toBeLessThanOrEqual(3.7);
+  }
+  // In TWK and TIU text questions no length rank (longest, second longest, …) holds the key in over 2/5 of them.
+  for (const k of present) {
+    const worded = [...read<Choice>(`set${k}-twk.json`), ...read<Choice>(`set${k}-tiu.json`)].filter((c) => !c.m && !c.f);
+    const keyRank = worded.map((c) => {
+      const key = c.o[LABELS.indexOf(c.a)];
+      return c.o.filter((o) => o.length > key.length).length;
+    });
+    const perRank = [0, 1, 2, 3, 4].map((r) => keyRank.filter((x) => x === r).length);
+    expect(Math.max(...perRank), `set ${k}: key by length rank ${perRank}`).toBeLessThanOrEqual((worded.length * 2) / 5);
   }
   const all = sets.flatMap((s) => s.questions);
   const dup = all.filter((q, i) => all.findIndex((x) => x.hash === q.hash) !== i);

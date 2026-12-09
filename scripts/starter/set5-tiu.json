@@ -1,0 +1,319 @@
+[
+  {
+    "t": "Silogisme",
+    "d": "mudah",
+    "q": "Semua pegawai yang hadir di apel pagi mengisi daftar hadir. Dina tidak mengisi daftar hadir. Kesimpulan yang sah adalah ….",
+    "o": [
+      "Dina hadir di apel pagi.",
+      "Dina tidak hadir di apel pagi.",
+      "Dina lupa mengisi daftar hadir.",
+      "Semua yang mengisi daftar hadir adalah Dina.",
+      "Tidak dapat disimpulkan."
+    ],
+    "a": "B",
+    "e": "Bila hadir di apel maka mengisi daftar hadir. Dina tidak mengisi daftar hadir, jadi Dina tidak hadir di apel pagi (modus tollens)."
+  },
+  {
+    "t": "Silogisme",
+    "d": "sedang",
+    "q": "Andi berangkat ke kantor naik kereta atau bus. Jika naik kereta, ia tiba sebelum pukul 09.00. Hari ini Andi tiba pukul 10.00. Kesimpulan yang sah adalah ….",
+    "o": [
+      "Andi naik kereta.",
+      "Andi naik bus.",
+      "Andi naik kereta dan bus.",
+      "Kereta hari ini terlambat.",
+      "Tidak dapat disimpulkan."
+    ],
+    "a": "B",
+    "e": "Andi tidak tiba sebelum pukul 09.00, jadi ia tidak naik kereta (modus tollens). Karena pilihannya kereta atau bus, ia naik bus (silogisme disjungtif)."
+  },
+  {
+    "t": "Silogisme",
+    "d": "sulit",
+    "q": "Semua pemenang lomba mendapat piagam. Sebagian peserta lomba tidak mendapat piagam. Kesimpulan yang sah adalah ….",
+    "o": [
+      "Semua peserta lomba bukan pemenang.",
+      "Sebagian peserta lomba bukan pemenang.",
+      "Sebagian pemenang tidak mendapat piagam.",
+      "Semua yang mendapat piagam adalah pemenang.",
+      "Semua peserta lomba mendapat piagam."
+    ],
+    "a": "B",
+    "e": "Peserta yang tidak mendapat piagam tidak mungkin pemenang, karena semua pemenang mendapat piagam. Jadi sebagian peserta bukan pemenang. Premis tidak menyatakan bahwa hanya pemenang yang mendapat piagam."
+  },
+  {
+    "t": "Penalaran Induktif",
+    "d": "mudah",
+    "q": "Dari 10 desa yang dipilih secara acak di sebuah kabupaten, 8 desa memiliki posyandu yang aktif setiap bulan. Kesimpulan yang paling mungkin adalah ….",
+    "o": [
+      "semua desa di kabupaten itu sudah memiliki posyandu yang aktif",
+      "sebagian besar desa di kabupaten itu kemungkinan punya posyandu aktif",
+      "tepat 80% desa di seluruh Indonesia memiliki posyandu aktif",
+      "dua desa yang tidak aktif pasti tidak memiliki kader kesehatan",
+      "posyandu tidak penting bagi desa-desa di kabupaten itu"
+    ],
+    "a": "B",
+    "e": "Sampel acak 10 desa memberi dugaan yang wajar tentang kabupaten itu, tetapi tidak memastikan semua desa dan tidak dapat diperluas ke seluruh Indonesia."
+  },
+  {
+    "t": "Penalaran Induktif",
+    "d": "sedang",
+    "q": "Kota A dan kota B memiliki jumlah penduduk, luas wilayah, dan kepadatan kendaraan yang mirip. Setelah kota A menerapkan tarif parkir progresif di pusat kota, kemacetan di sana berkurang. Kota B berencana menerapkan kebijakan yang sama. Kesimpulan yang paling mungkin adalah ….",
+    "o": [
+      "kemacetan di pusat kota B pasti hilang sepenuhnya",
+      "kemacetan di pusat kota B kemungkinan besar juga berkurang",
+      "tarif parkir tidak berpengaruh terhadap kemacetan di kota mana pun",
+      "warga kota B akan menolak kebijakan itu",
+      "kota B tidak perlu memperbaiki angkutan umumnya lagi"
+    ],
+    "a": "B",
+    "e": "Penalaran analogi: karena kedua kota mirip dalam hal yang relevan, hasil di kota A kemungkinan besar terulang di kota B. \"Pasti hilang sepenuhnya\" menyimpulkan berlebihan."
+  },
+  {
+    "t": "Penalaran Induktif",
+    "d": "sulit",
+    "q": "Data menunjukkan bahwa kabupaten yang memiliki lebih banyak toko buku umumnya juga memiliki angka melek huruf yang lebih tinggi. Kesimpulan yang paling tepat adalah ….",
+    "o": [
+      "membuka toko buku pasti menaikkan angka melek huruf",
+      "berkaitan, tetapi belum tentu sebab-akibat",
+      "angka melek huruf yang tinggi pasti disebabkan oleh toko buku",
+      "kabupaten tanpa toko buku pasti memiliki warga yang buta huruf",
+      "toko buku dan melek huruf sama sekali tidak berhubungan"
+    ],
+    "a": "B",
+    "e": "Data hanya menunjukkan keterkaitan, bukan sebab-akibat. Toko buku dan melek huruf bisa sama-sama dipengaruhi faktor lain, misalnya tingkat pendidikan dan pendapatan warga."
+  },
+  {
+    "t": "Penalaran Analitis",
+    "d": "mudah",
+    "q": "P lebih tinggi daripada Q. R lebih pendek daripada S, tetapi lebih tinggi daripada P. Q bukan yang paling pendek. T paling pendek. Orang yang paling tinggi adalah ….",
+    "o": [
+      "P",
+      "Q",
+      "R",
+      "S",
+      "T"
+    ],
+    "a": "D",
+    "e": "Dari syarat-syarat itu: S > R > P > Q, dan T paling pendek. Urutan dari yang tertinggi: S, R, P, Q, T."
+  },
+  {
+    "t": "Penalaran Analitis",
+    "d": "sedang",
+    "q": "Nilai empat siswa pada tiga mata pelajaran:\nRina: Matematika 80, IPA 75, Bahasa 90.\nSandi: Matematika 70, IPA 85, Bahasa 85.\nTomi: Matematika 90, IPA 80, Bahasa 70.\nUlfa: Matematika 85, IPA 90, Bahasa 75.\nPernyataan yang benar adalah ….",
+    "o": [
+      "Rina memiliki jumlah nilai tertinggi.",
+      "Tomi mendapat nilai tertinggi pada dua mata pelajaran.",
+      "Jumlah nilai Sandi sama dengan jumlah nilai Ulfa.",
+      "Ulfa memiliki jumlah nilai tertinggi.",
+      "Nilai Bahasa tertinggi diraih Sandi."
+    ],
+    "a": "D",
+    "e": "Jumlah nilai: Rina 245, Sandi 240, Tomi 240, Ulfa 250. Ulfa tertinggi. Tomi hanya tertinggi di Matematika; Sandi (240) tidak sama dengan Ulfa (250); nilai Bahasa tertinggi milik Rina (90)."
+  },
+  {
+    "t": "Penalaran Analitis",
+    "d": "sulit",
+    "q": "Dari lima kandidat (A, B, C, D, dan E) akan dipilih tepat tiga orang untuk sebuah tim. Jika A dipilih, B tidak dipilih. C dan D harus dipilih bersama atau tidak dipilih sama sekali. E pasti dipilih. Tim yang terbentuk adalah ….",
+    "o": [
+      "A, B, dan E",
+      "A, C, dan E",
+      "B, D, dan E",
+      "B, C, dan D",
+      "C, D, dan E"
+    ],
+    "a": "E",
+    "e": "E pasti dipilih, sehingga tersisa dua tempat. Bila salah satu dari C atau D dipilih, keduanya harus dipilih, jadi kemungkinannya C dan D. Bila C dan D tidak dipilih, dua tempat harus diisi A dan B, padahal A dan B tidak boleh bersama. Jadi timnya C, D, dan E."
+  },
+  {
+    "t": "Aritmetika",
+    "d": "mudah",
+    "q": "√196 + 3³ − 2⁴ = ….",
+    "o": [
+      "21",
+      "23",
+      "25",
+      "27",
+      "29"
+    ],
+    "a": "C",
+    "e": "√196 = 14, 3³ = 27, dan 2⁴ = 16, sehingga 14 + 27 − 16 = 25.",
+    "m": "sqrt(196)+3^3-2^4"
+  },
+  {
+    "t": "Pasangan Bernilai Sama",
+    "d": "sedang",
+    "q": "Pasangan yang menghasilkan nilai sama adalah ….",
+    "o": [
+      "0,6 + 15% dan $\\frac{4}{5}$ − 0,1",
+      "$\\frac{3}{8}$ + 0,25 dan 70% − 0,075",
+      "1,05 − 25% dan $\\frac{3}{4}$ + 0,1",
+      "$\\frac{2}{5}$ + 0,35 dan 0,9 − 20%",
+      "55% + 0,2 dan $\\frac{7}{10}$ + 0,1"
+    ],
+    "a": "B",
+    "e": "$\\frac{3}{8}$ + 0,25 = 0,375 + 0,25 = 0,625 dan 70% − 0,075 = 0,7 − 0,075 = 0,625. Pasangan lain berbeda: 0,75 dan 0,7; 0,8 dan 0,85; 0,75 dan 0,7; 0,75 dan 0,8."
+  },
+  {
+    "t": "Nilai Paling Mendekati",
+    "d": "sedang",
+    "q": "Nilai yang paling mendekati 1.987 : 4,02 adalah ….",
+    "o": [
+      "400",
+      "450",
+      "500",
+      "550",
+      "600"
+    ],
+    "a": "C",
+    "e": "1.987 ≈ 2.000 dan 4,02 ≈ 4, sehingga hasilnya sekitar 500. Nilai tepatnya sekitar 494,3.",
+    "m": "1987/4.02"
+  },
+  {
+    "t": "Selisih Kuadrat & Aljabar",
+    "d": "sedang",
+    "q": "103 × 97 = ….",
+    "o": [
+      "9909",
+      "9919",
+      "9981",
+      "9991",
+      "10009"
+    ],
+    "a": "D",
+    "e": "103 × 97 = (100 + 3)(100 − 3) = 100² − 3² = 10.000 − 9 = 9991.",
+    "m": "103*97"
+  },
+  {
+    "t": "Deret Angka",
+    "d": "mudah",
+    "q": "100, 95, 85, 70, 50, …",
+    "o": [
+      "20",
+      "25",
+      "30",
+      "35",
+      "40"
+    ],
+    "a": "B",
+    "e": "Selisihnya bertambah 5: −5, −10, −15, −20, lalu −25. Jadi 50 − 25 = 25.",
+    "m": "50-25"
+  },
+  {
+    "t": "Deret Angka",
+    "d": "sedang",
+    "q": "2, 6, 12, 20, 30, …",
+    "o": [
+      "36",
+      "40",
+      "42",
+      "44",
+      "48"
+    ],
+    "a": "C",
+    "e": "Suku ke-n adalah n × (n + 1): 1 × 2, 2 × 3, 3 × 4, 4 × 5, 5 × 6, lalu 6 × 7 = 42.",
+    "m": "6*7"
+  },
+  {
+    "t": "Deret Angka",
+    "d": "sulit",
+    "q": "2, 4, 12, 48, 240, …",
+    "o": [
+      "960",
+      "1.200",
+      "1.440",
+      "1.680",
+      "1.920"
+    ],
+    "a": "C",
+    "e": "Pengalinya naik satu-satu: ×2, ×3, ×4, ×5, lalu ×6. Jadi 240 × 6 = 1.440.",
+    "m": "240*6"
+  },
+  {
+    "t": "Perbandingan Kuantitatif",
+    "d": "mudah",
+    "q": "P = 15% dari 240\nQ = 25% dari 144\nHubungan P dan Q adalah ….",
+    "o": [
+      "P > Q",
+      "P < Q",
+      "P = Q",
+      "P = Q + 6",
+      "Hubungan P dan Q tidak dapat ditentukan"
+    ],
+    "a": "C",
+    "e": "P = 0,15 × 240 = 36 dan Q = 0,25 × 144 = 36. Jadi P = Q."
+  },
+  {
+    "t": "Perbandingan Kuantitatif",
+    "d": "sedang",
+    "q": "Rata-rata empat bilangan adalah 15.\nP = jumlah keempat bilangan itu\nQ = 58\nHubungan P dan Q adalah ….",
+    "o": [
+      "P > Q",
+      "P < Q",
+      "P = Q",
+      "P = 2Q",
+      "Hubungan P dan Q tidak dapat ditentukan"
+    ],
+    "a": "A",
+    "e": "Jumlah = rata-rata × banyak bilangan = 15 × 4 = 60. Jadi P = 60 > Q = 58."
+  },
+  {
+    "t": "Perbandingan Kuantitatif",
+    "d": "sulit",
+    "q": "a dan b bilangan prima dengan a + b = 12\nP = a × b\nQ = 40\nHubungan P dan Q adalah ….",
+    "o": [
+      "P > Q",
+      "P < Q",
+      "P = Q",
+      "P = 2Q",
+      "Hubungan P dan Q tidak dapat ditentukan"
+    ],
+    "a": "B",
+    "e": "Pasangan bilangan prima yang jumlahnya 12 hanya 5 dan 7 (1 bukan bilangan prima). P = 5 × 7 = 35 < Q = 40."
+  },
+  {
+    "t": "Perbandingan Kuantitatif",
+    "d": "sedang",
+    "q": "Apakah x > y?\n(1) x − y = 3\n(2) x = 2y\nPernyataan yang tepat adalah ….",
+    "o": [
+      "Pernyataan (1) saja cukup, tetapi pernyataan (2) saja tidak cukup",
+      "Pernyataan (2) saja cukup, tetapi pernyataan (1) saja tidak cukup",
+      "Kedua pernyataan bersama cukup, tetapi masing-masing saja tidak cukup",
+      "Pernyataan (1) saja cukup dan pernyataan (2) saja juga cukup",
+      "Pernyataan (1) dan (2) bersama-sama pun tidak cukup"
+    ],
+    "a": "A",
+    "e": "Dari (1): x = y + 3, jadi x pasti lebih besar daripada y. Dari (2): bila y = 2 maka x = 4 > y, tetapi bila y = −2 maka x = −4 < y, sehingga (2) saja tidak cukup.",
+    "f": true
+  },
+  {
+    "t": "Soal Cerita",
+    "d": "sedang",
+    "q": "Sebuah toko menetapkan harga jual 25% di atas harga beli, lalu memberi diskon 10% dari harga jual itu. Jika harga beli sebuah barang Rp80.000, keuntungan toko dari barang itu adalah ….",
+    "o": [
+      "Rp8.000",
+      "Rp10.000",
+      "Rp12.000",
+      "Rp15.000",
+      "Rp20.000"
+    ],
+    "a": "B",
+    "e": "Harga jual 80.000 × 1,25 = 100.000. Setelah diskon 10%: 100.000 × 0,9 = 90.000. Untung 90.000 − 80.000 = Rp10.000.",
+    "m": "80000*1.25*0.9-80000"
+  },
+  {
+    "t": "Pekerjaan & Kran",
+    "d": "sedang",
+    "q": "Sebuah proyek dapat diselesaikan 15 pekerja dalam 24 hari. Agar proyek itu selesai dalam 18 hari, banyak pekerja yang harus ditambahkan adalah ….",
+    "o": [
+      "3 orang",
+      "4 orang",
+      "5 orang",
+      "6 orang",
+      "8 orang"
+    ],
+    "a": "C",
+    "e": "Perbandingan berbalik nilai: 15 × 24 = n × 18, sehingga n = 360 : 18 = 20 pekerja. Tambahan pekerja 20 − 15 = 5 orang.",
+    "m": "15*24/18-15"
+  }
+]
