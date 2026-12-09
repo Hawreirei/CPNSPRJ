@@ -63,7 +63,7 @@ export function PageHeader({ title, description, actions }: { title: ReactNode; 
         <h1>{title}</h1>
         {description && <p className="muted mt-0.5">{description}</p>}
       </div>
-      {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
+      {actions && <div className="flex flex-wrap items-center gap-2 max-sm:w-full">{actions}</div>}
     </div>
   );
 }

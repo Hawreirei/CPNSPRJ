@@ -81,8 +81,9 @@ export default function Help() {
             UUD menautkan ke teks resmi pasal itu.
           </li>
           <li>
-            <b>Kamus Rumus TIU</b>: rumus dan pola deret, persen, jarak-waktu-kecepatan, perbandingan, dan silogisme, masing-masing dengan contoh. Disusun manual dan bisa dicari;
-            pembahasan soal TIU dengan topik yang cocok menautkan ke bagian kamusnya.
+            <b>Kamus Rumus TIU</b>: rumus dan pola deret, persen, jarak-waktu-kecepatan, perbandingan, dan silogisme, masing-masing dengan contoh. Satu topik per halaman, jawaban
+            contoh disembunyikan sampai Anda menekan "Lihat jawaban", dan pencarian mencakup semua topik. Disusun manual; pembahasan soal TIU dengan topik yang cocok menautkan ke
+            topik kamusnya.
           </li>
           <li>
             <b>Bank Soal</b>: semua soal tersimpan dan bisa dipakai ulang untuk set baru tanpa AI. Centang soal lalu klik Unduh untuk mendapatkan file PDF/Word.
