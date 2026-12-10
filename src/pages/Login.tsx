@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { Logo } from '../components/Logo';
+import Landing from './Landing';
 import { getSupabase } from '../lib/supabase';
 import { isWeakPasswordError, PASSWORD_RULE, passwordProblem } from '../auth/password';
 
@@ -65,16 +65,9 @@ export default function Login() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-canvas p-4 dark:bg-slate-950">
-      <div className="w-full max-w-sm space-y-5">
-        <div className="space-y-2">
-          <h1>
-            <Logo className="h-10" />
-          </h1>
-          <p className="muted">Satu web, semua latihan. Latihan SKD CPNS, sekolah kedinasan, dan PPPK dengan simulasi CAT.</p>
-        </div>
-
-        <div className="card space-y-4">
+    <Landing
+      loginCard={
+        <div className="card space-y-4 p-6 shadow-[0_24px_60px_rgba(11,27,69,0.25)]">
           <h2 className="text-base">{!withEmail || mode === 'masuk' ? 'Masuk' : mode === 'daftar' ? 'Daftar akun baru' : 'Lupa kata sandi'}</h2>
           <button type="button" className="btn btn-primary w-full justify-center py-3 text-base" onClick={google}>
             <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white">
@@ -166,26 +159,28 @@ export default function Login() {
               </div>
             </div>
           )}
+          <div className="space-y-2 border-t border-slate-200 pt-3 dark:border-slate-700">
+            <p className="muted text-center text-xs">Akun baru mendapat trial 2 hari: semua fitur, 2 set SKD lengkap, dan 1 set soal baru buatan AI.</p>
+            <p className="text-center text-sm">
+              <a className="text-brand-600 underline dark:text-brand-300" href={`${import.meta.env.BASE_URL}harga.html`}>
+                Lihat paket, harga, dan contoh soal
+              </a>
+            </p>
+            <p className="muted text-center text-xs">
+              Dengan masuk, Anda menyetujui{' '}
+              <a className="underline" href={`${import.meta.env.BASE_URL}syarat.html`}>
+                Syarat dan Ketentuan
+              </a>{' '}
+              serta{' '}
+              <a className="underline" href={`${import.meta.env.BASE_URL}privasi.html`}>
+                Kebijakan Privasi
+              </a>
+              .
+            </p>
+          </div>
         </div>
-        <p className="muted text-center text-xs">Akun baru mendapat trial 2 hari: semua fitur, 2 set SKD lengkap, dan 1 set soal baru buatan AI.</p>
-        <p className="text-center text-sm">
-          <a className="text-brand-600 underline dark:text-brand-300" href={`${import.meta.env.BASE_URL}harga.html`}>
-            Lihat paket, harga, dan contoh soal
-          </a>
-        </p>
-        <p className="muted text-center text-xs">
-          Dengan masuk, Anda menyetujui{' '}
-          <a className="underline" href={`${import.meta.env.BASE_URL}syarat.html`}>
-            Syarat dan Ketentuan
-          </a>{' '}
-          serta{' '}
-          <a className="underline" href={`${import.meta.env.BASE_URL}privasi.html`}>
-            Kebijakan Privasi
-          </a>
-          .
-        </p>
-      </div>
-    </div>
+      }
+    />
   );
 }
 

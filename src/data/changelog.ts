@@ -18,8 +18,9 @@ export interface Release {
 export const CHANGELOG: Release[] = [
   {
     version: '1.17.2',
-    date: '2026-12-08',
+    date: '2026-12-10',
     items: [
+      'Halaman depan baru sebelum masuk: memperkenalkan SKORIN, cara kerjanya, contoh tampilan simulasi CAT dan Laporan Skor, cara menjaga kunci jawaban, serta paket dan harga, dengan kotak Masuk tetap di halaman yang sama.',
       'Halaman baru Paket dan Harga yang bisa dibuka tanpa akun: semua paket dan harganya, isi fitur, contoh soal TWK, TIU, dan TKP dari paket trial, serta cara membeli. Tautannya ada di layar Masuk.',
       'Layar Masuk, Syarat, dan Kebijakan Privasi kini juga menyebut latihan SKD sekolah kedinasan, yang memakai sub-tes TWK, TIU, dan TKP yang sama.',
     ],

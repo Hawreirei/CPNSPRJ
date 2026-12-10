@@ -1,0 +1,255 @@
+import type { ReactNode } from 'react';
+
+/*
+ * The front page for visitors without a session (accounts mode): what SKORIN is, what it looks like,
+ * what it costs, with the sign-in card in the first screen. Prices mirror the `plans` table and
+ * public/harga.html; change them together. Screenshots in public/landing/ are labelled as examples.
+ */
+
+const base = import.meta.env.BASE_URL;
+
+const steps = [
+  {
+    n: '1',
+    title: 'Buat soal sesuai kebutuhan',
+    text: 'Pilih SKD Lengkap 110 soal, Latihan Singkat, atau satu sub-tes saja. AI menyusun soal, kunci, dan pembahasannya.',
+  },
+  {
+    n: '2',
+    title: 'Kerjakan seperti CAT',
+    text: 'Timer, grid nomor, tanda ragu-ragu, dan layar penuh. Atau Mode Latihan dengan pembahasan langsung.',
+  },
+  {
+    n: '3',
+    title: 'Tahu harus belajar apa',
+    text: 'Laporan Skor per sub-tes dibanding ambang batas, topik lemah, dan soal salah yang diulang terjadwal.',
+  },
+];
+
+const features = [
+  ['Laporan Skor', 'TWK, TIU, dan TKP dibanding ambang batas, analisis waktu, dan saran latihan berikutnya.'],
+  ['Buku Kesalahan', 'Soal yang salah atau ragu-ragu masuk otomatis dan diulang sampai dikuasai.'],
+  ['Kisi-kisi SKD terbaru', 'Semua materi TWK, TIU, dan TKP, termasuk aspek Anti Radikalisme, dengan tombol latihan 10 soal.'],
+  ['Kartu Hafalan dan Kamus Rumus', 'Pancasila dan UUD 1945 dari teks resmi, serta rumus dan trik cepat TIU.'],
+  ['Soal PPPK', 'Kompetensi teknis dibuat dari nama jabatan yang kamu lamar.'],
+  ['HP dan laptop', 'Data belajar tersimpan di akun, bisa dipasang di HP dan dipakai offline.'],
+];
+
+const trust = [
+  ['Dihitung ulang', 'Kunci soal TIU hitungan diperiksa ulang oleh aplikasi, bukan hanya oleh AI.'],
+  ['Soal gambar buatan aplikasi', 'Deret, analogi, kubus, dan kertas lipat dibuat aplikasi; setiap soal dipastikan jawabannya tepat satu.'],
+  ['Tidak mudah ditebak', 'Kelima pilihan setara panjang, jadi jawaban bukan selalu yang terpanjang.'],
+  ['Jujur soal keraguan', 'Soal yang meragukan ditandai "perlu dicek", bukan disembunyikan.'],
+];
+
+const plans = [
+  { name: 'Trial', price: 'Gratis', per: '2 hari sejak daftar', items: ['Semua fitur terbuka', '2 set SKD lengkap dengan pembahasan', 'Buat 1 set soal baru dengan AI'] },
+  { name: 'Langganan 1 bulan', price: 'Rp60.000', per: 'per 30 hari', items: ['Semua fitur', 'Buat soal dengan AI tanpa API key', 'Tidak diperpanjang otomatis'] },
+  { name: 'Akses selamanya', price: 'Rp99.000', per: 'sekali bayar', items: ['Semua fitur tanpa batas waktu', 'Buat soal dengan AI tanpa API key', 'Paling hemat'], best: true },
+];
+
+function Shot({ src, alt, w, h, eager = false }: { src: string; alt: string; w: number; h: number; eager?: boolean }) {
+  return (
+    <figure className="m-0">
+      <div className="overflow-hidden rounded-2xl border-2 border-brand-100 bg-white shadow-[0_24px_60px_rgba(11,27,69,0.18)] dark:border-slate-700">
+        <div className="flex items-center gap-1.5 border-b border-brand-100 bg-canvas px-4 py-2.5 dark:border-slate-700 dark:bg-slate-800" aria-hidden>
+          <span className="h-2.5 w-2.5 rounded-full bg-brand-100 dark:bg-slate-600" />
+          <span className="h-2.5 w-2.5 rounded-full bg-brand-100 dark:bg-slate-600" />
+          <span className="h-2.5 w-2.5 rounded-full bg-kuning" />
+          <span className="ml-3 truncate text-xs text-slate-500 dark:text-slate-400">skorin.pages.dev</span>
+        </div>
+        <img src={`${base}landing/${src}`} alt={alt} width={w} height={h} loading={eager ? 'eager' : 'lazy'} className="block h-auto w-full" />
+      </div>
+      <figcaption className="mt-2 text-center text-xs text-slate-500 dark:text-slate-400">Contoh tampilan</figcaption>
+    </figure>
+  );
+}
+
+const wrap = 'mx-auto w-full max-w-6xl px-4 sm:px-6';
+
+export default function Landing({ loginCard }: { loginCard: ReactNode }) {
+  return (
+    <div className="min-h-screen bg-white text-navy dark:bg-slate-950 dark:text-slate-100">
+      <header className="relative overflow-hidden bg-brand-600 text-white">
+        <div aria-hidden className="pointer-events-none absolute -top-28 -right-24 h-48 w-48 rounded-full bg-kuning sm:-top-48 sm:-right-24 sm:h-[26rem] sm:w-[26rem]" />
+        <div aria-hidden className="pointer-events-none absolute -bottom-40 -left-32 h-80 w-80 rounded-full border-[48px] border-white/10" />
+        <nav className={`${wrap} relative flex items-center justify-between gap-4 py-5`} aria-label="Halaman depan">
+          <img src={`${base}logo-skorin-putih.svg`} alt="SKORIN" width={257} height={56} className="h-8 w-auto sm:h-9" />
+          <div className="flex items-center gap-1 rounded-full text-sm font-bold sm:bg-brand-700 sm:p-1 sm:shadow-lg sm:shadow-navy/20">
+            <a href="#fitur" className="hidden rounded-full px-3 py-2 hover:bg-white/10 sm:inline">
+              Fitur
+            </a>
+            <a href="#harga" className="hidden rounded-full px-3 py-2 hover:bg-white/10 sm:inline">
+              Harga
+            </a>
+            <a href={`${base}harga.html#contoh`} className="hidden rounded-full px-3 py-2 hover:bg-white/10 md:inline">
+              Contoh soal
+            </a>
+            <a href="#masuk" className="rounded-full bg-white px-4 py-2 text-brand-700">
+              Masuk
+            </a>
+          </div>
+        </nav>
+
+        <div className={`${wrap} relative grid gap-10 pt-6 pb-28 lg:grid-cols-[minmax(0,1fr)_24rem] lg:items-center lg:pt-10 lg:pb-36`}>
+          <div>
+            <h1 className="text-[2.4rem] leading-[1.05] font-extrabold tracking-tight text-balance sm:text-5xl lg:text-[3.6rem]">
+              Latihan SKD yang terukur, dari soal sampai skor.
+            </h1>
+            <p className="mt-5 max-w-xl text-lg text-brand-50">
+              Buat soal CPNS, sekolah kedinasan, dan PPPK dengan AI. Kerjakan di simulasi CAT, lalu lihat kunci, pembahasan, dan laporan skor per sub-tes.
+            </p>
+            <ul className="mt-6 flex flex-wrap gap-2" aria-label="Cakupan">
+              {['TWK', 'TIU', 'TKP', 'Kedinasan', 'PPPK'].map((t) => (
+                <li key={t} className="rounded-full border-2 border-brand-500 bg-brand-700 px-4 py-1.5 text-sm font-bold">
+                  {t}
+                </li>
+              ))}
+            </ul>
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <a href="#masuk" className="rounded-full bg-kuning px-6 py-3 font-extrabold text-navy hover:brightness-95">
+                Coba gratis 2 hari
+              </a>
+              <a href="#harga" className="rounded-full border-2 border-white/60 px-6 py-3 font-bold hover:bg-white/10">
+                Lihat harga
+              </a>
+            </div>
+            <p className="mt-4 text-sm text-brand-100">Trial berisi 2 set SKD lengkap (110 soal per set) dan semua fitur.</p>
+          </div>
+          <div id="masuk" className="scroll-mt-6 text-navy dark:text-slate-100">
+            {loginCard}
+          </div>
+        </div>
+      </header>
+
+      <section className={`${wrap} relative -mt-20 lg:-mt-28`} aria-label="Tampilan aplikasi">
+        <Shot src="simulasi-cat.jpg" alt="Simulasi CAT SKORIN: soal TIU deret gambar, pilihan A sampai E, timer, dan grid nomor soal" w={1920} h={1200} eager />
+      </section>
+
+      <section id="fitur" className={`${wrap} scroll-mt-6 py-16 sm:py-20`}>
+        <h2 className="max-w-2xl text-3xl leading-tight font-extrabold tracking-tight text-balance sm:text-4xl">Tiga langkah, satu web.</h2>
+        <ol className="mt-8 grid gap-4 md:grid-cols-3">
+          {steps.map((s) => (
+            <li key={s.n} className="rounded-3xl border-2 border-brand-100 bg-canvas p-6 dark:border-slate-800 dark:bg-slate-900">
+              <span className="flex h-11 w-11 items-center justify-center rounded-full border-[6px] border-brand-600 dark:border-brand-300" aria-hidden>
+                <span className="h-3 w-3 rounded-full bg-kuning" />
+              </span>
+              <h3 className="mt-4 text-lg font-extrabold">
+                <span className="sr-only">Langkah {s.n}: </span>
+                {s.title}
+              </h3>
+              <p className="mt-2 text-slate-600 dark:text-slate-300">{s.text}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section className="bg-canvas py-16 sm:py-20 dark:bg-slate-900" aria-labelledby="fitur-skor">
+        <div className={`${wrap} grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] lg:items-center`}>
+          <div>
+            <h2 id="fitur-skor" className="text-3xl leading-tight font-extrabold tracking-tight text-balance sm:text-4xl">
+              Bukan cuma skor, tapi arah belajar berikutnya.
+            </h2>
+            <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+              {features.map(([t, d]) => (
+                <li key={t}>
+                  <h3 className="font-extrabold">{t}</h3>
+                  <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">{d}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <Shot
+            src="laporan-skor.jpg"
+            alt="Laporan Skor SKORIN: skor total, skor TWK, TIU, TKP dibanding ambang batas, saran latihan, topik lemah, dan analisis waktu"
+            w={1920}
+            h={1200}
+          />
+        </div>
+      </section>
+
+      <section className={`${wrap} py-16 sm:py-20`} aria-labelledby="kunci">
+        <h2 id="kunci" className="max-w-2xl text-3xl leading-tight font-extrabold tracking-tight text-balance sm:text-4xl">
+          Kunci jawaban yang bisa dipercaya.
+        </h2>
+        <p className="mt-3 max-w-2xl text-slate-600 dark:text-slate-300">Soal buatan AI sering salah kunci. Karena itu SKORIN tidak menyerahkan kunci sepenuhnya kepada AI.</p>
+        <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {trust.map(([t, d]) => (
+            <li key={t} className="rounded-3xl border-2 border-brand-100 p-5 dark:border-slate-800">
+              <span className="inline-block rounded-full bg-kuning px-3 py-1 text-xs font-extrabold text-navy">{t}</span>
+              <p className="mt-3 text-sm text-slate-600 dark:text-slate-300">{d}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section id="harga" className="scroll-mt-6 bg-canvas py-16 sm:py-20 dark:bg-slate-900" aria-labelledby="harga-judul">
+        <div className={wrap}>
+          <h2 id="harga-judul" className="text-3xl leading-tight font-extrabold tracking-tight sm:text-4xl">
+            Mulai gratis, lanjut sesuai kebutuhan.
+          </h2>
+          <p className="mt-3 text-slate-600 dark:text-slate-300">Bayar lewat QRIS, e-wallet, atau transfer bank. Akses aktif otomatis setelah lunas.</p>
+          <ul className="mt-8 grid gap-4 md:grid-cols-3">
+            {plans.map((p) => (
+              <li
+                key={p.name}
+                className={`flex flex-col rounded-3xl border-2 bg-white p-6 dark:bg-slate-950 ${p.best ? 'border-brand-600 dark:border-brand-300' : 'border-brand-100 dark:border-slate-800'}`}
+              >
+                <span
+                  className={`self-start rounded-full px-3 py-1 text-xs font-extrabold ${p.best ? 'bg-kuning text-navy' : 'bg-brand-50 text-brand-700 dark:bg-slate-800 dark:text-brand-100'}`}
+                >
+                  {p.name}
+                </span>
+                <p className="mt-4 text-4xl font-extrabold tracking-tight whitespace-nowrap">{p.price}</p>
+                <p className="text-sm text-slate-500 dark:text-slate-400">{p.per}</p>
+                <ul className="mt-4 space-y-1.5 text-sm text-slate-600 dark:text-slate-300">
+                  {p.items.map((i) => (
+                    <li key={i} className="flex gap-2">
+                      <span aria-hidden className="mt-1.5 h-2 w-2 flex-none rounded-full bg-brand-600 dark:bg-brand-300" />
+                      {i}
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-4 text-sm text-slate-500 dark:text-slate-400">
+            Lihat rincian paket dan contoh soal di halaman{' '}
+            <a className="underline" href={`${base}harga.html`}>
+              Paket dan Harga
+            </a>
+            .
+          </p>
+        </div>
+      </section>
+
+      <section className="relative overflow-hidden bg-brand-600 py-16 text-white sm:py-20" aria-labelledby="ajakan">
+        <div aria-hidden className="pointer-events-none absolute -right-24 -bottom-32 h-72 w-72 rounded-full bg-kuning" />
+        <div className={`${wrap} relative`}>
+          <h2 id="ajakan" className="max-w-2xl text-3xl leading-tight font-extrabold tracking-tight text-balance sm:text-4xl">
+            Satu web, semua latihan.
+          </h2>
+          <p className="mt-3 max-w-xl text-brand-50">Daftar dengan Google atau email, dan dua set SKD lengkap langsung siap dikerjakan.</p>
+          <a href="#masuk" className="mt-6 inline-block rounded-full bg-kuning px-6 py-3 font-extrabold text-navy hover:brightness-95">
+            Coba gratis 2 hari
+          </a>
+        </div>
+      </section>
+
+      <footer className={`${wrap} flex flex-col gap-3 py-8 text-sm text-slate-500 sm:flex-row sm:items-center sm:justify-between dark:text-slate-400`}>
+        <p className="m-0">SKORIN adalah aplikasi latihan, bukan produk resmi BKN, dan tidak memuat soal asli atau bocoran ujian.</p>
+        <p className="m-0 flex flex-wrap gap-4">
+          <a className="underline" href={`${base}harga.html`}>
+            Paket dan Harga
+          </a>
+          <a className="underline" href={`${base}syarat.html`}>
+            Syarat
+          </a>
+          <a className="underline" href={`${base}privasi.html`}>
+            Privasi
+          </a>
+        </p>
+      </footer>
+    </div>
+  );
+}
