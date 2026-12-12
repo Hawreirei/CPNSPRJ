@@ -16,7 +16,7 @@ import { picFeats, termFeats } from '../domain/figural/features';
 import { judgeAnalogy, judgeMatrix, judgeSeries, oddOnes } from '../domain/figural/solver';
 import { PROCEDURAL_TOPICS, TOPICS } from '../domain/blueprint';
 import { isLegacy, picKey } from '../domain/pic';
-import { newFigural } from '../domain/share';
+import { newFigural, SHARE_VERSION_FIGURAL, SHARE_VERSION_MATRIX, smallMatrix, toShared } from '../domain/share';
 import { figureSvg, hasStemFigure } from '../lib/figureSvg';
 import type { Difficulty, FigureCell, Pic } from '../domain/types';
 import { expectWellFormed, keyIdx, pics, seeded } from './figuralHelpers';
@@ -144,5 +144,31 @@ describe('figural topics', () => {
     expect(newFigural(oldKind)).toBe(false);
     const hex = { ...oldKind, options: oldKind.options.map((o) => ({ ...o, figure: { ...(o.figure as FigureCell), shape: 'hexagon' as const } })) };
     expect(newFigural(hex)).toBe(true);
+  });
+});
+
+describe('matrix 2×2 and 2×3', () => {
+  const by = (id: string) => ARCHETYPES.find((a) => a.id === id)!;
+
+  it('draws 4 or 6 boxes in their own rows and columns, and says so to a screen reader', () => {
+    const q4 = makeWith(by('glyph-matrix-2x2'), 'sedang', seeded(3));
+    const q6 = makeWith(by('glyph-matrix-2x3'), 'sedang', seeded(3));
+    expect(q4.figure!.cells).toHaveLength(4);
+    expect(q6.figure!.cells).toHaveLength(6);
+    expect(describeFigure(q4.figure!)).toMatch(/^Baris 1: [^.]*; [^.;]*\. Baris 2: [^.]*; tanda tanya$/);
+    expect(describeFigure(q6.figure!)).toMatch(/^Baris 1: [^.]*; [^.]*; [^.;]*\. Baris 2: .*; tanda tanya$/);
+    expect(figureSvg(q4.figure!, 96)).toContain('width="200" height="200"');
+    expect(figureSvg(q6.figure!, 96)).toContain('width="304" height="200"');
+    expect(q6.explanation).toMatch(/baris kedua, kolom ketiga/);
+    expect(q4.stem).not.toMatch(/3 × 3|tiga baris/);
+  });
+
+  it('asks older versions of the app to update before they draw a small matrix 3 wide', () => {
+    const q = makeWith(by('glyph-matrix-2x2'), 'mudah', seeded(1));
+    expect(smallMatrix(q)).toBe(true);
+    expect(smallMatrix(generateFiguralMatrix('mudah', seeded(1)))).toBe(false);
+    const bp = { sections: [] } as never;
+    expect(toShared('Matriks', bp, [q]).version).toBe(SHARE_VERSION_MATRIX);
+    expect(toShared('Matriks', bp, [generateFiguralMatrix('mudah', seeded(1))]).version).toBeLessThanOrEqual(SHARE_VERSION_FIGURAL);
   });
 });

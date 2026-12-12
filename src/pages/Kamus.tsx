@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { KAMUS_TIU } from '../data/kamusTiu';
+import { isLegacyTopic } from '../domain/blueprint';
 import { KAMUS_LOGIC, KAMUS_TOPICS, kamusPath, type KamusEntry, type KamusTopic } from '../domain/kamus';
 import { startGeneration } from '../engine/generator';
 import { createRemedialSet } from '../engine/sets';
@@ -11,9 +12,12 @@ import { PageHeader } from '../components/ui';
 /** Questions in the practice set a topic offers. */
 const PRACTICE_SIZE = 10;
 
+/** Topics the newest SKD grid dropped: kept for the questions already in the bank, listed apart. */
+const old = (t: string) => isLegacyTopic('TIU', t);
 const GROUPS: [string, KamusTopic[]][] = [
-  ['Hitungan', KAMUS_TOPICS.filter((t) => !KAMUS_LOGIC.has(t))],
-  ['Penalaran', KAMUS_TOPICS.filter((t) => KAMUS_LOGIC.has(t))],
+  ['Hitungan', KAMUS_TOPICS.filter((t) => !KAMUS_LOGIC.has(t) && !old(t))],
+  ['Penalaran', KAMUS_TOPICS.filter((t) => KAMUS_LOGIC.has(t) && !old(t))],
+  ['Di luar kisi-kisi terbaru', KAMUS_TOPICS.filter(old)],
 ];
 
 const NOTE_LABEL: Record<NonNullable<KamusEntry['noteKind']> | 'ingat', string> = { ciri: 'Cirinya', jebakan: 'Jebakan', trik: 'Trik', ingat: 'Ingat' };
@@ -288,11 +292,18 @@ export default function Kamus() {
                   <Link className="btn btn-sm" to="/kisi?sub=TIU">
                     Lihat di Kisi-kisi
                   </Link>
-                  <button type="button" className="btn btn-primary btn-sm" disabled={busy} onClick={() => void practise()}>
-                    {busy ? 'Menyiapkan…' : `Latihan ${PRACTICE_SIZE} soal ${topic}`}
-                  </button>
+                  {!old(topic) && (
+                    <button type="button" className="btn btn-primary btn-sm" disabled={busy} onClick={() => void practise()}>
+                      {busy ? 'Menyiapkan…' : `Latihan ${PRACTICE_SIZE} soal ${topic}`}
+                    </button>
+                  )}
                 </div>
               </div>
+              {old(topic) && (
+                <p className="mt-3 rounded-lg bg-kuning-pucat px-3 py-2 text-sm text-navy dark:bg-tanah dark:text-tanah-teks">
+                  Topik ini tidak ada lagi di kisi-kisi SKD terbaru, jadi tidak dibuat untuk set baru. Kamusnya tetap ada untuk soal lama di Bank Soal.
+                </p>
+              )}
               {entries.map((e) => (
                 <Entry key={e.id} e={e} />
               ))}

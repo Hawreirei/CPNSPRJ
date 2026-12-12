@@ -21,6 +21,8 @@ export interface MateriLinks {
   kamus?: string[];
   /** Lab Pola. */
   lab?: boolean;
+  /** Pola Jawaban TWK & TKP: the topic it opens on. */
+  pola?: string;
 }
 
 export interface SubMateri {
@@ -52,7 +54,7 @@ export const MATERI_SKD: SubMateri[] = [
     count: 6,
     form: 'Studi kasus tantangan era digital: hoaks dan isu SARA, UMKM digital dan produk dalam negeri, budaya di ruang siber, kedaulatan data.',
     topics: ['Nasionalisme'],
-    links: { kartu: ['materi-identitas'] },
+    links: { pola: 'Nasionalisme', kartu: ['materi-identitas'] },
   },
   {
     id: 'twk-bela-negara',
@@ -62,7 +64,7 @@ export const MATERI_SKD: SubMateri[] = [
     count: 5,
     form: 'Sikap dasar bela negara dan lima nilai dasar bela negara (UU 23/2019).',
     topics: ['Bela Negara'],
-    links: { kartu: ['materi-bela-negara'] },
+    links: { pola: 'Bela Negara', kartu: ['materi-bela-negara', 'materi-nilai-bela-negara'] },
   },
   {
     id: 'twk-integritas',
@@ -72,6 +74,7 @@ export const MATERI_SKD: SubMateri[] = [
     count: 6,
     form: 'Sembilan nilai antikorupsi KPK (jujur, disiplin, tanggung jawab, adil, berani, peduli, kerja keras, mandiri, sederhana) dan teladan pahlawan.',
     topics: ['Integritas'],
+    links: { pola: 'Integritas', kartu: ['materi-antikorupsi'] },
   },
   {
     id: 'twk-konsensus',
@@ -81,7 +84,7 @@ export const MATERI_SKD: SubMateri[] = [
     count: 8,
     form: 'Implementasi Pancasila per sila, UUD 1945 dan wewenang lembaga negara (MPR, DPR, DPD, Presiden, MA, MK, KY, BPK), NKRI, dan Bhinneka Tunggal Ika.',
     topics: ['Pancasila', 'UUD 1945', 'NKRI', 'Bhinneka Tunggal Ika'],
-    links: { kartu: ['pancasila', 'pembukaan', 'materi-nkri'] },
+    links: { pola: 'Bhinneka Tunggal Ika', kartu: ['pancasila', 'pembukaan', 'materi-nkri'] },
   },
   {
     id: 'twk-bahasa',
@@ -91,7 +94,7 @@ export const MATERI_SKD: SubMateri[] = [
     count: 5,
     form: 'Ide pokok paragraf, kesimpulan bacaan, dan kalimat efektif.',
     topics: ['Bahasa Indonesia'],
-    links: { kartu: ['materi-identitas'] },
+    links: { pola: 'Bahasa Indonesia' },
   },
 
   {
@@ -114,6 +117,7 @@ export const MATERI_SKD: SubMateri[] = [
     count: 3,
     form: 'Kesimpulan yang paling mungkin dari beberapa fakta khusus.',
     topics: ['Penalaran Induktif'],
+    links: { kamus: ['Penalaran Induktif'] },
   },
   {
     id: 'tiu-analitis',
@@ -212,6 +216,7 @@ export const MATERI_SKD: SubMateri[] = [
     count: 8,
     form: 'Empati dan solutif.',
     topics: ['Pelayanan Publik'],
+    links: { pola: 'Pelayanan Publik' },
   },
   {
     id: 'tkp-profesionalisme',
@@ -221,6 +226,7 @@ export const MATERI_SKD: SubMateri[] = [
     count: 8,
     form: 'Tanggung jawab dan disiplin pada SOP.',
     topics: ['Profesionalisme'],
+    links: { pola: 'Profesionalisme' },
   },
   {
     id: 'tkp-jejaring-kerja',
@@ -230,6 +236,7 @@ export const MATERI_SKD: SubMateri[] = [
     count: 8,
     form: 'Bekerja sama dan menempatkan posisi.',
     topics: ['Jejaring Kerja'],
+    links: { pola: 'Jejaring Kerja' },
   },
   {
     id: 'tkp-sosial-budaya',
@@ -239,6 +246,7 @@ export const MATERI_SKD: SubMateri[] = [
     count: 7,
     form: 'Menghargai budaya dan beradaptasi.',
     topics: ['Sosial Budaya'],
+    links: { pola: 'Sosial Budaya' },
   },
   {
     id: 'tkp-tik',
@@ -248,6 +256,7 @@ export const MATERI_SKD: SubMateri[] = [
     count: 8,
     form: 'Kreatif menggunakan teknologi.',
     topics: ['Teknologi Informasi & Komunikasi'],
+    links: { pola: 'Teknologi Informasi & Komunikasi' },
   },
   {
     id: 'tkp-anti-radikalisme',
@@ -257,6 +266,7 @@ export const MATERI_SKD: SubMateri[] = [
     count: 7,
     form: 'Menolak paham radikal dan intoleransi, memverifikasi informasi, dan melapor sesuai prosedur.',
     topics: ['Anti Radikalisme'],
+    links: { pola: 'Anti Radikalisme' },
   },
 ];
 

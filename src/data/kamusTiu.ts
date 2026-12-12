@@ -167,6 +167,26 @@ export const KAMUS_TIU: KamusEntry[] = [
     },
   },
 
+  {
+    id: 'pangkat-akar',
+    topic: 'Aritmetika',
+    title: 'Pangkat dan akar',
+    formula: 'Pangkat dengan bilangan pokok sama: kalikan berarti pangkatnya dijumlah, bagi berarti dikurangi. Akar adalah pangkat setengah.',
+    rumus: [
+      { label: 'Kali', tex: 'a^m \\times a^n = a^{m+n}' },
+      { label: 'Bagi', tex: 'a^m \\div a^n = a^{m-n}' },
+      { label: 'Pangkat lagi', tex: '(a^m)^n = a^{m \\times n}' },
+      { label: 'Akar', tex: '\\sqrt{a} = a^{1/2} \\qquad \\sqrt{a \\times b} = \\sqrt{a} \\times \\sqrt{b}' },
+    ],
+    noteKind: 'trik',
+    note: 'Samakan dulu bilangan pokoknya: $8 = 2^3$, $27 = 3^3$, $0{,}25 = 2^{-2}$.',
+    example: {
+      question: '$\\dfrac{2^5 \\times 2^3}{2^6} = \\ldots$',
+      solution: '$2^{5 + 3 - 6} = 2^2 = 4$.',
+      expression: '2^5 * 2^3 / 2^6',
+      answer: 4,
+    },
+  },
   /* ------------------------------------------------------------ Pasangan Bernilai Sama */
   {
     id: 'pasangan-faktor-prima',
@@ -212,6 +232,25 @@ export const KAMUS_TIU: KamusEntry[] = [
     },
   },
 
+  {
+    id: 'pasangan-pecahan-desimal-persen',
+    topic: 'Pasangan Bernilai Sama',
+    title: 'Pecahan, desimal, dan persen yang setara',
+    formula: 'Ubah semua bentuk ke satu jenis, biasanya pecahan, sebelum menjumlah atau membandingkan. Hafalkan kesetaraan yang paling sering muncul.',
+    rumus: [
+      { tex: '\\tfrac{1}{2} = 0{,}5 = 50\\% \\qquad \\tfrac{1}{4} = 0{,}25 = 25\\%' },
+      { tex: '\\tfrac{3}{4} = 0{,}75 = 75\\% \\qquad \\tfrac{1}{5} = 0{,}2 = 20\\%' },
+      { tex: '\\tfrac{1}{8} = 0{,}125 = 12{,}5\\% \\qquad \\tfrac{1}{3} \\approx 0{,}333 = 33\\tfrac{1}{3}\\%' },
+    ],
+    noteKind: 'trik',
+    note: 'Kelipatan $\\tfrac{1}{8}$ sering dipakai: $0{,}375 = \\tfrac{3}{8}$, $0{,}625 = \\tfrac{5}{8}$, $0{,}875 = \\tfrac{7}{8}$.',
+    example: {
+      question: '$0{,}6 + 15\\% = \\ldots$ (dalam pecahan)',
+      solution: '$\\tfrac{3}{5} + \\tfrac{3}{20} = \\tfrac{12}{20} + \\tfrac{3}{20} = \\tfrac{15}{20} = \\tfrac{3}{4}$.',
+      expression: '0.6 + 0.15',
+      answer: 0.75,
+    },
+  },
   /* ------------------------------------------------------------ Nilai Paling Mendekati */
   {
     id: 'mendekati-kelipatan-pembagi',
@@ -346,6 +385,37 @@ export const KAMUS_TIU: KamusEntry[] = [
     },
   },
 
+  {
+    id: 'optimasi-biaya',
+    topic: 'Soal Cerita',
+    title: 'Optimasi biaya (pilihan termurah)',
+    formula: 'Hitung harga per satuan setiap pilihan, ambil yang termurah sebanyak mungkin, lalu tutup sisanya dan bandingkan beberapa kombinasi.',
+    rumus: [{ label: 'Harga satuan', tex: '\\dfrac{\\text{harga paket}}{\\text{isi paket}}' }],
+    noteKind: 'jebakan',
+    note: 'Jumlah yang dibeli harus pas. Paket termurah per satuan belum tentu dipakai seluruhnya, jadi bandingkan juga kombinasinya.',
+    example: {
+      question: 'Air mineral dijual Rp11.000 per botol, paket isi 2 Rp20.000, dan paket isi 6 Rp50.000. Biaya termurah untuk membeli tepat 14 botol adalah …',
+      solution:
+        'Per botol: eceran Rp11.000, paket isi 2 Rp10.000, paket isi 6 sekitar Rp8.333. Dua paket isi 6 dan satu paket isi 2: $2 \\times 50.000 + 20.000 = 120.000$. Pembanding: satu paket isi 6 dan empat paket isi 2 = 130.000; dua paket isi 6 dan dua botol eceran = 122.000.',
+      expression: '2 * 50000 + 20000',
+      answer: 120000,
+    },
+  },
+  {
+    id: 'soal-tabel-grafik',
+    topic: 'Soal Cerita',
+    title: 'Soal tabel dan grafik',
+    formula: 'Baca dulu judul, satuan (ribu, juta, persen), dan keterangan sumbu. Ambil hanya angka yang ditanyakan, lalu hitung selisih, persentase, atau rata-ratanya.',
+    rumus: [{ label: 'Bagian dari total', tex: '\\dfrac{\\text{nilai satu kategori}}{\\text{jumlah semua kategori}} \\times 100\\%' }],
+    noteKind: 'jebakan',
+    note: 'Perhatikan satuan: grafik dalam "ribu unit" berarti angka 24 adalah 24.000 unit.',
+    example: {
+      question: 'Tabel penjualan sebuah toko (unit): Januari 240, Februari 300, Maret 260. Penjualan Februari adalah … % dari jumlah penjualan ketiga bulan itu.',
+      solution: '$\\dfrac{300}{240 + 300 + 260} \\times 100\\% = \\dfrac{300}{800} \\times 100\\% = 37{,}5\\%$.',
+      expression: '300 / (240 + 300 + 260) * 100',
+      answer: 37.5,
+    },
+  },
   /* ------------------------------------------------------------ Pekerjaan & Kran */
   {
     id: 'kerja-bersama',
@@ -465,7 +535,7 @@ export const KAMUS_TIU: KamusEntry[] = [
   /* ------------------------------------------------------------ Perbandingan Kuantitatif */
   {
     id: 'perbandingan-senilai',
-    topic: 'Perbandingan Kuantitatif',
+    topic: 'Soal Cerita',
     title: 'Perbandingan senilai',
     formula: '$\\frac{a_1}{b_1} = \\frac{a_2}{b_2}$: bila yang satu naik, yang lain naik sebanding.',
     rumus: [{ tex: '\\dfrac{a_1}{b_1} = \\dfrac{a_2}{b_2}' }],
@@ -479,7 +549,7 @@ export const KAMUS_TIU: KamusEntry[] = [
   },
   {
     id: 'perbandingan-berbalik-nilai',
-    topic: 'Perbandingan Kuantitatif',
+    topic: 'Soal Cerita',
     title: 'Perbandingan berbalik nilai',
     formula: '$a_1 \\times b_1 = a_2 \\times b_2$: bila yang satu naik, yang lain turun.',
     rumus: [{ tex: 'a_1 \\times b_1 = a_2 \\times b_2' }],
@@ -494,7 +564,7 @@ export const KAMUS_TIU: KamusEntry[] = [
   },
   {
     id: 'membagi-perbandingan',
-    topic: 'Perbandingan Kuantitatif',
+    topic: 'Soal Cerita',
     title: 'Membagi menurut perbandingan',
     formula: 'Bagian $= \\frac{\\text{angka perbandingannya}}{\\text{jumlah angka perbandingan}} \\times \\text{total}$.',
     rumus: [{ label: 'Bagian', tex: '\\dfrac{\\text{angka perbandingannya}}{\\text{jumlah angka perbandingan}} \\times \\text{total}' }],
@@ -520,6 +590,49 @@ export const KAMUS_TIU: KamusEntry[] = [
     },
   },
 
+  {
+    id: 'pq-dengan-variabel',
+    topic: 'Perbandingan Kuantitatif',
+    title: 'P dan Q yang memuat variabel',
+    formula:
+      'Bila P atau Q memuat variabel, uji beberapa nilai yang diizinkan soal: pecahan, satu, nol, atau bilangan negatif. Bila hubungannya berubah-ubah, jawabannya "tidak dapat ditentukan".',
+    noteKind: 'trik',
+    note: 'Bila soal tidak membatasi nilainya, uji paling sedikit dua nilai yang berbeda jenis, misalnya pecahan dan bilangan bulat.',
+    example: {
+      question: 'Jika $0 < x < 1$, $P = x^2$ dan $Q = x$. Hubungan P dan Q …',
+      solution: 'Uji $x = 0{,}5$: $P - Q = 0{,}25 - 0{,}5 = -0{,}25$. Untuk setiap $0 < x < 1$ berlaku $x^2 < x$, jadi $P < Q$.',
+      expression: '0.5^2 - 0.5',
+      answer: -0.25,
+    },
+  },
+  {
+    id: 'kecukupan-data',
+    topic: 'Perbandingan Kuantitatif',
+    title: 'Kecukupan data',
+    formula:
+      'Soal bertanya apakah pernyataan (1), (2), keduanya bersama, atau tidak satu pun cukup untuk menjawab. Uji (1) saja, lalu (2) saja, baru gabungannya. Tidak perlu menghitung sampai habis: cukup pastikan jawabannya bisa ditemukan dan hanya satu.',
+    noteKind: 'jebakan',
+    note: 'Saat menguji (1) saja, lupakan isi (2), begitu pula sebaliknya.',
+    example: {
+      question: 'Berapa harga satu buku? (1) Harga 2 buku dan 3 pensil Rp28.000. (2) Harga satu buku dua kali harga satu pensil.',
+      solution:
+        '(1) saja: ada dua harga yang belum diketahui, tidak cukup. (2) saja: tidak ada nilai uang, tidak cukup. Keduanya: $2 \\times 2p + 3p = 7p = 28.000$, jadi $p = 4.000$ dan harga buku Rp8.000. Jawabannya: kedua pernyataan bersama cukup, tetapi masing-masing saja tidak.',
+      expression: '28000 / 7 * 2',
+      answer: 8000,
+    },
+  },
+  {
+    id: 'kecukupan-masing-masing',
+    topic: 'Perbandingan Kuantitatif',
+    title: 'Masing-masing pernyataan sudah cukup',
+    formula: 'Bila (1) saja dan (2) saja masing-masing bisa menjawab, pilih "masing-masing cukup", bukan "keduanya bersama".',
+    example: {
+      question: 'Berapa luas sebuah persegi? (1) Kelilingnya 36 cm. (2) Panjang diagonalnya $9\\sqrt{2}$ cm.',
+      solution: '(1): sisi $= 36 : 4 = 9$ cm. (2): sisi $= 9\\sqrt{2} : \\sqrt{2} = 9$ cm. Masing-masing cukup; luasnya $9^2 = 81$ cm².',
+      expression: '(36 / 4)^2',
+      answer: 81,
+    },
+  },
   /* ------------------------------------------------------------ Silogisme */
   {
     id: 'modus-ponens',
@@ -596,6 +709,79 @@ export const KAMUS_TIU: KamusEntry[] = [
     example: {
       question: 'Semua guru berstamina baik. Budi tidak berstamina baik. Kesimpulannya …',
       solution: 'Budi bukan guru.',
+    },
+  },
+
+  {
+    id: 'silogisme-negasi',
+    topic: 'Silogisme',
+    title: 'Pernyataan "tidak ada"',
+    formula: '"Tidak ada A yang B" berarti A dan B sama sekali tidak beririsan. Dengan "Semua C adalah A", kesimpulannya "Tidak ada C yang B".',
+    pola: [
+      { premis: ['Semua C adalah A', 'Tidak ada A yang B'], jadi: 'Tidak ada C yang B' },
+      { premis: ['Sebagian C adalah A', 'Tidak ada A yang B'], jadi: 'Sebagian C bukan B' },
+    ],
+    noteKind: 'jebakan',
+    note: '"Tidak ada A yang B" boleh dibalik menjadi "Tidak ada B yang A", tetapi "Sebagian C bukan B" tidak boleh dibalik.',
+    example: {
+      question: 'Semua dokter adalah orang teliti. Tidak ada orang teliti yang ceroboh. Kesimpulannya …',
+      solution: 'Tidak ada dokter yang ceroboh.',
+    },
+  },
+  {
+    id: 'silogisme-tiga-premis',
+    topic: 'Silogisme',
+    title: 'Tiga premis',
+    formula: 'Rangkai premis jika–maka menjadi satu rantai dulu, lalu pakai premis terakhir dengan modus ponens atau modus tollens.',
+    pola: [{ premis: ['Jika $p$ maka $q$', 'Jika $q$ maka $r$', 'bukan $r$'], jadi: 'bukan $p$' }],
+    noteKind: 'trik',
+    note: 'Bila premis terakhir berbunyi "bukan …", mulai dari ujung rantai lalu berjalan mundur.',
+    example: {
+      question: 'Jika hujan, sungai meluap. Jika sungai meluap, jalan desa ditutup. Hari ini jalan desa tidak ditutup. Kesimpulannya …',
+      solution: 'Rantainya: hujan → sungai meluap → jalan ditutup. Jalan tidak ditutup, jadi sungai tidak meluap, dan hari ini tidak hujan.',
+    },
+  },
+
+  /* ------------------------------------------------------------ Penalaran Induktif */
+  {
+    id: 'induktif-kesamaan',
+    topic: 'Penalaran Induktif',
+    title: 'Mencari sebab dari kesamaan',
+    formula: 'Bila beberapa kejadian berakhir sama, cari satu hal yang ada di semua kejadian itu. Itulah dugaan sebab yang paling mungkin.',
+    noteKind: 'trik',
+    note: 'Hal yang hanya ada di sebagian kejadian bukan penyebab bersama.',
+    example: {
+      question:
+        'Tiga pelanggan sakit perut setelah makan di warung yang sama. Pelanggan pertama memesan soto dan es teh, yang kedua nasi goreng dan es teh, yang ketiga bakso dan es teh. Kesimpulan yang paling mungkin …',
+      solution: 'Satu-satunya pesanan yang sama pada ketiganya adalah es teh, jadi kemungkinan besar es teh penyebabnya. "Soto penyebabnya" hanya didukung satu fakta.',
+    },
+  },
+  {
+    id: 'induktif-generalisasi',
+    topic: 'Penalaran Induktif',
+    title: 'Generalisasi secukupnya',
+    formula:
+      'Kesimpulan induktif berlaku untuk kelompok yang diamati dan memakai kata "cenderung" atau "kemungkinan". Jangan memperluasnya ke kelompok lain atau mengubahnya menjadi "pasti".',
+    noteKind: 'jebakan',
+    note: 'Pilihan dengan "semua", "pasti", atau "tidak pernah" biasanya menyimpulkan berlebihan.',
+    example: {
+      question:
+        'Dalam tiga tahun terakhir, pegawai yang mengikuti pelatihan komputer menyelesaikan laporan lebih cepat daripada yang tidak mengikutinya. Kesimpulan yang paling mungkin …',
+      solution: 'Pelatihan komputer kemungkinan membantu pegawai menyelesaikan laporan lebih cepat. "Pegawai yang tidak ikut pelatihan pasti lambat" menyimpulkan berlebihan.',
+    },
+  },
+  {
+    id: 'induktif-semua-fakta',
+    topic: 'Penalaran Induktif',
+    title: 'Didukung semua fakta',
+    formula:
+      'Periksa setiap pilihan terhadap setiap fakta. Kuncinya adalah kesimpulan yang sejalan dengan semua fakta; buang yang hanya cocok dengan sebagian, bertentangan dengan salah satunya, atau tidak berkaitan.',
+    noteKind: 'trik',
+    note: 'Coret pilihan yang membawa informasi baru, misalnya angka atau tokoh yang tidak disebut di fakta.',
+    example: {
+      question:
+        'Fakta: (1) Penjualan payung naik pada bulan-bulan dengan curah hujan tinggi. (2) Pada musim kemarau penjualan payung turun. (3) Toko di dekat halte menjual payung paling banyak saat hujan. Kesimpulan yang paling mungkin …',
+      solution: 'Curah hujan kemungkinan memengaruhi penjualan payung: sejalan dengan ketiga fakta. "Toko dekat halte selalu paling laku" hanya didukung fakta (3).',
     },
   },
 
@@ -679,6 +865,33 @@ export const KAMUS_TIU: KamusEntry[] = [
     example: {
       question: 'Jika X dipilih, Y juga dipilih. Y dan Z tidak boleh dipilih bersama. Ternyata Z dipilih. Kesimpulannya …',
       solution: 'Z dipilih, jadi Y tidak dipilih. Dari kontraposisi syarat pertama, karena Y tidak dipilih, X juga tidak dipilih.',
+    },
+  },
+  {
+    id: 'analitis-melingkar',
+    topic: 'Penalaran Analitis',
+    title: 'Duduk melingkar',
+    formula:
+      'Tetapkan satu orang sebagai titik awal, lalu gambar kursi sebagai lingkaran. Pada meja bundar dengan kursi genap, setiap orang berhadapan dengan kursi yang berjarak setengah lingkaran.',
+    noteKind: 'jebakan',
+    note: '"Kanan" dan "kiri" bergantung pada arah duduk. Dilihat dari atas, bila semua menghadap ke tengah meja, kanan seseorang berlawanan arah jarum jam; bila menghadap keluar, kanan searah jarum jam.',
+    example: {
+      question:
+        'Enam orang duduk mengelilingi meja bundar dengan jarak sama, menghadap ke tengah. A berhadapan dengan D. B tepat di sebelah kiri A, dan E tepat di sebelah kiri D. Siapa yang berhadapan dengan B?',
+      solution:
+        'Beri nomor kursi 1 sampai 6 berurutan ke arah kiri: A di kursi 1, jadi D di kursi 4. B di kursi 2 dan E di kursi 5. Kursi 2 berhadapan dengan kursi 5, jadi B berhadapan dengan E.',
+    },
+  },
+  {
+    id: 'analitis-tabel',
+    topic: 'Penalaran Analitis',
+    title: 'Tabel kemungkinan',
+    formula:
+      'Buat tabel orang × pilihan. Silang setiap kemungkinan yang dilarang syarat. Setiap baris dan setiap kolom hanya punya satu yang benar, jadi bila tinggal satu kotak, itulah jawabannya.',
+    example: {
+      question:
+        'Andi, Budi, dan Citra masing-masing mendapat satu tugas berbeda: notulen, moderator, atau pemateri. Andi bukan moderator dan bukan pemateri. Budi bukan pemateri. Siapa pemateri?',
+      solution: 'Andi hanya bisa menjadi notulen. Budi bukan pemateri, dan notulen sudah diambil Andi, jadi Budi moderator. Pemateri adalah Citra.',
     },
   },
 ];

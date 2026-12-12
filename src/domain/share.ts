@@ -24,8 +24,13 @@ export const SHARE_VERSION_PACKAGES = 2;
  * versions would reject them on validation with an unclear error; this makes them ask for an update.
  */
 export const SHARE_VERSION_FIGURAL = 3;
+/**
+ * Sets with a matrix of 4 or 6 boxes (2×2, 2×3). Older versions draw every matrix 3 wide, so they
+ * would show these in the wrong rows; this makes them ask for an update.
+ */
+export const SHARE_VERSION_MATRIX = 4;
 /** The newest file version this app reads. */
-const SHARE_VERSION_MAX = SHARE_VERSION_FIGURAL;
+const SHARE_VERSION_MAX = SHARE_VERSION_MATRIX;
 /** Imported packages a set may carry (a set is normally one package). */
 const MAX_PACKAGES = 3;
 
@@ -221,7 +226,7 @@ export function toShared(name: string, blueprint: Blueprint, questions: Question
   return {
     app: 'cpns-skd-builder',
     kind: 'set',
-    version: shared.some(newFigural) ? SHARE_VERSION_FIGURAL : skd ? SHARE_VERSION : SHARE_VERSION_PACKAGES,
+    version: shared.some(smallMatrix) ? SHARE_VERSION_MATRIX : shared.some(newFigural) ? SHARE_VERSION_FIGURAL : skd ? SHARE_VERSION : SHARE_VERSION_PACKAGES,
     exportedAt: new Date().toISOString(),
     set: { name, blueprint },
     ...(carried.length ? { packages: carried } : {}),
@@ -282,6 +287,9 @@ export function parseShared(raw: unknown): SharedSet {
 }
 
 const isSkdSubtest = (s: Subtest) => (SKD_SUBTESTS as string[]).includes(s);
+
+/** Whether a question has a 2×2 or 2×3 matrix, which versions before SHARE_VERSION_MATRIX draw wrong. */
+export const smallMatrix = (q: Question) => q.figure?.layout === 'matrix' && q.figure.cells.length < 9;
 
 /** Whether a question has figural pictures that versions before SHARE_VERSION_FIGURAL cannot read. */
 export function newFigural(q: Question): boolean {
