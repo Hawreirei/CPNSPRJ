@@ -14,6 +14,15 @@ export function isCorrect(q: Question, answer: OptionLabel | undefined): boolean
   return q.answer === answer;
 }
 
+export type GridState = 'benar' | 'salah' | 'kosong' | 'sebagian';
+
+/** How one answer reads on the grid: a graded sub-test's lower scores are "sebagian", not wrong. */
+export function gridState(q: Question, answer: OptionLabel | undefined): GridState {
+  if (!answer) return 'kosong';
+  if (isCorrect(q, answer)) return 'benar';
+  return isGraded(q.subtest) ? 'sebagian' : 'salah';
+}
+
 /**
  * Score an attempt per sub-test, in exam order. A sub-test without a pass mark (an exam decided by
  * ranking) gets no pass/fail, and then neither does the attempt as a whole.

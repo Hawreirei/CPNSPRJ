@@ -2,6 +2,10 @@
 
 Perubahan yang terasa bagi pengguna, per versi. Berkas ini dibuat dari `src/data/changelog.ts` dengan `npm run changelog`; jangan diedit langsung.
 
+## 1.27.0 (2026-12-12)
+
+- Laporan skor kini punya kotak nomor di bagian "Tinjau jawaban": hijau benar, merah salah, putih kosong, kuning untuk TKP yang bukan skor penuh, dan titik kuning untuk soal yang ditandai ragu-ragu. Ketuk satu nomor untuk langsung membuka pembahasannya, lalu pindah ke nomor sebelum atau sesudahnya dengan tombol di atas kartu.
+
 ## 1.26.0 (2026-12-09)
 
 - Dua set Tryout Perdana yang terbuka untuk semua akun diganti soal baru yang jauh lebih sulit (Edisi 6). Semua soal TWK, TIU, dan TKP kini tingkat sulit, termasuk soal bergambar dan tabel, dan pilihan pengecohnya sengaja dibuat mirip satu sama lain.
