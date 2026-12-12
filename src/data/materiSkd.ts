@@ -62,7 +62,7 @@ export const MATERI_SKD: SubMateri[] = [
     count: 5,
     form: 'Sikap dasar bela negara dan lima nilai dasar bela negara (UU 23/2019).',
     topics: ['Bela Negara'],
-    links: { kartu: ['materi-bela-negara'] },
+    links: { kartu: ['materi-bela-negara', 'materi-nilai-bela-negara'] },
   },
   {
     id: 'twk-integritas',
@@ -72,6 +72,7 @@ export const MATERI_SKD: SubMateri[] = [
     count: 6,
     form: 'Sembilan nilai antikorupsi KPK (jujur, disiplin, tanggung jawab, adil, berani, peduli, kerja keras, mandiri, sederhana) dan teladan pahlawan.',
     topics: ['Integritas'],
+    links: { kartu: ['materi-antikorupsi'] },
   },
   {
     id: 'twk-konsensus',
@@ -114,6 +115,7 @@ export const MATERI_SKD: SubMateri[] = [
     count: 3,
     form: 'Kesimpulan yang paling mungkin dari beberapa fakta khusus.',
     topics: ['Penalaran Induktif'],
+    links: { kamus: ['Penalaran Induktif'] },
   },
   {
     id: 'tiu-analitis',
