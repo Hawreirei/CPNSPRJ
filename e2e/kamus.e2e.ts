@@ -18,7 +18,7 @@ test('Kamus Rumus TIU: searchable, formulas typeset, and linked from TIU explana
   await page.getByRole('link', { name: /^Silogisme/ }).click();
   await expect(page).toHaveURL(/#\/kamus\?topik=Silogisme$/);
   await expect(page.getByRole('heading', { name: 'Silogisme', level: 2 })).toBeVisible();
-  await expect(page.getByText('6 pola penalaran')).toBeVisible();
+  await expect(page.getByText('8 pola penalaran')).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Deret Angka', level: 2 })).toHaveCount(0);
 
   // The search spans every topic.

@@ -265,7 +265,7 @@ export default function Lab() {
                   {FIGURAL_EXTRA.includes(t) && (
                     <>
                       {' · '}
-                      <span className="font-semibold text-amber-800 dark:text-amber-300">di luar kisi-kisi</span>
+                      <span className="font-semibold whitespace-nowrap text-amber-800 dark:text-amber-300">di luar kisi-kisi</span>
                     </>
                   )}
                 </span>

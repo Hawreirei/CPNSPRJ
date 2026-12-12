@@ -17,6 +17,17 @@ export interface Release {
 
 export const CHANGELOG: Release[] = [
   {
+    version: '1.27.0',
+    date: '2026-12-12',
+    items: [
+      'Halaman baru Pola Jawaban TWK & TKP (menu Materi): ciri jawaban terbaik, jebakan, dan contoh soal untuk setiap bentuk soal Nasionalisme, Integritas, Bela Negara, Bhinneka Tunggal Ika, Bahasa Indonesia, dan keenam aspek TKP. Jawaban contoh dan nilai setiap pilihan TKP disembunyikan sampai diminta. Kisi-kisi SKD menautkan setiap sub-materi TWK dan TKP ke halaman ini.',
+      'Kamus Rumus TIU punya topik baru Penalaran Induktif, serta rumus kecukupan data, biaya termurah, membaca tabel, pangkat dan akar, kesetaraan pecahan-desimal-persen, silogisme "tidak ada" dan tiga premis, duduk melingkar, dan tabel kemungkinan. Topik yang tidak ada lagi di kisi-kisi terbaru dikelompokkan tersendiri.',
+      'Kartu Hafalan TWK: dek Presiden dan Wakil Presiden di tab Lembaga negara, serta dek nilai dasar bela negara dan nilai antikorupsi di tab Materi TWK.',
+      'Lab Pola membuat matriks 2 × 2 dan 2 × 3 selain 3 × 3, sesuai kisi-kisi yang menyebut 4, 6, atau 9 kotak. Topik gambar yang tidak disebut kisi-kisi terbaru diberi tanda.',
+      'Set yang memuat matriks 2 × 2 atau 2 × 3 hanya bisa dibuka di versi aplikasi ini atau yang lebih baru; versi lama akan meminta pembaruan.',
+    ],
+  },
+  {
     version: '1.26.0',
     date: '2026-12-09',
     items: [
