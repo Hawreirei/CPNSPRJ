@@ -6,6 +6,7 @@ import { CellView } from '../components/FigureView';
 import { Explanation } from '../components/QuestionCard';
 import { RichText } from '../components/RichText';
 import { PageHeader } from '../components/ui';
+import { FIGURAL_EXTRA } from '../data/materiSkd';
 import { FIGURAL_RECIPES, FIGURAL_TOPICS } from '../domain/figuralNames';
 import type { Archetype } from '../domain/figural';
 import { feedback } from '../domain/practice';
@@ -259,7 +260,15 @@ export default function Lab() {
                   {THUMBS[t]}
                 </span>
                 <span className={`text-[13px] leading-tight ${on ? 'font-extrabold' : 'font-bold'}`}>{t}</span>
-                <span className="muted -mt-1 text-[11.5px]">{kinds(t)} jenis</span>
+                <span className="muted -mt-1 text-[11.5px]">
+                  {kinds(t)} jenis
+                  {FIGURAL_EXTRA.includes(t) && (
+                    <>
+                      {' · '}
+                      <span className="font-semibold text-amber-800 dark:text-amber-300">di luar kisi-kisi</span>
+                    </>
+                  )}
+                </span>
               </button>
             );
           })}
@@ -348,7 +357,12 @@ export default function Lab() {
           )}
         </div>
 
-        <div className="min-w-0">
+        <div className="min-w-0 space-y-3">
+          {FIGURAL_EXTRA.includes(topic) && (
+            <p className="rounded-lg bg-kuning-pucat px-3 py-2 text-sm text-navy dark:bg-tanah dark:text-tanah-teks">
+              {topic} tidak disebut di kisi-kisi SKD terbaru, yang meminta analogi, deret, dan matriks gambar. Tetap berguna sebagai latihan pola, tetapi dahulukan tiga topik itu.
+            </p>
+          )}
           {error && <p className="card text-sm text-amber-800 dark:text-amber-300">{error}</p>}
           {q && (
             <section className="card sm:px-6 sm:py-5" aria-label="Soal contoh">

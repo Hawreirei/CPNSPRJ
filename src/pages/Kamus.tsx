@@ -300,7 +300,7 @@ export default function Kamus() {
                 </div>
               </div>
               {old(topic) && (
-                <p className="mt-3 rounded-lg bg-kuning-pucat px-3 py-2 text-sm text-slate-900">
+                <p className="mt-3 rounded-lg bg-kuning-pucat px-3 py-2 text-sm text-navy dark:bg-tanah dark:text-tanah-teks">
                   Topik ini tidak ada lagi di kisi-kisi SKD terbaru, jadi tidak dibuat untuk set baru. Kamusnya tetap ada untuk soal lama di Bank Soal.
                 </p>
               )}
