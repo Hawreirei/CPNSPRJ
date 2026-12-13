@@ -5,10 +5,14 @@ import { defineConfig, type Plugin } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
 import pkg from './package.json' with { type: 'json' };
 
+// Cloudflare Web Analytics on skorin.pages.dev: Cloudflare Pages adds this beacon script to the page itself
+// (Pages project → Metrics → Web Analytics). It reports with fetch, which connect-src https: covers.
+const CF_BEACON_ORIGIN = 'https://static.cloudflareinsights.com';
+
 // Strict CSP only for the production build (dev server needs inline scripts for HMR).
 const csp = [
   "default-src 'self'",
-  "script-src 'self' 'wasm-unsafe-eval'",
+  `script-src 'self' 'wasm-unsafe-eval' ${CF_BEACON_ORIGIN}`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:",
   "font-src 'self' data:",
