@@ -9,6 +9,8 @@ export const FIGURAL_RECIPES: Record<string, { name: string; topic: string }> = 
   'glyph-series': { name: 'Deret satu bangun', topic: 'Deret Figural' },
   'glyph-analogy': { name: 'Analogi satu bangun', topic: 'Analogi Figural' },
   'glyph-matrix': { name: 'Matriks 3 × 3', topic: 'Matriks Figural' },
+  'glyph-matrix-2x3': { name: 'Matriks 2 × 3', topic: 'Matriks Figural' },
+  'glyph-matrix-2x2': { name: 'Matriks 2 × 2', topic: 'Matriks Figural' },
   'glyph-transform': { name: 'Putar dan cermin panah', topic: 'Transformasi Figural' },
   'glyph-odd': { name: 'Bangun yang berbeda', topic: 'Figural Berbeda' },
   orbit: { name: 'Deret orbit', topic: 'Deret Figural' },

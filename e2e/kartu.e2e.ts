@@ -81,7 +81,7 @@ test('Lembaga negara: a deck of quoted ayat with their source, learned with the 
   await page.getByRole('tab', { name: /^Lembaga negara/ }).click();
   await expect(page).toHaveURL(/#\/kartu\?tab=lembaga$/);
   const lembaga = page.getByRole('tabpanel');
-  await expect(lembaga.getByRole('listitem')).toHaveCount(7);
+  await expect(lembaga.getByRole('listitem')).toHaveCount(8);
   const mk = lembaga.getByRole('listitem').filter({ hasText: 'Mahkamah Konstitusi' });
   await expect(mk).toContainText('Pasal 24C · 5 kartu');
   for (const scheme of ['light', 'dark'] as const) {

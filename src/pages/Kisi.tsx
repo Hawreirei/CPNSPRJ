@@ -2,6 +2,8 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { FIGURAL_EXTRA, MATERI_SKD, SUBTEST_AIM, type SubMateri } from '../data/materiSkd';
+import { MATERI_NILAI } from '../data/materiNilai';
+import { polaPath } from '../domain/pola';
 import { MATERI_TWK } from '../data/materiTwk';
 import { db, useSettings } from '../db';
 import { SUBTEST_NAMES } from '../domain/blueprint';
@@ -22,6 +24,7 @@ const DECK_TITLES: Record<string, string> = {
   pancasila: 'Pancasila',
   pembukaan: 'Pembukaan UUD 1945',
   ...Object.fromEntries(MATERI_TWK.map((d) => [`materi-${d.id}`, d.name])),
+  ...Object.fromEntries(MATERI_NILAI.map((d) => [`materi-${d.id}`, d.name])),
 };
 
 const SCORING: Record<Subtest, string> = {
@@ -245,6 +248,11 @@ function MateriCard({ m, mastery, busy, disabled, onPractise }: { m: SubMateri; 
             Kamus: {t}
           </Link>
         ))}
+        {m.links?.pola && (
+          <Link className="btn" to={polaPath(m.links.pola)}>
+            Pola jawaban
+          </Link>
+        )}
         {m.links?.lab && (
           <Link className="btn" to="/lab">
             Lab Pola

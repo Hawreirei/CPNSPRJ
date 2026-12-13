@@ -68,6 +68,8 @@ test('every main page fits a 360 px phone screen and has no serious WCAG violati
     '#/kisi?sub=TIU',
     '#/kamus',
     '#/lab',
+    '#/pola',
+    '#/pola?topik=Teknologi%20Informasi%20%26%20Komunikasi',
     '#/lab?resep=relay',
     '#/lab?resep=cube-to-net',
     '#/lab?resep=number-table',
