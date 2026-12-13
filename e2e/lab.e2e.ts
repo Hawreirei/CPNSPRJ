@@ -5,7 +5,7 @@ test('Lab Pola makes a question of the chosen kind, traces its rules, and turns 
   await expect(page.getByRole('heading', { name: 'Lab Pola' })).toBeVisible();
   // A series recipe at sulit: a question appears at once, no API key needed.
   await page.getByRole('button', { name: /^Deret orbit/ }).click();
-  await page.getByRole('button', { name: 'sulit', exact: true }).click();
+  await page.getByRole('button', { name: 'Sulit', exact: true }).click();
   await expect(page.getByRole('button', { name: /^A / })).toBeVisible();
   await page.getByRole('button', { name: /^A / }).click();
   await expect(page.getByText(/^Pembahasan/)).toBeVisible();
@@ -22,15 +22,24 @@ test('Lab Pola makes a question of the chosen kind, traces its rules, and turns 
     expect(await seriousViolations(page), scheme).toEqual([]);
   }
 
-  // Cubes: another topic, another recipe.
-  await page.getByRole('button', { name: 'Ruang dan Kubus', exact: true }).click();
+  // Matrices of four and six boxes, as the newest grid allows: two rows, the "?" last.
+  await page.getByRole('button', { name: /^Matriks Figural/ }).click();
+  await page.getByRole('button', { name: /^Matriks 2 × 2/ }).click();
+  await expect(page.getByRole('img', { name: /^Baris 1: [^.]*; [^.;]*\. Baris 2: [^.]*; tanda tanya$/ })).toBeVisible();
+  await page.getByRole('button', { name: /^Matriks 2 × 3/ }).click();
+  await expect(page.getByRole('img', { name: /^Baris 1: [^.]*; [^.]*; [^.;]*\. Baris 2: .*; tanda tanya$/ })).toBeVisible();
+
+  // Cubes: another topic, another recipe, outside the newest grid and marked so.
+  await expect(page.getByRole('button', { name: /^Ruang dan Kubus/ })).toContainText('di luar kisi-kisi');
+  await page.getByRole('button', { name: /^Ruang dan Kubus/ }).click();
+  await expect(page.getByText(/^Ruang dan Kubus tidak disebut di kisi-kisi SKD terbaru/)).toBeVisible();
   await page.getByRole('button', { name: /^Sisi berhadapan/ }).click();
   await expect(page.getByRole('img', { name: /^Gambar 1: Kubus/ })).toBeVisible();
 
   // Number tables: a 3 × 3 table read by rows or columns, with plain number options.
   // Still at sulit, where the "?" may be a starting number (any cell of the last row or column)
   // instead of the result in the corner: three rows of numbers, one cell of them the "?".
-  await page.getByRole('button', { name: 'Tabel Angka', exact: true }).click();
+  await page.getByRole('button', { name: /^Tabel Angka/ }).click();
   const row = String.raw`(?:\d+|tanda tanya); (?:\d+|tanda tanya); (?:\d+|tanda tanya)`;
   const table = new RegExp(String.raw`^(?=.*tanda tanya)(?!.*tanda tanya.*tanda tanya)Baris 1: ${row}\. Baris 2: ${row}\. Baris 3: ${row}$`);
   await expect(page.getByRole('img', { name: table })).toBeVisible();

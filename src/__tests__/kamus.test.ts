@@ -1,10 +1,13 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import { KAMUS_TIU } from '../data/kamusTiu';
-import { TOPICS } from '../domain/blueprint';
-import { hasKamus, KAMUS_LOGIC, KAMUS_TOPICS } from '../domain/kamus';
+import { LEGACY_TOPICS, TOPICS } from '../domain/blueprint';
+import { hasKamus, KAMUS_LOGIC, KAMUS_TOPICS, type KamusEntry } from '../domain/kamus';
 import { approxEqual, evaluateExpression, loadMath } from '../domain/numeric';
 
 beforeAll(loadMath);
+
+/** Every text of an entry that may hold $...$ math. */
+const texts = (e: KamusEntry) => [e.formula, e.note ?? '', e.keterangan ?? '', e.example.question, e.example.solution, ...(e.pola ?? []).flatMap((p) => [...p.premis, p.jadi])];
 
 describe('Kamus Rumus TIU (#47)', () => {
   it('every example with arithmetic gives its stated answer, recomputed with mathjs', () => {
@@ -27,11 +30,23 @@ describe('Kamus Rumus TIU (#47)', () => {
   it('covers each of its topics, which are TIU topics of the syllabus, with unique ids and balanced math', () => {
     expect(new Set(KAMUS_TIU.map((e) => e.id)).size).toBe(KAMUS_TIU.length);
     for (const t of KAMUS_TOPICS) {
-      expect(TOPICS.TIU, t).toContain(t);
+      // A topic the newest grid dropped keeps its entries, for the questions already in the bank.
+      expect([...TOPICS.TIU, ...Object.keys(LEGACY_TOPICS.TIU ?? {})], t).toContain(t);
       expect(KAMUS_TIU.filter((e) => e.topic === t).length, t).toBeGreaterThanOrEqual(3);
     }
     for (const e of KAMUS_TIU) {
-      for (const text of [e.formula, e.note ?? '', e.example.question, e.example.solution]) expect((text.match(/\$/g) ?? []).length % 2, `${e.id}: ${text}`).toBe(0);
+      for (const text of texts(e)) expect((text.match(/\$/g) ?? []).length % 2, `${e.id}: ${text}`).toBe(0);
+    }
+  });
+
+  it('gives a formula board, a reasoning pattern or a series to most entries, never the example own numbers', () => {
+    const drawn = KAMUS_TIU.filter((e) => e.rumus || e.pola || e.deret);
+    expect(drawn.length).toBeGreaterThanOrEqual(30);
+    for (const e of KAMUS_TIU) {
+      // The example's answer is hidden until asked for, so the board must not show it.
+      if (e.deret) expect(e.example.question.startsWith(e.deret.suku.slice(0, 3).join(', ')), e.id).toBe(false);
+      if (e.deret?.selisih) e.deret.selisih.forEach((row, i) => expect(row.length, e.id).toBe(e.deret!.suku.length - 1 - i));
+      for (const r of e.rumus ?? []) expect(r.tex, e.id).not.toContain('$');
     }
   });
 
@@ -47,7 +62,8 @@ describe('Kamus formulas are valid TeX', () => {
     const katex = (await import('katex')).default;
     const { splitMath } = await import('../lib/richText');
     for (const e of KAMUS_TIU) {
-      for (const text of [e.formula, e.note ?? '', e.example.question, e.example.solution]) {
+      for (const r of e.rumus ?? []) expect(() => katex.renderToString(r.tex, { throwOnError: true }), `${e.id}: ${r.tex}`).not.toThrow();
+      for (const text of texts(e)) {
         for (const p of splitMath(text).filter((x) => x.math)) expect(() => katex.renderToString(p.text, { throwOnError: true }), `${e.id}: ${p.text}`).not.toThrow();
       }
     }

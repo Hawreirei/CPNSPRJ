@@ -18,7 +18,10 @@ test('a PPPK set shared as a link imports into another browser and is scored by 
   await page.getByRole('radio', { name: /^PPPK/ }).click();
   await page.getByLabel('Nama jabatan yang dilamar').fill('Arsiparis Ahli Pertama');
   await page.getByRole('button', { name: /Latihan Singkat/ }).click();
-  await page.getByRole('button', { name: 'Buat Soal', exact: true }).first().click();
+  await page
+    .getByRole('button', { name: /^Buat \d+ soal$/ })
+    .first()
+    .click();
   await page.waitForURL(/#\/sets\/[\w-]+$/);
   await expect(page.getByText('Semua soal selesai dibuat')).toBeVisible({ timeout: 60_000 });
 
@@ -59,7 +62,7 @@ test('a PPPK set shared as a link imports into another browser and is scored by 
   await b.page.getByRole('button', { name: 'Kirim jawaban' }).click();
   await b.page.waitForURL(/#\/results\//);
   await expect(b.page.getByText('kelulusan ditentukan peringkat')).toBeVisible();
-  await expect(b.page.locator('.card', { hasText: 'Kompetensi Teknis' }).first()).toContainText('10/ 10');
-  await expect(b.page.locator('.card', { hasText: 'Kompetensi Sosial Kultural' }).first()).toContainText('8/ 8');
+  await expect(b.page.locator('li', { hasText: 'Kompetensi Teknis' }).first()).toContainText('10 dari 10');
+  await expect(b.page.locator('li', { hasText: 'Kompetensi Sosial Kultural' }).first()).toContainText('8 dari 8');
   await b.ctx.close();
 });

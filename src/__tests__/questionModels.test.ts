@@ -9,7 +9,7 @@ import { chunkItems, planBatches } from '../engine/plan';
 
 beforeAll(() => loadMath());
 
-const NEW_TOPICS = [EQUAL_PAIRS, NEAREST_VALUE, 'Selisih Kuadrat & Aljabar', 'Pekerjaan & Kran', 'Jarak, Waktu, Kecepatan'];
+const NEW_TOPICS = [EQUAL_PAIRS, NEAREST_VALUE, 'Selisih Kuadrat & Aljabar', 'Pekerjaan & Kran'];
 
 describe('the TIU models of recent papers are made', () => {
   it('has a topic for each, checked with mathjs', () => {
@@ -25,12 +25,67 @@ describe('the TIU models of recent papers are made', () => {
   });
 
   it('only gives models to topics of the syllabus, with unique names', () => {
-    for (const [topic, models] of Object.entries(QUESTION_MODELS.TIU ?? {})) {
-      expect(TOPICS.TIU, topic).toContain(topic);
-      expect(new Set(models.map((m) => m.name)).size, topic).toBe(models.length);
+    for (const s of ['TWK', 'TIU'] as const) {
+      for (const [topic, models] of Object.entries(QUESTION_MODELS[s] ?? {})) {
+        expect(TOPICS[s], topic).toContain(topic);
+        expect(new Set(models.map((m) => m.name)).size, topic).toBe(models.length);
+      }
     }
     expect(modelsOf('TIU', 'Pekerjaan & Kran').map((m) => m.name)).toContain('kran pengisi dan saluran buang');
     expect(modelsOf('TWK', 'Pancasila')).toEqual([]);
+  });
+});
+
+describe('the models follow the reference table', () => {
+  const names = (topic: string) => modelsOf('TIU', topic).map((m) => m.name);
+
+  it('has the forms of the table for each of its topics, and no others', () => {
+    expect(names(NEAREST_VALUE)).toEqual(['pecahan a × b per c, penyebut dua digit', 'pecahan a × b per c, penyebut satu digit']);
+    expect(names('Selisih Kuadrat & Aljabar')).toEqual(['a² − (a − 1)(a + 1)', 'selisih dua kuadrat dalam kurung']);
+    expect(names('Pekerjaan & Kran')).toEqual(['kerja bersama', 'kerja bergantian', 'kran pengisi dan saluran buang']);
+    expect(names(EQUAL_PAIRS)).toEqual([
+      'operasi setara pecahan, desimal, dan persen',
+      'perkalian bersilang a × b = c × d',
+      'pembagian bersilang a ÷ b = c ÷ d',
+      'susunan lain dengan jumlah sama',
+    ]);
+    // Two or three premises, as the grid says.
+    expect(names('Silogisme')).toEqual(['semua dan sebagian', 'individu dan negasi', 'semua dan sebagian tidak', 'tiga premis berantai']);
+    expect(names('Soal Cerita')).toEqual(['optimasi biaya', 'soal tabel', 'perbandingan senilai dan berbalik nilai', 'diskon bertingkat', 'untung dan rugi']);
+    expect(names('Perbandingan Kuantitatif')).toEqual(['hubungan X dan Y', 'kecukupan data']);
+  });
+
+  it('gives examples whose keys are right', () => {
+    const near = (expr: string, key: number, others: number[]) => {
+      const v = Number(parseNumeric(expr));
+      for (const o of others) expect(Math.abs(v - key), `${expr} → ${key}, not ${o}`).toBeLessThan(Math.abs(v - o));
+    };
+    near('717 × 32 : 38', 600, [500, 700]);
+    near('191 × 51 : 19', 500, [400, 600]);
+    near('249 × 26 : 29', 200, [100, 300]);
+    near('309 × 24 : 9', 800, [700, 900]);
+    expect(parseNumeric('(234 − 13)² − (161 + 59)²')).toBe(441);
+    expect(parseNumeric('65432² − 65431 × 65433')).toBe(1);
+    expect(equationHolds('26 × 36 = 24 × 39')).toBe(true);
+    expect(1 / (1 / 6 + 1 / 3)).toBeCloseTo(2);
+    expect(1 / (1 / 6 - 1 / 12)).toBeCloseTo(12);
+    expect((2 * 60 * 40) / (60 + 40)).toBe(48);
+  });
+
+  it('puts a model before the general rules when they disagree', () => {
+    const p = buildPrompt({ subtest: 'TIU', items: [{ topic: NEAREST_VALUE, difficulty: 'sedang', model: 'pecahan a × b per c, penyebut dua digit' }] });
+    expect(p).toContain('model inilah yang berlaku');
+    expect(p).toContain('TANPA cerita: "Nilai yang paling mendekati $\\dfrac{717 \\times 32}{38}$');
+  });
+
+  it('writes the division of a nearest value as a fraction', () => {
+    const p = buildPrompt({ subtest: 'TIU', items: [{ topic: NEAREST_VALUE, difficulty: 'sedang', model: 'pecahan a × b per c, penyebut satu digit' }] });
+    expect(p).toContain('Pembagian WAJIB ditulis sebagai pecahan LaTeX bersusun');
+    // No division sign is left in the model's own words.
+    for (const m of modelsOf('TIU', NEAREST_VALUE)) expect(m.form, m.name).not.toMatch(/\d : \d|÷/);
+    // The checks read such a fraction, from the stem or an option.
+    expect(parseNumeric('$\\dfrac{717 \\times 32}{38}$')).toBeCloseTo(603.789, 3);
+    expect(parseNumeric('\\frac{309 \\times 24}{9}')).toBe(824);
   });
 });
 
@@ -49,7 +104,7 @@ describe('models take turns within a topic', () => {
   });
 
   it('assigns models when a set is planned, but not to variants of an existing question', () => {
-    const planned = chunkItems('TIU', [item('Jarak, Waktu, Kecepatan'), item('Silogisme')], 30);
+    const planned = chunkItems('TIU', [item('Pekerjaan & Kran'), item('Silogisme')], 30);
     expect(planned[0].items.every((i) => i.model)).toBe(true);
     const variant = chunkItems('TIU', [item('Silogisme')], 30, ['q1']);
     expect(variant[0].items[0].model).toBeUndefined();
@@ -128,6 +183,20 @@ describe('checking the new forms', () => {
     expect(v.flags[0].message).toContain('hanya persamaan opsi C yang benar');
     const two = validateQuestion(mk(EQUAL_PAIRS, [...pairs.slice(0, 4), '42 × 12 = 21 × 24'], 'C'));
     expect(two.flags.map((f) => f.message)).toContain('Lebih dari satu persamaan di pilihan jawaban yang benar.');
+  });
+
+  it('checks equal pairs of mixed fractions, decimals and percents joined by "dan"', () => {
+    expect(parseNumeric('30% + 7/25')).toBeCloseTo(0.58);
+    expect(parseNumeric('85% − 1/4')).toBeCloseTo(0.6);
+    expect(parseNumeric('25%')).toBeCloseTo(0.25);
+    expect(equationHolds('0,475 + 1/8 dan 85% − 1/4', true)).toBe(true);
+    expect(equationHolds('30% + 7/25 dan 0,75 − 0,15', true)).toBe(false);
+    // Outside equal pairs, "dan" is just a word.
+    expect(equationHolds('12 dan 18')).toBeUndefined();
+    const options = ['30% + 7/25 dan 0,75 − 0,15', '0,475 + 1/8 dan 85% − 1/4', '1/5 + 0,3 dan 45% + 1/10', '0,8 − 15% dan 3/5 + 0,1', '2/5 + 12% dan 0,65 − 0,1'];
+    expect(validateQuestion(mk(EQUAL_PAIRS, options, 'B')).flags).toEqual([]);
+    const wrong = validateQuestion(mk(EQUAL_PAIRS, options, 'A'));
+    expect(wrong.answer).toBe('B');
   });
 
   it('checks products against the quantity in the stem', () => {

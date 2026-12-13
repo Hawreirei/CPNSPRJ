@@ -27,7 +27,7 @@ test('a seller packs sets into a bundle; the buyer imports it and starts with se
   // A new learner: the dashboard points to the import, and one file fills Set Saya and the bank.
   const b = await freshPage(browser);
   await b.page.goto('#/');
-  await b.page.getByRole('link', { name: 'Impor di sini' }).click();
+  await b.page.getByRole('link', { name: 'Impor bundel' }).click();
   await b.page.getByLabel('Pilih berkas set (.cpnsset.json)').setInputFiles(path);
   await expect(b.page.getByRole('heading', { name: 'Bundel Uji' })).toBeVisible();
   expect(await seriousViolations(b.page)).toEqual([]);

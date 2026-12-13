@@ -41,8 +41,8 @@ const featureGroups: { icon: IconName; title: string; items: [string, string][] 
     icon: 'exam',
     title: 'Latihan ujian',
     items: [
-      ['Simulasi CAT', 'Timer, grid nomor, tanda ragu-ragu, dan jawaban terkirim otomatis saat waktu habis.'],
-      ['Mode CAT layar penuh', 'Ujian di layar penuh, keluar tab tercatat, dan opsi mengunci urutan TWK, TIU, TKP.'],
+      ['10 set Tryout SKD', '2 Tryout Perdana untuk semua akun dan 8 Tryout Premium untuk pelanggan, semuanya soal tingkat sulit.'],
+      ['Simulasi CAT', 'Timer, grid nomor, tanda ragu-ragu, layar penuh, dan jawaban terkirim otomatis saat waktu habis.'],
       ['Mode Latihan', 'Kunci dan pembahasan tampil langsung setelah menjawab, untuk topik yang kamu pilih.'],
       ['Penilaian SKD', 'TWK dan TIU benar 5, TKP 1 sampai 5 per pilihan, ambang batas per sub-tes.'],
     ],
@@ -51,19 +51,19 @@ const featureGroups: { icon: IconName; title: string; items: [string, string][] 
     icon: 'chart',
     title: 'Hasil dan evaluasi',
     items: [
-      ['Laporan Skor', 'Skor per sub-tes, topik lemah, analisis waktu, dan saran latihan berikutnya.'],
+      ['Laporan Skor', 'Skor per sub-tes, topik lemah dengan tombol latih ulang, analisis waktu, dan saran latihan.'],
+      ['Pembahasan per nomor', 'Kotak nomor hijau, merah, dan kuning. Ketuk satu nomor untuk langsung membuka pembahasannya.'],
       ['Buku Kesalahan', 'Soal salah, kosong, atau ragu-ragu masuk otomatis dan diulang terjadwal sampai diingat.'],
       ['Progres Belajar', 'Grafik skor ujian dari waktu ke waktu dan penguasaan setiap topik.'],
-      ['Latih ulang', 'Dari laporan, langsung buat latihan untuk topik atau soal yang masih salah.'],
     ],
   },
   {
     icon: 'plus',
     title: 'Buat soal',
     items: [
-      ['Buat Soal dengan AI', 'SKD Lengkap 110 soal, Latihan Singkat, per sub-tes, atau per topik, dengan tingkat kesulitan.'],
+      ['Buat Soal dengan AI', 'Set baru mengikuti jumlah dan bentuk soal kisi-kisi SKD terbaru: lengkap, singkat, per sub-tes, atau per topik.'],
       ['CPNS, kedinasan, PPPK', 'Soal PPPK teknis dibuat dari nama jabatanmu, plus manajerial, sosial kultural, dan wawancara.'],
-      ['Soal gambar dan data', 'Figural, Tabel Angka, serta tabel dan grafik analisis data dibuat aplikasi dengan kunci pasti.'],
+      ['Soal gambar dan data', 'Soal bergambar, Tabel Angka, serta tabel dan grafik analisis data dibuat aplikasi dengan kunci pasti.'],
       ['Tanya AI', 'Tutor per soal: penjelasan lain, kenapa jawabanmu salah, trik cepat, dan soal serupa.'],
     ],
   },
@@ -81,10 +81,11 @@ const featureGroups: { icon: IconName; title: string; items: [string, string][] 
     icon: 'cards',
     title: 'Materi belajar',
     items: [
-      ['Kisi-kisi SKD terbaru', 'Setiap sub-materi TWK, TIU, dan TKP, penguasaanmu, dan latihan 10 soal per sub-materi.'],
-      ['Kartu Hafalan TWK', 'Pancasila, Pembukaan, setiap ayat UUD 1945 dari naskah resmi MPR, dan lembaga negara.'],
-      ['Kamus Rumus TIU', 'Pola deret, persen, jarak-waktu-kecepatan, perbandingan, dan silogisme, dengan contoh.'],
-      ['Lab Pola', 'Contoh soal figural per jenis dan aturan, lalu jadikan latihan 10 soal.'],
+      ['Kisi-kisi SKD terbaru', 'Jumlah dan bentuk soal setiap sub-materi TWK, TIU, dan TKP, penguasaanmu, dan latihan 10 soal.'],
+      ['Pola Jawaban TWK & TKP', 'Ciri jawaban terbaik, jebakan, dan contoh untuk setiap bentuk soal TWK dan keenam aspek TKP.'],
+      ['Kartu Hafalan TWK', 'Pancasila, Pembukaan, pasal UUD 1945 dari naskah resmi MPR, lembaga negara, dan nilai antikorupsi.'],
+      ['Kamus Rumus TIU', 'Rumus dan pola setiap topik TIU, dengan contoh soal dan latihan 10 soal.'],
+      ['Lab Pola', 'Delapan jenis soal bergambar, termasuk matriks 4, 6, dan 9 kotak, lalu jadikan latihan 10 soal.'],
     ],
   },
   {
@@ -101,15 +102,31 @@ const featureGroups: { icon: IconName; title: string; items: [string, string][] 
 
 const trust = [
   ['Dihitung ulang', 'Kunci soal TIU hitungan diperiksa ulang oleh aplikasi, bukan hanya oleh AI.'],
-  ['Soal gambar buatan aplikasi', 'Deret, analogi, kubus, dan kertas lipat dibuat aplikasi; setiap soal dipastikan jawabannya tepat satu.'],
+  ['Soal gambar buatan aplikasi', 'Soal bergambar, Tabel Angka, dan grafik data dibuat aplikasi; setiap soal dipastikan jawabannya tepat satu.'],
   ['Tidak mudah ditebak', 'Kelima pilihan setara panjang, jadi jawaban bukan selalu yang terpanjang.'],
   ['Jujur soal keraguan', 'Soal yang meragukan ditandai "perlu dicek", bukan disembunyikan.'],
 ];
 
 const plans = [
-  { name: 'Trial', price: 'Gratis', per: '2 hari sejak daftar', items: ['Semua fitur terbuka', '2 set SKD lengkap dengan pembahasan', 'Buat 1 set soal baru dengan AI'] },
-  { name: 'Langganan 1 bulan', price: 'Rp60.000', per: 'per 30 hari', items: ['Semua fitur', 'Buat soal dengan AI tanpa API key', 'Tidak diperpanjang otomatis'] },
-  { name: 'Akses selamanya', price: 'Rp99.000', per: 'sekali bayar', items: ['Semua fitur tanpa batas waktu', 'Buat soal dengan AI tanpa API key', 'Paling hemat'], best: true },
+  {
+    name: 'Trial',
+    price: 'Gratis',
+    per: '2 hari sejak daftar',
+    items: ['Semua fitur terbuka', '2 set Tryout Perdana lengkap dengan pembahasan', 'Buat 1 set soal baru dengan AI'],
+  },
+  {
+    name: 'Langganan 1 bulan',
+    price: 'Rp60.000',
+    per: 'per 30 hari',
+    items: ['Semua fitur', '10 set Tryout SKD, termasuk 8 Tryout Premium', 'Buat soal dengan AI tanpa API key', 'Tidak diperpanjang otomatis'],
+  },
+  {
+    name: 'Akses selamanya',
+    price: 'Rp99.000',
+    per: 'sekali bayar',
+    items: ['Semua fitur tanpa batas waktu', '10 set Tryout SKD, termasuk 8 Tryout Premium', 'Buat soal dengan AI tanpa API key', 'Paling hemat'],
+    best: true,
+  },
 ];
 
 function Shot({ src, alt, w, h, eager = false }: { src: string; alt: string; w: number; h: number; eager?: boolean }) {
@@ -187,7 +204,7 @@ export default function Landing({ loginCard }: { loginCard: ReactNode }) {
       </header>
 
       <section className={`${wrap} relative -mt-20 lg:-mt-28`} aria-label="Tampilan aplikasi">
-        <Shot src="simulasi-cat.jpg" alt="Simulasi CAT SKORIN: soal TIU silogisme, pilihan A sampai E, timer, dan grid nomor soal" w={1920} h={930} eager />
+        <Shot src="simulasi-cat.jpg" alt="Simulasi CAT SKORIN: soal TIU silogisme, pilihan A sampai E, timer, dan grid nomor soal" w={1920} h={1035} eager />
       </section>
 
       <section className={`${wrap} py-16 sm:py-20`} aria-label="Cara kerja">
@@ -288,7 +305,7 @@ export default function Landing({ loginCard }: { loginCard: ReactNode }) {
           <h2 id="harga-judul" className="text-3xl leading-tight font-extrabold tracking-tight sm:text-4xl">
             Mulai gratis, lanjut sesuai kebutuhan.
           </h2>
-          <p className="mt-3 text-slate-600 dark:text-slate-300">Bayar lewat QRIS, e-wallet, atau transfer bank. Akses aktif otomatis setelah lunas.</p>
+          <p className="mt-3 text-slate-600 dark:text-slate-300">Bayar lewat Lynk.id dengan QRIS, e-wallet, atau transfer bank. Paket aktif otomatis setelah pembayaran masuk.</p>
           <ul className="mt-8 grid gap-4 md:grid-cols-3">
             {plans.map((p) => (
               <li

@@ -23,10 +23,10 @@ const setLastSeen = (page: Page, version: string | null) =>
 
 test('a new profile does not see "Apa yang baru", even once it has data', async ({ page }) => {
   await page.goto('#/');
-  await expect(page.getByRole('heading', { name: 'Beranda' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: /ambang batas/ })).toBeVisible();
   await addGeminiKey(page);
   await page.goto('#/');
-  await expect(page.getByRole('link', { name: '+ Buat soal' })).toBeVisible();
+  await expect(page.getByRole('main').getByRole('link', { name: 'Buat soal', exact: true })).toBeVisible();
   await expect(page.getByRole('heading', { name: TITLE })).toHaveCount(0);
 });
 
@@ -55,7 +55,7 @@ test('data from an older version shows "Apa yang baru" once; closing it keeps it
   await card.getByRole('button', { name: 'Tutup' }).click();
   await expect(card).toHaveCount(0);
   await page.reload();
-  await expect(page.getByRole('link', { name: '+ Buat soal' })).toBeVisible();
+  await expect(page.getByRole('main').getByRole('link', { name: 'Buat soal', exact: true })).toBeVisible();
   await expect(page.getByRole('heading', { name: TITLE })).toHaveCount(0);
 
   // A version seen before this one brings it back; this one, or a later one, does not.
@@ -64,7 +64,7 @@ test('data from an older version shows "Apa yang baru" once; closing it keeps it
   await expect(card).toBeVisible();
   await setLastSeen(page, '99.0.0');
   await page.reload();
-  await expect(page.getByRole('link', { name: '+ Buat soal' })).toBeVisible();
+  await expect(page.getByRole('main').getByRole('link', { name: 'Buat soal', exact: true })).toBeVisible();
   await expect(card).toHaveCount(0);
 });
 

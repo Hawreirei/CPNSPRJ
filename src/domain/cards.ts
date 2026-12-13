@@ -79,7 +79,11 @@ export const babLabel = (b: Pick<UudBab, 'id' | 'title'>) => (b.id === 'peraliha
 export const pasalLabel = (b: Pick<UudBab, 'id' | 'title'>, p: Pick<UudPasal, 'id'>) =>
   b.id === 'peralihan' || b.id === 'tambahan' ? `${b.title} Pasal ${p.id}` : `Pasal ${p.id}`;
 
-const pasalKey = (b: UudBab, p: UudPasal) => (b.id === 'peralihan' || b.id === 'tambahan' ? `${b.id}-${p.id}` : p.id);
+/** A chapter's own name in title case: "Hak Asasi Manusia", or "Aturan Peralihan". */
+export const babTitle = (b: Pick<UudBab, 'id' | 'title'>) => (b.id === 'peralihan' || b.id === 'tambahan' ? b.title : titleCase(b.title));
+
+/** The id `findPasal` and `?pasal=` take: "28I", or "peralihan-I". */
+export const pasalKey = (b: Pick<UudBab, 'id'>, p: Pick<UudPasal, 'id'>) => (b.id === 'peralihan' || b.id === 'tambahan' ? `${b.id}-${p.id}` : p.id);
 
 /** Every deck, in the order of the Constitution: Pancasila, the preamble, then each chapter that has articles. */
 export function buildDecks(uud: UudData): Deck[] {

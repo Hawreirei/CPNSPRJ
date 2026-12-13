@@ -1,7 +1,7 @@
 import 'fake-indexeddb/auto';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { db, getSettings, saveSettings } from '../db';
-import { activeProfile, BUILTIN_ID, BUILTIN_PROFILE, buildPreset, DEFAULT_SETTINGS, TOPICS, topicsFor, weightsFor } from '../domain/blueprint';
+import { activeProfile, BUILTIN_ID, BUILTIN_PROFILE, buildPreset, DEFAULT_SETTINGS, TOPIC_WEIGHTS, TOPICS, topicsFor, weightsFor } from '../domain/blueprint';
 import { parseProfile, PROFILE_VERSION, profileFile, textToTopics, topicsToText } from '../domain/kisi';
 import { SUBTESTS } from '../domain/types';
 import type { KisiProfile, Settings } from '../domain/types';
@@ -23,20 +23,23 @@ const raw = (o: Record<string, unknown> = {}) => ({
 });
 
 describe('built-in profile', () => {
-  it('offers exactly the topics and presets the app always had', () => {
+  it('offers the grid’s topics with its shares', () => {
     const s: Settings = { ...DEFAULT_SETTINGS };
     expect(activeProfile(s).id).toBe(BUILTIN_ID);
     for (const sub of SUBTESTS) {
       expect(topicsFor(s, sub)).toEqual(TOPICS[sub]);
-      expect(weightsFor(s, sub)).toBeUndefined();
+      expect(weightsFor(s, sub)).toEqual(TOPIC_WEIGHTS[sub]);
     }
     const bp = buildPreset('full', s);
-    expect(bp.sections.map((x) => ({ ...x }))).toEqual(SUBTESTS.map((sub) => ({ subtest: sub, count: s.counts[sub], topics: TOPICS[sub], difficulty: 'campuran' })));
-    // Even spread: topics take turns, as before profiles existed.
+    expect(bp.sections.map((x) => ({ ...x }))).toEqual(
+      SUBTESTS.map((sub) => ({ subtest: sub, count: s.counts[sub], topics: TOPICS[sub], difficulty: 'campuran', weights: TOPIC_WEIGHTS[sub] })),
+    );
+    // Each topic gets its share, interleaved.
     const twk = planBatches(bp, 100)
       .filter((b) => b.subtest === 'TWK')
       .flatMap((b) => b.items.map((i) => i.topic));
-    expect(twk).toEqual(Array.from({ length: s.counts.TWK }, (_, i) => TOPICS.TWK[i % TOPICS.TWK.length]));
+    expect(twk.slice(0, TOPICS.TWK.length)).toEqual(TOPICS.TWK);
+    for (const t of TOPICS.TWK) expect(twk.filter((x) => x === t).length, t).toBe(TOPIC_WEIGHTS.TWK[t]);
   });
 
   it('carries no source to show', () => {
@@ -57,6 +60,13 @@ describe('weighted spread', () => {
     const seq = topicSequence(['A', 'B', 'C'], 10, { A: 1, B: 1, C: 2 });
     expect(seq).toHaveLength(10);
     expect(seq.filter((x) => x === 'C')).toHaveLength(5);
+  });
+
+  it('hands out every spare question when several topics need one', () => {
+    // Five spare questions after rounding down (the loop once stopped after three, and planning hung).
+    const seq = topicSequence(['A', 'B', 'C', 'D', 'E', 'F'], 45, { A: 8, B: 8, C: 8, D: 7, E: 8, F: 7 });
+    expect(seq).toHaveLength(45);
+    for (const t of ['A', 'B', 'C', 'D', 'E', 'F']) expect([7, 8]).toContain(seq.filter((x) => x === t).length);
   });
 
   it('falls back to taking turns when weights are equal or missing', () => {

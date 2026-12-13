@@ -22,12 +22,15 @@ export interface Lembaga {
   name: string;
   /** The articles of its own chapter (or section) in the Constitution; every reference must fall in it. */
   pasal: string[];
+  /** The power it holds, to group the institutions on the Kartu Hafalan page. */
+  cabang?: 'eksekutif' | 'legislatif' | 'yudikatif' | 'pemeriksa';
   refs: LembagaRef[];
 }
 
 export const LEMBAGA_NEGARA: Lembaga[] = [
   {
     id: 'mpr',
+    cabang: 'legislatif',
     name: 'Majelis Permusyawaratan Rakyat (MPR)',
     pasal: ['2', '3'],
     refs: [
@@ -40,7 +43,32 @@ export const LEMBAGA_NEGARA: Lembaga[] = [
     ],
   },
   {
+    id: 'presiden',
+    cabang: 'eksekutif',
+    name: 'Presiden dan Wakil Presiden',
+    pasal: ['4', '5', '6', '6A', '7', '7A', '7B', '8', '9', '10', '11', '12', '13', '14', '15'],
+    refs: [
+      { pasal: '4', ayat: 1, front: 'Kekuasaan yang dipegang Presiden' },
+      { pasal: '4', ayat: 2, front: 'Siapa yang membantu Presiden melakukan kewajibannya' },
+      { pasal: '5', ayat: 1, front: 'Hak Presiden atas rancangan undang-undang' },
+      { pasal: '5', ayat: 2, front: 'Peraturan yang ditetapkan Presiden untuk menjalankan undang-undang' },
+      { pasal: '6A', ayat: 1, front: 'Cara Presiden dan Wakil Presiden dipilih' },
+      { pasal: '6A', ayat: 2, front: 'Pengusul pasangan calon Presiden dan Wakil Presiden' },
+      { pasal: '6A', ayat: 3, front: 'Perolehan suara pasangan calon untuk dilantik' },
+      { pasal: '7', front: 'Masa jabatan Presiden dan Wakil Presiden' },
+      { pasal: '7A', front: 'Alasan Presiden dan/atau Wakil Presiden diberhentikan dalam masa jabatannya' },
+      { pasal: '8', ayat: 1, front: 'Pengganti Presiden yang berhenti dalam masa jabatannya' },
+      { pasal: '10', front: 'Kekuasaan tertinggi atas angkatan perang' },
+      { pasal: '11', ayat: 1, front: 'Syarat Presiden menyatakan perang dan membuat perjanjian dengan negara lain' },
+      { pasal: '12', front: 'Siapa yang menyatakan keadaan bahaya' },
+      { pasal: '13', ayat: 1, front: 'Pengangkatan duta dan konsul' },
+      { pasal: '14', ayat: 1, front: 'Pertimbangan untuk memberi grasi dan rehabilitasi' },
+      { pasal: '14', ayat: 2, front: 'Pertimbangan untuk memberi amnesti dan abolisi' },
+    ],
+  },
+  {
     id: 'dpr',
+    cabang: 'legislatif',
     name: 'Dewan Perwakilan Rakyat (DPR)',
     pasal: ['19', '20', '20A', '21', '22', '22A', '22B'],
     refs: [
@@ -62,6 +90,7 @@ export const LEMBAGA_NEGARA: Lembaga[] = [
   },
   {
     id: 'dpd',
+    cabang: 'legislatif',
     name: 'Dewan Perwakilan Daerah (DPD)',
     pasal: ['22C', '22D'],
     refs: [
@@ -76,6 +105,7 @@ export const LEMBAGA_NEGARA: Lembaga[] = [
   },
   {
     id: 'bpk',
+    cabang: 'pemeriksa',
     name: 'Badan Pemeriksa Keuangan (BPK)',
     pasal: ['23E', '23F', '23G'],
     refs: [
@@ -89,6 +119,7 @@ export const LEMBAGA_NEGARA: Lembaga[] = [
   },
   {
     id: 'ma',
+    cabang: 'yudikatif',
     name: 'Mahkamah Agung (MA)',
     pasal: ['24A'],
     refs: [
@@ -100,6 +131,7 @@ export const LEMBAGA_NEGARA: Lembaga[] = [
   },
   {
     id: 'ky',
+    cabang: 'yudikatif',
     name: 'Komisi Yudisial (KY)',
     pasal: ['24B'],
     refs: [
@@ -110,6 +142,7 @@ export const LEMBAGA_NEGARA: Lembaga[] = [
   },
   {
     id: 'mk',
+    cabang: 'yudikatif',
     name: 'Mahkamah Konstitusi (MK)',
     pasal: ['24C'],
     refs: [

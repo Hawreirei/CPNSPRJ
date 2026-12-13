@@ -1,7 +1,7 @@
 import { SAAS } from '../lib/supabase';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { useState } from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { useEffect, useRef, useState } from 'react';
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { db } from '../db';
 import { getBackupState } from '../db/backup';
 import { isCorrect, scoreQuestion, weakTopics } from '../domain/scoring';
@@ -17,14 +17,18 @@ import { CompareCard } from '../components/CompareCard';
 import { earlierExams } from '../domain/compare';
 import { fmtSec } from '../engine/analytics';
 import { QuestionCard } from '../components/QuestionCard';
+import { AnswerGrid } from '../components/AnswerGrid';
 import { opensGroup, passageLabel } from '../domain/groups';
 import { FeedbackDialog } from '../components/FeedbackDialog';
 import { BackupButtons } from '../components/BackupButtons';
+import { TopStrip } from '../components/TopStrip';
 import { Badge, Empty, ProgressBar, SubtestBadge } from '../components/ui';
+import { BigScore, ScoreBoard } from '../components/ScoreBoard';
+import { resultRows } from '../components/subtest';
 import { tabAwaySummary } from '../domain/catMode';
 import type { TabAway } from '../domain/types';
-import { isGraded, maxPerQuestion, specOf } from '../domain/examPackage';
-import { fmtDate } from '../lib/format';
+import { isGraded, maxPerQuestion } from '../domain/examPackage';
+import { fmtWhen, passedWord } from '../lib/format';
 
 /** Figural mistakes by kind of question, each with practice of just that kind (made on the device, no AI). */
 function FiguralCard({ questions, answers }: { questions: Question[]; answers: Record<string, OptionLabel> }) {
@@ -49,7 +53,7 @@ function FiguralCard({ questions, answers }: { questions: Question[]; answers: R
         {misses.slice(0, 6).map((m) => (
           <li key={m.archetype} className="flex flex-wrap items-center gap-2 text-sm">
             <span className="mr-auto">
-              {m.name} <span className="muted">· {m.topic}</span>
+              {m.name} <span className="muted">({m.topic})</span>
             </span>
             <span className="muted text-xs">
               {m.wrong} dari {m.total} salah
@@ -96,7 +100,26 @@ export default function ScoreReport() {
     const earlier = earlierExams(a, await db.attempts.where('setId').equals(a.setId).toArray());
     return { a, questions, inNotebook, earlier };
   }, [attemptId]);
-  const [review, setReview] = useState<'none' | 'wrong' | 'all'>('none');
+  // A list of explanations, or one number picked on the grid.
+  const [review, setReview] = useState<'none' | 'wrong' | 'all' | number>('none');
+  const oneRef = useRef<HTMLDivElement>(null);
+  function pick(i: number) {
+    setReview(i);
+    // After the card renders: bring it into view and give it focus, so its explanation is read next.
+    requestAnimationFrame(() => {
+      oneRef.current?.scrollIntoView({ block: 'start', behavior: 'smooth' });
+      oneRef.current?.focus({ preventScroll: true });
+    });
+  }
+  // From the notebook: "?soal=<id>" opens that question's explanation, once the attempt has loaded.
+  const [params] = useSearchParams();
+  const linked = params.get('soal');
+  const linkedIndex = linked && data ? data.questions.findIndex((q) => q.id === linked) : -1;
+  useEffect(() => {
+    if (linkedIndex >= 0) pick(linkedIndex);
+    // Once per link: picking another number afterwards is the learner's choice.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [linkedIndex]);
   const [busy, setBusy] = useState(false);
   const [feedbackFor, setFeedbackFor] = useState<Question | null>(null);
 
@@ -115,78 +138,75 @@ export default function ScoreReport() {
     nav(`/sets/${set.id}`);
   }
 
-  const reviewList = questions.map((q, i) => ({ q, i })).filter(({ q }) => review === 'all' || (review === 'wrong' && !isCorrect(q, a.answers[q.id])));
+  const reviewList = questions.map((q, i) => ({ q, i })).filter(({ q, i }) => review === 'all' || review === i || (review === 'wrong' && !isCorrect(q, a.answers[q.id])));
+  const one = typeof review === 'number' ? review : undefined;
+
   const shownQuestions = reviewList.map((x) => x.q);
 
   return (
     <div className="space-y-6">
+      {/* First, so its strip sits flush at the top of the page. */}
+      <BackupNudge finishedAt={a.finishedAt} />
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1>Laporan Skor {practice && <Badge tone="blue">Latihan</Badge>}</h1>
+          <h1>Laporan skor {practice && <Badge tone="blue">Latihan</Badge>}</h1>
           <p className="muted mt-1">
-            {a.setName} · {fmtDate(a.startedAt)} · durasi {fmtSec(durationMs)}
+            {a.setName}, dikerjakan {fmtWhen(a.startedAt)}
+            <span className="sr-only">, durasi {fmtSec(durationMs)}</span>
           </p>
         </div>
         <div className="flex gap-2">
-          <Link className="btn" to={`/simulation?set=${a.setId}${practice ? '&mode=practice' : ''}`}>
-            Ulangi
-          </Link>
           <Link className="btn" to="/progress">
             Progres
           </Link>
+          <Link className="btn btn-primary" to={`/simulation?set=${a.setId}${practice ? '&mode=practice' : ''}`}>
+            {practice ? 'Ulangi latihan' : 'Ulangi ujian'}
+          </Link>
         </div>
       </div>
-
-      <BackupNudge finishedAt={a.finishedAt} />
 
       {a.catMode && <CatModeCard aways={a.tabAways} lockedOrder={!!a.lockedOrder} />}
 
-      <div className={`card ${practice || r.passedAll === undefined ? '' : `border-2 ${r.passedAll ? 'border-green-500' : 'border-red-400'}`}`}>
-        <div className="flex flex-wrap items-center gap-4">
-          <div className="text-4xl font-bold">{r.total}</div>
-          <div className="muted">dari {r.maxTotal}</div>
-          {!practice && r.passedAll !== undefined && (
-            <Badge tone={r.passedAll ? 'green' : 'red'}>{r.passedAll ? 'Memenuhi semua ambang batas' : 'Belum memenuhi ambang batas'}</Badge>
-          )}
-        </div>
-        <p className="muted mt-2 text-xs">
-          {practice
-            ? 'Hasil latihan: kunci tampil setiap selesai menjawab, jadi skor ini tidak masuk grafik skor ujian di Progres.'
-            : r.passedAll === undefined
-              ? 'Ujian ini tidak memakai ambang batas: kelulusan ditentukan peringkat nilai di antara peserta.'
-              : 'Kelulusan SKD mensyaratkan setiap sub-tes mencapai ambang batasnya masing-masing.'}
-        </p>
-        {inNotebook > 0 && (
-          <p className="mt-2 text-sm">
-            {inNotebook} soal yang salah, kosong, atau ragu-ragu masuk{' '}
-            <Link className="text-brand-600 dark:text-brand-300 underline" to="/review">
-              Buku Kesalahan
-            </Link>{' '}
-            untuk diulang terjadwal.
-          </p>
-        )}
-      </div>
-
-      <div className="grid gap-3 md:grid-cols-3">
-        {r.perSubtest.map((s) => (
-          <div key={s.subtest} className="card space-y-2">
-            <div className="flex items-center gap-2">
-              <SubtestBadge subtest={s.subtest} />
-              <span className="text-sm font-medium">{specOf(s.subtest).name}</span>
-            </div>
-            <div className="flex items-baseline gap-2">
-              <span className="text-2xl font-semibold">{s.score}</span>
-              <span className="muted">/ {s.max}</span>
-              {s.passed !== undefined && <Badge tone={s.passed ? 'green' : 'red'}>{s.passed ? 'lulus' : 'belum'}</Badge>}
-            </div>
-            <ProgressBar value={s.score} max={s.max} tone={s.passed === undefined ? 'brand' : s.passed ? 'green' : 'red'} />
-            <div className="muted text-xs">
-              {s.passing !== undefined && `Ambang ${s.passing} · `}
-              {isGraded(s.subtest) ? `${s.correct} opsi skor ${maxPerQuestion(s.subtest)}` : `${s.correct} benar`} · {s.answered}/{s.total} dijawab
-            </div>
-          </div>
+      <ScoreBoard
+        id="total-title"
+        label="Skor total"
+        total={<BigScore value={r.total} max={`/${r.maxTotal}`} />}
+        status={
+          <>
+            {!practice && r.passedAll !== undefined && (
+              <p className={`font-bold ${r.passedAll ? 'text-lulus' : 'text-red-700 dark:text-red-400'}`}>
+                {r.passedAll
+                  ? `✓ Lulus ${passedWord(r.perSubtest.length)} ambang batas`
+                  : `Belum lulus ambang batas ${r.perSubtest
+                      .filter((s) => s.passed === false)
+                      .map((s) => s.subtest)
+                      .join(' dan ')}`}
+              </p>
+            )}
+            <p className="mt-1.5 text-[13px] text-slate-600 dark:text-slate-400">
+              {practice
+                ? 'Hasil latihan: kunci tampil setiap selesai menjawab, jadi skor ini tidak masuk grafik skor ujian di Progres.'
+                : r.passedAll === undefined
+                  ? 'Ujian ini tidak memakai ambang batas: kelulusan ditentukan peringkat nilai di antara peserta.'
+                  : 'Kelulusan SKD mensyaratkan setiap sub-tes mencapai ambang batasnya, bukan hanya total.'}
+            </p>
+            {inNotebook > 0 && (
+              <p className="mt-3 text-[13px]">
+                {inNotebook} soal yang salah, kosong, atau ragu-ragu masuk{' '}
+                <Link className="text-brand-600 underline dark:text-brand-300" to="/review">
+                  Buku Kesalahan
+                </Link>{' '}
+                untuk diulang terjadwal.
+              </p>
+            )}
+          </>
+        }
+        rows={resultRows(r, (s) => (
+          <>
+            {isGraded(s.subtest) ? `${s.correct} opsi skor ${maxPerQuestion(s.subtest)}` : `${s.correct} benar`}, {s.answered}/{s.total} dijawab
+          </>
         ))}
-      </div>
+      />
 
       {!practice && earlier.length > 0 && <CompareCard a={a} earlier={earlier} questions={questions} />}
 
@@ -239,18 +259,40 @@ export default function ScoreReport() {
       <section className="space-y-3">
         <div className="flex flex-wrap items-center gap-2">
           <h2 className="mr-auto">Tinjau jawaban</h2>
-          <button className={`btn btn-sm ${review === 'wrong' ? 'btn-primary' : ''}`} onClick={() => setReview('wrong')}>
+          <button className="chip" aria-pressed={review === 'wrong'} onClick={() => setReview('wrong')}>
             Salah / kosong
           </button>
-          <button className={`btn btn-sm ${review === 'all' ? 'btn-primary' : ''}`} onClick={() => setReview('all')}>
+          <button className="chip" aria-pressed={review === 'all'} onClick={() => setReview('all')}>
             Semua
           </button>
           {review !== 'none' && (
-            <button className="btn btn-sm" onClick={() => setReview('none')}>
+            <button className="chip" onClick={() => setReview('none')}>
               Sembunyikan
             </button>
           )}
         </div>
+        <AnswerGrid questions={questions} answers={a.answers} flagged={a.flagged} current={one} onPick={pick} />
+        {one !== undefined && (
+          <div ref={oneRef} tabIndex={-1} className="grid scroll-mt-20 md:scroll-mt-4 grid-cols-[1fr_auto_1fr] items-center gap-2 outline-none">
+            <div>
+              {one > 0 && (
+                <button className="btn btn-sm" onClick={() => pick(one - 1)}>
+                  ‹ Soal {one}
+                </button>
+              )}
+            </div>
+            <span className="text-center text-sm font-semibold">
+              Pembahasan soal {one + 1} dari {questions.length}
+            </span>
+            <div className="text-right">
+              {one < questions.length - 1 && (
+                <button className="btn btn-sm" onClick={() => pick(one + 1)}>
+                  Soal {one + 2} ›
+                </button>
+              )}
+            </div>
+          </div>
+        )}
         {review !== 'none' &&
           reviewList.map(({ q, i }) => {
             const ans = a.answers[q.id];
@@ -261,13 +303,13 @@ export default function ScoreReport() {
                 index={i}
                 mode="pembahasan"
                 showFlags={false}
-                passage={opensGroup(shownQuestions, q) ? 'open' : 'closed'}
+                passage={one !== undefined || opensGroup(shownQuestions, q) ? 'open' : 'closed'}
                 passageLabel={passageLabel(questions, q)}
                 userAnswer={a.answers[q.id]}
                 onFeedback={() => setFeedbackFor(q)}
                 actions={
                   <Badge tone={isCorrect(q, ans) ? 'green' : 'red'}>
-                    Jawaban Anda: {ans ?? '—'} · skor {scoreQuestion(q, ans)}
+                    Jawaban Anda: {ans ?? '—'}, skor {scoreQuestion(q, ans)}
                   </Badge>
                 }
               />
@@ -289,13 +331,13 @@ function BackupNudge({ finishedAt }: { finishedAt?: number }) {
   if ((state.lastBackupAt ?? 0) >= finishedAt) return null;
   if (state.auto && !state.auto.error) return null;
   return (
-    <div className="strip" role="region" aria-label="Cadangan">
+    <TopStrip label="Cadangan">
       <div className="min-w-0 flex-1 basis-64">
-        <b>Hasil ini baru tersimpan di browser ini.</b> Simpan cadangan agar riwayat, progres, dan Buku Kesalahan tidak hilang bila data browser terhapus.
+        <b>Hasil ini baru tersimpan di browser ini.</b> Unduh cadangan agar riwayat dan Buku Kesalahan tidak hilang.
       </div>
       <div className="flex flex-wrap gap-2">
         <BackupButtons small />
       </div>
-    </div>
+    </TopStrip>
   );
 }

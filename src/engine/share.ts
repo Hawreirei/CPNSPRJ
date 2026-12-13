@@ -7,7 +7,7 @@ import type { QSet, Question, Subtest } from '../domain/types';
 import { loadMath, validateQuestion } from '../domain/validators';
 import { hashText, uid } from '../lib/id';
 import { addCarriedPackages, carriedPackages } from './examPackages';
-import { createBankSet } from './sets';
+import { createBankSet, setOrder } from './sets';
 
 /** The set as shared, and how many of its questions came from the learner's photos or PDFs. */
 export async function sharedSetOf(setId: string, opts: Parameters<typeof toShared>[3] = {}): Promise<{ shared: SharedSet; imported: number }> {
@@ -35,14 +35,23 @@ export async function bundleOf(setIds: string[], name: string): Promise<{ bundle
 
 const identity = (q: Pick<SharedQuestion, 'stem' | 'passage'>) => hashText((q.passage?.text ?? '') + q.stem);
 
+type Content = Pick<SharedQuestion, 'stem' | 'options' | 'answer' | 'explanation' | 'figure'>;
+/**
+ * What a question asks and answers: its stem, options with their scores, key, explanation and
+ * figure. A question in the bank is reused for a shared one only when all of it is the same; the
+ * same stem with revised options is a different question (and two figural questions can share a
+ * stem while their pictures differ).
+ */
+const contentOf = (q: Content) => JSON.stringify([q.stem, q.options.map((o) => [o.label, o.text, o.score, o.figure ?? null]), q.answer ?? null, q.explanation, q.figure ?? null]);
+
 /** Questions of the shared set that the bank already has, by content; a passage group counts only when all of it is there. */
 async function knownUnits(shared: SharedSet): Promise<{ known: Map<string, string>; groups: SharedQuestion[][] }> {
-  const byHash = new Map<string, string>();
-  await db.questions.each((q) => byHash.set(q.hash, q.id));
+  const byContent = new Map<string, string>();
+  await db.questions.each((q) => byContent.set(q.hash + contentOf(q), q.id));
   const groups = units(shared.questions);
   const known = new Map<string, string>();
   for (const g of groups) {
-    const ids = g.map((q) => byHash.get(identity(q)));
+    const ids = g.map((q) => byContent.get(identity(q) + contentOf(q)));
     if (ids.every(Boolean)) g.forEach((q, i) => known.set(q.id, ids[i]!));
   }
   return { known, groups };
@@ -77,11 +86,11 @@ export async function previewImport(shared: SharedSet): Promise<ImportPreview> {
 }
 
 /**
- * Add a shared set as a new set. Everything gets new ids, a passage group stays one group, and
- * every question is checked again here, as if it had just been written; questions the bank already
- * has are reused instead of copied.
+ * The questions of a shared set as the bank holds them, in the set's order: those the bank already
+ * has are reused, the rest are added. Everything new gets new ids, a passage group stays one group,
+ * and every new question is checked again here, as if it had just been written.
  */
-export async function importShared(shared: SharedSet): Promise<QSet> {
+async function questionsOf(shared: SharedSet): Promise<{ all: Question[]; fresh: Question[] }> {
   await loadMath();
   // Packages first: the questions are checked and later scored by their package's rules.
   await addCarriedPackages(shared.packages);
@@ -118,12 +127,35 @@ export async function importShared(shared: SharedSet): Promise<QSet> {
   }
   await db.questions.bulkPut(fresh);
   const all = (await db.questions.bulkGet(ordered)).filter((q): q is Question => !!q);
-  const set = await createBankSet(shared.set.name, shared.set.blueprint, all);
-  await db.questions
+  return { all, fresh };
+}
+
+const markOrigin = (fresh: Question[], setId: string) =>
+  db.questions
     .where('id')
     .anyOf(fresh.map((q) => q.id))
-    .modify({ originSetId: set.id });
+    .modify({ originSetId: setId });
+
+/** Add a shared set as a new set; questions the bank already has are reused instead of copied. */
+export async function importShared(shared: SharedSet): Promise<QSet> {
+  const { all, fresh } = await questionsOf(shared);
+  const set = await createBankSet(shared.set.name, shared.set.blueprint, all);
+  await markOrigin(fresh, set.id);
   return set;
+}
+
+/**
+ * Make an imported set hold exactly the shared set's questions again, for a set that was given
+ * older questions with the same stems. Its past attempts keep the questions they were taken with.
+ * Returns whether anything changed.
+ */
+export async function refreshFromShared(set: QSet, shared: SharedSet): Promise<boolean> {
+  const { all, fresh } = await questionsOf(shared);
+  const ids = setOrder(all).map((q) => q.id);
+  if (ids.length === set.questionIds.length && ids.every((id, i) => id === set.questionIds[i])) return false;
+  await db.sets.update(set.id, { questionIds: ids, updatedAt: Date.now() });
+  await markOrigin(fresh, set.id);
+  return true;
 }
 
 /** Add the sets of a bundle one after the other, so a question shared by two sets is stored once. */

@@ -1,14 +1,10 @@
 import { useEffect, useId, useRef, type ReactNode } from 'react';
 import type { Flag, Subtest } from '../domain/types';
+import { subtestClass } from './subtest';
 
-const SUBTEST_STYLE: Record<Subtest, string> = {
-  TWK: 'bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-200',
-  TIU: 'bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-200',
-  TKP: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200',
-};
-
+/** The sub-test's name in its colour: text, not a pill. */
 export function SubtestBadge({ subtest }: { subtest: Subtest }) {
-  return <span className={`badge ${SUBTEST_STYLE[subtest] ?? 'bg-slate-100 text-slate-800 dark:bg-slate-800 dark:text-slate-200'}`}>{subtest}</span>;
+  return <span className={`st text-xs ${subtestClass(subtest)}`}>{subtest}</span>;
 }
 
 export function Badge({ children, tone = 'slate' }: { children: ReactNode; tone?: 'slate' | 'amber' | 'green' | 'red' | 'blue' }) {
@@ -67,13 +63,26 @@ export function PageHeader({ title, description, actions }: { title: ReactNode; 
         <h1>{title}</h1>
         {description && <p className="muted mt-0.5">{description}</p>}
       </div>
-      {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
+      {actions && <div className="flex flex-wrap items-center gap-2 max-sm:w-full">{actions}</div>}
     </div>
   );
 }
 
 /** Underlined tabs. The caller renders the panel for `value`; arrow keys move between tabs. */
-export function Tabs<T extends string>({ tabs, value, onChange, label }: { tabs: readonly (readonly [T, string])[]; value: T; onChange: (v: T) => void; label: string }) {
+/** Tabs; `accent` gives a tab its own underline colour when active (sub-test tabs). */
+export function Tabs<T extends string>({
+  tabs,
+  value,
+  onChange,
+  label,
+  accent,
+}: {
+  tabs: readonly (readonly [T, ReactNode])[];
+  value: T;
+  onChange: (v: T) => void;
+  label: string;
+  accent?: (v: T) => string;
+}) {
   const move = (i: number) => {
     const next = tabs[(i + tabs.length) % tabs.length][0];
     onChange(next);
@@ -93,7 +102,7 @@ export function Tabs<T extends string>({ tabs, value, onChange, label }: { tabs:
             if (e.key === 'ArrowRight') move(i + 1);
             if (e.key === 'ArrowLeft') move(i - 1);
           }}
-          className={`tab ${value === id ? 'tab-active' : ''}`}
+          className={`tab ${value === id ? `tab-active ${accent?.(id) ?? ''}` : ''}`}
         >
           {text}
         </button>

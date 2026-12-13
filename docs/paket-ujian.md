@@ -114,7 +114,26 @@ Keputusan pemilik produk (10 Oktober 2026):
 
 Nama aplikasi menjadi **CASN Set Builder** dengan dua seleksi, CPNS dan PPPK. Id internal tidak berubah, supaya data, cadangan, dan berkas bersama lama tetap terbaca. Contohnya `skd-cpns`, `pppk-2024`, nama database `cpns-skd-builder`, dan `app: 'cpns-skd-builder'` di berkas.
 
-## Topik SKD bawaan mengikuti Diktum KEDUA (sejak 1.15.0)
+## Kisi-kisi SKD terbaru dengan jumlah soal (sejak 1.22.0)
+
+Pemilik produk mengirim kisi-kisi SKD terbaru pada 8 Desember 2026 (tangkapan layar tabel kisi-kisi dari modul pihak ketiga). Nomor dan tahun keputusan yang disebut di sana belum bisa diverifikasi dan tidak ditampilkan di aplikasi. Kisi-kisi ini menggantikan susunan sub-materi di bawah (bagian Diktum KEDUA), dengan jumlah soal per sub-materi.
+
+| Sub-tes | Sub-materi (jumlah soal) | Topik aplikasi |
+| --- | --- | --- |
+| TWK (30) | Nasionalisme 6, Bela Negara 5, Integritas 6, 4 Konsensus Kebangsaan 8, Bahasa Indonesia 5 | Nasionalisme; Bela Negara; Integritas; Pancasila, UUD 1945, NKRI, Bhinneka Tunggal Ika (2 per topik); Bahasa Indonesia |
+| TIU verbal | Silogisme 3, Penalaran Induktif 3, Penalaran Analitis 3 | Silogisme; Penalaran Induktif (baru); Penalaran Analitis |
+| TIU numerik | Berhitung 4, Deret Angka 4, Perbandingan Kuantitatif 4, Soal Cerita 3 | Aritmetika, Pasangan Bernilai Sama, Nilai Paling Mendekati, Selisih Kuadrat & Aljabar (1 per topik); Deret Angka 3 dan Tabel Angka 1; Perbandingan Kuantitatif; Soal Cerita, Pekerjaan & Kran, Analisis Data (1 per topik) |
+| TIU figural | Analogi Gambar 4, Serial Gambar 4, Penalaran Matriks 3 | Analogi Figural; Deret Figural; Matriks Figural |
+| TKP (45) | Pelayanan Publik 8, Profesionalisme 8, Jejaring Kerja 8, Sosial Budaya 7, TIK 8, Anti Radikalisme 7 | enam aspek; jumlahnya 46 di kisi-kisi, jadi 45 soal dibagi sebanding (7 atau 8 per aspek) |
+
+- **Data**: `MATERI_SKD` (`src/data/materiSkd.ts`) punya `count` dan `form` (bentuk soal) per sub-materi; `TOPIC_WEIGHTS` (`src/domain/blueprint.ts`) membagi `count` ke topik aplikasi dan dipakai profil bawaan, sehingga set SKD Lengkap berisi persis jumlah itu. Set yang lebih pendek (Latihan Singkat) memakai bobot yang sama; topik dengan sisa pembulatan sama diundi.
+- **Topik yang dikeluarkan** (`LEGACY_TOPICS`): Analogi Verbal, Pemahaman Bacaan, Sinonim, Antonim → Penalaran Induktif; Jarak, Waktu, Kecepatan → Soal Cerita; Transformasi Figural, Figural Berbeda, Gabungan Gambar → Analogi Figural; Ruang dan Kubus → Deret Figural; Sejarah Indonesia → Nasionalisme; Pilar Negara → Pancasila. Set varian, latihan ulang, dan "soal serupa" dari soal lama memakai topik penggantinya. Soal lama tetap sah di Bank Soal, Kamus Rumus tetap punya entrinya, dan Lab Pola tetap menggambar topik figural lama.
+- **Bentuk soal** (`src/domain/materi.ts`, `src/domain/questionModels.ts`): TWK mendapat model soal (tantangan era digital, sembilan nilai antikorupsi dan teladan pahlawan, nilai dasar bela negara UU 23/2019, wewenang lembaga negara, ide pokok/kesimpulan/kalimat efektif). TIU: silogisme dua atau tiga premis, penalaran induktif, analitis (urutan, tabel, tempat duduk), perbandingan kuantitatif "hubungan X dan Y" dan "kecukupan data", soal cerita (optimasi biaya, tabel, senilai/berbalik nilai, diskon bertingkat, untung/rugi), dan "operasi setara" pada Pasangan Bernilai Sama.
+- **Validator**: opsi "operasi setara" berbentuk "X dan Y" (hanya untuk Pasangan Bernilai Sama) diperiksa seperti persamaan; persen di tengah ekspresi ("30% + 7/25") kini dibaca sebagai perseratus.
+- **Belum sesuai**: kisi-kisi menyebut Penalaran Matriks dengan 4, 6, atau 9 kotak, sedangkan Matriks Figural aplikasi baru berbentuk 3 × 3 (9 kotak).
+- Diperiksa oleh `src/__tests__/kisi2026.test.ts`, `materi.test.ts`, `materiSkd.test.ts`, `kisi.test.ts`, dan `questionModels.test.ts`, serta e2e `e2e/kisiSkd.e2e.ts`.
+
+## Topik SKD bawaan mengikuti Diktum KEDUA (sejak 1.15.0) (diganti sejak 1.22.0)
 
 Profil Sekolah Kedinasan tetap di luar aplikasi, tetapi **materi** SKD-nya kini dipakai untuk profil bawaan CPNS. Keputusan 406/2026 adalah keputusan SKD terbaru yang dimiliki pemilik produk, dan SKD-nya sama dengan SKD CPNS. Jumlah soal, durasi, dan ambang batas CPNS tidak berubah: ambang TKP 156 dari keputusan itu tidak dipakai.
 

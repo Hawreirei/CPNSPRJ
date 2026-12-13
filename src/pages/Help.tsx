@@ -25,8 +25,8 @@ export default function Help() {
             terbaru, dan otomatis pindah ke model pengganti bila model lama dihentikan penyedia.
           </li>
           <li>
-            <b>Buat Soal</b>: pilih seleksi, CPNS atau PPPK, lalu paket (misalnya Latihan Singkat atau SKD Lengkap) dan tingkat kesulitan, lalu klik Buat Soal. Topik dan jumlah
-            soal bisa diatur di "Sesuaikan lebih lanjut".
+            <b>Buat Soal</b>: pilih seleksi, CPNS atau PPPK, lalu paket (misalnya Latihan Singkat atau SKD Lengkap) dan tingkat kesulitan, lalu klik tombol Buat. Topik dan jumlah
+            soal bisa diatur lewat "Atur nama set, waktu, topik, dan nilai minimal".
           </li>
           <li>
             <b>Tinjau</b>: tab Soal, Kunci & Skor, Pembahasan. Soal bertanda "perlu dicek" sebaiknya diperiksa. Tiap soal bisa diedit, ditulis ulang, dikunci, dibintangi, dipindah,
@@ -76,13 +76,18 @@ export default function Help() {
           </li>
           <li>
             <b>Kartu Hafalan TWK</b>: Pancasila, Pembukaan, dan setiap ayat UUD 1945 sebagai kartu, dari teks resmi "UUD NRI Tahun 1945 Dalam Satu Naskah" (Sekretariat Jenderal
-            MPR), bukan buatan AI. Ada juga dek Lembaga negara (MPR, DPR, DPD, BPK, MA, KY, MK) yang mengutip ayat UUD tentang tugas dan wewenangnya, dengan pasal di setiap kartu.
-            Pilih bab atau lembaga yang ingin dihafal; kartu diulang terjadwal seperti Buku Kesalahan (paling banyak 20 kartu baru per hari). Rujukan soal TWK yang menyebut pasal
-            UUD menautkan ke teks resmi pasal itu.
+            MPR), bukan buatan AI. Ada juga dek Lembaga negara (MPR, Presiden, DPR, DPD, BPK, MA, KY, MK) yang mengutip ayat UUD tentang tugas dan wewenangnya, dengan pasal di
+            setiap kartu, serta dek nilai dasar bela negara dan nilai antikorupsi yang menyebut undang-undang sumbernya. Pilih bab atau lembaga yang ingin dihafal; kartu diulang
+            terjadwal seperti Buku Kesalahan (paling banyak 20 kartu baru per hari). Rujukan soal TWK yang menyebut pasal UUD menautkan ke teks resmi pasal itu.
           </li>
           <li>
-            <b>Kamus Rumus TIU</b>: rumus dan pola deret, persen, jarak-waktu-kecepatan, perbandingan, dan silogisme, masing-masing dengan contoh. Disusun manual dan bisa dicari;
-            pembahasan soal TIU dengan topik yang cocok menautkan ke bagian kamusnya.
+            <b>Kamus Rumus TIU</b>: rumus dan pola deret, persen, perbandingan, kecukupan data, silogisme, penalaran induktif, dan penalaran analitis, masing-masing dengan contoh.
+            Satu topik per halaman, jawaban contoh disembunyikan sampai Anda menekan "Lihat jawaban", dan pencarian mencakup semua topik. Disusun manual; pembahasan soal TIU dengan
+            topik yang cocok menautkan ke topik kamusnya.
+          </li>
+          <li>
+            <b>Pola Jawaban TWK &amp; TKP</b>: untuk setiap bentuk soal di kisi-kisi, ciri jawaban terbaik, jebakan yang sering muncul, dan satu contoh. Jawaban contoh TWK dan
+            nilai 1 sampai 5 setiap pilihan TKP disembunyikan sampai Anda menekan "Lihat jawaban". Disusun manual, bukan materi resmi BKN.
           </li>
           <li>
             <b>Bank Soal</b>: semua soal tersimpan dan bisa dipakai ulang untuk set baru tanpa AI. Centang soal lalu klik Unduh untuk mendapatkan file PDF/Word.

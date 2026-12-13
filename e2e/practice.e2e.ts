@@ -36,6 +36,8 @@ test('practice shows the key after each answer, locks it, and stays off the exam
 
   // Wrong answer: the key and the explanation appear at once.
   await expect(page.getByText('Soal 1', { exact: true })).toBeVisible();
+  // The set's topics are drawn by weight, so which topic comes first varies from run to run.
+  const firstTopic = (await page.getByRole('heading', { name: 'Soal 1', exact: true }).locator('xpath=..').locator(':scope > :nth-child(3)').innerText()).trim();
   await page.keyboard.press('b');
   await expect(page.getByText(`Kurang tepat. Jawaban yang benar: ${KEY}.`)).toBeVisible();
   await expect(page.getByText(/^Pembahasan/).first()).toBeVisible();
@@ -58,14 +60,14 @@ test('practice shows the key after each answer, locks it, and stays off the exam
   await page.getByRole('button', { name: 'Selesai', exact: true }).click();
   await page.getByRole('button', { name: 'Lihat hasil', exact: true }).click();
   await page.waitForURL(/#\/results\//);
-  await expect(page.getByRole('heading', { name: /Laporan Skor/ })).toContainText('Latihan');
+  await expect(page.getByRole('heading', { name: /Laporan skor/ })).toContainText('Latihan');
   await expect(page.getByText('tidak masuk grafik skor ujian', { exact: false })).toBeVisible();
   await expect(page.getByText('Belum memenuhi ambang batas')).toHaveCount(0);
 
   // "Latih ulang topik ini" comes back to practice with the weak topics picked.
   await page.getByRole('link', { name: 'Latih ulang topik ini' }).click();
   await expect(page.getByRole('radio', { name: /Latihan/ })).toHaveAttribute('aria-checked', 'true');
-  await expect(page.getByRole('button', { name: 'Pancasila', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByRole('button', { name: firstTopic, exact: true })).toHaveAttribute('aria-pressed', 'true');
 
   await page.goto('#/progress');
   await expect(page.getByText('0 ujian dan 1 latihan selesai.', { exact: false })).toBeVisible();

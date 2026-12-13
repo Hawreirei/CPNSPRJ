@@ -89,7 +89,7 @@ test('a daily reminder asks permission once, shows today’s plan at most once a
   expect(first.body).toMatch(/^20 ulangan jatuh tempo, latih .+\.$/);
   expect(first.tag).toBe('study-reminder');
   await page.reload();
-  await expect(page.getByRole('heading', { name: 'Beranda' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: /ambang batas/ })).toBeVisible();
   // A hidden-then-visible tab checks again; still once.
   await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
   await page.waitForTimeout(300);

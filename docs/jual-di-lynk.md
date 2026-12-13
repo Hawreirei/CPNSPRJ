@@ -1,8 +1,8 @@
 # Menjual akses SKORIN di Lynk.id
 
-Teks produk dan cara mengaktifkan akses pembeli. Mengikuti aplikasi versi 1.17.2: akun, trial 2 hari, AI sudah termasuk, dan paket berbayar di menu Akun (Mayar).
+Teks produk Lynk.id untuk aplikasi versi 1.29.0: akun, trial 2 hari, AI sudah termasuk, 10 set Tryout SKD untuk pelanggan, dan pembayaran lewat Lynk.id.
 
-Pembeli di Lynk tidak membayar lewat menu Akun, jadi aksesnya diaktifkan pengelola lewat tabel `plan_grants` (lihat [Mengaktifkan akses pembeli](#mengaktifkan-akses-pembeli)).
+Paket aktif otomatis lewat webhook `lynk-webhook` untuk akun dengan email yang diisi saat checkout (lihat [docs/saas-setup.md](saas-setup.md#4-produk-dan-webhook-lynkid)). Judul produk bulanan harus memuat `Langganan 1 Bulan` (kolom `plans.lynk_title`); akses selamanya dikenali dari harganya. Bila akses tidak aktif, lihat [Bila akses tidak aktif otomatis](#bila-akses-tidak-aktif-otomatis).
 
 ---
 
@@ -27,7 +27,7 @@ Latihan SKD CPNS, sekolah kedinasan, dan PPPK dalam satu web: soal, kunci jawaba
 
 Yang kamu dapat
 • Akses selamanya ke SKORIN untuk 1 akun, tanpa biaya bulanan
-• 2 set SKD lengkap siap pakai (TWK 30, TIU 35, TKP 45 soal) dengan kunci dan pembahasan
+• 10 set Tryout SKD lengkap (TWK 30, TIU 35, TKP 45 soal) dengan kunci dan pembahasan, termasuk 8 Tryout Premium khusus pelanggan
 • Buat set soal baru dengan AI tanpa API key sendiri (dalam batas wajar per bulan)
 • Data belajar tersimpan di akun: buka di HP dan laptop, progres tetap sama
 
@@ -39,7 +39,7 @@ Fitur
 • Cocok untuk SKD CPNS dan SKD sekolah kedinasan: sub-tes TWK, TIU, TKP dan sistem CAT yang sama
 • Mengikuti kisi-kisi SKD terbaru, termasuk aspek TKP Anti Radikalisme
 • Soal TIU gambar dan tabel angka dibuat aplikasi, kuncinya diperiksa otomatis
-• Kartu Hafalan TWK (Pancasila dan UUD 1945) dan Kamus Rumus TIU
+• Kartu Hafalan TWK, Kamus Rumus TIU, Lab Pola, dan Pola Jawaban TWK & TKP
 • Soal kompetensi teknis PPPK dari nama jabatan yang kamu lamar
 • Rencana belajar dengan hitung mundur ke tanggal ujian
 • Unduh soal ke PDF atau Word; bisa dipasang di HP dan dipakai offline
@@ -47,7 +47,8 @@ Fitur
 Cara aktivasi
 1. Saat checkout, isi email yang akan kamu pakai untuk masuk SKORIN (akun Google atau email).
 2. Buka skorin.pages.dev, lalu daftar atau masuk dengan email yang sama.
-3. Akses selamanya aktif paling lambat 1 x 24 jam setelah pembayaran. Cek statusnya di menu Akun.
+3. Akses selamanya aktif otomatis beberapa saat setelah pembayaran masuk. Cek statusnya di menu Akun.
+4. Terlanjur memakai email lain saat checkout? Di menu Akun, buka "Sudah bayar di Lynk.id pakai email lain?" dan isi nomor pesanan.
 
 Lihat paket, harga, dan contoh soal: https://skorin.pages.dev/harga.html
 
@@ -79,7 +80,7 @@ Latihan SKD CPNS, sekolah kedinasan, dan PPPK dalam satu web: soal, kunci jawaba
 
 Yang kamu dapat
 • Akses penuh SKORIN selama 30 hari untuk 1 akun
-• 2 set SKD lengkap siap pakai (TWK 30, TIU 35, TKP 45 soal) dengan kunci dan pembahasan
+• 10 set Tryout SKD lengkap (TWK 30, TIU 35, TKP 45 soal) dengan kunci dan pembahasan, termasuk 8 Tryout Premium khusus pelanggan
 • Buat set soal baru dengan AI tanpa API key sendiri (dalam batas wajar per bulan)
 • Data belajar tersimpan di akun: buka di HP dan laptop, progres tetap sama
 
@@ -91,7 +92,7 @@ Fitur
 • Cocok untuk SKD CPNS dan SKD sekolah kedinasan: sub-tes TWK, TIU, TKP dan sistem CAT yang sama
 • Mengikuti kisi-kisi SKD terbaru, termasuk aspek TKP Anti Radikalisme
 • Soal TIU gambar dan tabel angka dibuat aplikasi, kuncinya diperiksa otomatis
-• Kartu Hafalan TWK (Pancasila dan UUD 1945) dan Kamus Rumus TIU
+• Kartu Hafalan TWK, Kamus Rumus TIU, Lab Pola, dan Pola Jawaban TWK & TKP
 • Soal kompetensi teknis PPPK dari nama jabatan yang kamu lamar
 • Rencana belajar dengan hitung mundur ke tanggal ujian
 • Unduh soal ke PDF atau Word; bisa dipasang di HP dan dipakai offline
@@ -99,7 +100,8 @@ Fitur
 Cara aktivasi
 1. Saat checkout, isi email yang akan kamu pakai untuk masuk SKORIN (akun Google atau email).
 2. Buka skorin.pages.dev, lalu daftar atau masuk dengan email yang sama.
-3. Akses 30 hari aktif paling lambat 1 x 24 jam setelah pembayaran. Cek statusnya di menu Akun.
+3. Akses 30 hari aktif otomatis beberapa saat setelah pembayaran masuk. Cek statusnya di menu Akun.
+4. Terlanjur memakai email lain saat checkout? Di menu Akun, buka "Sudah bayar di Lynk.id pakai email lain?" dan isi nomor pesanan.
 
 Perpanjang
 • Langganan tidak diperpanjang otomatis. Beli lagi dengan email yang sama untuk menambah 30 hari; sisa hari tidak hilang.
@@ -116,9 +118,9 @@ Perlu diketahui
 
 ---
 
-## Mengaktifkan akses pembeli
+## Bila akses tidak aktif otomatis
 
-Ambil email pembeli dari notifikasi pesanan Lynk, lalu jalankan di Supabase Dashboard → **SQL Editor** (email ditulis dengan huruf kecil):
+Periksa dulu tabel `lynk_orders` dan log **Edge Functions → lynk-webhook → Logs**. Pembeli yang membayar dengan email lain bisa mengaktifkannya sendiri di menu Akun (**Sudah bayar di Lynk.id pakai email lain?**, dengan nomor pesanan). Bila tetap gagal, beri akses manual: ambil email pembeli dari notifikasi pesanan Lynk, lalu jalankan di Supabase Dashboard → **SQL Editor** (email ditulis dengan huruf kecil):
 
 Akses selamanya:
 

@@ -1,5 +1,5 @@
 import { beforeAll, describe, expect, it } from 'vitest';
-import { SEKOLAH_KEDINASAN_2026 } from '../data/kisiSekolahKedinasan2026';
+import { MATERI_SKD } from '../data/materiSkd';
 import { BUILTIN_PROFILE, PROCEDURAL_TOPICS, QUANT_COMPARISON, TOPICS } from '../domain/blueprint';
 import { topicAim, topicAims } from '../domain/materi';
 import { loadMath } from '../domain/numeric';
@@ -9,22 +9,23 @@ import { relationOf, validateQuestion } from '../domain/validators';
 
 beforeAll(() => loadMath());
 
-/** The decree's sub-materials (KepMenPAN-RB 406/2026, Diktum KEDUA), as the app names them. */
-const DECREE = SEKOLAH_KEDINASAN_2026.topics;
-
-describe('built-in SKD topics follow the newest decree', () => {
-  it('makes every TIU and TKP sub-material of Diktum KEDUA', () => {
-    for (const t of DECREE.TIU) expect(TOPICS.TIU).toContain(t.name);
-    expect(TOPICS.TKP).toEqual(DECREE.TKP.map((t) => t.name));
+describe('built-in SKD topics follow the newest grid', () => {
+  it('makes exactly the topics of the grid’s sub-materials', () => {
+    for (const s of ['TWK', 'TIU', 'TKP'] as const) {
+      expect([...TOPICS[s]].sort()).toEqual(
+        MATERI_SKD.filter((m) => m.subtest === s)
+          .flatMap((m) => m.topics)
+          .sort(),
+      );
+    }
     expect(BUILTIN_PROFILE.topics.TKP.map((t) => t.name)).toContain('Anti Radikalisme');
+    expect(TOPICS.TIU).toContain('Penalaran Induktif');
   });
 
-  it('covers every TWK sub-material (bahasa negara is the app’s "Bahasa Indonesia")', () => {
-    for (const t of DECREE.TWK) expect(TOPICS.TWK).toContain(t.name === 'Bahasa Negara' ? 'Bahasa Indonesia' : t.name);
-  });
-
-  it('no longer makes topics the decree dropped', () => {
-    for (const t of ['Sinonim', 'Antonim']) expect(TOPICS.TIU).not.toContain(t);
+  it('no longer makes topics the grid dropped', () => {
+    for (const t of ['Sinonim', 'Antonim', 'Analogi Verbal', 'Pemahaman Bacaan', 'Figural Berbeda', 'Transformasi Figural', 'Jarak, Waktu, Kecepatan'])
+      expect(TOPICS.TIU).not.toContain(t);
+    for (const t of ['Sejarah Indonesia', 'Pilar Negara']) expect(TOPICS.TWK).not.toContain(t);
     for (const t of ['Integritas Diri', 'Semangat Berprestasi', 'Kreativitas & Inovasi', 'Orientasi pada Orang Lain', 'Pengendalian Diri']) expect(TOPICS.TKP).not.toContain(t);
   });
 
@@ -47,7 +48,7 @@ describe('prompts carry the aims', () => {
 
   it('asks TWK for applying values, not only recalling them', () => {
     const p = buildPrompt({ subtest: 'TWK', items: [{ topic: 'Bahasa Indonesia', difficulty: 'sedang' }] });
-    expect(p).toContain('pengetahuan DAN kemampuan menerapkannya');
+    expect(p).toContain('SETIAP soal berbentuk studi kasus atau stimulus');
     expect(p).toContain('bahasa persatuan');
   });
 
@@ -70,8 +71,11 @@ describe('prompts carry the aims', () => {
     expect(p).toContain('Tujuan dan bentuk soal per topik');
   });
 
-  it('adds nothing for topics without an aim', () => {
-    expect(topicAims('TIU', ['Ruang dan Kubus'])).toBe('');
+  it('gives the whole grid, and no aim for a figural topic of the app', () => {
+    const a = topicAims('TIU', ['Ruang dan Kubus']);
+    expect(a).toContain('Kisi-kisi SKD terbaru untuk TIU');
+    expect(a).not.toContain('Tujuan dan bentuk soal per topik');
+    expect(a).not.toContain('tidak disebut di kisi-kisi');
   });
 });
 

@@ -31,7 +31,7 @@ test('a reported question is flagged, filtered in the bank, left out of new sets
   await page.getByRole('button', { name: /Latihan Singkat/ }).click();
   await expect(page.getByLabel('Pakai juga 1 soal yang Anda laporkan')).not.toBeChecked();
   const shortfall = page.waitForEvent('dialog');
-  await page.getByRole('button', { name: 'Ambil dari Bank Soal (tanpa AI)' }).click();
+  await page.getByRole('button', { name: 'Ambil dari Bank Soal, tanpa AI' }).click();
   const alert = await shortfall;
   expect(alert.message()).toContain('TWK kurang 1');
   await alert.accept();

@@ -17,6 +17,7 @@ describe('Kartu Hafalan TWK: lembaga negara (#61)', () => {
   it('has a deck per institution, in the order of the Constitution', () => {
     expect(decks.map((d) => d.title)).toEqual([
       'Majelis Permusyawaratan Rakyat (MPR)',
+      'Presiden dan Wakil Presiden',
       'Dewan Perwakilan Rakyat (DPR)',
       'Dewan Perwakilan Daerah (DPD)',
       'Badan Pemeriksa Keuangan (BPK)',
@@ -24,7 +25,7 @@ describe('Kartu Hafalan TWK: lembaga negara (#61)', () => {
       'Komisi Yudisial (KY)',
       'Mahkamah Konstitusi (MK)',
     ]);
-    expect(decks.map((d) => d.cards.length)).toEqual([6, 14, 7, 6, 4, 3, 5]);
+    expect(decks.map((d) => d.cards.length)).toEqual([6, 16, 14, 7, 6, 4, 3, 5]);
   });
 
   it('quotes every answer exactly from the official text, and names its article and ayat', () => {
@@ -43,6 +44,7 @@ describe('Kartu Hafalan TWK: lembaga negara (#61)', () => {
   it("takes each institution's cards only from its own articles, as #61 lists them", () => {
     const own: Record<string, string[]> = {
       mpr: ['2', '3'],
+      presiden: ['4', '5', '6', '6A', '7', '7A', '7B', '8', '9', '10', '11', '12', '13', '14', '15'],
       dpr: ['19', '20', '20A', '21', '22', '22A', '22B'],
       dpd: ['22C', '22D'],
       bpk: ['23E', '23F', '23G'],

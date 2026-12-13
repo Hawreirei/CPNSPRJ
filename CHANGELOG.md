@@ -2,11 +2,100 @@
 
 Perubahan yang terasa bagi pengguna, per versi. Berkas ini dibuat dari `src/data/changelog.ts` dengan `npm run changelog`; jangan diedit langsung.
 
-## 1.17.2 (2026-12-10)
+## 1.29.0 (2026-12-13)
 
-- Halaman depan baru sebelum masuk: memperkenalkan SKORIN, cara kerjanya, contoh tampilan simulasi CAT dan Laporan Skor, cara menjaga kunci jawaban, daftar lengkap semua fitur yang didapat, serta paket dan harga, dengan kotak Masuk tetap di halaman yang sama.
-- Halaman baru Paket dan Harga yang bisa dibuka tanpa akun: semua paket dan harganya, isi fitur, contoh soal TWK, TIU, dan TKP dari paket trial, serta cara membeli. Tautannya ada di layar Masuk.
-- Layar Masuk, Syarat, dan Kebijakan Privasi kini juga menyebut latihan SKD sekolah kedinasan, yang memakai sub-tes TWK, TIU, dan TKP yang sama.
+- Halaman depan baru sebelum masuk: memperkenalkan SKORIN, cara kerjanya, contoh tampilan simulasi CAT dan Laporan Skor, daftar lengkap semua fitur yang didapat, serta paket dan harga, dengan kotak Masuk tetap di halaman yang sama.
+- Halaman baru Paket dan Harga yang bisa dibuka tanpa akun: semua paket dan harganya, isi fitur, contoh soal TWK, TIU, dan TKP, serta cara membeli. Tautannya ada di halaman depan dan layar Masuk.
+- Halaman depan, Syarat, dan Kebijakan Privasi kini juga menyebut latihan SKD sekolah kedinasan, yang memakai sub-tes TWK, TIU, dan TKP yang sama.
+
+## 1.28.0 (2026-12-13)
+
+- Laporan skor kini punya kotak nomor di bagian "Tinjau jawaban": hijau benar, merah salah, putih kosong, kuning untuk TKP yang bukan skor penuh, dan titik kuning untuk soal yang ditandai ragu-ragu. Ketuk satu nomor untuk langsung membuka pembahasannya, lalu pindah ke nomor sebelum atau sesudahnya dengan tombol di atas kartu.
+- Buku Kesalahan kini menyebut nomor asli setiap soal, misalnya "No. 37 · Tryout SKD 3 · ujian 12 Des 2026". Di tab Semua catatan, nomor itu bisa diketuk untuk membuka pembahasannya di laporan skor ujian tersebut. Catatan lama ikut mendapat nomor dari riwayat ujian.
+
+## 1.27.0 (2026-12-12)
+
+- Halaman baru Pola Jawaban TWK & TKP (menu Materi): ciri jawaban terbaik, jebakan, dan contoh soal untuk setiap bentuk soal Nasionalisme, Integritas, Bela Negara, Bhinneka Tunggal Ika, Bahasa Indonesia, dan keenam aspek TKP. Jawaban contoh dan nilai setiap pilihan TKP disembunyikan sampai diminta. Kisi-kisi SKD menautkan setiap sub-materi TWK dan TKP ke halaman ini.
+- Kamus Rumus TIU punya topik baru Penalaran Induktif, serta rumus kecukupan data, biaya termurah, membaca tabel, pangkat dan akar, kesetaraan pecahan-desimal-persen, silogisme "tidak ada" dan tiga premis, duduk melingkar, dan tabel kemungkinan. Topik yang tidak ada lagi di kisi-kisi terbaru dikelompokkan tersendiri.
+- Kartu Hafalan TWK: dek Presiden dan Wakil Presiden di tab Lembaga negara, serta dek nilai dasar bela negara dan nilai antikorupsi di tab Materi TWK.
+- Lab Pola membuat matriks 2 × 2 dan 2 × 3 selain 3 × 3, sesuai kisi-kisi yang menyebut 4, 6, atau 9 kotak. Topik gambar yang tidak disebut kisi-kisi terbaru diberi tanda.
+- Set yang memuat matriks 2 × 2 atau 2 × 3 hanya bisa dibuka di versi aplikasi ini atau yang lebih baru; versi lama akan meminta pembaruan.
+
+## 1.26.0 (2026-12-09)
+
+- Dua set Tryout Perdana yang terbuka untuk semua akun diganti soal baru yang jauh lebih sulit (Edisi 6). Semua soal TWK, TIU, dan TKP kini tingkat sulit, termasuk soal bergambar dan tabel, dan pilihan pengecohnya sengaja dibuat mirip satu sama lain.
+- Akun yang sudah punya Tryout Perdana mendapat Edisi 6 di samping edisi lama, sehingga riwayat pengerjaan edisi lama tetap ada.
+
+## 1.25.0 (2026-12-09)
+
+- Set Tryout Premium 3 sampai 6 diganti soal baru yang jauh lebih sulit (Edisi 2). Pilihan pengecohnya sengaja dibuat mirip satu sama lain, dan banyak soal tidak bisa diselesaikan dengan trik cepat. Soal bergambar dan tabel di keempat set itu semuanya tingkat sulit.
+- Pelanggan yang sudah punya set premium 3 sampai 6 mendapat Edisi 2 di samping set lama, sehingga riwayat pengerjaan set lama tetap ada.
+
+## 1.24.0 (2026-12-09)
+
+- Kartu Hafalan TWK kini dibagi empat tab: Dasar negara (lima sila berjajar dan empat alinea Pembukaan), Pasal UUD 1945 (peta bab dengan pasal yang dibuka di sampingnya), Lembaga negara (dikelompokkan per cabang kekuasaan), dan Materi TWK. Di atasnya ada tumpukan "kartu untuk hari ini" dan kemajuan setiap kelompok.
+- Ulangan kartu kini satu kartu besar per layar dengan bilah kemajuan, empat tombol nilai yang menyebut kapan kartu muncul lagi, dan tautan ke seluruh pasalnya.
+- Kamus Rumus TIU kini menampilkan satu topik per halaman. Rumus ditulis di papan tersendiri, pola silogisme berupa premis dan kesimpulan, deret bertingkat digambar dengan selisihnya, dan jawaban contoh baru terlihat setelah menekan "Lihat jawaban". Setiap topik punya tombol "Latihan 10 soal".
+- Lab Pola dibuka dengan galeri delapan jenis soal bergambar. Pilihan jawaban kini berupa ubin A sampai E, dan hasilnya langsung menyebut jawaban Anda dan jawaban yang benar di atas pembahasan.
+
+## 1.23.0 (2026-12-09)
+
+- Kini ada 10 set Tryout SKD: 2 set trial terbuka untuk semua akun, dan 8 set Tryout Premium untuk pelanggan bulanan atau lifetime. Akun trial melihat 8 set premium itu sebagai kartu terkunci.
+- Soal di set premium disusun agar jawaban tidak bisa ditebak dari panjang pilihannya, baik di TWK, TIU, maupun TKP.
+
+## 1.22.0 (2026-12-08)
+
+- Set SKD baru mengikuti kisi-kisi SKD terbaru, termasuk jumlah soalnya: TWK 30 soal (Nasionalisme 6, Bela Negara 5, Integritas 6, 4 Konsensus Kebangsaan 8, Bahasa Indonesia 5) dan TIU 35 soal (misalnya Silogisme 3, Penalaran Induktif 3, Perbandingan Kuantitatif 4, Analogi Gambar 4). TKP dibagi sebanding per aspek.
+- Topik yang tidak ada di kisi-kisi terbaru tidak dibuat lagi: Analogi Verbal, Pemahaman Bacaan, Jarak-Waktu-Kecepatan, Sejarah Indonesia, Figural Berbeda, dan Transformasi Figural. Set varian dan latihan ulang dari soal lama memakai topik penggantinya. Soal lama di Bank Soal tetap ada, dan soal gambar lama tetap bisa dicoba di Lab Pola.
+- Topik baru Penalaran Induktif, perbandingan kuantitatif model kecukupan data, silogisme dua atau tiga premis, dan "operasi setara" (pasangan pecahan, desimal, dan persen yang bernilai sama) yang jawabannya diperiksa otomatis.
+- Soal TWK mengikuti bentuk soal kisi-kisi: tantangan era digital untuk Nasionalisme, sembilan nilai antikorupsi dan teladan pahlawan untuk Integritas, wewenang lembaga negara untuk UUD 1945, serta ide pokok, kesimpulan, dan kalimat efektif untuk Bahasa Indonesia.
+- Halaman Kisi-kisi SKD menampilkan jumlah soal dan bentuk soal setiap sub-materi.
+- Tryout Perdana Edisi 5 otomatis ditambahkan ke setiap akun, dengan jumlah soal per sub-materi persis seperti kisi-kisi terbaru: soal Sejarah, Analogi Verbal, dan Jarak-Waktu-Kecepatan diganti soal era digital, nilai antikorupsi, ide pokok dan kesimpulan bacaan, penalaran induktif, kecukupan data, operasi setara, dan optimasi biaya. Set edisi sebelumnya tetap ada beserta riwayat ujiannya.
+
+## 1.21.1 (2026-12-08)
+
+- Halaman ujian kini mirip CAT di lokasi tes: bilah atas biru tua dengan sisa waktu besar, soal tanpa kotak, pilihan jawaban berbentuk bulatan, dan tombol "Tandai ragu-ragu" berwarna kuning.
+- Beranda: pengingat cadangan kini berupa pita tipis di atas layar, streak jadi baris kecil di samping "Target hari ini", dan set yang siap bisa langsung dikerjakan dari daftar "Set terbaru". Pengguna baru bisa langsung mencoba 10 soal TIU bergambar tanpa API key.
+- Laporan skor: perbandingan dengan ujian sebelumnya kini berdampingan dengan satu batang "Perubahan per soal" (membaik, tetap benar, tetap salah, memburuk).
+- Buat Soal: pilihan CPNS atau PPPK kini berupa dua tombol berdampingan, daftar paket lebih ringkas, dan tombol utama menyebut jumlah soalnya, misalnya "Buat 30 soal".
+- Kisi-kisi SKD: setiap materi kini satu baris dengan batang penguasaan berwarna sub-tes dan tombol "Kartu hafalan".
+- Di ponsel, Beranda langsung dibuka dengan skor, tanggal pindah ke bilah atas, dan tombol menu bawah kini bernama "Lainnya".
+
+## 1.21.0 (2026-12-08)
+
+- Tampilan baru. Beranda dan Laporan Skor kini dibuka dengan papan skor: total besar, lalu satu batang per sub-tes dengan garis ambang batas, jadi jarak ke setiap ambang terlihat sekilas. Di Beranda juga ada "Target hari ini" dan kenaikan skor dari ujian sebelumnya.
+- Mode gelap kini berwarna abu-abu arang yang lebih nyaman di mata, bukan biru tua.
+- TWK, TIU, dan TKP punya warna sendiri di seluruh aplikasi: merah bata, teal, dan ungu.
+- Saat ujian, bagian atas menunjukkan jumlah soal terjawab per sub-tes, dan nomor soal dikelompokkan per sub-tes: navy untuk terjawab, kuning untuk ragu-ragu.
+- Perbandingan dengan ujian sebelumnya kini berupa tabel per sub-tes, ditambah jumlah soal yang membaik, tetap benar, tetap salah, dan memburuk.
+- Di ponsel ada bilah navigasi di bawah layar: Beranda, Latihan, Kesalahan, dan Menu. Menu samping menampilkan jumlah set dan soal di bank.
+
+## 1.20.0 (2026-12-08)
+
+- Set SKD baru hanya memakai topik kisi-kisi SKD terbaru. Ruang dan Kubus serta Gabungan Gambar tidak lagi dimasukkan karena bukan sub-materi figural kisi-kisi (analogi, ketidaksamaan, serial). Keduanya tetap bisa dicoba di Lab Pola.
+- Tryout Perdana Edisi 4 otomatis ditambahkan ke setiap akun. Soal TWK yang berupa hafalan tanggal, tokoh, atau letak pasal kini berupa studi kasus. Penalaran analitis berupa soal syarat berlapis, silogisme selalu dari dua pernyataan, dan soal Ruang dan Kubus diganti Matriks Figural. Jumlah soal per topik tetap sama, dan set edisi sebelumnya tetap ada beserta riwayat ujiannya.
+
+## 1.19.0 (2026-12-08)
+
+- Berlangganan kini lewat Lynk.id: pilih paket bulanan atau akses selamanya, bayar dengan QRIS, e-wallet, atau transfer bank, dan paket aktif otomatis begitu pembayaran masuk. Isi email akun Anda saat checkout.
+- Sudah bayar di Lynk.id dengan email lain? Aktifkan dari dialog bayar dengan nomor pesanan dan email yang dipakai saat membayar.
+
+## 1.18.1 (2026-12-08)
+
+- Tryout Perdana Edisi 3 otomatis ditambahkan ke setiap akun. Soal nilai paling mendekati kini ditulis sebagai pecahan bersusun. Soal aljabar x + y dan soal tambahan pekerja diganti model terbaru: selisih dua kuadrat dalam kurung dan kerja bergantian. Set edisi sebelumnya tetap ada beserta riwayat ujiannya.
+
+## 1.18.0 (2026-12-08)
+
+- Semua soal yang dibuat AI kini bertipe HOTS: menganalisis, mengevaluasi, atau mencipta, bukan hafalan. Tingkat kesulitan kini mengatur kedalaman penalarannya: Mudah = HOTS dasar, Sedang = HOTS setara SKD terbaru, Sulit = HOTS tinggi.
+- TWK selalu berupa studi kasus, bukan hafalan tanggal, tokoh, atau bunyi pasal. TIU memakai analogi tidak langsung, silogisme dua pernyataan dengan kuantor atau negasi yang menjebak, penalaran analitis dengan tiga syarat atau lebih, hitungan dua langkah atau lebih, dan deret berpola berlapis. Setiap soal TKP berupa dilema dengan beberapa kepentingan yang bertabrakan.
+- Setiap permintaan soal SKD kini memuat seluruh sub-materi kisi-kisi SKD terbaru, dan setiap soal wajib menguji salah satunya. Topik lama yang sudah tidak ada di kisi-kisi (Sinonim, Antonim, dan lima aspek TKP lama) tidak dibuat lagi, juga saat membuat varian, ulang topik lemah, atau "soal serupa": soalnya dibuat dengan topik terbaru penggantinya.
+- Model soal TIU kini persis mengikuti tabel model soal terbaru: Nilai Paling Mendekati hanya berbentuk perkalian lalu pembagian tanpa cerita, dengan pembagian ditulis sebagai pecahan bersusun (pembilang di atas, penyebut di bawah), Selisih Kuadrat berupa angka besar yang tidak mungkin dihitung langsung, Silogisme berpremis "semua" dan "sebagian" (termasuk "Budi bukan guru"), Pekerjaan & Kran berupa kerja bersama, bergantian, dan kran dengan saluran buang, serta Jarak, Waktu, Kecepatan dan Pasangan Bernilai Sama dengan trik utamanya di pembahasan. Bila bertentangan dengan aturan umum, bentuk model inilah yang dipakai.
+- Soal bacaan menanyakan simpulan, asumsi, dan penilaian argumen, bukan informasi yang tinggal disalin dari wacana. Soal gambar yang dibuat aplikasi paling mudah kini setara tingkat sedang.
+
+## 1.17.2 (2026-12-07)
+
+- Perbaikan: Tryout Perdana Edisi 2 di akun lama memakai pilihan jawaban TKP versi lama, sehingga jawaban terbaik selalu yang paling panjang. Set itu kini otomatis memakai soal Edisi 2 yang benar; riwayat ujian yang sudah ada tidak berubah.
+- Mengimpor set kini hanya memakai ulang soal di bank yang isinya sama persis (pilihan, skor, kunci, pembahasan, dan gambar), bukan sekadar teks soalnya.
 
 ## 1.17.1 (2026-12-06)
 

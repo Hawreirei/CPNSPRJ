@@ -113,12 +113,13 @@ describe('planning passages', () => {
     passing: DEFAULT_SETTINGS.passing,
   });
 
-  it('puts two or more reading questions in their own passage batch', () => {
+  it('makes no new reading questions for SKD: the newest grid has none, so they become inductive reasoning', () => {
     const batches = planBatches(bp(10), 20);
-    const reading = batches.filter(isPassageBatch);
-    expect(reading).toHaveLength(1);
-    expect(reading[0].count).toBe(5);
-    expect(batches.filter((b) => !isPassageBatch(b)).flatMap((b) => b.items.map((i) => i.topic))).not.toContain(PASSAGE_TOPIC);
+    expect(batches.filter(isPassageBatch)).toHaveLength(0);
+    expect(new Set(batches.flatMap((b) => b.items.map((i) => i.topic)))).toEqual(new Set(['Penalaran Induktif']));
+  });
+
+  it('splits reading questions into passages of two or three', () => {
     expect(passageSizes(5)).toEqual([3, 2]);
     expect(passageSizes(7)).toEqual([3, 2, 2]);
     expect(passageSizes(2)).toEqual([2]);
@@ -149,8 +150,8 @@ describe('passage prompt and reply', () => {
 
   it('asks for each passage with its number of questions', () => {
     const p = buildPassagePrompt({ items, sizes });
-    expect(p).toMatch(/^Wacana 1: 3 soal, kesulitan mudah/m);
-    expect(p).toMatch(/^Wacana 2: 2 soal, kesulitan sulit/m);
+    expect(p).toMatch(/^Wacana 1: 3 soal, kesulitan HOTS dasar/m);
+    expect(p).toMatch(/^Wacana 2: 2 soal, kesulitan HOTS tinggi/m);
     expect(p).toContain('"passages"');
   });
 

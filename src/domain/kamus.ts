@@ -16,13 +16,14 @@ export const KAMUS_TOPICS = [
   'Jarak, Waktu, Kecepatan',
   'Perbandingan Kuantitatif',
   'Silogisme',
+  'Penalaran Induktif',
   'Analogi Verbal',
   'Penalaran Analitis',
 ] as const;
 export type KamusTopic = (typeof KAMUS_TOPICS)[number];
 
 /** Reasoning topics: patterns and steps, no arithmetic. */
-export const KAMUS_LOGIC: ReadonlySet<string> = new Set(['Silogisme', 'Analogi Verbal', 'Penalaran Analitis']);
+export const KAMUS_LOGIC: ReadonlySet<string> = new Set(['Silogisme', 'Penalaran Induktif', 'Analogi Verbal', 'Penalaran Analitis']);
 
 export const hasKamus = (subtest: string, topic: string): topic is KamusTopic => subtest === 'TIU' && (KAMUS_TOPICS as readonly string[]).includes(topic);
 
@@ -36,6 +37,19 @@ export interface KamusEntry {
   formula: string;
   /** When to use it, or the trap to avoid. */
   note?: string;
+  /** What the note is, shown as its label: how to recognise the pattern, a trap, or a shortcut. Default "Ingat". */
+  noteKind?: 'ciri' | 'jebakan' | 'trik';
+  /**
+   * The formula on its own, line by line, for the formula board: TeX without $ and an optional label
+   * ("Suku ke-n"). `formula` stays the full sentence, for search and for entries without it.
+   */
+  rumus?: { label?: string; tex: string }[];
+  /** A short line under the formulas, with $...$ for math: what the letters mean, or when it holds. */
+  keterangan?: string;
+  /** Reasoning patterns: the premises above a line and the conclusion below; `keliru` marks a fallacy. */
+  pola?: { premis: string[]; jadi: string; keliru?: string }[];
+  /** A sample series with its differences, drawn as a diagram. Never the example's own numbers. */
+  deret?: { suku: number[]; selisih?: string[][]; loncat?: boolean };
   example: {
     question: string;
     solution: string;

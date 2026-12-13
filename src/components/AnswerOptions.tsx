@@ -19,8 +19,8 @@ export function AnswerOptions({ q, chosen, revealed, onAnswer }: { q: Question; 
         const isBest = revealed && best.includes(o.label);
         const tone = !revealed
           ? sel
-            ? 'border-brand-500 bg-brand-50 dark:bg-slate-800'
-            : 'border-slate-200 hover:border-slate-400 dark:border-slate-700'
+            ? 'border-navy bg-canvas ring-1 ring-navy dark:border-slate-100 dark:bg-slate-800 dark:ring-slate-100'
+            : 'border-slate-200 hover:border-slate-400 dark:border-slate-700 dark:hover:border-slate-500'
           : isBest
             ? 'border-green-500 bg-green-50 dark:bg-green-950'
             : sel
@@ -38,7 +38,7 @@ export function AnswerOptions({ q, chosen, revealed, onAnswer }: { q: Question; 
             className={`flex min-h-11 w-full items-start gap-3 rounded-lg border px-3 py-2 text-left text-sm transition disabled:cursor-default ${tone}`}
           >
             <span
-              className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border text-xs font-bold ${sel ? 'border-brand-600 bg-brand-600 text-white' : 'border-slate-400'}`}
+              className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-md border text-xs font-extrabold ${sel ? 'border-navy bg-navy text-white dark:border-slate-100 dark:bg-slate-100 dark:text-slate-950' : 'border-slate-300 dark:border-slate-600'}`}
             >
               {o.label}
             </span>

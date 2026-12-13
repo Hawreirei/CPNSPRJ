@@ -7,11 +7,11 @@ const SATURDAY = new Date('2026-10-10T08:00:00+07:00');
 test('studying two days in a row makes a streak of 2; badges are announced once; the feature can be switched off', async ({ page }) => {
   await page.clock.setFixedTime(FRIDAY);
   const setUrl = await keyAndSet(page);
-  const card = page.locator('section', { has: page.getByRole('heading', { name: 'Konsistensi belajar' }) });
+  const card = page.getByRole('region', { name: 'Konsistensi belajar' });
 
   // Nothing studied yet: no card.
   await page.goto('#/');
-  await expect(page.getByRole('heading', { name: 'Beranda' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: /ambang batas/ })).toBeVisible();
   await expect(card).toHaveCount(0);
 
   // Friday: one exam, one question answered.
@@ -26,7 +26,7 @@ test('studying two days in a row makes a streak of 2; badges are announced once;
 
   await page.goto('#/');
   // The dashboard was open before the exam; it must not show the old list.
-  await expect(page.getByText('Latihan selesai').locator('..')).toContainText('1');
+  await expect(page.getByRole('heading', { name: /^Ujian terakhir/ })).toBeVisible();
   await expect(card).toContainText('1 hari beruntun');
   await expect(card).toContainText('Hari ini sudah tercatat.');
   const news = card.getByRole('status');
@@ -35,6 +35,7 @@ test('studying two days in a row makes a streak of 2; badges are announced once;
 
   // Announced once: after a reload the badge is listed, not announced again.
   await page.reload();
+  await card.getByText('Lencana (1)').click();
   await expect(card.getByRole('listitem').filter({ hasText: 'Ujian pertama selesai' })).toBeVisible();
   await expect(news).toBeEmpty();
 
@@ -67,7 +68,7 @@ test('studying two days in a row makes a streak of 2; badges are announced once;
   await toggle.click();
   await expect(toggle).not.toBeChecked();
   await page.goto('#/');
-  await expect(page.getByRole('heading', { name: 'Beranda' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: /ambang batas/ })).toBeVisible();
   await expect(card).toHaveCount(0);
   await expect(page.getByText('hari beruntun')).toHaveCount(0);
   await expect(page.getByText('Lencana')).toHaveCount(0);

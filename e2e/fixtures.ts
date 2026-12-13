@@ -71,7 +71,10 @@ export function fakeQuestions(prompt: string, pinKey = true) {
   if (!subtest) throw new Error(`Unexpected prompt: ${prompt.slice(0, 200)}`);
   // Graded sub-tests of other exam packages say their range, e.g. '"score" 1 sampai 4'.
   const graded = subtest === 'TKP' ? null : /"score" (\d+) sampai (\d+)/.exec(prompt);
-  const slots = [...prompt.matchAll(/^\d+\. topik "([^"]+)"(?:, model "[^"]+")?, kesulitan (\w+)/gm)].map((m) => ({ topic: m[1], hard: m[2] === 'sulit' }));
+  const slots = [...prompt.matchAll(/^\d+\. topik "([^"]+)"(?:, model "[^"]+")?, kesulitan (HOTS tinggi|HOTS dasar|HOTS|\w+)/gm)].map((m) => ({
+    topic: m[1],
+    hard: m[2] === 'HOTS tinggi' || m[2] === 'sulit',
+  }));
   const questions = slots.map(({ topic, hard }) => {
     const n = ++serial;
     if (subtest === 'TKP') {
@@ -366,7 +369,10 @@ export async function addGeminiKey(page: Page, { unlimited = false } = {}) {
 export async function createMiniSet(page: Page): Promise<string> {
   await page.goto('#/new');
   await page.getByRole('button', { name: /Latihan Singkat/ }).click();
-  await page.getByRole('button', { name: 'Buat Soal', exact: true }).first().click();
+  await page
+    .getByRole('button', { name: /^Buat \d+ soal$/ })
+    .first()
+    .click();
   await page.waitForURL(/#\/sets\/[\w-]+$/);
   await expect(page.getByText('Semua soal selesai dibuat')).toBeVisible({ timeout: 60_000 });
   await expect(page.getByText('(30 dari 30 soal)')).toBeVisible();
@@ -377,7 +383,7 @@ export async function createMiniSet(page: Page): Promise<string> {
 export async function createSetFromBank(page: Page): Promise<string> {
   await page.goto('#/new');
   await page.getByRole('button', { name: /Latihan Singkat/ }).click();
-  await page.getByRole('button', { name: 'Ambil dari Bank Soal (tanpa AI)' }).click();
+  await page.getByRole('button', { name: 'Ambil dari Bank Soal, tanpa AI' }).click();
   await page.waitForURL(/#\/sets\/[\w-]+$/);
   return page.url();
 }

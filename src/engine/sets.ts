@@ -1,5 +1,5 @@
 import { db, getSettings } from '../db';
-import { fullExam, fullExamOf, scaledPassing } from '../domain/blueprint';
+import { fullExam, fullExamOf, isLegacyTopic, scaledPassing } from '../domain/blueprint';
 import { inExamOrder, inSubtestOrder, packageOf, subtestsIn } from '../domain/examPackage';
 import { bankPriority, isReported } from '../domain/quality';
 import { keepGroupsTogether, moveUnit, takeUnits, units } from '../domain/groups';
@@ -69,8 +69,11 @@ export async function pickFromBank(blueprint: Blueprint, opts: { starredOnly?: b
   return { picked, shortfall };
 }
 
+/** Questions in the order a set holds them: sub-tests in exam order, passage groups together. */
+export const setOrder = (questions: Question[]): Question[] => keepGroupsTogether(inSubtestOrder(questions));
+
 export async function createBankSet(name: string, blueprint: Blueprint, questions: Question[]): Promise<QSet> {
-  const ordered = keepGroupsTogether(inSubtestOrder(questions));
+  const ordered = setOrder(questions);
   const set = newSet({ name, blueprint, source: 'bank', status: 'ready', questionIds: ordered.map((q) => q.id) });
   await db.sets.add(set);
   return set;
@@ -84,9 +87,12 @@ export async function createVariantSet(source: QSet): Promise<QSet> {
   for (const s of subtestsIn(questions)) {
     const qs = questions.filter((q) => q.subtest === s);
     const figural = qs.filter((q) => q.source === 'procedural');
-    const ai = qs.filter((q) => q.source !== 'procedural');
+    // A question of a topic the newest SKD grid no longer has is not imitated: a fresh question of the current topic takes its place.
+    const ai = qs.filter((q) => q.source !== 'procedural' && !isLegacyTopic(q.subtest, q.topic));
+    const legacy = qs.filter((q) => q.source !== 'procedural' && isLegacyTopic(q.subtest, q.topic));
     const items = (list: Question[]) => list.map((q) => ({ topic: q.topic, difficulty: q.difficulty }));
     batches.push(...chunkItems(s, items(figural), settings.questionsPerRequest));
+    batches.push(...chunkItems(s, items(legacy), settings.questionsPerRequest));
     batches.push(
       ...chunkItems(
         s,

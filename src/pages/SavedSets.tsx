@@ -6,6 +6,7 @@ import { db } from '../db';
 import { createVariantSet, deleteSet } from '../engine/sets';
 import { startGeneration } from '../engine/generator';
 import BundleDialog from '../components/BundleDialog';
+import LockedSets from '../components/LockedSets';
 import { Empty, PageHeader } from '../components/ui';
 import { StatusBadge } from './Dashboard';
 import { subtestsIn } from '../domain/examPackage';
@@ -123,6 +124,7 @@ export default function SavedSets() {
           })}
         </div>
       )}
+      <LockedSets />
       {bundling && <BundleDialog sets={sets} onClose={() => setBundling(false)} />}
     </div>
   );
