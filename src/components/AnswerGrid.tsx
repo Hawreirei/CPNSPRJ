@@ -4,7 +4,7 @@ import { isGraded } from '../domain/examPackage';
 import { subtestClass } from './subtest';
 
 const STATE_CLASS: Record<GridState, string> = {
-  benar: 'border-green-600 bg-green-600 text-white dark:border-green-500 dark:bg-green-600',
+  benar: 'border-green-700 bg-green-700 text-white dark:border-green-600 dark:bg-green-700',
   salah: 'border-red-600 bg-red-600 text-white dark:border-red-500 dark:bg-red-600',
   sebagian: 'border-amber-400 bg-amber-300 text-navy dark:border-amber-500 dark:bg-amber-400',
   kosong: 'border-slate-300 bg-white text-slate-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300',
