@@ -90,8 +90,8 @@ export default defineConfig({
         globIgnores: ['og-image.png', 'fonts/**'],
         maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
         navigateFallback: 'index.html',
-        // Public pages Google's sign-in screen links to; open them as they are, never as the app.
-        navigateFallbackDenylist: [/\/(privasi|syarat)\.html$/],
+        // Public pages the sign-in screens link to (Google's and ours); open them as they are, never as the app.
+        navigateFallbackDenylist: [/\/(privasi|syarat|harga)\.html$/],
         // Click handling for study reminders (src/lib/reminder.ts); generateSW keeps its precache.
         importScripts: ['sw-notify.js'],
       },
