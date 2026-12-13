@@ -4,6 +4,7 @@ import { useSearchParams } from 'react-router-dom';
 import uudJson from '../data/uud1945.json';
 import { db } from '../db';
 import { LEMBAGA_NEGARA, type Lembaga } from '../data/lembagaNegara';
+import { MATERI_NILAI, buildNilaiDecks } from '../data/materiNilai';
 import { MATERI_TWK } from '../data/materiTwk';
 import { babLabel, babTitle, buildDecks, buildLembagaDecks, cardQueue, findPasal, originOf, pasalKey, pasalLabel, type Card, type Deck, type UudData } from '../domain/cards';
 import { GRADES, type CardState, type Grade } from '../domain/types';
@@ -14,7 +15,7 @@ import { PageHeader, Tabs } from '../components/ui';
 const uud = uudJson as UudData;
 const UUD_DECKS = buildDecks(uud);
 const LEMBAGA_DECKS = buildLembagaDecks(uud, LEMBAGA_NEGARA);
-const MATERI_DECKS = buildLembagaDecks(uud, MATERI_TWK, { prefix: 'materi', label: 'Materi TWK' });
+const MATERI_DECKS = [...buildLembagaDecks(uud, MATERI_TWK, { prefix: 'materi', label: 'Materi TWK' }), ...buildNilaiDecks()];
 const DECKS = [...UUD_DECKS, ...LEMBAGA_DECKS, ...MATERI_DECKS];
 const DECK = new Map(DECKS.map((d) => [d.id, d]));
 const CARDS = new Map(DECKS.flatMap((d) => d.cards.map((c) => [c.id, c] as const)));
@@ -24,6 +25,8 @@ const PEMBUKAAN = DECK.get('pembukaan')!;
 const BAB_DECKS = UUD_DECKS.filter((d) => d.id.startsWith('bab-'));
 /** Every article in the order of the Constitution, for the reader's previous and next. */
 const ALL_PASAL = uud.babs.flatMap((b) => b.pasal.map((p) => pasalKey(b, p)));
+/** Where a non-UUD deck comes from, shown in place of its articles. */
+const NILAI_SOURCE = new Map(MATERI_NILAI.map((d) => [`materi-${d.id}`, d.source]));
 const SOURCES = new Map<string, Lembaga>([...LEMBAGA_NEGARA.map((l) => [`lembaga-${l.id}`, l] as const), ...MATERI_TWK.map((l) => [`materi-${l.id}`, l] as const)]);
 
 type TabId = 'dasar' | 'uud' | 'lembaga' | 'materi';
@@ -38,9 +41,10 @@ const cardCount = (decks: Deck[]) => decks.reduce((n, d) => n + d.cards.length, 
 
 const GRADE_LABEL: Record<Grade, string> = { lupa: 'Lupa', sulit: 'Sulit', baik: 'Baik', mudah: 'Mudah' };
 const CABANG: { id: NonNullable<Lembaga['cabang']>; name: string; what?: string }[] = [
+  { id: 'eksekutif', name: 'Eksekutif', what: 'pemerintahan' },
   { id: 'legislatif', name: 'Legislatif', what: 'membentuk undang-undang' },
-  { id: 'yudikatif', name: 'Yudikatif', what: 'kekuasaan kehakiman' },
   { id: 'pemeriksa', name: 'Pemeriksa keuangan' },
+  { id: 'yudikatif', name: 'Yudikatif', what: 'kekuasaan kehakiman' },
 ];
 
 /** "Mahkamah Konstitusi (MK)" → ["Mahkamah Konstitusi", "MK"]. */
@@ -302,7 +306,7 @@ function PasalUud({ states, pasal, onOpen, highlight }: { states: States; pasal:
 /** Institutions grouped by the power they hold, each with its own articles. */
 function LembagaNegara({ states, highlight }: { states: States; highlight: string }) {
   return (
-    <div className="grid gap-x-7 gap-y-6 lg:grid-cols-[3fr_3fr_1.3fr]">
+    <div className="grid gap-x-7 gap-y-6 lg:grid-cols-[1.3fr_3fr]">
       {CABANG.map((c) => {
         const decks = LEMBAGA_DECKS.filter((d) => SOURCES.get(d.id)?.cabang === c.id);
         return (
@@ -322,7 +326,7 @@ function LembagaNegara({ states, highlight }: { states: States; highlight: strin
                     id={`dek-${d.id}`}
                     className={`flex flex-col gap-1 border-b border-slate-200 py-3.5 pr-3 not-first:pl-3 dark:border-slate-800 ${highlight === d.id ? 'bg-brand-50 dark:bg-slate-800' : ''}`}
                   >
-                    <span className="text-[1.75rem] leading-none font-extrabold tracking-[-0.03em]">{abbr ?? name}</span>
+                    <span className="text-[1.75rem] leading-none font-extrabold tracking-[-0.03em]">{abbr ?? name.split(' ')[0]}</span>
                     <span className="min-h-[2.5em] text-[13px] leading-tight font-semibold text-slate-600 dark:text-slate-400">{name}</span>
                     <span className="mb-2 text-xs text-slate-600 dark:text-slate-400">
                       {pasalRange(SOURCES.get(d.id)!.pasal, true)} · {learnedText(d, states)}
@@ -337,9 +341,7 @@ function LembagaNegara({ states, highlight }: { states: States; highlight: strin
           </section>
         );
       })}
-      <p className="muted max-w-[80ch] text-xs lg:col-span-3">
-        Presiden, wakil presiden, dan kementerian ada di tab Pasal UUD 1945, BAB III dan BAB V. Setiap kartu menyebut pasal dan ayatnya.
-      </p>
+      <p className="muted max-w-[80ch] text-xs lg:col-span-2">Kementerian negara ada di tab Pasal UUD 1945, BAB V. Setiap kartu menyebut pasal dan ayatnya.</p>
     </div>
   );
 }
@@ -348,7 +350,10 @@ function LembagaNegara({ states, highlight }: { states: States; highlight: strin
 function MateriTwk({ states, highlight }: { states: States; highlight: string }) {
   return (
     <div className="space-y-3">
-      <p className="muted max-w-[80ch] text-sm">Pasal UUD 1945 untuk materi bela negara, pilar negara (NKRI), dan bahasa negara di Kisi-kisi SKD, dikutip apa adanya.</p>
+      <p className="muted max-w-[80ch] text-sm">
+        Pasal UUD 1945 untuk materi bela negara, pilar negara (NKRI), dan bahasa negara di Kisi-kisi SKD, dikutip apa adanya; lalu nilai dasar bela negara dan nilai antikorupsi,
+        diringkas dari undang-undang dan KPK dengan sumbernya.
+      </p>
       <ul className="grid border-t-2 border-navy md:grid-cols-3 md:divide-x md:divide-slate-200 dark:border-slate-100 dark:divide-slate-800">
         {MATERI_DECKS.map((d) => (
           <li
@@ -358,7 +363,7 @@ function MateriTwk({ states, highlight }: { states: States; highlight: string })
           >
             <span className="text-[15px] font-bold">{d.title}</span>
             <span className="text-xs text-slate-600 dark:text-slate-400">
-              {pasalRange(SOURCES.get(d.id)!.pasal, false)} · {learnedText(d, states)}
+              {SOURCES.has(d.id) ? pasalRange(SOURCES.get(d.id)!.pasal, false) : NILAI_SOURCE.get(d.id)} · {learnedText(d, states)}
             </span>
             <ul className="my-1.5 space-y-0.5 text-[13px] text-slate-600 dark:text-slate-400">
               {d.cards.map((c) => (

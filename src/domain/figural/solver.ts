@@ -13,6 +13,8 @@
  * where it sits) are alternatives: one view must explain the whole group.
  */
 
+import { matrixShape } from '../pic';
+
 export type Val = string | number;
 
 export interface Feat {
@@ -375,7 +377,7 @@ export function judgeAnalogy<T>(pairs: [T, T][], query: T, options: T[], key: nu
 /* --------------------------------------------------------------- matrices */
 
 /**
- * A 3×3 grid read row by row, "?" last. Per feature: the same everywhere (0), the same along each
+ * A grid of 3×3 (or 2×2, 2×3, by its number of cells) read row by row, "?" last. Per feature: the same everywhere (0), the same along each
  * row or column (1), each row or column holding the same three values (2), each row or column
  * stepping by the same amount (2), or rows summing to the same number (3).
  */
@@ -398,7 +400,9 @@ export function judgeMatrix<T>(cells: (T | null)[], options: T[], key: number, e
         });
   const keys = [...metas.keys()];
   const at = (k: string, o: number) => grid.map((g) => (g ? (g.get(k)?.value ?? NONE) : (O[o].get(k)?.value ?? NONE)));
-  const lines = (byRow: boolean) => [0, 1, 2].map((a) => [0, 1, 2].map((b) => (byRow ? a * 3 + b : b * 3 + a)));
+  const { rows, cols } = matrixShape(cells.length);
+  const range = (n: number) => Array.from({ length: n }, (_, i) => i);
+  const lines = (byRow: boolean) => (byRow ? range(rows).map((a) => range(cols).map((b) => a * cols + b)) : range(cols).map((a) => range(rows).map((b) => b * cols + a)));
   const hyps = new Map<string, Hyp[]>();
   for (const k of keys) {
     const meta = metas.get(k)!;
@@ -417,16 +421,18 @@ export function judgeMatrix<T>(cells: (T | null)[], options: T[], key: number, e
         const full = sets.filter((s) => s.every((x) => x !== undefined));
         if (!full.length) return false;
         const ref = new Set(full[0]);
-        if (ref.size !== 3) return false;
+        if (ref.size !== full[0].length || ref.size < 2) return false;
         return sets.every((s) => s.every((x) => x === undefined || ref.has(x)) && new Set(s.filter((x) => x !== undefined)).size === s.filter((x) => x !== undefined).length);
       };
-      if (visOk(latin)) hs.push({ name: `tiga nilai yang sama di setiap ${where}`, c: 2, fits: latin });
+      if (visOk(latin)) hs.push({ name: `nilai-nilai yang sama di setiap ${where}`, c: 2, fits: latin });
       const numeric = meta.num && vis.every((x) => x === undefined || isNum(x));
       if (numeric) {
         for (const d of stepsFor(meta)) {
           const stepping = (t: (Val | undefined)[]) =>
             L.every((l) =>
-              [0, 1].every((j) => t[l[j]] === undefined || t[l[j + 1]] === undefined || modOf((t[l[j + 1]] as number) - (t[l[j]] as number), meta.mod) === modOf(d, meta.mod)),
+              range(l.length - 1).every(
+                (j) => t[l[j]] === undefined || t[l[j + 1]] === undefined || modOf((t[l[j + 1]] as number) - (t[l[j]] as number), meta.mod) === modOf(d, meta.mod),
+              ),
             );
           if (visOk(stepping)) hs.push({ name: `bertambah ${d} di setiap ${where}`, c: 2, fits: stepping });
         }

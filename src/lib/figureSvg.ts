@@ -1,4 +1,4 @@
-import { isLegacy } from '../domain/pic';
+import { isLegacy, matrixShape } from '../domain/pic';
 import type { Figure, FigureCell, Pic, ShapeKind } from '../domain/types';
 import { cubeSvg, faceSvg, foldSvg, holesSvg, linesSvg, netSvg, numSvg, sceneSvg, strokesSvg } from './picSvg';
 
@@ -136,7 +136,7 @@ const sign = (t: string, x: number, y: number, color: string, size = 26) =>
 
 /**
  * Whole stem figure as one SVG: cells in a row ("::" between analogy pairs, "→" after a transform's
- * figure and between folding steps), a 3×3 grid, or rows of "a + b = c".
+ * figure and between folding steps), a grid of 2×2, 2×3 or 3×3, or rows of "a + b = c".
  */
 export function figureSvg(fig: Figure, cellSize = 96, color = 'currentColor'): string {
   const gap = 16;
@@ -144,9 +144,9 @@ export function figureSvg(fig: Figure, cellSize = 96, color = 'currentColor'): s
   const svg = (w: number, h: number) => `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${parts.join('')}</svg>`;
   if (fig.layout === 'matrix') {
     const g = 8;
-    fig.cells.forEach((c, i) => parts.push(place(cellSvg(c, cellSize, color), (i % 3) * (cellSize + g), Math.floor(i / 3) * (cellSize + g))));
-    const side = 3 * cellSize + 2 * g;
-    return svg(side, side);
+    const { rows, cols } = matrixShape(fig.cells.length);
+    fig.cells.forEach((c, i) => parts.push(place(cellSvg(c, cellSize, color), (i % cols) * (cellSize + g), Math.floor(i / cols) * (cellSize + g))));
+    return svg(cols * cellSize + (cols - 1) * g, rows * cellSize + (rows - 1) * g);
   }
   if (fig.layout === 'sum') {
     // Rows of three: a, b and their combination; the signs sit in 32px gutters.
