@@ -1,5 +1,7 @@
 /** Dates and prices as the app shows them. */
 export const fmtDate = (t: number) => new Date(t).toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' });
+/** "8 Des 2026": a day, without the time. */
+export const fmtDay = (t: number) => new Date(t).toLocaleDateString('id-ID', { dateStyle: 'medium' });
 /** "8 Des 2026 pukul 14.58": a date and time in a sentence. */
 export const fmtWhen = (t: number) => {
   const d = new Date(t);

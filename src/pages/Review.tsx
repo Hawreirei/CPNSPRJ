@@ -15,6 +15,8 @@ import { FeedbackDialog } from '../components/FeedbackDialog';
 import { RichText } from '../components/RichText';
 import { Badge, Empty, PageHeader, SubtestBadge } from '../components/ui';
 import { inExamOrder } from '../domain/examPackage';
+import { mistakeOrigins, type MistakeOrigin } from '../domain/origins';
+import { fmtDay } from '../lib/format';
 
 const GRADE_LABEL: Record<Grade, string> = { lupa: 'Lupa', sulit: 'Sulit', baik: 'Baik', mudah: 'Mudah' };
 const TAG_LABEL = Object.fromEntries(REASON_TAGS.map((t) => [t.id, t.label])) as Record<ReasonTag, string>;
@@ -93,6 +95,7 @@ function Session({ items, now, limit }: { items: ReviewItem[]; now: number; limi
     return new Map(rows.filter((q): q is Question => !!q).map((q) => [q.id, q]));
   }, [queue]);
 
+  const origins = useOrigins(questions);
   const done = reviewedToday(items, now);
   const dueLeft = items.filter((r) => isDue(r, now)).length;
   const header = (
@@ -168,6 +171,7 @@ function Session({ items, now, limit }: { items: ReviewItem[]; now: number; limi
           key={id}
           q={q}
           item={item}
+          origin={origins?.get(id)}
           onGrade={async (g) => {
             await gradeReview(id, g);
             setGraded((n) => n + 1);
@@ -179,7 +183,7 @@ function Session({ items, now, limit }: { items: ReviewItem[]; now: number; limi
   );
 }
 
-function ReviewCard({ q, item, onGrade }: { q: Question; item: ReviewItem; onGrade: (g: Grade) => void }) {
+function ReviewCard({ q, item, origin, onGrade }: { q: Question; item: ReviewItem; origin?: MistakeOrigin; onGrade: (g: Grade) => void }) {
   const [chosen, setChosen] = useState<OptionLabel | undefined>();
   const [revealed, setRevealed] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -222,6 +226,11 @@ function ReviewCard({ q, item, onGrade }: { q: Question; item: ReviewItem; onGra
         {item.lapses > 0 && <Badge tone="amber">terlupa {item.lapses}×</Badge>}
         {item.reps > 0 && <Badge>ulangan ke-{item.reps + 1}</Badge>}
       </div>
+      {origin && (
+        <div className="-mt-1 mb-3">
+          <OriginLabel o={origin} questionId={q.id} link={false} />
+        </div>
+      )}
       {q.passage && <PassageView passage={q.passage} />}
       <div className="text-[15px] leading-relaxed">
         <RichText text={q.stem} />
@@ -308,6 +317,7 @@ function Notebook({ items, now }: { items: ReviewItem[]; now: number }) {
     const rows = await db.questions.bulkGet(items.map((r) => r.questionId));
     return new Map(rows.filter((q): q is Question => !!q).map((q) => [q.id, q]));
   }, [items]);
+  const origins = useOrigins(questions);
   if (!questions) return null;
   const rows = items
     .map((r) => ({ r, q: questions.get(r.questionId) }))
@@ -359,6 +369,7 @@ function Notebook({ items, now }: { items: ReviewItem[]; now: number }) {
               Sudah paham, hapus
             </button>
           </div>
+          {origins?.get(q.id) && <OriginLabel o={origins.get(q.id)!} questionId={q.id} link />}
           <details>
             <summary className="cursor-pointer text-sm leading-relaxed">
               <span className="line-clamp-2 inline">
@@ -374,5 +385,38 @@ function Notebook({ items, now }: { items: ReviewItem[]; now: number }) {
       ))}
       {feedbackFor && <FeedbackDialog q={feedbackFor} onClose={() => setFeedbackFor(null)} />}
     </div>
+  );
+}
+
+/** Where each question last went wrong, from the finished attempts (see domain/origins.ts). */
+function useOrigins(questions: Map<string, Question> | undefined) {
+  return useLiveQuery(async () => (questions ? mistakeOrigins(questions, await db.attempts.toArray()) : undefined), [questions]);
+}
+
+const STATE_LABEL: Record<MistakeOrigin['state'], string> = { salah: 'salah', kosong: 'kosong', ragu: 'ragu-ragu' };
+
+/**
+ * "No. 37 · Tryout SKD 3", with the day and what went wrong. In the notebook it links to that number in the
+ * report; during a review it does not, since the report would show the answer before it is tried.
+ */
+function OriginLabel({ o, questionId, link }: { o: MistakeOrigin; questionId: string; link: boolean }) {
+  const where = (
+    <>
+      <b className="font-semibold">No. {o.number}</b> · {o.setName}
+    </>
+  );
+  return (
+    <p className="muted text-xs">
+      {link ? (
+        <Link className="text-brand-600 dark:text-brand-300 underline" to={`/results/${o.attemptId}?soal=${encodeURIComponent(questionId)}`}>
+          {where}
+        </Link>
+      ) : (
+        <span className="text-slate-700 dark:text-slate-300">{where}</span>
+      )}{' '}
+      · {o.mode === 'practice' ? 'latihan' : 'ujian'} {fmtDay(o.finishedAt)}
+      {link && <> · {STATE_LABEL[o.state]}</>}
+      {o.others > 0 && <> · juga di {o.others} percobaan lain</>}
+    </p>
   );
 }

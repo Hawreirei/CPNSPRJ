@@ -1,5 +1,5 @@
 import { beforeAll, describe, expect, it } from 'vitest';
-import { computeResult, scoreQuestion, weakTopics } from '../domain/scoring';
+import { computeResult, gridState, scoreQuestion, weakTopics } from '../domain/scoring';
 import { loadMath, parseNumeric, evaluateExpression } from '../domain/numeric';
 import { checkTkp, explainedOption, validateQuestion } from '../domain/validators';
 import { generateFigural, generateFiguralAnalogy, generateFiguralSeries } from '../domain/figural';
@@ -33,6 +33,19 @@ function mkQ(partial: Partial<Question>): Question {
     ...partial,
   };
 }
+
+describe('answer grid colours', () => {
+  it('reads each answer as right, wrong, empty, or a graded sub-test short of full marks', () => {
+    const tiu = mkQ({});
+    expect(gridState(tiu, 'B')).toBe('benar');
+    expect(gridState(tiu, 'C')).toBe('salah');
+    expect(gridState(tiu, undefined)).toBe('kosong');
+    const tkp = mkQ({ subtest: 'TKP', options: (['A', 'B', 'C', 'D', 'E'] as OptionLabel[]).map((label, i) => ({ label, text: label, score: 5 - i })) });
+    expect(gridState(tkp, 'A')).toBe('benar');
+    expect(gridState(tkp, 'C')).toBe('sebagian');
+    expect(gridState(tkp, 'E')).toBe('sebagian');
+  });
+});
 
 describe('numeric parsing', () => {
   it('handles Indonesian formats', () => {

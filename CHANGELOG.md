@@ -2,6 +2,11 @@
 
 Perubahan yang terasa bagi pengguna, per versi. Berkas ini dibuat dari `src/data/changelog.ts` dengan `npm run changelog`; jangan diedit langsung.
 
+## 1.28.0 (2026-12-13)
+
+- Laporan skor kini punya kotak nomor di bagian "Tinjau jawaban": hijau benar, merah salah, putih kosong, kuning untuk TKP yang bukan skor penuh, dan titik kuning untuk soal yang ditandai ragu-ragu. Ketuk satu nomor untuk langsung membuka pembahasannya, lalu pindah ke nomor sebelum atau sesudahnya dengan tombol di atas kartu.
+- Buku Kesalahan kini menyebut nomor asli setiap soal, misalnya "No. 37 · Tryout SKD 3 · ujian 12 Des 2026". Di tab Semua catatan, nomor itu bisa diketuk untuk membuka pembahasannya di laporan skor ujian tersebut. Catatan lama ikut mendapat nomor dari riwayat ujian.
+
 ## 1.27.0 (2026-12-12)
 
 - Halaman baru Pola Jawaban TWK & TKP (menu Materi): ciri jawaban terbaik, jebakan, dan contoh soal untuk setiap bentuk soal Nasionalisme, Integritas, Bela Negara, Bhinneka Tunggal Ika, Bahasa Indonesia, dan keenam aspek TKP. Jawaban contoh dan nilai setiap pilihan TKP disembunyikan sampai diminta. Kisi-kisi SKD menautkan setiap sub-materi TWK dan TKP ke halaman ini.
