@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { Icon, type IconName } from '../components/icons';
 
 /*
  * The front page for visitors without a session (accounts mode): what SKORIN is, what it looks like,
@@ -26,13 +27,76 @@ const steps = [
   },
 ];
 
-const features = [
-  ['Laporan Skor', 'TWK, TIU, dan TKP dibanding ambang batas, analisis waktu, dan saran latihan berikutnya.'],
-  ['Buku Kesalahan', 'Soal yang salah atau ragu-ragu masuk otomatis dan diulang sampai dikuasai.'],
-  ['Kisi-kisi SKD terbaru', 'Semua materi TWK, TIU, dan TKP, termasuk aspek Anti Radikalisme, dengan tombol latihan 10 soal.'],
-  ['Kartu Hafalan dan Kamus Rumus', 'Pancasila dan UUD 1945 dari teks resmi, serta rumus dan trik cepat TIU.'],
-  ['Soal PPPK', 'Kompetensi teknis dibuat dari nama jabatan yang kamu lamar.'],
-  ['HP dan laptop', 'Data belajar tersimpan di akun, bisa dipasang di HP dan dipakai offline.'],
+/** Shown beside the Laporan Skor screenshot. */
+const reportPoints = [
+  ['Skor per sub-tes', 'TWK, TIU, dan TKP dibanding ambang batas, lengkap dengan status lulus.'],
+  ['Topik lemah', 'Topik dengan jawaban salah terbanyak, dan tombol untuk melatihnya ulang.'],
+  ['Analisis waktu', 'Rata-rata waktu per soal di tiap sub-tes dan soal yang paling lama, supaya tahu di mana waktumu habis.'],
+  ['Ujian ulang dibandingkan', 'Soal yang membaik, memburuk, dan tetap salah dibanding ujian sebelumnya.'],
+];
+
+/** Every feature a paying account gets, grouped as in the app menu. Keep in step with Help.tsx. */
+const featureGroups: { icon: IconName; title: string; items: [string, string][] }[] = [
+  {
+    icon: 'exam',
+    title: 'Latihan ujian',
+    items: [
+      ['Simulasi CAT', 'Timer, grid nomor, tanda ragu-ragu, dan jawaban terkirim otomatis saat waktu habis.'],
+      ['Mode CAT layar penuh', 'Ujian di layar penuh, keluar tab tercatat, dan opsi mengunci urutan TWK, TIU, TKP.'],
+      ['Mode Latihan', 'Kunci dan pembahasan tampil langsung setelah menjawab, untuk topik yang kamu pilih.'],
+      ['Penilaian SKD', 'TWK dan TIU benar 5, TKP 1 sampai 5 per pilihan, ambang batas per sub-tes.'],
+    ],
+  },
+  {
+    icon: 'chart',
+    title: 'Hasil dan evaluasi',
+    items: [
+      ['Laporan Skor', 'Skor per sub-tes, topik lemah, analisis waktu, dan saran latihan berikutnya.'],
+      ['Buku Kesalahan', 'Soal salah, kosong, atau ragu-ragu masuk otomatis dan diulang terjadwal sampai diingat.'],
+      ['Progres Belajar', 'Grafik skor ujian dari waktu ke waktu dan penguasaan setiap topik.'],
+      ['Latih ulang', 'Dari laporan, langsung buat latihan untuk topik atau soal yang masih salah.'],
+    ],
+  },
+  {
+    icon: 'plus',
+    title: 'Buat soal',
+    items: [
+      ['Buat Soal dengan AI', 'SKD Lengkap 110 soal, Latihan Singkat, per sub-tes, atau per topik, dengan tingkat kesulitan.'],
+      ['CPNS, kedinasan, PPPK', 'Soal PPPK teknis dibuat dari nama jabatanmu, plus manajerial, sosial kultural, dan wawancara.'],
+      ['Soal gambar dan data', 'Figural, Tabel Angka, serta tabel dan grafik analisis data dibuat aplikasi dengan kunci pasti.'],
+      ['Tanya AI', 'Tutor per soal: penjelasan lain, kenapa jawabanmu salah, trik cepat, dan soal serupa.'],
+    ],
+  },
+  {
+    icon: 'bank',
+    title: 'Kelola soal',
+    items: [
+      ['Set Saya dan Bank Soal', 'Semua soal tersimpan, bisa diedit, dibintangi, dan dipakai ulang tanpa AI.'],
+      ['Impor dari foto atau PDF', 'Potret halaman soal milikmu, lalu periksa salinannya sebelum disimpan.'],
+      ['Unduh PDF dan Word', 'Soal saja, soal dengan kunci, atau lengkap dengan pembahasan, siap dicetak.'],
+      ['Bagikan set', 'Lewat berkas, tautan, atau kode QR. Penerima tidak perlu akun.'],
+    ],
+  },
+  {
+    icon: 'cards',
+    title: 'Materi belajar',
+    items: [
+      ['Kisi-kisi SKD terbaru', 'Setiap sub-materi TWK, TIU, dan TKP, penguasaanmu, dan latihan 10 soal per sub-materi.'],
+      ['Kartu Hafalan TWK', 'Pancasila, Pembukaan, setiap ayat UUD 1945 dari naskah resmi MPR, dan lembaga negara.'],
+      ['Kamus Rumus TIU', 'Pola deret, persen, jarak-waktu-kecepatan, perbandingan, dan silogisme, dengan contoh.'],
+      ['Lab Pola', 'Contoh soal figural per jenis dan aturan, lalu jadikan latihan 10 soal.'],
+    ],
+  },
+  {
+    icon: 'user',
+    title: 'Rencana dan perangkat',
+    items: [
+      ['Rencana belajar', 'Hitung mundur ke tanggal ujian, target harian, dan kesiapan dibanding skor target.'],
+      ['Kalender dan streak', 'Jadwal simulasi mingguan ke kalender, pengingat harian, dan streak belajar.'],
+      ['Satu akun, semua perangkat', 'Data tersimpan di akun, ikut di HP dan laptop, dan tetap jalan offline.'],
+      ['Nyaman dipakai', 'Mode gelap, teks besar, dan ujian bisa dikerjakan penuh dengan keyboard.'],
+    ],
+  },
 ];
 
 const trust = [
@@ -123,10 +187,10 @@ export default function Landing({ loginCard }: { loginCard: ReactNode }) {
       </header>
 
       <section className={`${wrap} relative -mt-20 lg:-mt-28`} aria-label="Tampilan aplikasi">
-        <Shot src="simulasi-cat.jpg" alt="Simulasi CAT SKORIN: soal TIU deret gambar, pilihan A sampai E, timer, dan grid nomor soal" w={1920} h={1200} eager />
+        <Shot src="simulasi-cat.jpg" alt="Simulasi CAT SKORIN: soal TIU silogisme, pilihan A sampai E, timer, dan grid nomor soal" w={1920} h={930} eager />
       </section>
 
-      <section id="fitur" className={`${wrap} scroll-mt-6 py-16 sm:py-20`}>
+      <section className={`${wrap} py-16 sm:py-20`} aria-label="Cara kerja">
         <h2 className="max-w-2xl text-3xl leading-tight font-extrabold tracking-tight text-balance sm:text-4xl">Tiga langkah, satu web.</h2>
         <ol className="mt-8 grid gap-4 md:grid-cols-3">
           {steps.map((s) => (
@@ -144,14 +208,48 @@ export default function Landing({ loginCard }: { loginCard: ReactNode }) {
         </ol>
       </section>
 
-      <section className="bg-canvas py-16 sm:py-20 dark:bg-slate-900" aria-labelledby="fitur-skor">
+      <section id="fitur" className="scroll-mt-6 bg-canvas py-16 sm:py-20 dark:bg-slate-900" aria-labelledby="semua-fitur">
+        <div className={wrap}>
+          <h2 id="semua-fitur" className="max-w-2xl text-3xl leading-tight font-extrabold tracking-tight text-balance sm:text-4xl">
+            Semua yang kamu dapatkan.
+          </h2>
+          <p className="mt-3 max-w-2xl text-slate-600 dark:text-slate-300">
+            Satu akun membuka semua fitur ini, dari membuat soal sampai mengukur kesiapan. Trial 2 hari juga membuka semuanya.
+          </p>
+          <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {featureGroups.map((g) => (
+              <section key={g.title} className="rounded-3xl border-2 border-brand-100 bg-white p-6 dark:border-slate-800 dark:bg-slate-950" aria-label={g.title}>
+                <div className="flex items-center gap-3">
+                  <span className="flex h-10 w-10 flex-none items-center justify-center rounded-2xl bg-brand-600 text-white" aria-hidden>
+                    <Icon name={g.icon} className="h-5 w-5" />
+                  </span>
+                  <h3 className="text-lg font-extrabold">{g.title}</h3>
+                </div>
+                <ul className="mt-5 space-y-4">
+                  {g.items.map(([t, d]) => (
+                    <li key={t} className="flex gap-3">
+                      <span aria-hidden className="mt-2 h-2 w-2 flex-none rounded-full bg-kuning" />
+                      <div>
+                        <h4 className="font-bold">{t}</h4>
+                        <p className="mt-0.5 text-sm text-slate-600 dark:text-slate-300">{d}</p>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="py-16 sm:py-20" aria-labelledby="fitur-skor">
         <div className={`${wrap} grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] lg:items-center`}>
           <div>
             <h2 id="fitur-skor" className="text-3xl leading-tight font-extrabold tracking-tight text-balance sm:text-4xl">
               Bukan cuma skor, tapi arah belajar berikutnya.
             </h2>
             <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
-              {features.map(([t, d]) => (
+              {reportPoints.map(([t, d]) => (
                 <li key={t}>
                   <h3 className="font-extrabold">{t}</h3>
                   <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">{d}</p>
@@ -168,22 +266,24 @@ export default function Landing({ loginCard }: { loginCard: ReactNode }) {
         </div>
       </section>
 
-      <section className={`${wrap} py-16 sm:py-20`} aria-labelledby="kunci">
-        <h2 id="kunci" className="max-w-2xl text-3xl leading-tight font-extrabold tracking-tight text-balance sm:text-4xl">
-          Kunci jawaban yang bisa dipercaya.
-        </h2>
-        <p className="mt-3 max-w-2xl text-slate-600 dark:text-slate-300">Soal buatan AI sering salah kunci. Karena itu SKORIN tidak menyerahkan kunci sepenuhnya kepada AI.</p>
-        <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {trust.map(([t, d]) => (
-            <li key={t} className="rounded-3xl border-2 border-brand-100 p-5 dark:border-slate-800">
-              <span className="inline-block rounded-full bg-kuning px-3 py-1 text-xs font-extrabold text-navy">{t}</span>
-              <p className="mt-3 text-sm text-slate-600 dark:text-slate-300">{d}</p>
-            </li>
-          ))}
-        </ul>
+      <section className="bg-canvas py-16 sm:py-20 dark:bg-slate-900" aria-labelledby="kunci">
+        <div className={wrap}>
+          <h2 id="kunci" className="max-w-2xl text-3xl leading-tight font-extrabold tracking-tight text-balance sm:text-4xl">
+            Kunci jawaban yang bisa dipercaya.
+          </h2>
+          <p className="mt-3 max-w-2xl text-slate-600 dark:text-slate-300">Soal buatan AI sering salah kunci. Karena itu SKORIN tidak menyerahkan kunci sepenuhnya kepada AI.</p>
+          <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {trust.map(([t, d]) => (
+              <li key={t} className="rounded-3xl border-2 border-brand-100 bg-white p-5 dark:border-slate-800 dark:bg-slate-950">
+                <span className="inline-block rounded-full bg-kuning px-3 py-1 text-xs font-extrabold text-navy">{t}</span>
+                <p className="mt-3 text-sm text-slate-600 dark:text-slate-300">{d}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
       </section>
 
-      <section id="harga" className="scroll-mt-6 bg-canvas py-16 sm:py-20 dark:bg-slate-900" aria-labelledby="harga-judul">
+      <section id="harga" className="scroll-mt-6 py-16 sm:py-20" aria-labelledby="harga-judul">
         <div className={wrap}>
           <h2 id="harga-judul" className="text-3xl leading-tight font-extrabold tracking-tight sm:text-4xl">
             Mulai gratis, lanjut sesuai kebutuhan.
