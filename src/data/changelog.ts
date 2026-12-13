@@ -17,6 +17,34 @@ export interface Release {
 
 export const CHANGELOG: Release[] = [
   {
+    version: '1.29.0',
+    date: '2026-12-13',
+    items: [
+      'Halaman depan baru sebelum masuk: memperkenalkan SKORIN, cara kerjanya, contoh tampilan simulasi CAT dan Laporan Skor, daftar lengkap semua fitur yang didapat, serta paket dan harga, dengan kotak Masuk tetap di halaman yang sama.',
+      'Halaman baru Paket dan Harga yang bisa dibuka tanpa akun: semua paket dan harganya, isi fitur, contoh soal TWK, TIU, dan TKP, serta cara membeli. Tautannya ada di halaman depan dan layar Masuk.',
+      'Halaman depan, Syarat, dan Kebijakan Privasi kini juga menyebut latihan SKD sekolah kedinasan, yang memakai sub-tes TWK, TIU, dan TKP yang sama.',
+    ],
+  },
+  {
+    version: '1.28.0',
+    date: '2026-12-13',
+    items: [
+      'Laporan skor kini punya kotak nomor di bagian "Tinjau jawaban": hijau benar, merah salah, putih kosong, kuning untuk TKP yang bukan skor penuh, dan titik kuning untuk soal yang ditandai ragu-ragu. Ketuk satu nomor untuk langsung membuka pembahasannya, lalu pindah ke nomor sebelum atau sesudahnya dengan tombol di atas kartu.',
+      'Buku Kesalahan kini menyebut nomor asli setiap soal, misalnya "No. 37 · Tryout SKD 3 · ujian 12 Des 2026". Di tab Semua catatan, nomor itu bisa diketuk untuk membuka pembahasannya di laporan skor ujian tersebut. Catatan lama ikut mendapat nomor dari riwayat ujian.',
+    ],
+  },
+  {
+    version: '1.27.0',
+    date: '2026-12-12',
+    items: [
+      'Halaman baru Pola Jawaban TWK & TKP (menu Materi): ciri jawaban terbaik, jebakan, dan contoh soal untuk setiap bentuk soal Nasionalisme, Integritas, Bela Negara, Bhinneka Tunggal Ika, Bahasa Indonesia, dan keenam aspek TKP. Jawaban contoh dan nilai setiap pilihan TKP disembunyikan sampai diminta. Kisi-kisi SKD menautkan setiap sub-materi TWK dan TKP ke halaman ini.',
+      'Kamus Rumus TIU punya topik baru Penalaran Induktif, serta rumus kecukupan data, biaya termurah, membaca tabel, pangkat dan akar, kesetaraan pecahan-desimal-persen, silogisme "tidak ada" dan tiga premis, duduk melingkar, dan tabel kemungkinan. Topik yang tidak ada lagi di kisi-kisi terbaru dikelompokkan tersendiri.',
+      'Kartu Hafalan TWK: dek Presiden dan Wakil Presiden di tab Lembaga negara, serta dek nilai dasar bela negara dan nilai antikorupsi di tab Materi TWK.',
+      'Lab Pola membuat matriks 2 × 2 dan 2 × 3 selain 3 × 3, sesuai kisi-kisi yang menyebut 4, 6, atau 9 kotak. Topik gambar yang tidak disebut kisi-kisi terbaru diberi tanda.',
+      'Set yang memuat matriks 2 × 2 atau 2 × 3 hanya bisa dibuka di versi aplikasi ini atau yang lebih baru; versi lama akan meminta pembaruan.',
+    ],
+  },
+  {
     version: '1.26.0',
     date: '2026-12-09',
     items: [

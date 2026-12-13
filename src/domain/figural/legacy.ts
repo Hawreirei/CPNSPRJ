@@ -472,7 +472,7 @@ function makeAnalogy(diff: Difficulty, r: Rand, want?: string[]): Draft | null {
   };
 }
 
-/* ------------------------------------------------------------- matrix 3×3 */
+/* ------------------------------------------------- matrix 3×3, 2×3 and 2×2 */
 
 type Placement = 'row' | 'col' | 'latinA' | 'latinB' | 'step';
 interface Dim {
@@ -480,7 +480,13 @@ interface Dim {
   place: Placement;
   values: V[];
 }
-const indexOf = (p: Placement, i: number, j: number) => (p === 'row' ? i : p === 'col' ? j : p === 'latinA' ? (i + j) % 3 : p === 'latinB' ? (2 * i + j) % 3 : i + j);
+export interface Grid {
+  rows: number;
+  cols: number;
+}
+const G3: Grid = { rows: 3, cols: 3 };
+/** Which of a dimension's values sits at row i, column j; a latin rule cycles through as many values as there are columns. */
+const indexOf = (p: Placement, i: number, j: number, m = 3) => (p === 'row' ? i : p === 'col' ? j : p === 'latinA' ? (i + j) % m : p === 'latinB' ? (2 * i + j) % m : i + j);
 
 function threeValues(attr: Attr, r: Rand): V[] {
   if (attr === 'shape') return [...PLAIN_SHAPES].sort(() => r() - 0.5).slice(0, 3);
@@ -490,54 +496,103 @@ function threeValues(attr: Attr, r: Rand): V[] {
 }
 
 /** The matrix cell at row i, column j. */
-export function dimCell(base: FigureCell, dims: Dim[], i: number, j: number): FigureCell {
-  return dims.reduce((c, d) => setAttr(c, d.attr, d.values[indexOf(d.place, i, j)]), base);
+export function dimCell(base: FigureCell, dims: Dim[], i: number, j: number, g: Grid = G3): FigureCell {
+  return dims.reduce((c, d) => setAttr(c, d.attr, d.values[indexOf(d.place, i, j, g.cols)]), base);
 }
 
-function describeDim(d: Dim): string {
+const ORD = ['pertama', 'kedua', 'ketiga'];
+/** "kedua" for both of two, "ketiga" for all three. */
+const NUM = ['', '', 'kedua', 'ketiga'];
+function describeDim(d: Dim, g: Grid): string {
   const name = ATTR_LABEL[d.attr];
-  const list = d.values.map((v) => word(d.attr, v)).join(', ');
-  if (d.place === 'row') return `${name} sama dalam setiap baris (baris 1 sampai 3: ${list})`;
-  if (d.place === 'col') return `${name} sama dalam setiap kolom (kolom 1 sampai 3: ${list})`;
+  const n = d.place === 'row' ? g.rows : g.cols;
+  const list = d.values
+    .slice(0, n)
+    .map((v) => word(d.attr, v))
+    .join(', ');
+  if (d.place === 'row') return `${name} sama dalam setiap baris (baris 1 sampai ${g.rows}: ${list})`;
+  if (d.place === 'col') return `${name} sama dalam setiap kolom (kolom 1 sampai ${g.cols}: ${list})`;
   if (d.place === 'step') return `${name} bertambah satu ke kanan dan ke bawah`;
-  return `setiap baris dan setiap kolom memuat ketiga ${name} (${list}) masing-masing satu kali`;
+  if (g.rows === g.cols) return `setiap baris dan setiap kolom memuat ${NUM[g.cols]} ${name} (${list}) masing-masing satu kali`;
+  return `setiap baris memuat ketiga ${name} (${list}) masing-masing satu kali, dengan urutan bergeser`;
 }
 
-function makeMatrix(diff: Difficulty, r: Rand): Draft | null {
+/** The rules of each size and level: one placement per property that changes. */
+const MATRIX_PLANS: Record<string, Record<Difficulty, Placement[][]>> = {
+  '3x3': {
+    mudah: [
+      ['row', 'col'],
+      ['col', 'row'],
+    ],
+    sedang: [
+      ['row', 'latinA'],
+      ['col', 'latinA'],
+      ['step', 'row'],
+      ['step', 'latinA'],
+    ],
+    sulit: [
+      ['latinA', 'latinB'],
+      ['latinA', 'latinB', 'row'],
+      ['latinA', 'latinB', 'col'],
+      ['step', 'latinA', 'latinB'],
+    ],
+  },
+  '2x3': {
+    mudah: [
+      ['row', 'col'],
+      ['col', 'row'],
+    ],
+    sedang: [
+      ['row', 'latinA'],
+      ['step', 'row'],
+      ['col', 'row', 'step'],
+    ],
+    sulit: [
+      ['latinA', 'latinB'],
+      ['latinA', 'latinB', 'row'],
+      ['step', 'latinA'],
+    ],
+  },
+  '2x2': {
+    mudah: [['row'], ['col'], ['row', 'col']],
+    sedang: [
+      ['row', 'latinA'],
+      ['col', 'latinA'],
+      ['step', 'row'],
+    ],
+    sulit: [
+      ['row', 'col', 'latinA'],
+      ['step', 'row', 'latinA'],
+    ],
+  },
+};
+
+const MATRIX_STEMS = (g: Grid) => [
+  `Gambar-gambar berikut tersusun dalam ${g.rows === 2 ? 'dua' : 'tiga'} baris dan ${g.cols === 2 ? 'dua' : 'tiga'} kolom menurut suatu pola. Gambar manakah yang tepat untuk mengisi tanda tanya?`,
+  `Lengkapi susunan ${g.rows} × ${g.cols} berikut. Gambar manakah yang tepat untuk tanda tanya?`,
+];
+
+function makeMatrix(diff: Difficulty, r: Rand, g: Grid = G3): Draft | null {
+  const { rows, cols } = g;
   const attrs = (['shape', 'fill', 'count'] as Attr[]).sort(() => r() - 0.5);
   if (chance(0.3, r)) attrs[0] = 'rot';
-  const plans: Placement[][] =
-    diff === 'mudah'
-      ? [
-          ['row', 'col'],
-          ['col', 'row'],
-        ]
-      : diff === 'sedang'
-        ? [
-            ['row', 'latinA'],
-            ['col', 'latinA'],
-            ['step', 'row'],
-            ['step', 'latinA'],
-          ]
-        : [
-            ['latinA', 'latinB'],
-            ['latinA', 'latinB', 'row'],
-            ['latinA', 'latinB', 'col'],
-            ['step', 'latinA', 'latinB'],
-          ];
-  const plan = pick(plans, r);
+  const plan = pick(MATRIX_PLANS[`${rows}x${cols}`][diff], r);
   const dims: Dim[] = plan.map((place, k) => {
     const attr = place === 'step' ? 'count' : attrs[k] === 'count' && plan.includes('step') ? 'fill' : attrs[k];
-    const values = place === 'step' ? [1, 2, 3, 4, 5].slice(0, 5) : threeValues(attr, r);
+    const values = place === 'step' ? [1, 2, 3, 4, 5] : threeValues(attr, r);
     return { attr, place, values };
   });
   if (new Set(dims.map((d) => d.attr)).size !== dims.length) return null;
   const rotates = dims.some((d) => d.attr === 'rot');
   const base: FigureCell = { shape: rotates ? 'arrow' : pick(PLAIN_SHAPES, r), fill: pick(FILLS, r), rotation: 0, count: rotates ? 1 : randInt(1, 2, r) };
-  const cells = [0, 1, 2].flatMap((i) => [0, 1, 2].map((j) => dimCell(base, dims, i, j)));
-  const key = cells[8];
+  const at = (i: number) => Array.from({ length: i }, (_, k) => k);
+  const cells = at(rows).flatMap((i) => at(cols).map((j) => dimCell(base, dims, i, j, g)));
+  const last = cells.length - 1;
+  const key = cells[last];
+  // The values a rule actually uses in this grid; a lure from beyond them would be plainly wrong.
+  const used = (d: Dim) => [...new Set(at(rows).flatMap((i) => at(cols).map((j) => d.values[indexOf(d.place, i, j, cols)])))];
   const lures: Lure[] = dims.flatMap((d) =>
-    d.values
+    used(d)
       .filter((v) => v !== key[d.attr === 'rot' ? 'rotation' : d.attr])
       .slice(0, 3)
       .map((v) => ({ pic: setAttr(key, d.attr, v), why: `${ATTR_LABEL[d.attr]} gambar ini sudah dipakai di baris atau kolom yang sama, atau tidak mengikuti urutannya.` })),
@@ -547,7 +602,7 @@ function makeMatrix(diff: Difficulty, r: Rand): Draft | null {
     r,
     lures.map((l) => l.pic),
   );
-  const visible = [...cells.slice(0, 8), null];
+  const visible = [...cells.slice(0, last), null];
   const cands = [...lures.map((l) => l.pic), ...pool];
   const v = judgeMatrix<Pic>(visible, [key, ...cands], 0, picFeats);
   if (!v.defensible[0]) return null;
@@ -556,22 +611,27 @@ function makeMatrix(diff: Difficulty, r: Rand): Draft | null {
   if (!chosen) return null;
   const final = judgeMatrix<Pic>(visible, chosen.options, chosen.answerIdx, picFeats);
   if (!final.ok) return null;
+  const big = rows === 3 && cols === 3;
   return {
-    stem: stemFor('matrix', r),
+    stem: big ? stemFor('matrix', r) : pick(MATRIX_STEMS(g), r),
     figure: { layout: 'matrix', cells: visible },
     options: chosen.options,
     answerIdx: chosen.answerIdx,
     rationales: chosen.rationales,
     meta: {
       families: [...new Set(dims.map((d) => (d.place.startsWith('latin') ? 'latin' : d.place)))],
-      signature: `glyph-matrix|${dims
+      signature: `glyph-matrix${big ? '' : `-${rows}x${cols}`}|${dims
         .map((d) => `${d.attr}:${d.place}`)
         .sort()
         .join('|')}`,
       complexity: final.complexity,
-      tracks: [0, 1, 2].map((i) => ({ label: `Baris ${i + 1}`, values: [0, 1, 2].map((j) => (i === 2 && j === 2 ? `? = ${describeCell(key)}` : describeCell(cells[i * 3 + j]))) })),
+      tracks: at(rows).map((i) => ({
+        label: `Baris ${i + 1}`,
+        values: at(cols).map((j) => (i * cols + j === last ? `? = ${describeCell(key)}` : describeCell(cells[i * cols + j]))),
+      })),
     },
-    explanation: (answer) => `Pola: ${dims.map(describeDim).join('; ')}.\n\nJadi gambar di baris ketiga, kolom ketiga adalah ${describeCell(key)} (${answer}).`,
+    explanation: (answer) =>
+      `Pola: ${dims.map((d) => describeDim(d, g)).join('; ')}.\n\nJadi gambar di baris ${ORD[rows - 1]}, kolom ${ORD[cols - 1]} adalah ${describeCell(key)} (${answer}).`,
   };
 }
 
@@ -767,6 +827,26 @@ export const GLYPH_ARCHETYPES: Archetype[] = [
     families: [],
     levels: ['mudah', 'sedang', 'sulit'],
     make: (d, r) => makeMatrix(d, r),
+    verify: verifyMatrix,
+  },
+  {
+    id: 'glyph-matrix-2x3',
+    topic: 'Matriks Figural',
+    name: 'Matriks 2 × 3',
+    about: 'Enam kotak: sifat bangun mengikuti baris, kolom, atau urutan yang bergeser di baris kedua.',
+    families: [],
+    levels: ['mudah', 'sedang', 'sulit'],
+    make: (d, r) => makeMatrix(d, r, { rows: 2, cols: 3 }),
+    verify: verifyMatrix,
+  },
+  {
+    id: 'glyph-matrix-2x2',
+    topic: 'Matriks Figural',
+    name: 'Matriks 2 × 2',
+    about: 'Empat kotak: perubahan ke kanan dan ke bawah, seperti analogi dua arah.',
+    families: [],
+    levels: ['mudah', 'sedang', 'sulit'],
+    make: (d, r) => makeMatrix(d, r, { rows: 2, cols: 2 }),
     verify: verifyMatrix,
   },
   {

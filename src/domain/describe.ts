@@ -1,4 +1,4 @@
-import { canonPose, dirName, faceWords, FOLD_NAMES, GLYPH_NAMES, isLegacy, LATTICE_SEGMENTS, ORIENTED, slotName } from './pic';
+import { canonPose, dirName, faceWords, FOLD_NAMES, GLYPH_NAMES, isLegacy, LATTICE_SEGMENTS, matrixShape, ORIENTED, slotName } from './pic';
 import type { DataFigure, Figure, FigureCell, Fill, Pic, SceneCell, SceneObject, ShapeKind } from './types';
 
 /*
@@ -100,16 +100,17 @@ export function describePic(p: Pic): string {
 /** Screen-reader text for a stem figure. */
 export function describeFigure(f: Figure): string {
   const d = (c: Pic | null) => (c ? describePic(c) : 'tanda tanya');
-  if (f.layout === 'matrix')
-    return [0, 1, 2]
-      .map(
-        (i) =>
-          `Baris ${i + 1}: ${f.cells
-            .slice(i * 3, i * 3 + 3)
-            .map(d)
-            .join('; ')}`,
-      )
-      .join('. ');
+  if (f.layout === 'matrix') {
+    const { rows, cols } = matrixShape(f.cells.length);
+    return Array.from(
+      { length: rows },
+      (_, i) =>
+        `Baris ${i + 1}: ${f.cells
+          .slice(i * cols, i * cols + cols)
+          .map(d)
+          .join('; ')}`,
+    ).join('. ');
+  }
   if (f.layout === 'analogy') return `${d(f.cells[0])} berbanding ${d(f.cells[1])}, seperti ${d(f.cells[2])} berbanding ${d(f.cells[3])}`;
   if (f.layout === 'transform') return `Gambar awal: ${d(f.cells[0])}. Hasil: tanda tanya`;
   if (f.layout === 'single') return d(f.cells[0]);

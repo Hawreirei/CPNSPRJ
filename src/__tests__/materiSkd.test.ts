@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { FIGURAL_EXTRA, MATERI_SKD, materiOf } from '../data/materiSkd';
+import { MATERI_NILAI, buildNilaiDecks } from '../data/materiNilai';
 import { MATERI_TWK } from '../data/materiTwk';
 import uudJson from '../data/uud1945.json';
 import { PROCEDURAL_TOPICS, TOPICS } from '../domain/blueprint';
@@ -36,7 +37,7 @@ describe('Kisi-kisi SKD data (the newest grid)', () => {
   });
 
   it('links only to decks and dictionary topics that exist', () => {
-    const decks = new Set([...buildDecks(uud), ...buildLembagaDecks(uud, MATERI_TWK, { prefix: 'materi', label: 'Materi TWK' })].map((d) => d.id));
+    const decks = new Set([...buildDecks(uud), ...buildLembagaDecks(uud, MATERI_TWK, { prefix: 'materi', label: 'Materi TWK' }), ...buildNilaiDecks()].map((d) => d.id));
     for (const m of MATERI_SKD) {
       for (const d of m.links?.kartu ?? []) expect(decks.has(d), `${m.id} → ${d}`).toBe(true);
       for (const k of m.links?.kamus ?? []) expect(KAMUS_TOPICS as readonly string[], `${m.id} → ${k}`).toContain(k);
@@ -72,5 +73,34 @@ describe('Kartu Hafalan: materi TWK decks', () => {
   it('keeps card ids apart from every other deck', () => {
     const others = new Set(buildDecks(uud).flatMap((d) => d.cards.map((c) => c.id)));
     for (const c of decks.flatMap((d) => d.cards)) expect(others.has(c.id)).toBe(false);
+  });
+});
+
+describe('Kartu Hafalan: nilai bela negara and antikorupsi decks', () => {
+  const decks = buildNilaiDecks();
+  const all = [...buildDecks(uud), ...buildLembagaDecks(uud, MATERI_TWK, { prefix: 'materi', label: 'Materi TWK' })].flatMap((d) => d.cards.map((c) => c.id));
+
+  it('names a source for every card and keeps ids apart from the UUD decks', () => {
+    expect(decks.map((d) => [d.id, d.cards.length])).toEqual([
+      ['materi-nilai-bela-negara', 4],
+      ['materi-antikorupsi', 5],
+    ]);
+    const ids = decks.flatMap((d) => d.cards.map((c) => c.id));
+    expect(new Set(ids).size).toBe(ids.length);
+    for (const id of ids) expect(all).not.toContain(id);
+    for (const d of MATERI_NILAI) expect(d.source).toBeTruthy();
+    for (const c of decks.flatMap((d) => d.cards)) {
+      expect(c.source, c.id).toMatch(/^(UU Nomor \d+ Tahun \d{4} Pasal|KPK)/);
+      expect(c.front.length).toBeLessThan(110);
+      expect(c.back.toLowerCase().includes(c.front.toLowerCase())).toBe(false);
+    }
+  });
+
+  it('lists the five basic values of bela negara and the nine values of KPK', () => {
+    expect(decks[0].cards[0].back).toBe(
+      'Cinta tanah air; sadar berbangsa dan bernegara; setia pada Pancasila sebagai ideologi negara; rela berkorban untuk bangsa dan negara; dan kemampuan awal bela negara.',
+    );
+    const nine = decks[1].cards.slice(0, 3).flatMap((c) => c.back.replace(/\.$/, '').split(/, (?:dan )?| dan /));
+    expect(nine.sort()).toEqual(['Adil', 'Jujur', 'Kerja keras', 'berani', 'disiplin', 'mandiri', 'peduli', 'sederhana', 'tanggung jawab'].sort());
   });
 });

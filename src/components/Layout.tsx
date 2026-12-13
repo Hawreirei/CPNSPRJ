@@ -47,6 +47,7 @@ const NAV: { group?: string; items: NavItem[] }[] = [
       { to: '/kartu', label: 'Kartu Hafalan TWK', icon: 'cards' },
       { to: '/kamus', label: 'Kamus Rumus TIU', icon: 'formula' },
       { to: '/lab', label: 'Lab Pola', icon: 'shapes' },
+      { to: '/pola', label: 'Pola Jawaban TWK & TKP', icon: 'target' },
     ],
   },
   {

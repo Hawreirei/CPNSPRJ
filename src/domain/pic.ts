@@ -8,6 +8,11 @@ import type { FaceSymbol, FigureCell, FoldKind, FrameKind, GlyphKind, Pic, Scene
 export const isLegacy = (p: Pic): p is FigureCell => !('kind' in p);
 export const norm = (deg: number) => ((Math.round(deg) % 360) + 360) % 360;
 
+/** Rows and columns of a matrix figure, read from its number of cells: 4 is 2×2, 6 is 2×3, else 3×3. */
+export function matrixShape(cells: number): { rows: number; cols: number } {
+  return cells === 4 ? { rows: 2, cols: 2 } : cells === 6 ? { rows: 2, cols: 3 } : { rows: 3, cols: 3 };
+}
+
 /* ------------------------------------------------------------------ glyphs */
 
 export const GLYPH_NAMES: Record<GlyphKind, string> = {

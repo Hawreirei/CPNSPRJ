@@ -1,7 +1,7 @@
 import { SAAS } from '../lib/supabase';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { useState } from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { useEffect, useRef, useState } from 'react';
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { db } from '../db';
 import { getBackupState } from '../db/backup';
 import { isCorrect, scoreQuestion, weakTopics } from '../domain/scoring';
@@ -17,6 +17,7 @@ import { CompareCard } from '../components/CompareCard';
 import { earlierExams } from '../domain/compare';
 import { fmtSec } from '../engine/analytics';
 import { QuestionCard } from '../components/QuestionCard';
+import { AnswerGrid } from '../components/AnswerGrid';
 import { opensGroup, passageLabel } from '../domain/groups';
 import { FeedbackDialog } from '../components/FeedbackDialog';
 import { BackupButtons } from '../components/BackupButtons';
@@ -99,7 +100,26 @@ export default function ScoreReport() {
     const earlier = earlierExams(a, await db.attempts.where('setId').equals(a.setId).toArray());
     return { a, questions, inNotebook, earlier };
   }, [attemptId]);
-  const [review, setReview] = useState<'none' | 'wrong' | 'all'>('none');
+  // A list of explanations, or one number picked on the grid.
+  const [review, setReview] = useState<'none' | 'wrong' | 'all' | number>('none');
+  const oneRef = useRef<HTMLDivElement>(null);
+  function pick(i: number) {
+    setReview(i);
+    // After the card renders: bring it into view and give it focus, so its explanation is read next.
+    requestAnimationFrame(() => {
+      oneRef.current?.scrollIntoView({ block: 'start', behavior: 'smooth' });
+      oneRef.current?.focus({ preventScroll: true });
+    });
+  }
+  // From the notebook: "?soal=<id>" opens that question's explanation, once the attempt has loaded.
+  const [params] = useSearchParams();
+  const linked = params.get('soal');
+  const linkedIndex = linked && data ? data.questions.findIndex((q) => q.id === linked) : -1;
+  useEffect(() => {
+    if (linkedIndex >= 0) pick(linkedIndex);
+    // Once per link: picking another number afterwards is the learner's choice.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [linkedIndex]);
   const [busy, setBusy] = useState(false);
   const [feedbackFor, setFeedbackFor] = useState<Question | null>(null);
 
@@ -118,7 +138,9 @@ export default function ScoreReport() {
     nav(`/sets/${set.id}`);
   }
 
-  const reviewList = questions.map((q, i) => ({ q, i })).filter(({ q }) => review === 'all' || (review === 'wrong' && !isCorrect(q, a.answers[q.id])));
+  const reviewList = questions.map((q, i) => ({ q, i })).filter(({ q, i }) => review === 'all' || review === i || (review === 'wrong' && !isCorrect(q, a.answers[q.id])));
+  const one = typeof review === 'number' ? review : undefined;
+
   const shownQuestions = reviewList.map((x) => x.q);
 
   return (
@@ -249,6 +271,28 @@ export default function ScoreReport() {
             </button>
           )}
         </div>
+        <AnswerGrid questions={questions} answers={a.answers} flagged={a.flagged} current={one} onPick={pick} />
+        {one !== undefined && (
+          <div ref={oneRef} tabIndex={-1} className="grid scroll-mt-20 md:scroll-mt-4 grid-cols-[1fr_auto_1fr] items-center gap-2 outline-none">
+            <div>
+              {one > 0 && (
+                <button className="btn btn-sm" onClick={() => pick(one - 1)}>
+                  ‹ Soal {one}
+                </button>
+              )}
+            </div>
+            <span className="text-center text-sm font-semibold">
+              Pembahasan soal {one + 1} dari {questions.length}
+            </span>
+            <div className="text-right">
+              {one < questions.length - 1 && (
+                <button className="btn btn-sm" onClick={() => pick(one + 1)}>
+                  Soal {one + 2} ›
+                </button>
+              )}
+            </div>
+          </div>
+        )}
         {review !== 'none' &&
           reviewList.map(({ q, i }) => {
             const ans = a.answers[q.id];
@@ -259,7 +303,7 @@ export default function ScoreReport() {
                 index={i}
                 mode="pembahasan"
                 showFlags={false}
-                passage={opensGroup(shownQuestions, q) ? 'open' : 'closed'}
+                passage={one !== undefined || opensGroup(shownQuestions, q) ? 'open' : 'closed'}
                 passageLabel={passageLabel(questions, q)}
                 userAnswer={a.answers[q.id]}
                 onFeedback={() => setFeedbackFor(q)}
