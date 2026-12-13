@@ -43,4 +43,17 @@ test('the report opens the explanation of any number from its grid', async ({ pa
   await page.getByRole('button', { name: 'Semua' }).click();
   await expect(page.getByText(/Pembahasan soal \d+ dari/)).toHaveCount(0);
   await expect(page.getByText(/^Jawaban Anda: /)).toHaveCount(30);
+
+  // The notebook names each question's number in that exam, and links straight to it.
+  await page.goto('#/review');
+  // During a review it is plain text: the report would show the answer before it is tried.
+  await expect(page.getByText(/^No\. \d+ · .+ · ujian /)).toBeVisible();
+  await expect(page.getByRole('link', { name: /^No\. \d+ · / })).toHaveCount(0);
+  await page.goto('#/review?tab=semua');
+  await expect(page.getByRole('link', { name: /^No\. \d+ · / })).toHaveCount(30);
+  await expect(page.getByText(/· ragu-ragu$/)).toHaveCount(1);
+  await page.getByRole('link', { name: /^No\. 3 · / }).click();
+  await page.waitForURL(/#\/results\/.*soal=/);
+  await expect(page.getByText('Pembahasan soal 3 dari 30')).toBeVisible();
+  await expect(page.getByRole('button', { name: /^Pembahasan soal 3,/ })).toHaveAttribute('aria-current', 'true');
 });

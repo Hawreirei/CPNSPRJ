@@ -21,6 +21,7 @@ export const CHANGELOG: Release[] = [
     date: '2026-12-12',
     items: [
       'Laporan skor kini punya kotak nomor di bagian "Tinjau jawaban": hijau benar, merah salah, putih kosong, kuning untuk TKP yang bukan skor penuh, dan titik kuning untuk soal yang ditandai ragu-ragu. Ketuk satu nomor untuk langsung membuka pembahasannya, lalu pindah ke nomor sebelum atau sesudahnya dengan tombol di atas kartu.',
+      'Buku Kesalahan kini menyebut nomor asli setiap soal, misalnya "No. 37 · Tryout SKD 3 · ujian 12 Des 2026". Di tab Semua catatan, nomor itu bisa diketuk untuk membuka pembahasannya di laporan skor ujian tersebut. Catatan lama ikut mendapat nomor dari riwayat ujian.',
     ],
   },
   {

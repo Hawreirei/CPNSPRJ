@@ -1,7 +1,7 @@
 import { SAAS } from '../lib/supabase';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { useRef, useState } from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { useEffect, useRef, useState } from 'react';
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { db } from '../db';
 import { getBackupState } from '../db/backup';
 import { isCorrect, scoreQuestion, weakTopics } from '../domain/scoring';
@@ -103,6 +103,23 @@ export default function ScoreReport() {
   // A list of explanations, or one number picked on the grid.
   const [review, setReview] = useState<'none' | 'wrong' | 'all' | number>('none');
   const oneRef = useRef<HTMLDivElement>(null);
+  function pick(i: number) {
+    setReview(i);
+    // After the card renders: bring it into view and give it focus, so its explanation is read next.
+    requestAnimationFrame(() => {
+      oneRef.current?.scrollIntoView({ block: 'start', behavior: 'smooth' });
+      oneRef.current?.focus({ preventScroll: true });
+    });
+  }
+  // From the notebook: "?soal=<id>" opens that question's explanation, once the attempt has loaded.
+  const [params] = useSearchParams();
+  const linked = params.get('soal');
+  const linkedIndex = linked && data ? data.questions.findIndex((q) => q.id === linked) : -1;
+  useEffect(() => {
+    if (linkedIndex >= 0) pick(linkedIndex);
+    // Once per link: picking another number afterwards is the learner's choice.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [linkedIndex]);
   const [busy, setBusy] = useState(false);
   const [feedbackFor, setFeedbackFor] = useState<Question | null>(null);
 
@@ -123,14 +140,7 @@ export default function ScoreReport() {
 
   const reviewList = questions.map((q, i) => ({ q, i })).filter(({ q, i }) => review === 'all' || review === i || (review === 'wrong' && !isCorrect(q, a.answers[q.id])));
   const one = typeof review === 'number' ? review : undefined;
-  function pick(i: number) {
-    setReview(i);
-    // After the card renders: bring it into view and give it focus, so its explanation is read next.
-    requestAnimationFrame(() => {
-      oneRef.current?.scrollIntoView({ block: 'start', behavior: 'smooth' });
-      oneRef.current?.focus({ preventScroll: true });
-    });
-  }
+
   const shownQuestions = reviewList.map((x) => x.q);
 
   return (
