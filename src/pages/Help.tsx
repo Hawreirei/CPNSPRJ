@@ -88,7 +88,9 @@ export default function Help() {
           <li>
             <b>Tips &amp; Trik TIU</b>: untuk 16 tipe soal TIU, cara mengenalinya, urutan kerja, trik yang menghemat waktu (cara biasa dibanding cara cepat), jebakan, dan target
             waktu per soal. Mulai dari Strategi umum untuk pembagian waktu dan urutan mengerjakan. Setiap tipe punya satu soal untuk dicoba dengan penghitung waktu; soal gambar,
-            tabel angka, dan analisis data dibuat langsung oleh aplikasi dan bisa diganti dengan "Soal lain". Target waktu hanya saran, bukan aturan resmi BKN.
+            tabel angka, dan analisis data dibuat langsung oleh aplikasi dan bisa diganti dengan "Soal lain". Target waktu hanya saran, bukan aturan resmi BKN. Triknya juga muncul
+            di pembahasan soal TIU yang salah atau lebih lambat dari target (kartu "Trik cepat"), di Laporan Skor (waktu per tipe soal dibanding target), di Buku Kesalahan setelah
+            Anda memilih "Kehabisan waktu" atau "Salah hitung", dan di Tanya AI saat Anda meminta "Beri trik cepat".
           </li>
           <li>
             <b>Pola Jawaban TWK &amp; TKP</b>: untuk setiap bentuk soal di kisi-kisi, ciri jawaban terbaik, jebakan yang sering muncul, dan satu contoh. Jawaban contoh TWK dan

@@ -2,6 +2,14 @@
 
 Perubahan yang terasa bagi pengguna, per versi. Berkas ini dibuat dari `src/data/changelog.ts` dengan `npm run changelog`; jangan diedit langsung.
 
+## 1.34.0 (2026-12-15)
+
+- Kartu "Trik cepat" di pembahasan soal TIU yang Anda jawab salah atau lebih lama dari targetnya: trik utama tipe soal itu, waktu yang Anda pakai dibanding target, dan tautan ke semua triknya di Tips & Trik TIU.
+- Laporan Skor kini menampilkan waktu rata-rata setiap tipe soal TIU dibanding targetnya, dengan tautan "Pelajari trik" untuk tipe yang terlalu lama.
+- Di Buku Kesalahan, memilih alasan "Kehabisan waktu" atau "Salah hitung" pada soal TIU memunculkan saran trik untuk tipe soal itu.
+- Tanya AI "Beri trik cepat" untuk soal TIU kini memakai trik tertulis di Tips & Trik TIU, sehingga penjelasannya sama dengan halaman trik dan tidak mengarang trik lain.
+- Catatan bertanda Trik di Kamus Rumus TIU menautkan ke trik lengkapnya.
+
 ## 1.33.0 (2026-12-15)
 
 - Halaman baru Tips & Trik TIU di menu Materi: 16 tipe soal TIU dengan 61 trik. Setiap tipe menjelaskan cara mengenalinya dalam 5 detik, urutan kerja, cara biasa dibanding cara cepat dengan perkiraan waktunya, dan jebakan yang sering muncul.

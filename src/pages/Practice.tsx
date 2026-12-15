@@ -233,6 +233,7 @@ export default function Practice() {
               <Explanation
                 q={q}
                 userAnswer={chosen}
+                timeMs={attempt.timeSpent[q.id]}
                 onFeedback={() => setFeedbackOpen(true)}
                 onChanged={(saved) => setQuestions((qs) => qs.map((x) => (x.id === saved.id ? saved : x)))}
               />

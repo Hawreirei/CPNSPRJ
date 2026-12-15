@@ -9,6 +9,8 @@ export interface TutorRequest {
   question: string;
   userAnswer?: OptionLabel;
   history?: TutorTurn[];
+  /** The type's written tricks (Tips & Trik TIU), sent with "Beri trik cepat". */
+  tricks?: string;
 }
 
 /** Which key and model a tutor request would use, and its rough cost; null without a key. */

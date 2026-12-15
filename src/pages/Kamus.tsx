@@ -163,6 +163,11 @@ function Entry({ e }: { e: KamusEntry }) {
           <p className="mt-1.5 text-[13px] leading-snug text-slate-600 dark:text-slate-300">
             <b className={`block text-xs font-extrabold ${kind === 'jebakan' ? 'text-amber-700 dark:text-kuning' : 'text-tiu'}`}>{NOTE_LABEL[kind]}</b>
             <RichText text={e.note} />
+            {kind === 'trik' && hasTrik('TIU', e.topic) && (
+              <Link className="mt-1 block text-xs font-semibold text-brand-600 underline dark:text-brand-300" to={trikPath(e.topic)}>
+                Trik lengkap di Tips & Trik TIU
+              </Link>
+            )}
           </p>
         )}
       </div>

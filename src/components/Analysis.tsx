@@ -1,7 +1,8 @@
 import { Link } from 'react-router-dom';
 import { SUBTEST_NAMES } from '../domain/blueprint';
 import type { Attempt, Question } from '../domain/types';
-import { calibration, fmtSec, likelyGuesses, MIN_FLAGGED, MIN_TIMED, recommendations, timing, tkpPattern } from '../engine/analytics';
+import { calibration, fmtSec, likelyGuesses, MIN_FLAGGED, MIN_TIMED, recommendations, timing, tkpPattern, topicStats } from '../engine/analytics';
+import { fmtDurasi, tempoRows, trikPath } from '../domain/trik';
 import { ProgressBar, SubtestBadge } from './ui';
 import { isGraded } from '../domain/examPackage';
 
@@ -87,6 +88,69 @@ export function TimingCard({ a, questions, practice }: { a: Attempt; questions: 
           )}
         </>
       )}
+    </section>
+  );
+}
+
+/** Bars are drawn to this many seconds, or to the slowest type when it is slower. */
+const TEMPO_SCALE_S = 180;
+
+/**
+ * TIU: average time per question type against the type's target (Tips & Trik TIU), from the time
+ * recorded per question. Types over their target link to their tricks. Shown when TIU was timed.
+ */
+export function TempoCard({ a, questions }: { a: Attempt; questions: Question[] }) {
+  const rows = tempoRows(topicStats(a, questions));
+  if (!rows.length) return null;
+  const scale = Math.max(TEMPO_SCALE_S, ...rows.map((r) => r.avgMs / 1000));
+  const pos = (s: number) => `${(s / scale) * 100}%`;
+  return (
+    <section className="card" aria-labelledby="tempo-title">
+      <h2 id="tempo-title">TIU: waktu per tipe soal</h2>
+      <p className="muted mt-1 text-xs">Rata-rata waktu per soal dibanding target tipe itu (garis tegak). Target hanya saran, bukan aturan resmi.</p>
+      <table className="mt-2 w-full text-sm">
+        <thead>
+          <tr className="text-left text-xs text-slate-500 dark:text-slate-400">
+            <th className="py-1 pr-3 font-semibold">Tipe soal</th>
+            <th className="pr-3 text-right font-semibold">Benar</th>
+            <th className="font-semibold">Rata-rata waktu</th>
+            <th className="w-0">
+              <span className="sr-only">Tindak lanjut</span>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr key={r.topic} className="border-t border-slate-100 dark:border-slate-800">
+              <td className="py-1.5 pr-3">{r.topic}</td>
+              <td className="pr-3 text-right tabular-nums">
+                {r.correct}/{r.total}
+              </td>
+              <td className="min-w-36 py-1.5 sm:min-w-56">
+                <div className="flex items-center gap-2">
+                  <span aria-hidden className="relative h-2 flex-1 rounded-full bg-slate-200 dark:bg-slate-700">
+                    <span className={`absolute inset-y-0 left-0 rounded-full ${r.over ? 'bg-amber-500' : 'bg-tiu'}`} style={{ width: pos(r.avgMs / 1000) }} />
+                    <span className="absolute -inset-y-1 w-0.5 rounded bg-navy dark:bg-slate-100" style={{ left: pos(r.target) }} />
+                  </span>
+                  <span className="w-28 shrink-0 text-xs tabular-nums">
+                    {fmtDurasi(r.avgMs)}
+                    <span className="sr-only">, target {r.target} detik</span>
+                  </span>
+                </div>
+              </td>
+              <td className="pl-2 text-right text-xs whitespace-nowrap">
+                {r.over ? (
+                  <a className="text-brand-600 underline dark:text-brand-300" href={`#${trikPath(r.topic)}`}>
+                    Pelajari trik<span className="sr-only"> {r.topic}</span>
+                  </a>
+                ) : (
+                  <span className="text-lulus">sesuai target</span>
+                )}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </section>
   );
 }

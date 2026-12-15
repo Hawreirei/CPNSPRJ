@@ -32,7 +32,7 @@ test('the report explains the score and the progress page shows the trend', asyn
   const advice = page.locator('section', { hasText: 'Saran untuk latihan berikutnya' });
   await expect(advice).toBeVisible();
   await expect(advice).toContainText('20 soal tidak dijawab.');
-  await expect(page.getByRole('heading', { name: 'Waktu' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Waktu', exact: true })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Ragu-ragu dan tebakan' })).toBeVisible();
   await expect(page.getByText('Butuh minimal 3 jawaban bertanda ragu-ragu', { exact: false })).toBeVisible();
 

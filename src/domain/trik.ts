@@ -146,3 +146,83 @@ export function cobaQuestion(t: Pick<TrikTopik, 'topic' | 'coba'>): Question | u
     updatedAt: 0,
   };
 }
+
+/* ------------------------------------------------------------------ Elsewhere in the app (Fase 2) */
+
+/** The page's data, loaded once and only when a view needs it (it is too big for the first download). */
+let data: Promise<typeof import('../data/trikTiu')> | undefined;
+export const loadTrikTiu = () => (data ??= import('../data/trikTiu'));
+
+/** "2 menit 10 detik", "45 detik". */
+export function fmtDurasi(ms: number): string {
+  const s = Math.max(1, Math.round(ms / 1000));
+  if (s < 60) return `${s} detik`;
+  const m = Math.floor(s / 60);
+  return s % 60 ? `${m} menit ${s % 60} detik` : `${m} menit`;
+}
+
+export interface TrikNudge {
+  topic: string;
+  /** Target seconds for the topic. */
+  target: number;
+  wrong: boolean;
+  slow: boolean;
+  timeMs?: number;
+}
+
+/**
+ * Whether a question's explanation should offer the topic's quick trick: a TIU type the page covers,
+ * answered wrong, slower than its target, or not answered here at all (the bank, the notebook list).
+ * A right answer within the target, or a right one with no time to judge, needs no nudge.
+ */
+export function trikNudge(q: Pick<Question, 'subtest' | 'topic'>, opts: { correct?: boolean; timeMs?: number } = {}): TrikNudge | undefined {
+  if (!hasTrik(q.subtest, q.topic)) return undefined;
+  const target = TEMPO_DETIK[TEMPO[q.topic]];
+  const timeMs = opts.timeMs && opts.timeMs > 0 ? opts.timeMs : undefined;
+  const slow = !!timeMs && timeMs > target * 1000;
+  const wrong = opts.correct === false;
+  if (opts.correct === true && !slow) return undefined;
+  return { topic: q.topic, target, wrong, slow, timeMs };
+}
+
+/** The sentence under the trick: how long the learner took against the target. */
+export function nudgeLine(n: TrikNudge): string {
+  if (n.slow && !n.wrong) return `Jawaban tepat, tetapi memakai ${fmtDurasi(n.timeMs!)}; target tipe ini ${n.target} detik.`;
+  if (n.slow) return `Anda memakai ${fmtDurasi(n.timeMs!)}; target tipe ini ${n.target} detik.`;
+  return `Target tipe ini ${n.target} detik per soal.`;
+}
+
+/** The trick an explanation shows: the type's first, which the page puts first because it works most often. */
+export const headline = (t: TrikTopik): Trik => t.trik[0];
+
+const plain = (s: string) => s.replace(/\*\*/g, '');
+
+/** The written tricks of a type, for the tutor's "Beri trik cepat", so it explains the page's tricks rather than invent its own. */
+export function trikForTutor(t: TrikTopik): string {
+  const lines = [`Urutan kerja: ${t.urutan.join(' → ')}.`];
+  t.trik.forEach((x, i) => lines.push(`Trik ${i + 1}, "${x.title}": ${plain(x.inti)}${x.cepat ? ` Contoh: ${plain(x.cepat.langkah)}` : ''}`));
+  lines.push(`Jebakan: ${t.jebakan.map(plain).join(' ')}`);
+  lines.push(`Target waktu: ${TEMPO_DETIK[TEMPO[t.topic]]} detik per soal.`);
+  return lines.join('\n');
+}
+
+export interface TempoRow {
+  topic: string;
+  total: number;
+  correct: number;
+  avgMs: number;
+  /** Target seconds. */
+  target: number;
+  over: boolean;
+}
+
+/** TIU types of an attempt with their average time against the target, the slowest against its target first. */
+export function tempoRows(stats: { subtest: string; topic: string; total: number; wrong: number; avgMs: number }[]): TempoRow[] {
+  return stats
+    .filter((s) => hasTrik(s.subtest, s.topic) && s.avgMs > 0)
+    .map((s) => {
+      const target = TEMPO_DETIK[TEMPO[s.topic]];
+      return { topic: s.topic, total: s.total, correct: s.total - s.wrong, avgMs: s.avgMs, target, over: s.avgMs > target * 1000 };
+    })
+    .sort((a, b) => b.avgMs / b.target - a.avgMs / a.target);
+}

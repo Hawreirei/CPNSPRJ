@@ -12,7 +12,7 @@ import { attemptQuestions } from '../engine/attempts';
 import { startGeneration } from '../engine/generator';
 import { createFiguralSet, createRemedialSet } from '../engine/sets';
 import { figuralMisses } from '../domain/figuralNames';
-import { Recommendations, TimingCard, TkpCard, UnsureCard } from '../components/Analysis';
+import { Recommendations, TempoCard, TimingCard, TkpCard, UnsureCard } from '../components/Analysis';
 import { CompareCard } from '../components/CompareCard';
 import { earlierExams } from '../domain/compare';
 import { fmtSec } from '../engine/analytics';
@@ -249,6 +249,7 @@ export default function ScoreReport() {
         <TimingCard a={a} questions={questions} practice={practice} />
       </div>
 
+      <TempoCard a={a} questions={questions} />
       <FiguralCard questions={questions} answers={a.answers} />
 
       <div className="grid gap-4 md:grid-cols-2">
@@ -306,6 +307,7 @@ export default function ScoreReport() {
                 passage={one !== undefined || opensGroup(shownQuestions, q) ? 'open' : 'closed'}
                 passageLabel={passageLabel(questions, q)}
                 userAnswer={a.answers[q.id]}
+                timeMs={a.timeSpent[q.id]}
                 onFeedback={() => setFeedbackFor(q)}
                 actions={
                   <Badge tone={isCorrect(q, ans) ? 'green' : 'red'}>

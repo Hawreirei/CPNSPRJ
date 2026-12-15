@@ -17,6 +17,17 @@ export interface Release {
 
 export const CHANGELOG: Release[] = [
   {
+    version: '1.34.0',
+    date: '2026-12-15',
+    items: [
+      'Kartu "Trik cepat" di pembahasan soal TIU yang Anda jawab salah atau lebih lama dari targetnya: trik utama tipe soal itu, waktu yang Anda pakai dibanding target, dan tautan ke semua triknya di Tips & Trik TIU.',
+      'Laporan Skor kini menampilkan waktu rata-rata setiap tipe soal TIU dibanding targetnya, dengan tautan "Pelajari trik" untuk tipe yang terlalu lama.',
+      'Di Buku Kesalahan, memilih alasan "Kehabisan waktu" atau "Salah hitung" pada soal TIU memunculkan saran trik untuk tipe soal itu.',
+      'Tanya AI "Beri trik cepat" untuk soal TIU kini memakai trik tertulis di Tips & Trik TIU, sehingga penjelasannya sama dengan halaman trik dan tidak mengarang trik lain.',
+      'Catatan bertanda Trik di Kamus Rumus TIU menautkan ke trik lengkapnya.',
+    ],
+  },
+  {
     version: '1.33.0',
     date: '2026-12-15',
     items: [

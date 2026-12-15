@@ -12,6 +12,9 @@ import { hasKamus, KAMUS_LOGIC, kamusPath } from '../domain/kamus';
 import { uudRefs } from '../domain/cards';
 import { FIGURAL_RECIPES } from '../domain/figuralNames';
 import { PatternTrace } from './PatternTrace';
+import { TrikCallout } from './TrikCallout';
+import { trikNudge } from '../domain/trik';
+import { feedback } from '../domain/practice';
 
 // The tutor, its prompts and the similar-question generator load only when someone asks.
 const TutorDialog = lazy(() => import('./TutorDialog'));
@@ -29,6 +32,7 @@ export function QuestionCard({
   passage = 'closed',
   passageLabel,
   userAnswer,
+  timeMs,
 }: {
   q: Question;
   index?: number;
@@ -44,6 +48,8 @@ export function QuestionCard({
   passageLabel?: string;
   /** The learner's answer, for the tutor's "why was mine wrong?". */
   userAnswer?: OptionLabel;
+  /** Time the learner spent on it, for the "Trik cepat" card. */
+  timeMs?: number;
 }) {
   const warn = q.flags.some((f) => f.severity === 'warn');
   const rate = wrongRate(stats);
@@ -106,7 +112,7 @@ export function QuestionCard({
 
       {mode === 'kunci' && <KeyLine q={q} />}
 
-      {mode === 'pembahasan' && <Explanation q={q} onFeedback={onFeedback} userAnswer={userAnswer} />}
+      {mode === 'pembahasan' && <Explanation q={q} onFeedback={onFeedback} userAnswer={userAnswer} timeMs={timeMs} />}
 
       {/* Only problems worth acting on; purely informational notes stay hidden. */}
       {showFlags && <FlagList flags={q.flags.filter((f) => f.severity === 'warn' || f.kind === 'math-corrected')} />}
@@ -119,15 +125,22 @@ export function Explanation({
   onFeedback,
   userAnswer,
   onChanged,
+  timeMs,
+  trik = true,
 }: {
   q: Question;
   /** Interactive explanations (not print) offer rating, reporting and the tutor. */
   onFeedback?: () => void;
   userAnswer?: OptionLabel;
+  /** Time spent on the question; with the answer, decides whether the "Trik cepat" card shows. */
+  timeMs?: number;
+  /** False where the page offers the trick its own way (Buku Kesalahan). */
+  trik?: boolean;
   /** For pages that hold their own copy of the questions: called after a note is added or removed. */
   onChanged?: (q: Question) => void;
 }) {
   const [tutorOpen, setTutorOpen] = useState(false);
+  const nudge = onFeedback && trik ? trikNudge(q, { correct: userAnswer ? feedback(q, userAnswer).correct : undefined, timeMs }) : undefined;
   return (
     <div className="mt-3 border-t border-slate-200 pt-3 text-sm dark:border-slate-800">
       <div className="mb-1 font-semibold">Pembahasan {!isGraded(q.subtest) && <span className="font-normal">· Jawaban: {q.answer}</span>}</div>
@@ -149,6 +162,7 @@ export function Explanation({
             ))}
         </div>
       )}
+      {nudge && <TrikCallout nudge={nudge} />}
       {q.subtest === 'TKP' && <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">Skor TKP adalah rasional berbasis nilai pelayanan publik, bukan kunci resmi.</p>}
       {onFeedback && hasKamus(q.subtest, q.topic) && (
         <p className="mt-2 text-xs">
