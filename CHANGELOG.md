@@ -9,6 +9,7 @@ Perubahan yang terasa bagi pengguna, per versi. Berkas ini dibuat dari `src/data
 - Pembahasan soal TWK dan TIU yang baru menjelaskan jebakan di balik setiap pilihan salah.
 - Soal yang pengecohnya masih mudah dibuang ditandai "perlu dicek" dan diperbaiki otomatis setelah set dibuat.
 - Tryout Perdana Edisi 7: pengecoh yang mudah ditebak di kedua set diganti. Akun yang sudah punya edisi lama mendapat Edisi 7 di sampingnya.
+- Tryout Premium 3 sampai 10 diperbarui: pengecoh yang mudah dibuang diganti di semua set (set 3 sampai 6 menjadi Edisi 3, set 7 sampai 10 menjadi Edisi 2), dan muncul di samping edisi lama.
 
 ## 1.29.0 (2026-12-13)
 
