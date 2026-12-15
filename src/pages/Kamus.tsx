@@ -5,6 +5,7 @@ import { isLegacyTopic } from '../domain/blueprint';
 import { KAMUS_LOGIC, KAMUS_TOPICS, kamusPath, type KamusEntry, type KamusTopic } from '../domain/kamus';
 import { startGeneration } from '../engine/generator';
 import { createRemedialSet } from '../engine/sets';
+import { hasTrik, trikPath } from '../domain/trik';
 import { normalizeText } from '../lib/id';
 import { RichText } from '../components/RichText';
 import { PageHeader } from '../components/ui';
@@ -292,6 +293,11 @@ export default function Kamus() {
                   <Link className="btn btn-sm" to="/kisi?sub=TIU">
                     Lihat di Kisi-kisi
                   </Link>
+                  {hasTrik('TIU', topic) && (
+                    <Link className="btn btn-sm" to={trikPath(topic)}>
+                      Tips & trik
+                    </Link>
+                  )}
                   {!old(topic) && (
                     <button type="button" className="btn btn-primary btn-sm" disabled={busy} onClick={() => void practise()}>
                       {busy ? 'Menyiapkan…' : `Latihan ${PRACTICE_SIZE} soal ${topic}`}

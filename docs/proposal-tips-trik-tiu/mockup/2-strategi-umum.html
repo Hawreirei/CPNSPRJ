@@ -5,47 +5,196 @@
     <title>Mockup 2: Tips &amp; Trik TIU, Strategi umum</title>
     <link rel="stylesheet" href="app.css" />
     <style>
-      .cols { grid-template-columns: 190px minmax(0, 1fr); }
-      .grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 14px; margin-top: 14px; }
-      .c { background: #fff; border: 1px solid var(--s200); border-radius: 14px; padding: 13px 16px 14px; }
-      .c h3 { font-size: 15.5px; font-weight: 800; margin-bottom: 8px; }
-      .c p, .c li { font-size: 12.8px; line-height: 1.5; color: var(--s700); }
-      .time { display: flex; height: 34px; border-radius: 8px; overflow: hidden; font-size: 11.5px; font-weight: 800; color: #fff; }
-      .time div { display: flex; align-items: center; justify-content: center; flex-direction: column; line-height: 1.1; }
-      .time small { font-weight: 600; font-size: 10px; opacity: .9; }
-      .scale { display: flex; justify-content: space-between; font-size: 10.5px; color: var(--s500); margin: 3px 2px 10px; }
-      table { width: 100%; border-collapse: collapse; font-size: 12.3px; }
-      td, th { padding: 5px 6px; border-top: 1px solid var(--s100); text-align: left; vertical-align: top; }
-      th { font-size: 11px; color: var(--s600); text-transform: uppercase; letter-spacing: .3px; border-top: 0; }
-      td.r, th.r { text-align: right; white-space: nowrap; }
-      .lap { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-      .lap div { border-radius: 10px; padding: 9px 10px; font-size: 12px; line-height: 1.4; }
-      .lap b { display: block; font-size: 12.5px; margin-bottom: 2px; }
-      .score { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center; margin-bottom: 9px; }
-      .score div { border: 1px solid var(--s200); border-radius: 10px; padding: 7px 4px; font-size: 11.5px; color: var(--s600); }
-      .score b { display: block; font-size: 22px; color: var(--navy); }
-      .jurus { counter-reset: j; list-style: none; }
-      .jurus li { counter-increment: j; position: relative; padding-left: 28px; margin-top: 7px; }
-      .jurus li::before { content: counter(j); position: absolute; left: 0; top: 1px; width: 19px; height: 19px; border-radius: 50%; background: var(--tint); color: var(--tiu); font-weight: 800; font-size: 11px; display: flex; align-items: center; justify-content: center; }
-      .jurus b { color: var(--navy); }
-      .segs { display: grid; grid-template-columns: repeat(35, 1fr); gap: 2px; margin-top: 8px; }
-      .segs i { height: 14px; border-radius: 2px; }
-      .segl { position: relative; height: 16px; font-size: 10.5px; font-weight: 700; color: var(--s600); }
-      .segl span { position: absolute; top: 3px; border-left: 1.5px solid var(--navy); padding-left: 3px; white-space: nowrap; }
-      .warn { background: var(--amber-bg); border-color: #f2dca6; }
-      .warn h3 { color: var(--amber); }
+      .cols {
+        grid-template-columns: 190px minmax(0, 1fr);
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 1.15fr 1fr;
+        gap: 14px;
+        margin-top: 14px;
+      }
+      .c {
+        background: #fff;
+        border: 1px solid var(--s200);
+        border-radius: 14px;
+        padding: 13px 16px 14px;
+      }
+      .c h3 {
+        font-size: 15.5px;
+        font-weight: 800;
+        margin-bottom: 8px;
+      }
+      .c p,
+      .c li {
+        font-size: 12.8px;
+        line-height: 1.5;
+        color: var(--s700);
+      }
+      .time {
+        display: flex;
+        height: 34px;
+        border-radius: 8px;
+        overflow: hidden;
+        font-size: 11.5px;
+        font-weight: 800;
+        color: #fff;
+      }
+      .time div {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        line-height: 1.1;
+      }
+      .time small {
+        font-weight: 600;
+        font-size: 10px;
+        opacity: 0.9;
+      }
+      .scale {
+        display: flex;
+        justify-content: space-between;
+        font-size: 10.5px;
+        color: var(--s500);
+        margin: 3px 2px 10px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 12.3px;
+      }
+      td,
+      th {
+        padding: 5px 6px;
+        border-top: 1px solid var(--s100);
+        text-align: left;
+        vertical-align: top;
+      }
+      th {
+        font-size: 11px;
+        color: var(--s600);
+        text-transform: uppercase;
+        letter-spacing: 0.3px;
+        border-top: 0;
+      }
+      td.r,
+      th.r {
+        text-align: right;
+        white-space: nowrap;
+      }
+      .lap {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+      }
+      .lap div {
+        border-radius: 10px;
+        padding: 9px 10px;
+        font-size: 12px;
+        line-height: 1.4;
+      }
+      .lap b {
+        display: block;
+        font-size: 12.5px;
+        margin-bottom: 2px;
+      }
+      .score {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+        text-align: center;
+        margin-bottom: 9px;
+      }
+      .score div {
+        border: 1px solid var(--s200);
+        border-radius: 10px;
+        padding: 7px 4px;
+        font-size: 11.5px;
+        color: var(--s600);
+      }
+      .score b {
+        display: block;
+        font-size: 22px;
+        color: var(--navy);
+      }
+      .jurus {
+        counter-reset: j;
+        list-style: none;
+      }
+      .jurus li {
+        counter-increment: j;
+        position: relative;
+        padding-left: 28px;
+        margin-top: 7px;
+      }
+      .jurus li::before {
+        content: counter(j);
+        position: absolute;
+        left: 0;
+        top: 1px;
+        width: 19px;
+        height: 19px;
+        border-radius: 50%;
+        background: var(--tint);
+        color: var(--tiu);
+        font-weight: 800;
+        font-size: 11px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .jurus b {
+        color: var(--navy);
+      }
+      .segs {
+        display: grid;
+        grid-template-columns: repeat(35, 1fr);
+        gap: 2px;
+        margin-top: 8px;
+      }
+      .segs i {
+        height: 14px;
+        border-radius: 2px;
+      }
+      .segl {
+        position: relative;
+        height: 16px;
+        font-size: 10.5px;
+        font-weight: 700;
+        color: var(--s600);
+      }
+      .segl span {
+        position: absolute;
+        top: 3px;
+        border-left: 1.5px solid var(--navy);
+        padding-left: 3px;
+        white-space: nowrap;
+      }
+      .warn {
+        background: var(--amber-bg);
+        border-color: #f2dca6;
+      }
+      .warn h3 {
+        color: var(--amber);
+      }
     </style>
   </head>
   <body data-on="Tips &amp; Trik TIU" data-topic="Strategi umum">
     <aside class="side"></aside>
     <main class="main">
       <h1>Tips &amp; Trik TIU</h1>
-      <p class="sub">Cara mengenali dan mengerjakan setiap tipe soal TIU dengan cepat, dengan contoh yang sudah dihitung ulang aplikasi. Disusun manual, bukan oleh AI; bukan materi resmi BKN.</p>
+      <p class="sub">
+        Cara mengenali dan mengerjakan setiap tipe soal TIU dengan cepat, dengan contoh yang sudah dihitung ulang aplikasi. Disusun manual, bukan oleh AI; bukan materi resmi BKN.
+      </p>
       <div class="cols">
         <nav class="tl"></nav>
         <section>
           <div class="head">
-            <div><h2>Strategi umum TIU</h2><div class="meta" style="margin-top: 3px">Berlaku untuk semua tipe soal. Baca sekali sebelum simulasi pertama.</div></div>
+            <div>
+              <h2>Strategi umum TIU</h2>
+              <div class="meta" style="margin-top: 3px">Berlaku untuk semua tipe soal. Baca sekali sebelum simulasi pertama.</div>
+            </div>
             <div class="act"><span class="btn">Atur waktu di Simulasi</span><span class="btn pri">Simulasi TIU 35 soal</span></div>
           </div>
 
@@ -58,23 +207,69 @@
                 <div style="flex: 30; background: var(--tkp)">TKP<small>30 mnt</small></div>
                 <div style="flex: 10; background: var(--s400)">cek<small>10</small></div>
               </div>
-<div style="height: 10px"></div>
+              <div style="height: 10px"></div>
               <table>
-                <tr><th>Tempo</th><th>Tipe soal</th><th class="r">Soal</th><th class="r">Per soal</th></tr>
-                <tr><td><span class="tempo t-kilat">KILAT</span></td><td>Silogisme, Aritmetika, Pasangan Bernilai Sama, Nilai Paling Mendekati, Selisih Kuadrat, Deret Angka</td><td class="r">10</td><td class="r">35 dtk</td></tr>
-                <tr><td><span class="tempo t-sedang">SEDANG</span></td><td>Penalaran Induktif, Tabel Angka, Perbandingan Kuantitatif, Pekerjaan &amp; Kran, tiga tipe figural</td><td class="r">20</td><td class="r">70 dtk</td></tr>
-                <tr><td><span class="tempo t-berat">BERAT</span></td><td>Penalaran Analitis, Soal Cerita, Analisis Data</td><td class="r">5</td><td class="r">2 mnt</td></tr>
-                <tr><td></td><td><b>Total TIU</b></td><td class="r"><b>35</b></td><td class="r"><b>±39 mnt</b></td></tr>
+                <tr>
+                  <th>Tempo</th>
+                  <th>Tipe soal</th>
+                  <th class="r">Soal</th>
+                  <th class="r">Per soal</th>
+                </tr>
+                <tr>
+                  <td><span class="tempo t-kilat">KILAT</span></td>
+                  <td>Silogisme, Aritmetika, Pasangan Bernilai Sama, Nilai Paling Mendekati, Selisih Kuadrat, Deret Angka</td>
+                  <td class="r">10</td>
+                  <td class="r">35 dtk</td>
+                </tr>
+                <tr>
+                  <td><span class="tempo t-sedang">SEDANG</span></td>
+                  <td>Penalaran Induktif, Tabel Angka, Perbandingan Kuantitatif, Pekerjaan &amp; Kran, tiga tipe figural</td>
+                  <td class="r">20</td>
+                  <td class="r">70 dtk</td>
+                </tr>
+                <tr>
+                  <td><span class="tempo t-berat">BERAT</span></td>
+                  <td>Penalaran Analitis, Soal Cerita, Analisis Data</td>
+                  <td class="r">5</td>
+                  <td class="r">2 mnt</td>
+                </tr>
+                <tr>
+                  <td></td>
+                  <td><b>Total TIU</b></td>
+                  <td class="r"><b>35</b></td>
+                  <td class="r"><b>±39 mnt</b></td>
+                </tr>
               </table>
             </div>
 
             <div class="c">
               <h3>Tidak ada nilai minus</h3>
-              <div class="score"><div><b>5</b>benar</div><div><b>0</b>salah</div><div><b>0</b>kosong</div></div>
-              <p>Menebak tidak pernah merugikan. Tebak <b>terarah</b>: coret dua opsi yang pasti salah, peluang benar naik dari 1 dari 5 menjadi 1 dari 3, rata-rata 1,7 poin per soal, bukan 1.</p>
+              <div class="score">
+                <div><b>5</b>benar</div>
+                <div><b>0</b>salah</div>
+                <div><b>0</b>kosong</div>
+              </div>
+              <p>
+                Menebak tidak pernah merugikan. Tebak <b>terarah</b>: coret dua opsi yang pasti salah, peluang benar naik dari 1 dari 5 menjadi 1 dari 3, rata-rata 1,7 poin per
+                soal, bukan 1.
+              </p>
               <p style="margin-top: 10px">Ambang TIU 80 = <b>16 soal benar</b> dari 35. Target aman: 20 benar.</p>
-              <div class="segs"><i style="background:var(--lulus)"></i><i style="background:var(--lulus)"></i><i style="background:var(--lulus)"></i><i style="background:var(--lulus)"></i><i style="background:var(--lulus)"></i><i style="background:var(--lulus)"></i><i style="background:var(--lulus)"></i><i style="background:var(--lulus)"></i><i style="background:var(--lulus)"></i><i style="background:var(--lulus)"></i><i style="background:var(--lulus)"></i><i style="background:var(--lulus)"></i><i style="background:var(--lulus)"></i><i style="background:var(--lulus)"></i><i style="background:var(--lulus)"></i><i style="background:var(--lulus)"></i><i style="background:#9fd3b4"></i><i style="background:#9fd3b4"></i><i style="background:#9fd3b4"></i><i style="background:#9fd3b4"></i><i style="background:var(--s200)"></i><i style="background:var(--s200)"></i><i style="background:var(--s200)"></i><i style="background:var(--s200)"></i><i style="background:var(--s200)"></i><i style="background:var(--s200)"></i><i style="background:var(--s200)"></i><i style="background:var(--s200)"></i><i style="background:var(--s200)"></i><i style="background:var(--s200)"></i><i style="background:var(--s200)"></i><i style="background:var(--s200)"></i><i style="background:var(--s200)"></i><i style="background:var(--s200)"></i><i style="background:var(--s200)"></i></div>
-              <div class="segl"><span style="left: calc(16 / 35 * 100% - 1px); transform: translateX(-100%); border-left: 0; border-right: 1.5px solid var(--navy); padding: 0 3px 0 0">ambang · 16</span><span style="left: calc(20 / 35 * 100%)">20 · aman</span></div>
+              <div class="segs">
+                <i style="background: var(--lulus)"></i><i style="background: var(--lulus)"></i><i style="background: var(--lulus)"></i><i style="background: var(--lulus)"></i
+                ><i style="background: var(--lulus)"></i><i style="background: var(--lulus)"></i><i style="background: var(--lulus)"></i><i style="background: var(--lulus)"></i
+                ><i style="background: var(--lulus)"></i><i style="background: var(--lulus)"></i><i style="background: var(--lulus)"></i><i style="background: var(--lulus)"></i
+                ><i style="background: var(--lulus)"></i><i style="background: var(--lulus)"></i><i style="background: var(--lulus)"></i><i style="background: var(--lulus)"></i
+                ><i style="background: #9fd3b4"></i><i style="background: #9fd3b4"></i><i style="background: #9fd3b4"></i><i style="background: #9fd3b4"></i
+                ><i style="background: var(--s200)"></i><i style="background: var(--s200)"></i><i style="background: var(--s200)"></i><i style="background: var(--s200)"></i
+                ><i style="background: var(--s200)"></i><i style="background: var(--s200)"></i><i style="background: var(--s200)"></i><i style="background: var(--s200)"></i
+                ><i style="background: var(--s200)"></i><i style="background: var(--s200)"></i><i style="background: var(--s200)"></i><i style="background: var(--s200)"></i
+                ><i style="background: var(--s200)"></i><i style="background: var(--s200)"></i><i style="background: var(--s200)"></i>
+              </div>
+              <div class="segl">
+                <span style="left: calc(16 / 35 * 100% - 1px); transform: translateX(-100%); border-left: 0; border-right: 1.5px solid var(--navy); padding: 0 3px 0 0"
+                  >ambang · 16</span
+                ><span style="left: calc(20 / 35 * 100%)">20 · aman</span>
+              </div>
             </div>
 
             <div class="c">
@@ -84,7 +279,9 @@
                 <div style="background: var(--amber-bg)"><b>2 · Sedang</b>Kembali ke soal bertanda ragu yang tipenya sedang.</div>
                 <div style="background: var(--red-bg)"><b>3 · Berat</b>Sisa waktu untuk analitis dan soal cerita panjang. Tidak ada yang kosong.</div>
               </div>
-              <p style="margin-top: 8px">Bila sebuah soal melewati dua kali targetnya, tebak terarah dan pindah. Latih kebiasaan ini di Simulasi; Laporan Skor menunjukkan soal yang paling lama.</p>
+              <p style="margin-top: 8px">
+                Bila sebuah soal melewati dua kali targetnya, tebak terarah dan pindah. Latih kebiasaan ini di Simulasi; Laporan Skor menunjukkan soal yang paling lama.
+              </p>
             </div>
 
             <div class="c">
@@ -100,7 +297,10 @@
 
             <div class="c warn" style="grid-column: 1 / -1; padding: 10px 16px">
               <h3 style="margin-bottom: 3px">Kapan trik tidak cukup</h3>
-              <p>Soal sulit sengaja dibuat lolos dari trik cepat: angka satuan pengecohnya sama, atau opsinya berjarak rapat. Trik mencoret opsi, tetapi jalankan urutan kerja sampai satu opsi tersisa.</p>
+              <p>
+                Soal sulit sengaja dibuat lolos dari trik cepat: angka satuan pengecohnya sama, atau opsinya berjarak rapat. Trik mencoret opsi, tetapi jalankan urutan kerja sampai
+                satu opsi tersisa.
+              </p>
             </div>
           </div>
         </section>

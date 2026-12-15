@@ -8,6 +8,7 @@ import { MATERI_TWK } from '../data/materiTwk';
 import { db, useSettings } from '../db';
 import { SUBTEST_NAMES } from '../domain/blueprint';
 import { kamusPath, KAMUS_TOPICS, type KamusTopic } from '../domain/kamus';
+import { trikPath } from '../domain/trik';
 import { SUBTESTS, type Subtest } from '../domain/types';
 import { topicMastery, type TopicMastery } from '../engine/analytics';
 import { startGeneration } from '../engine/generator';
@@ -248,6 +249,11 @@ function MateriCard({ m, mastery, busy, disabled, onPractise }: { m: SubMateri; 
             Kamus: {t}
           </Link>
         ))}
+        {m.links?.trik && (
+          <Link className="btn" to={trikPath(m.links.trik)}>
+            Tips & trik
+          </Link>
+        )}
         {m.links?.pola && (
           <Link className="btn" to={polaPath(m.links.pola)}>
             Pola jawaban

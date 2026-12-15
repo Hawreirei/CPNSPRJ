@@ -5,44 +5,251 @@
     <title>Mockup 4: Trik di pembahasan, Laporan Skor, dan Buku Kesalahan</title>
     <link rel="stylesheet" href="app.css" />
     <style>
-      body { display: block; height: 690px; background: var(--canvas); padding: 28px 34px; }
-      .board { align-items: start; display: grid; grid-template-columns: 1.1fr 1fr; grid-template-rows: auto auto; gap: 18px 22px; }
-      .cap { font-size: 12px; font-weight: 800; letter-spacing: .4px; text-transform: uppercase; color: var(--brand-600); margin-bottom: 7px; display: flex; gap: 8px; align-items: center; }
-      .cap i { font-style: normal; background: var(--brand-600); color: #fff; width: 20px; height: 20px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; }
-      .card { padding: 16px 18px; }
-      .qh { display: flex; gap: 8px; align-items: center; font-size: 12px; color: var(--s600); }
-      .pill { font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 99px; background: var(--tint); color: var(--tiu); }
-      .q { font-size: 14.5px; line-height: 1.55; margin: 8px 0 8px; }
-      .opt { display: grid; grid-template-columns: 24px 1fr auto; gap: 6px; padding: 6px 9px; border-radius: 8px; font-size: 13.5px; border: 1px solid var(--s200); margin-top: 5px; align-items: center; }
-      .opt.w { border-color: #f0b8b0; background: var(--red-bg); }
-      .opt.r { border-color: #9fd3b4; background: #e3f4ea; }
-      .opt small { font-size: 11px; font-weight: 700; }
-      .pb { margin-top: 10px; border-top: 1px solid var(--s200); padding-top: 9px; font-size: 13px; line-height: 1.55; color: var(--s700); }
-      .pb .lbl { display: block; margin-bottom: 3px; }
-      .tc { margin-top: 10px; border: 1.5px solid var(--tiu); border-radius: 12px; background: var(--tint); padding: 10px 13px; display: grid; grid-template-columns: 30px 1fr; gap: 10px; }
-      .tc .ic { width: 30px; height: 30px; border-radius: 8px; background: var(--tiu); display: flex; align-items: center; justify-content: center; }
-      .tc .ic svg { width: 17px; height: 17px; fill: var(--kuning); }
-      .tc h4 { font-size: 13.5px; font-weight: 800; color: var(--navy); }
-      .tc p { font-size: 12.5px; line-height: 1.45; color: var(--s700); margin-top: 2px; }
-      .tc .row { display: flex; gap: 6px; margin-top: 7px; flex-wrap: wrap; }
-      .new { outline: 2px dashed var(--kuning); outline-offset: 3px; border-radius: 12px; }
-      .tag { position: absolute; transform: translate(-6px, -12px); background: var(--kuning); color: var(--navy); font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 99px; }
-      table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-top: 6px; }
-      th, td { text-align: left; padding: 6px 6px; border-top: 1px solid var(--s100); }
-      th { font-size: 10.5px; text-transform: uppercase; color: var(--s600); border-top: 0; letter-spacing: .3px; }
-      td.r, th.r { text-align: right; }
-      .tb { display: flex; align-items: center; gap: 6px; }
-      .tb .bar { width: 90px; height: 7px; background: var(--s100); border-radius: 4px; position: relative; }
-      .tb .bar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 4px; }
-      .tb .bar b { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--navy); }
-      .lk { color: var(--brand-600); font-weight: 700; text-decoration: underline; font-size: 12px; white-space: nowrap; }
-      h3 { font-size: 16px; font-weight: 800; }
-      .muted { font-size: 12px; color: var(--s600); }
-      .chips { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 8px; }
-      .chips span { font-size: 11.5px; font-weight: 600; border: 1px solid var(--s300); border-radius: 99px; padding: 3px 9px; background: #fff; }
-      .chips span.on { background: var(--navy); color: #fff; border-color: var(--navy); }
-      .tut { display: grid; grid-template-columns: 1fr; gap: 6px; margin-top: 8px; }
-      .tut .m { font-size: 12.5px; line-height: 1.5; padding: 8px 11px; border-radius: 10px; }
+      body {
+        display: block;
+        height: 690px;
+        background: var(--canvas);
+        padding: 28px 34px;
+      }
+      .board {
+        align-items: start;
+        display: grid;
+        grid-template-columns: 1.1fr 1fr;
+        grid-template-rows: auto auto;
+        gap: 18px 22px;
+      }
+      .cap {
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 0.4px;
+        text-transform: uppercase;
+        color: var(--brand-600);
+        margin-bottom: 7px;
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      .cap i {
+        font-style: normal;
+        background: var(--brand-600);
+        color: #fff;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 11px;
+      }
+      .card {
+        padding: 16px 18px;
+      }
+      .qh {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        font-size: 12px;
+        color: var(--s600);
+      }
+      .pill {
+        font-size: 11px;
+        font-weight: 800;
+        padding: 2px 8px;
+        border-radius: 99px;
+        background: var(--tint);
+        color: var(--tiu);
+      }
+      .q {
+        font-size: 14.5px;
+        line-height: 1.55;
+        margin: 8px 0 8px;
+      }
+      .opt {
+        display: grid;
+        grid-template-columns: 24px 1fr auto;
+        gap: 6px;
+        padding: 6px 9px;
+        border-radius: 8px;
+        font-size: 13.5px;
+        border: 1px solid var(--s200);
+        margin-top: 5px;
+        align-items: center;
+      }
+      .opt.w {
+        border-color: #f0b8b0;
+        background: var(--red-bg);
+      }
+      .opt.r {
+        border-color: #9fd3b4;
+        background: #e3f4ea;
+      }
+      .opt small {
+        font-size: 11px;
+        font-weight: 700;
+      }
+      .pb {
+        margin-top: 10px;
+        border-top: 1px solid var(--s200);
+        padding-top: 9px;
+        font-size: 13px;
+        line-height: 1.55;
+        color: var(--s700);
+      }
+      .pb .lbl {
+        display: block;
+        margin-bottom: 3px;
+      }
+      .tc {
+        margin-top: 10px;
+        border: 1.5px solid var(--tiu);
+        border-radius: 12px;
+        background: var(--tint);
+        padding: 10px 13px;
+        display: grid;
+        grid-template-columns: 30px 1fr;
+        gap: 10px;
+      }
+      .tc .ic {
+        width: 30px;
+        height: 30px;
+        border-radius: 8px;
+        background: var(--tiu);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .tc .ic svg {
+        width: 17px;
+        height: 17px;
+        fill: var(--kuning);
+      }
+      .tc h4 {
+        font-size: 13.5px;
+        font-weight: 800;
+        color: var(--navy);
+      }
+      .tc p {
+        font-size: 12.5px;
+        line-height: 1.45;
+        color: var(--s700);
+        margin-top: 2px;
+      }
+      .tc .row {
+        display: flex;
+        gap: 6px;
+        margin-top: 7px;
+        flex-wrap: wrap;
+      }
+      .new {
+        outline: 2px dashed var(--kuning);
+        outline-offset: 3px;
+        border-radius: 12px;
+      }
+      .tag {
+        position: absolute;
+        transform: translate(-6px, -12px);
+        background: var(--kuning);
+        color: var(--navy);
+        font-size: 10px;
+        font-weight: 800;
+        padding: 2px 7px;
+        border-radius: 99px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 12.5px;
+        margin-top: 6px;
+      }
+      th,
+      td {
+        text-align: left;
+        padding: 6px 6px;
+        border-top: 1px solid var(--s100);
+      }
+      th {
+        font-size: 10.5px;
+        text-transform: uppercase;
+        color: var(--s600);
+        border-top: 0;
+        letter-spacing: 0.3px;
+      }
+      td.r,
+      th.r {
+        text-align: right;
+      }
+      .tb {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .tb .bar {
+        width: 90px;
+        height: 7px;
+        background: var(--s100);
+        border-radius: 4px;
+        position: relative;
+      }
+      .tb .bar i {
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        border-radius: 4px;
+      }
+      .tb .bar b {
+        position: absolute;
+        top: -3px;
+        bottom: -3px;
+        width: 2px;
+        background: var(--navy);
+      }
+      .lk {
+        color: var(--brand-600);
+        font-weight: 700;
+        text-decoration: underline;
+        font-size: 12px;
+        white-space: nowrap;
+      }
+      h3 {
+        font-size: 16px;
+        font-weight: 800;
+      }
+      .muted {
+        font-size: 12px;
+        color: var(--s600);
+      }
+      .chips {
+        display: flex;
+        gap: 5px;
+        flex-wrap: wrap;
+        margin-top: 8px;
+      }
+      .chips span {
+        font-size: 11.5px;
+        font-weight: 600;
+        border: 1px solid var(--s300);
+        border-radius: 99px;
+        padding: 3px 9px;
+        background: #fff;
+      }
+      .chips span.on {
+        background: var(--navy);
+        color: #fff;
+        border-color: var(--navy);
+      }
+      .tut {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 6px;
+        margin-top: 8px;
+      }
+      .tut .m {
+        font-size: 12.5px;
+        line-height: 1.5;
+        padding: 8px 11px;
+        border-radius: 10px;
+      }
     </style>
   </head>
   <body>
@@ -65,7 +272,9 @@
           <div class="new" style="margin-top: 12px">
             <span class="tag">BARU</span>
             <div class="tc" style="margin-top: 0">
-              <div class="ic"><svg viewBox="0 0 20 20"><path d="M11 2L4 11h5l-1 7 7-9h-5z" /></svg></div>
+              <div class="ic">
+                <svg viewBox="0 0 20 20"><path d="M11 2L4 11h5l-1 7 7-9h-5z" /></svg>
+              </div>
               <div>
                 <h4>Trik cepat: banding silang · ±10 detik</h4>
                 <p>Bandingkan 3 × 9 = <b>27</b> dengan 4 × 7 = <b>28</b>. Tidak perlu menyamakan penyebut. Anda memakai 2 menit 10 detik; target tipe ini 70 detik.</p>
@@ -78,7 +287,9 @@
             <div style="border: 1px solid var(--s200); border-radius: 12px; padding: 10px 12px">
               <div class="muted" style="font-weight: 700">Tanya AI · Beri trik cepat</div>
               <div class="tut">
-                <div class="m" style="background: var(--s50)">Pakai banding silang seperti di Tips &amp; Trik TIU (Trik 1): kalikan pembilang P dengan penyebut Q, dan sebaliknya. 27 &lt; 28, jadi P &lt; Q…</div>
+                <div class="m" style="background: var(--s50)">
+                  Pakai banding silang seperti di Tips &amp; Trik TIU (Trik 1): kalikan pembilang P dengan penyebut Q, dan sebaliknya. 27 &lt; 28, jadi P &lt; Q…
+                </div>
               </div>
               <p class="muted" style="margin-top: 6px">Tutor menerima trik tertulis untuk topik ini, jadi jawabannya tidak mengarang trik baru.</p>
             </div>
@@ -87,45 +298,100 @@
       </div>
 
       <div style="display: flex; flex-direction: column; gap: 22px">
-      <div>
-        <div class="cap"><i>2</i>Laporan Skor: waktu per tipe soal dan target</div>
-        <div class="card new">
-          <span class="tag">BARU</span>
-          <div style="display: flex; justify-content: space-between; align-items: baseline"><h3>TIU: tipe yang paling memakan waktu</h3><span class="muted">garis hitam = target, panjang batang 3 menit</span></div>
-          <table>
-            <tr><th>Tipe soal</th><th>Benar</th><th>Rata-rata waktu</th><th></th></tr>
-            <tr><td>Perbandingan Kuantitatif</td><td>1/4</td><td><div class="tb"><div class="bar"><i style="width: 78%; background: var(--red)"></i><b style="left: 39%"></b></div>2 mnt 20</div></td><td class="r"><span class="lk">Pelajari trik</span></td></tr>
-            <tr><td>Penalaran Analitis</td><td>2/3</td><td><div class="tb"><div class="bar"><i style="width: 81%; background: #e0a100"></i><b style="left: 67%"></b></div>2 mnt 25</div></td><td class="r"><span class="lk">Pelajari trik</span></td></tr>
-            <tr><td>Pasangan Bernilai Sama</td><td>0/1</td><td><div class="tb"><div class="bar"><i style="width: 50%; background: var(--red)"></i><b style="left: 19%"></b></div>1 mnt 30</div></td><td class="r"><span class="lk">Pelajari trik</span></td></tr>
-            <tr><td>Deret Angka</td><td>3/3</td><td><div class="tb"><div class="bar"><i style="width: 16%; background: var(--lulus)"></i><b style="left: 19%"></b></div>28 dtk</div></td><td class="r"><span class="muted">sesuai target</span></td></tr>
-          </table>
-          <p class="muted" style="margin-top: 8px">Dilengkapi baris yang sudah ada di Laporan Skor (topik lemah, soal paling lama). Hanya muncul bila set memuat soal TIU.</p>
-        </div>
-      </div>
-
-      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 18px">
         <div>
-          <div class="cap"><i>3</i>Buku Kesalahan</div>
-          <div class="card">
-            <div class="muted">Alasan salah (opsional)</div>
-            <div class="chips"><span>Salah konsep</span><span>Salah hitung</span><span>Terburu-buru</span><span class="on">Kehabisan waktu</span></div>
-            <div class="tc new" style="margin-top: 12px">
-              <span class="tag">BARU</span>
-              <div class="ic"><svg viewBox="0 0 20 20"><path d="M11 2L4 11h5l-1 7 7-9h-5z" /></svg></div>
-              <div><h4>Ada cara lebih cepat</h4><p>Tipe Pasangan Bernilai Sama punya 4 trik. Mulai dari "Angka satuan dulu".</p></div>
+          <div class="cap"><i>2</i>Laporan Skor: waktu per tipe soal dan target</div>
+          <div class="card new">
+            <span class="tag">BARU</span>
+            <div style="display: flex; justify-content: space-between; align-items: baseline">
+              <h3>TIU: tipe yang paling memakan waktu</h3>
+              <span class="muted">garis hitam = target, panjang batang 3 menit</span>
+            </div>
+            <table>
+              <tr>
+                <th>Tipe soal</th>
+                <th>Benar</th>
+                <th>Rata-rata waktu</th>
+                <th></th>
+              </tr>
+              <tr>
+                <td>Perbandingan Kuantitatif</td>
+                <td>1/4</td>
+                <td>
+                  <div class="tb">
+                    <div class="bar"><i style="width: 78%; background: var(--red)"></i><b style="left: 39%"></b></div>
+                    2 mnt 20
+                  </div>
+                </td>
+                <td class="r"><span class="lk">Pelajari trik</span></td>
+              </tr>
+              <tr>
+                <td>Penalaran Analitis</td>
+                <td>2/3</td>
+                <td>
+                  <div class="tb">
+                    <div class="bar"><i style="width: 81%; background: #e0a100"></i><b style="left: 67%"></b></div>
+                    2 mnt 25
+                  </div>
+                </td>
+                <td class="r"><span class="lk">Pelajari trik</span></td>
+              </tr>
+              <tr>
+                <td>Pasangan Bernilai Sama</td>
+                <td>0/1</td>
+                <td>
+                  <div class="tb">
+                    <div class="bar"><i style="width: 50%; background: var(--red)"></i><b style="left: 19%"></b></div>
+                    1 mnt 30
+                  </div>
+                </td>
+                <td class="r"><span class="lk">Pelajari trik</span></td>
+              </tr>
+              <tr>
+                <td>Deret Angka</td>
+                <td>3/3</td>
+                <td>
+                  <div class="tb">
+                    <div class="bar"><i style="width: 16%; background: var(--lulus)"></i><b style="left: 19%"></b></div>
+                    28 dtk
+                  </div>
+                </td>
+                <td class="r"><span class="muted">sesuai target</span></td>
+              </tr>
+            </table>
+            <p class="muted" style="margin-top: 8px">Dilengkapi baris yang sudah ada di Laporan Skor (topik lemah, soal paling lama). Hanya muncul bila set memuat soal TIU.</p>
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 18px">
+          <div>
+            <div class="cap"><i>3</i>Buku Kesalahan</div>
+            <div class="card">
+              <div class="muted">Alasan salah (opsional)</div>
+              <div class="chips"><span>Salah konsep</span><span>Salah hitung</span><span>Terburu-buru</span><span class="on">Kehabisan waktu</span></div>
+              <div class="tc new" style="margin-top: 12px">
+                <span class="tag">BARU</span>
+                <div class="ic">
+                  <svg viewBox="0 0 20 20"><path d="M11 2L4 11h5l-1 7 7-9h-5z" /></svg>
+                </div>
+                <div>
+                  <h4>Ada cara lebih cepat</h4>
+                  <p>Tipe Pasangan Bernilai Sama punya 4 trik. Mulai dari "Angka satuan dulu".</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="cap"><i>4</i>Kisi-kisi SKD dan Kamus</div>
+            <div class="card">
+              <div style="font-weight: 800; font-size: 14px">Berhitung <span class="muted">· 4 soal</span></div>
+              <p class="muted" style="margin-top: 3px">Operasi setara: pecahan, desimal, dan persen; a² − b².</p>
+              <div class="chips">
+                <span>Latihan 10 soal</span><span>Kamus Rumus</span><span class="on new" style="background: var(--tiu); border-color: var(--tiu)">Tips &amp; Trik</span>
+              </div>
+              <p class="muted" style="margin-top: 10px">Di Kamus, setiap rumus bertanda "Trik" menautkan ke trik lengkapnya, dan sebaliknya.</p>
             </div>
           </div>
         </div>
-        <div>
-          <div class="cap"><i>4</i>Kisi-kisi SKD dan Kamus</div>
-          <div class="card">
-            <div style="font-weight: 800; font-size: 14px">Berhitung <span class="muted">· 4 soal</span></div>
-            <p class="muted" style="margin-top: 3px">Operasi setara: pecahan, desimal, dan persen; a² − b².</p>
-            <div class="chips"><span>Latihan 10 soal</span><span>Kamus Rumus</span><span class="on new" style="background: var(--tiu); border-color: var(--tiu)">Tips &amp; Trik</span></div>
-            <p class="muted" style="margin-top: 10px">Di Kamus, setiap rumus bertanda "Trik" menautkan ke trik lengkapnya, dan sebaliknya.</p>
-          </div>
-        </div>
-      </div>
       </div>
     </div>
   </body>

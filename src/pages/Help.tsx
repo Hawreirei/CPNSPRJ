@@ -86,6 +86,11 @@ export default function Help() {
             topik yang cocok menautkan ke topik kamusnya.
           </li>
           <li>
+            <b>Tips &amp; Trik TIU</b>: untuk 16 tipe soal TIU, cara mengenalinya, urutan kerja, trik yang menghemat waktu (cara biasa dibanding cara cepat), jebakan, dan target
+            waktu per soal. Mulai dari Strategi umum untuk pembagian waktu dan urutan mengerjakan. Setiap tipe punya satu soal untuk dicoba dengan penghitung waktu; soal gambar,
+            tabel angka, dan analisis data dibuat langsung oleh aplikasi dan bisa diganti dengan "Soal lain". Target waktu hanya saran, bukan aturan resmi BKN.
+          </li>
+          <li>
             <b>Pola Jawaban TWK &amp; TKP</b>: untuk setiap bentuk soal di kisi-kisi, ciri jawaban terbaik, jebakan yang sering muncul, dan satu contoh. Jawaban contoh TWK dan
             nilai 1 sampai 5 setiap pilihan TKP disembunyikan sampai Anda menekan "Lihat jawaban". Disusun manual, bukan materi resmi BKN.
           </li>

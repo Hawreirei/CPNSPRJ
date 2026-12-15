@@ -9,82 +9,455 @@
         src: url('../../public/fonts/plus-jakarta-sans-latin-wght-normal.woff2') format('woff2');
         font-weight: 200 800;
       }
-      @page { size: 297mm 210mm; margin: 0; }
-      :root {
-        --brand: #2259bd; --brand-50: #eef3fd; --navy: #0b1b45; --kuning: #ffc93c; --kuning-pucat: #ffedb5;
-        --tiu: #0e7783; --tint: #ecf4f5; --twk: #b93a2b; --tkp: #6a4cbf; --lulus: #1d7f47;
-        --ink2: #42413d; --ink3: #5f5d58; --line: #e2e0da; --bg: #f6f7fa; --red: #b42318; --red-bg: #fdf0ee; --amber: #9a5b00; --amber-bg: #fff6e0;
+      @page {
+        size: 297mm 210mm;
+        margin: 0;
       }
-      * { box-sizing: border-box; margin: 0; padding: 0; }
-      html, body { font-family: 'PJS', system-ui, sans-serif; color: var(--navy); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-      body { background: #d9dce3; }
-      .page { width: 297mm; height: 210mm; position: relative; overflow: hidden; page-break-after: always; background: #fff; padding: 12mm 14mm 13mm; margin: 0 auto; }
-      @media screen { .page { margin: 6mm auto; box-shadow: 0 2px 10px rgba(0, 0, 0, .15); } }
-      .page:last-child { page-break-after: auto; }
-      .ft { position: absolute; left: 14mm; right: 14mm; bottom: 6mm; display: flex; justify-content: space-between; font-size: 8.5pt; color: var(--ink3); }
-      h1.t { font-size: 21pt; font-weight: 800; letter-spacing: -.4px; line-height: 1.15; }
-      .lead { font-size: 10pt; color: var(--ink2); margin-top: 2mm; line-height: 1.5; max-width: 230mm; }
-      .kick { font-size: 8.5pt; font-weight: 800; letter-spacing: .6px; text-transform: uppercase; color: var(--brand); margin-bottom: 1.5mm; }
-      p, li, td { font-size: 9.3pt; line-height: 1.5; }
-      b { font-weight: 700; }
-      .g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 7mm; }
-      .g3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6mm; }
-      .box { border: 1px solid var(--line); border-radius: 3mm; padding: 4mm 5mm; }
-      .box h3, .col h3 { font-size: 11pt; font-weight: 800; margin-bottom: 1.5mm; }
-      ul.d { padding-left: 4.5mm; }
-      ul.d li { margin-top: 1mm; }
-      .tag { display: inline-block; font-size: 7.5pt; font-weight: 800; padding: .5mm 2mm; border-radius: 99px; letter-spacing: .2px; white-space: nowrap; }
-      .k { background: #e3f4ea; color: var(--lulus); } .s { background: var(--amber-bg); color: var(--amber); } .b { background: var(--red-bg); color: var(--red); }
-      table.t { width: 100%; border-collapse: collapse; }
-      table.t th { font-size: 7.8pt; font-weight: 800; text-transform: uppercase; letter-spacing: .3px; color: var(--ink3); text-align: left; padding: 1.2mm 2mm; border-bottom: 1.5px solid var(--navy); }
-      table.t td { font-size: 8.6pt; line-height: 1.42; padding: 1.4mm 2mm; border-bottom: 1px solid var(--line); vertical-align: top; }
-      table.t td.n { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
-      table.t tr.gr td { background: var(--tint); color: var(--tiu); font-weight: 800; font-size: 8pt; text-transform: uppercase; letter-spacing: .4px; padding: 1mm 2mm; }
-      .shot { border: 1px solid var(--line); border-radius: 2mm; overflow: hidden; box-shadow: 0 1.5mm 5mm rgba(11, 27, 69, .10); }
-      .shot img { display: block; width: 100%; }
-      .mk { display: grid; grid-template-columns: 196mm 1fr; gap: 6mm; margin-top: 4mm; }
-      .note { counter-increment: n; position: relative; padding-left: 8mm; margin-bottom: 3.2mm; }
-      .note::before { content: counter(n); position: absolute; left: 0; top: .3mm; width: 5.5mm; height: 5.5mm; border-radius: 50%; background: var(--kuning); color: var(--navy); font-weight: 800; font-size: 8.5pt; display: flex; align-items: center; justify-content: center; }
-      .note b { display: block; font-size: 9.6pt; }
-      .note p { font-size: 8.8pt; color: var(--ink2); }
-      .notes { counter-reset: n; }
-      .cover { background: var(--navy); color: #fff; padding: 16mm 18mm; }
-      .cover .logo { font-weight: 800; font-size: 20pt; letter-spacing: 1.5px; }
-      .cover .logo i { font-style: normal; display: inline-block; width: 15pt; height: 15pt; border: 4.5pt solid #fff; border-radius: 50%; position: relative; top: 1.5pt; margin: 0 .5pt; }
-      .cover .logo i::after { content: ''; position: absolute; inset: 1.5pt; background: var(--kuning); border-radius: 50%; }
-      .cover h1 { font-size: 33pt; font-weight: 800; line-height: 1.12; letter-spacing: -.8px; margin-top: 44mm; max-width: 215mm; }
-      .cover h1 span { color: var(--kuning); }
-      .cover .lead { color: #c9d3ea; font-size: 11pt; max-width: 200mm; margin-top: 5mm; }
-      .cover .meta { position: absolute; left: 18mm; right: 18mm; bottom: 14mm; display: flex; gap: 14mm; border-top: 1px solid #33456f; padding-top: 4mm; }
-      .cover .meta b { display: block; font-size: 10pt; }
-      .cover .meta span { font-size: 8.5pt; color: #a9b6d4; }
-      .flow { display: flex; align-items: stretch; gap: 0; margin-top: 5mm; }
-      .flow .st { flex: 1; border: 1px solid var(--line); border-radius: 3mm; padding: 3mm 3.5mm; background: #fff; position: relative; }
-      .flow .st.on { border: 2px solid var(--tiu); background: var(--tint); }
-      .flow .ar { width: 7mm; display: flex; align-items: center; justify-content: center; color: var(--ink3); font-weight: 800; }
-      .flow .st small { display: block; font-size: 7.5pt; font-weight: 800; color: var(--ink3); text-transform: uppercase; letter-spacing: .4px; }
-      .flow .st b { display: block; font-size: 10.5pt; margin: .5mm 0 1mm; }
-      .flow .st p { font-size: 8.4pt; color: var(--ink2); line-height: 1.4; }
-      .flow .st .q { font-weight: 800; color: var(--tiu); font-size: 8.6pt; }
-      .stat { display: flex; gap: 4mm; margin-top: 4mm; }
-      .stat div { flex: 1; border-radius: 3mm; background: var(--bg); padding: 3mm 4mm; font-size: 8.5pt; color: var(--ink2); line-height: 1.35; }
-      .stat b { display: block; font-size: 17pt; color: var(--navy); }
-      pre { font-family: 'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace; font-size: 7.4pt; line-height: 1.45; background: #0f1a33; color: #e6ecf8; border-radius: 3mm; padding: 3.5mm 4mm; white-space: pre; overflow: hidden; }
-      pre .c { color: #8fa3c8; } pre .k { color: #ffc93c; background: none; } pre .s { color: #9fe3b8; background: none; }
-      code { font-family: 'JetBrains Mono', Menlo, Consolas, monospace; font-size: 8pt; background: var(--bg); padding: .2mm 1mm; border-radius: 1mm; }
-      .ph { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5mm; margin-top: 4mm; }
-      .ph .f { border-radius: 3mm; padding: 4mm; border: 1px solid var(--line); }
-      .ph .f h3 { font-size: 11.5pt; font-weight: 800; }
-      .ph .f .v { font-size: 8pt; font-weight: 800; color: #fff; background: var(--brand); border-radius: 99px; padding: .5mm 2.2mm; }
-      .ph .f .e { font-size: 8.5pt; color: var(--ink3); margin: 1mm 0 2mm; }
-      .ph .f li { font-size: 8.7pt; }
-      .dec { counter-reset: d; }
-      .dec > div { counter-increment: d; border-left: 3px solid var(--kuning); padding: 1.5mm 0 1.5mm 4mm; margin-top: 2.5mm; }
-      .dec > div > b::before { content: counter(d) '. '; }
-      .dec p { font-size: 8.8pt; color: var(--ink2); }
-      table.cmp td { padding: .75mm 2mm; font-size: 8.3pt; line-height: 1.35; }
-      table.cmp tr.gr td { padding: .6mm 2mm; }
-      .rec { color: var(--lulus); font-weight: 700; }
+      :root {
+        --brand: #2259bd;
+        --brand-50: #eef3fd;
+        --navy: #0b1b45;
+        --kuning: #ffc93c;
+        --kuning-pucat: #ffedb5;
+        --tiu: #0e7783;
+        --tint: #ecf4f5;
+        --twk: #b93a2b;
+        --tkp: #6a4cbf;
+        --lulus: #1d7f47;
+        --ink2: #42413d;
+        --ink3: #5f5d58;
+        --line: #e2e0da;
+        --bg: #f6f7fa;
+        --red: #b42318;
+        --red-bg: #fdf0ee;
+        --amber: #9a5b00;
+        --amber-bg: #fff6e0;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html,
+      body {
+        font-family: 'PJS', system-ui, sans-serif;
+        color: var(--navy);
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      body {
+        background: #d9dce3;
+      }
+      .page {
+        width: 297mm;
+        height: 210mm;
+        position: relative;
+        overflow: hidden;
+        page-break-after: always;
+        background: #fff;
+        padding: 12mm 14mm 13mm;
+        margin: 0 auto;
+      }
+      @media screen {
+        .page {
+          margin: 6mm auto;
+          box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+        }
+      }
+      .page:last-child {
+        page-break-after: auto;
+      }
+      .ft {
+        position: absolute;
+        left: 14mm;
+        right: 14mm;
+        bottom: 6mm;
+        display: flex;
+        justify-content: space-between;
+        font-size: 8.5pt;
+        color: var(--ink3);
+      }
+      h1.t {
+        font-size: 21pt;
+        font-weight: 800;
+        letter-spacing: -0.4px;
+        line-height: 1.15;
+      }
+      .lead {
+        font-size: 10pt;
+        color: var(--ink2);
+        margin-top: 2mm;
+        line-height: 1.5;
+        max-width: 230mm;
+      }
+      .kick {
+        font-size: 8.5pt;
+        font-weight: 800;
+        letter-spacing: 0.6px;
+        text-transform: uppercase;
+        color: var(--brand);
+        margin-bottom: 1.5mm;
+      }
+      p,
+      li,
+      td {
+        font-size: 9.3pt;
+        line-height: 1.5;
+      }
+      b {
+        font-weight: 700;
+      }
+      .g2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 7mm;
+      }
+      .g3 {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6mm;
+      }
+      .box {
+        border: 1px solid var(--line);
+        border-radius: 3mm;
+        padding: 4mm 5mm;
+      }
+      .box h3,
+      .col h3 {
+        font-size: 11pt;
+        font-weight: 800;
+        margin-bottom: 1.5mm;
+      }
+      ul.d {
+        padding-left: 4.5mm;
+      }
+      ul.d li {
+        margin-top: 1mm;
+      }
+      .tag {
+        display: inline-block;
+        font-size: 7.5pt;
+        font-weight: 800;
+        padding: 0.5mm 2mm;
+        border-radius: 99px;
+        letter-spacing: 0.2px;
+        white-space: nowrap;
+      }
+      .k {
+        background: #e3f4ea;
+        color: var(--lulus);
+      }
+      .s {
+        background: var(--amber-bg);
+        color: var(--amber);
+      }
+      .b {
+        background: var(--red-bg);
+        color: var(--red);
+      }
+      table.t {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      table.t th {
+        font-size: 7.8pt;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.3px;
+        color: var(--ink3);
+        text-align: left;
+        padding: 1.2mm 2mm;
+        border-bottom: 1.5px solid var(--navy);
+      }
+      table.t td {
+        font-size: 8.6pt;
+        line-height: 1.42;
+        padding: 1.4mm 2mm;
+        border-bottom: 1px solid var(--line);
+        vertical-align: top;
+      }
+      table.t td.n {
+        text-align: right;
+        white-space: nowrap;
+        font-variant-numeric: tabular-nums;
+      }
+      table.t tr.gr td {
+        background: var(--tint);
+        color: var(--tiu);
+        font-weight: 800;
+        font-size: 8pt;
+        text-transform: uppercase;
+        letter-spacing: 0.4px;
+        padding: 1mm 2mm;
+      }
+      .shot {
+        border: 1px solid var(--line);
+        border-radius: 2mm;
+        overflow: hidden;
+        box-shadow: 0 1.5mm 5mm rgba(11, 27, 69, 0.1);
+      }
+      .shot img {
+        display: block;
+        width: 100%;
+      }
+      .mk {
+        display: grid;
+        grid-template-columns: 196mm 1fr;
+        gap: 6mm;
+        margin-top: 4mm;
+      }
+      .note {
+        counter-increment: n;
+        position: relative;
+        padding-left: 8mm;
+        margin-bottom: 3.2mm;
+      }
+      .note::before {
+        content: counter(n);
+        position: absolute;
+        left: 0;
+        top: 0.3mm;
+        width: 5.5mm;
+        height: 5.5mm;
+        border-radius: 50%;
+        background: var(--kuning);
+        color: var(--navy);
+        font-weight: 800;
+        font-size: 8.5pt;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .note b {
+        display: block;
+        font-size: 9.6pt;
+      }
+      .note p {
+        font-size: 8.8pt;
+        color: var(--ink2);
+      }
+      .notes {
+        counter-reset: n;
+      }
+      .cover {
+        background: var(--navy);
+        color: #fff;
+        padding: 16mm 18mm;
+      }
+      .cover .logo {
+        font-weight: 800;
+        font-size: 20pt;
+        letter-spacing: 1.5px;
+      }
+      .cover .logo i {
+        font-style: normal;
+        display: inline-block;
+        width: 15pt;
+        height: 15pt;
+        border: 4.5pt solid #fff;
+        border-radius: 50%;
+        position: relative;
+        top: 1.5pt;
+        margin: 0 0.5pt;
+      }
+      .cover .logo i::after {
+        content: '';
+        position: absolute;
+        inset: 1.5pt;
+        background: var(--kuning);
+        border-radius: 50%;
+      }
+      .cover h1 {
+        font-size: 33pt;
+        font-weight: 800;
+        line-height: 1.12;
+        letter-spacing: -0.8px;
+        margin-top: 44mm;
+        max-width: 215mm;
+      }
+      .cover h1 span {
+        color: var(--kuning);
+      }
+      .cover .lead {
+        color: #c9d3ea;
+        font-size: 11pt;
+        max-width: 200mm;
+        margin-top: 5mm;
+      }
+      .cover .meta {
+        position: absolute;
+        left: 18mm;
+        right: 18mm;
+        bottom: 14mm;
+        display: flex;
+        gap: 14mm;
+        border-top: 1px solid #33456f;
+        padding-top: 4mm;
+      }
+      .cover .meta b {
+        display: block;
+        font-size: 10pt;
+      }
+      .cover .meta span {
+        font-size: 8.5pt;
+        color: #a9b6d4;
+      }
+      .flow {
+        display: flex;
+        align-items: stretch;
+        gap: 0;
+        margin-top: 5mm;
+      }
+      .flow .st {
+        flex: 1;
+        border: 1px solid var(--line);
+        border-radius: 3mm;
+        padding: 3mm 3.5mm;
+        background: #fff;
+        position: relative;
+      }
+      .flow .st.on {
+        border: 2px solid var(--tiu);
+        background: var(--tint);
+      }
+      .flow .ar {
+        width: 7mm;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--ink3);
+        font-weight: 800;
+      }
+      .flow .st small {
+        display: block;
+        font-size: 7.5pt;
+        font-weight: 800;
+        color: var(--ink3);
+        text-transform: uppercase;
+        letter-spacing: 0.4px;
+      }
+      .flow .st b {
+        display: block;
+        font-size: 10.5pt;
+        margin: 0.5mm 0 1mm;
+      }
+      .flow .st p {
+        font-size: 8.4pt;
+        color: var(--ink2);
+        line-height: 1.4;
+      }
+      .flow .st .q {
+        font-weight: 800;
+        color: var(--tiu);
+        font-size: 8.6pt;
+      }
+      .stat {
+        display: flex;
+        gap: 4mm;
+        margin-top: 4mm;
+      }
+      .stat div {
+        flex: 1;
+        border-radius: 3mm;
+        background: var(--bg);
+        padding: 3mm 4mm;
+        font-size: 8.5pt;
+        color: var(--ink2);
+        line-height: 1.35;
+      }
+      .stat b {
+        display: block;
+        font-size: 17pt;
+        color: var(--navy);
+      }
+      pre {
+        font-family: 'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace;
+        font-size: 7.4pt;
+        line-height: 1.45;
+        background: #0f1a33;
+        color: #e6ecf8;
+        border-radius: 3mm;
+        padding: 3.5mm 4mm;
+        white-space: pre;
+        overflow: hidden;
+      }
+      pre .c {
+        color: #8fa3c8;
+      }
+      pre .k {
+        color: #ffc93c;
+        background: none;
+      }
+      pre .s {
+        color: #9fe3b8;
+        background: none;
+      }
+      code {
+        font-family: 'JetBrains Mono', Menlo, Consolas, monospace;
+        font-size: 8pt;
+        background: var(--bg);
+        padding: 0.2mm 1mm;
+        border-radius: 1mm;
+      }
+      .ph {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 5mm;
+        margin-top: 4mm;
+      }
+      .ph .f {
+        border-radius: 3mm;
+        padding: 4mm;
+        border: 1px solid var(--line);
+      }
+      .ph .f h3 {
+        font-size: 11.5pt;
+        font-weight: 800;
+      }
+      .ph .f .v {
+        font-size: 8pt;
+        font-weight: 800;
+        color: #fff;
+        background: var(--brand);
+        border-radius: 99px;
+        padding: 0.5mm 2.2mm;
+      }
+      .ph .f .e {
+        font-size: 8.5pt;
+        color: var(--ink3);
+        margin: 1mm 0 2mm;
+      }
+      .ph .f li {
+        font-size: 8.7pt;
+      }
+      .dec {
+        counter-reset: d;
+      }
+      .dec > div {
+        counter-increment: d;
+        border-left: 3px solid var(--kuning);
+        padding: 1.5mm 0 1.5mm 4mm;
+        margin-top: 2.5mm;
+      }
+      .dec > div > b::before {
+        content: counter(d) '. ';
+      }
+      .dec p {
+        font-size: 8.8pt;
+        color: var(--ink2);
+      }
+      table.cmp td {
+        padding: 0.75mm 2mm;
+        font-size: 8.3pt;
+        line-height: 1.35;
+      }
+      table.cmp tr.gr td {
+        padding: 0.6mm 2mm;
+      }
+      .rec {
+        color: var(--lulus);
+        font-weight: 700;
+      }
     </style>
   </head>
   <body>
@@ -92,7 +465,10 @@
     <section class="page cover">
       <div class="logo">SK<i></i>RIN</div>
       <h1>Proposal <span>Tips &amp; Trik TIU</span>: cara cepat untuk setiap tipe soal TIU</h1>
-      <p class="lead">Rancangan halaman materi baru, strategi umum TIU, dan cara trik muncul di pembahasan, Laporan Skor, Buku Kesalahan, dan Drill Kilat. Semua gambar "sesudah" adalah mockup statis dengan data contoh; belum ada kode aplikasi yang diubah.</p>
+      <p class="lead">
+        Rancangan halaman materi baru, strategi umum TIU, dan cara trik muncul di pembahasan, Laporan Skor, Buku Kesalahan, dan Drill Kilat. Semua gambar "sesudah" adalah mockup
+        statis dengan data contoh; belum ada kode aplikasi yang diubah.
+      </p>
       <div class="meta">
         <div><b>15 Desember 2026</b><span>Tanggal</span></div>
         <div><b>Versi 1.32.0</b><span>Dasar analisis</span></div>
@@ -106,12 +482,17 @@
     <section class="page">
       <div class="kick">Ringkasan</div>
       <h1 class="t">TIU menuntut kecepatan, tetapi materi aplikasi baru menjawab "rumusnya apa"</h1>
-      <p class="lead">SKORIN sudah punya Kamus Rumus TIU (61 rumus dan pola) dan Lab Pola untuk soal gambar. Yang belum ada adalah satu tempat yang mengajarkan <b>cara tercepat mengerjakan</b> setiap tipe soal di ujian: cara mengenalinya, urutan kerja, trik mencoret opsi, jebakannya, dan berapa lama sebaiknya dihabiskan.</p>
+      <p class="lead">
+        SKORIN sudah punya Kamus Rumus TIU (61 rumus dan pola) dan Lab Pola untuk soal gambar. Yang belum ada adalah satu tempat yang mengajarkan
+        <b>cara tercepat mengerjakan</b> setiap tipe soal di ujian: cara mengenalinya, urutan kerja, trik mencoret opsi, jebakannya, dan berapa lama sebaiknya dihabiskan.
+      </p>
       <div class="g3" style="margin-top: 6mm">
         <div class="box">
           <h3>Masalah</h3>
           <ul class="d">
-            <li>Trik hanya muncul sebagai catatan kecil "Trik" di <b>11 dari 61</b> entri Kamus, dan tidak ada sama sekali untuk soal gambar, penalaran analitis, dan analisis data.</li>
+            <li>
+              Trik hanya muncul sebagai catatan kecil "Trik" di <b>11 dari 61</b> entri Kamus, dan tidak ada sama sekali untuk soal gambar, penalaran analitis, dan analisis data.
+            </li>
             <li>Tidak ada target waktu per tipe soal. Laporan Skor menunjukkan soal yang lama, tetapi tidak memberi tahu apakah itu terlalu lama.</li>
             <li>"Beri trik cepat" di Tanya AI memakai kuota AI dan bisa mengarang trik yang tidak cocok dengan pembahasan.</li>
           </ul>
@@ -148,28 +529,55 @@
     <section class="page">
       <div class="kick">Posisi di antara materi yang ada</div>
       <h1 class="t">Melengkapi Kamus dan Lab Pola, bukan menggantikannya</h1>
-      <p class="lead">Setiap halaman Materi menjawab satu pertanyaan. Tips &amp; Trik TIU mengisi pertanyaan yang belum dijawab: <b>bagaimana mengerjakannya dengan cepat di ujian</b>. Untuk TWK dan TKP, peran ini sudah diisi Pola Jawaban TWK &amp; TKP; halaman baru menjadi pasangannya untuk TIU.</p>
+      <p class="lead">
+        Setiap halaman Materi menjawab satu pertanyaan. Tips &amp; Trik TIU mengisi pertanyaan yang belum dijawab: <b>bagaimana mengerjakannya dengan cepat di ujian</b>. Untuk TWK
+        dan TKP, peran ini sudah diisi Pola Jawaban TWK &amp; TKP; halaman baru menjadi pasangannya untuk TIU.
+      </p>
       <div class="flow">
-        <div class="st"><small>Materi</small><b>Kisi-kisi SKD</b><p class="q">Apa yang diujikan?</p><p>Sub-materi, jumlah soal, bentuk soal.</p></div>
+        <div class="st">
+          <small>Materi</small><b>Kisi-kisi SKD</b>
+          <p class="q">Apa yang diujikan?</p>
+          <p>Sub-materi, jumlah soal, bentuk soal.</p>
+        </div>
         <div class="ar">→</div>
-        <div class="st"><small>Materi</small><b>Kamus Rumus TIU</b><p class="q">Rumusnya apa?</p><p>61 rumus dan pola dengan contoh. Tetap menjadi rujukan rumus.</p></div>
+        <div class="st">
+          <small>Materi</small><b>Kamus Rumus TIU</b>
+          <p class="q">Rumusnya apa?</p>
+          <p>61 rumus dan pola dengan contoh. Tetap menjadi rujukan rumus.</p>
+        </div>
         <div class="ar">→</div>
-        <div class="st on"><small>Baru</small><b>Tips &amp; Trik TIU</b><p class="q">Bagaimana cepatnya?</p><p>Kenali, urutan kerja, trik, jebakan, target waktu, coba 1 soal.</p></div>
+        <div class="st on">
+          <small>Baru</small><b>Tips &amp; Trik TIU</b>
+          <p class="q">Bagaimana cepatnya?</p>
+          <p>Kenali, urutan kerja, trik, jebakan, target waktu, coba 1 soal.</p>
+        </div>
         <div class="ar">→</div>
-        <div class="st"><small>Materi</small><b>Lab Pola</b><p class="q">Seperti apa polanya?</p><p>Soal gambar dan tabel angka, ditelusuri langkah demi langkah.</p></div>
+        <div class="st">
+          <small>Materi</small><b>Lab Pola</b>
+          <p class="q">Seperti apa polanya?</p>
+          <p>Soal gambar dan tabel angka, ditelusuri langkah demi langkah.</p>
+        </div>
         <div class="ar">→</div>
-        <div class="st"><small>Belajar</small><b>Latihan dan Drill Kilat</b><p class="q">Sudah cepat belum?</p><p>Latihan 10 soal, dan Drill Kilat 5 soal dengan target waktu.</p></div>
+        <div class="st">
+          <small>Belajar</small><b>Latihan dan Drill Kilat</b>
+          <p class="q">Sudah cepat belum?</p>
+          <p>Latihan 10 soal, dan Drill Kilat 5 soal dengan target waktu.</p>
+        </div>
       </div>
       <div class="g2" style="margin-top: 6mm; grid-template-columns: 1fr 1fr">
         <div>
           <p style="font-size: 8.5pt; font-weight: 800; color: var(--ink3); margin-bottom: 1.5mm">SEKARANG · Kamus Rumus TIU (versi 1.32.0)</p>
           <div class="shot"><img src="img/sebelum-kamus.png" alt="Kamus Rumus TIU sekarang" /></div>
-          <p style="font-size: 8.5pt; color: var(--ink2); margin-top: 2mm">Trik hanya berupa label kecil di samping rumus. Tidak ada urutan kerja, target waktu, atau soal untuk dicoba.</p>
+          <p style="font-size: 8.5pt; color: var(--ink2); margin-top: 2mm">
+            Trik hanya berupa label kecil di samping rumus. Tidak ada urutan kerja, target waktu, atau soal untuk dicoba.
+          </p>
         </div>
         <div>
           <p style="font-size: 8.5pt; font-weight: 800; color: var(--ink3); margin-bottom: 1.5mm">SEKARANG · Pola Jawaban TWK &amp; TKP</p>
           <div class="shot"><img src="img/sebelum-pola.png" alt="Pola Jawaban TWK dan TKP sekarang" /></div>
-          <p style="font-size: 8.5pt; color: var(--ink2); margin-top: 2mm">Tata letaknya dipakai ulang: daftar topik di kiri, isi di tengah, contoh di kanan. Pengguna yang sudah memakai Pola Jawaban langsung paham.</p>
+          <p style="font-size: 8.5pt; color: var(--ink2); margin-top: 2mm">
+            Tata letaknya dipakai ulang: daftar topik di kiri, isi di tengah, contoh di kanan. Pengguna yang sudah memakai Pola Jawaban langsung paham.
+          </p>
         </div>
       </div>
       <div class="ft"><span>SKORIN, proposal Tips &amp; Trik TIU</span><span>3</span></div>
@@ -179,30 +587,157 @@
     <section class="page">
       <div class="kick">Cakupan</div>
       <h1 class="t">Seluruh 16 tipe soal TIU, dikelompokkan menurut tempo</h1>
-      <p class="lead" style="max-width: none">Tipe soal mengikuti topik TIU aplikasi (<code>TOPICS.TIU</code>) dan model soalnya (<code>questionModels.ts</code>). Jumlah soal per set SKD dari <code>TOPIC_WEIGHTS</code>. Tempo menentukan target waktu: <span class="tag k">KILAT 35 dtk</span> <span class="tag s">SEDANG 70 dtk</span> <span class="tag b">BERAT 2 mnt</span>.</p>
+      <p class="lead" style="max-width: none">
+        Tipe soal mengikuti topik TIU aplikasi (<code>TOPICS.TIU</code>) dan model soalnya (<code>questionModels.ts</code>). Jumlah soal per set SKD dari
+        <code>TOPIC_WEIGHTS</code>. Tempo menentukan target waktu: <span class="tag k">KILAT 35 dtk</span> <span class="tag s">SEDANG 70 dtk</span>
+        <span class="tag b">BERAT 2 mnt</span>.
+      </p>
       <table class="t cmp" style="margin-top: 3mm">
-        <tr><th style="width: 44mm">Tipe soal</th><th style="width: 38mm">Sub-materi</th><th class="n" style="width: 12mm">Soal</th><th style="width: 20mm">Tempo</th><th>Model soal yang dicakup</th><th class="n" style="width: 12mm">Trik</th></tr>
-        <tr class="gr"><td colspan="6">Kemampuan verbal · 9 soal</td></tr>
-        <tr><td><b>Silogisme</b></td><td>Silogisme</td><td class="n">3</td><td><span class="tag k">KILAT</span></td><td>semua dan sebagian · individu dan negasi · semua dan sebagian tidak · tiga premis berantai</td><td class="n">4</td></tr>
-        <tr><td><b>Penalaran Induktif</b></td><td>Penalaran induktif</td><td class="n">3</td><td><span class="tag s">SEDANG</span></td><td>generalisasi · sebab akibat</td><td class="n">3</td></tr>
-        <tr><td><b>Penalaran Analitis</b></td><td>Penalaran analitis</td><td class="n">3</td><td><span class="tag b">BERAT</span></td><td>urutan · analisis tabel · tempat duduk (meja bundar, dua baris)</td><td class="n">4</td></tr>
-        <tr class="gr"><td colspan="6">Kemampuan numerik · 15 soal</td></tr>
-        <tr><td><b>Aritmetika</b></td><td rowspan="4">Berhitung</td><td class="n">1</td><td><span class="tag k">KILAT</span></td><td>pecahan, desimal, persen; pangkat dan akar</td><td class="n">4</td></tr>
-        <tr><td><b>Pasangan Bernilai Sama</b></td><td class="n">1</td><td><span class="tag k">KILAT</span></td><td>operasi setara · a × b = c × d · a ÷ b = c ÷ d · susunan lain dengan jumlah sama</td><td class="n">4</td></tr>
-        <tr><td><b>Nilai Paling Mendekati</b></td><td class="n">1</td><td><span class="tag k">KILAT</span></td><td>pecahan a × b per c, penyebut dua digit dan satu digit</td><td class="n">4</td></tr>
-        <tr><td><b>Selisih Kuadrat &amp; Aljabar</b></td><td class="n">1</td><td><span class="tag k">KILAT</span></td><td>a² − (a − 1)(a + 1) · selisih dua kuadrat dalam kurung</td><td class="n">3</td></tr>
-        <tr><td><b>Deret Angka</b></td><td rowspan="2">Deret angka</td><td class="n">3</td><td><span class="tag k">KILAT</span></td><td>aritmetika, geometri, bertingkat, loncat, Fibonacci, pangkat</td><td class="n">4</td></tr>
-        <tr><td><b>Tabel Angka</b></td><td class="n">1</td><td><span class="tag s">SEDANG</span></td><td>tabel 3 × 3, rumus per baris atau kolom (dibuat aplikasi)</td><td class="n">3</td></tr>
-        <tr><td><b>Perbandingan Kuantitatif</b></td><td>Perbandingan kuantitatif</td><td class="n">4</td><td><span class="tag s">SEDANG</span></td><td>hubungan P dan Q · kecukupan data</td><td class="n">4</td></tr>
-        <tr><td><b>Soal Cerita</b></td><td rowspan="3">Soal cerita</td><td class="n">1</td><td><span class="tag b">BERAT</span></td><td>optimasi biaya · soal tabel · senilai dan berbalik nilai · diskon bertingkat · untung rugi</td><td class="n">5</td></tr>
-        <tr><td><b>Pekerjaan &amp; Kran</b></td><td class="n">1</td><td><span class="tag s">SEDANG</span></td><td>kerja bersama · kerja bergantian · kran pengisi dan saluran buang</td><td class="n">4</td></tr>
-        <tr><td><b>Analisis Data</b></td><td class="n">1</td><td><span class="tag b">BERAT</span></td><td>tabel, grafik batang, garis, lingkaran (dibuat aplikasi)</td><td class="n">4</td></tr>
-        <tr class="gr"><td colspan="6">Kemampuan figural · 11 soal</td></tr>
-        <tr><td><b>Analogi Figural</b></td><td>Analogi gambar</td><td class="n">4</td><td><span class="tag s">SEDANG</span></td><td>analogi satu bangun · analogi adegan · pasangan garis dan titik</td><td class="n">3</td></tr>
-        <tr><td><b>Deret Figural</b></td><td>Serial gambar</td><td class="n">4</td><td><span class="tag s">SEDANG</span></td><td>satu bangun · orbit · ruang · estafet · juring berputar · garis dan titik</td><td class="n">4</td></tr>
-        <tr><td><b>Matriks Figural</b></td><td>Penalaran matriks</td><td class="n">3</td><td><span class="tag s">SEDANG</span></td><td>matriks 2 × 2, 2 × 3, 3 × 3 · matriks letak</td><td class="n">4</td></tr>
+        <tr>
+          <th style="width: 44mm">Tipe soal</th>
+          <th style="width: 38mm">Sub-materi</th>
+          <th class="n" style="width: 12mm">Soal</th>
+          <th style="width: 20mm">Tempo</th>
+          <th>Model soal yang dicakup</th>
+          <th class="n" style="width: 12mm">Trik</th>
+        </tr>
+        <tr class="gr">
+          <td colspan="6">Kemampuan verbal · 9 soal</td>
+        </tr>
+        <tr>
+          <td><b>Silogisme</b></td>
+          <td>Silogisme</td>
+          <td class="n">3</td>
+          <td><span class="tag k">KILAT</span></td>
+          <td>semua dan sebagian · individu dan negasi · semua dan sebagian tidak · tiga premis berantai</td>
+          <td class="n">4</td>
+        </tr>
+        <tr>
+          <td><b>Penalaran Induktif</b></td>
+          <td>Penalaran induktif</td>
+          <td class="n">3</td>
+          <td><span class="tag s">SEDANG</span></td>
+          <td>generalisasi · sebab akibat</td>
+          <td class="n">3</td>
+        </tr>
+        <tr>
+          <td><b>Penalaran Analitis</b></td>
+          <td>Penalaran analitis</td>
+          <td class="n">3</td>
+          <td><span class="tag b">BERAT</span></td>
+          <td>urutan · analisis tabel · tempat duduk (meja bundar, dua baris)</td>
+          <td class="n">4</td>
+        </tr>
+        <tr class="gr">
+          <td colspan="6">Kemampuan numerik · 15 soal</td>
+        </tr>
+        <tr>
+          <td><b>Aritmetika</b></td>
+          <td rowspan="4">Berhitung</td>
+          <td class="n">1</td>
+          <td><span class="tag k">KILAT</span></td>
+          <td>pecahan, desimal, persen; pangkat dan akar</td>
+          <td class="n">4</td>
+        </tr>
+        <tr>
+          <td><b>Pasangan Bernilai Sama</b></td>
+          <td class="n">1</td>
+          <td><span class="tag k">KILAT</span></td>
+          <td>operasi setara · a × b = c × d · a ÷ b = c ÷ d · susunan lain dengan jumlah sama</td>
+          <td class="n">4</td>
+        </tr>
+        <tr>
+          <td><b>Nilai Paling Mendekati</b></td>
+          <td class="n">1</td>
+          <td><span class="tag k">KILAT</span></td>
+          <td>pecahan a × b per c, penyebut dua digit dan satu digit</td>
+          <td class="n">4</td>
+        </tr>
+        <tr>
+          <td><b>Selisih Kuadrat &amp; Aljabar</b></td>
+          <td class="n">1</td>
+          <td><span class="tag k">KILAT</span></td>
+          <td>a² − (a − 1)(a + 1) · selisih dua kuadrat dalam kurung</td>
+          <td class="n">3</td>
+        </tr>
+        <tr>
+          <td><b>Deret Angka</b></td>
+          <td rowspan="2">Deret angka</td>
+          <td class="n">3</td>
+          <td><span class="tag k">KILAT</span></td>
+          <td>aritmetika, geometri, bertingkat, loncat, Fibonacci, pangkat</td>
+          <td class="n">4</td>
+        </tr>
+        <tr>
+          <td><b>Tabel Angka</b></td>
+          <td class="n">1</td>
+          <td><span class="tag s">SEDANG</span></td>
+          <td>tabel 3 × 3, rumus per baris atau kolom (dibuat aplikasi)</td>
+          <td class="n">3</td>
+        </tr>
+        <tr>
+          <td><b>Perbandingan Kuantitatif</b></td>
+          <td>Perbandingan kuantitatif</td>
+          <td class="n">4</td>
+          <td><span class="tag s">SEDANG</span></td>
+          <td>hubungan P dan Q · kecukupan data</td>
+          <td class="n">4</td>
+        </tr>
+        <tr>
+          <td><b>Soal Cerita</b></td>
+          <td rowspan="3">Soal cerita</td>
+          <td class="n">1</td>
+          <td><span class="tag b">BERAT</span></td>
+          <td>optimasi biaya · soal tabel · senilai dan berbalik nilai · diskon bertingkat · untung rugi</td>
+          <td class="n">5</td>
+        </tr>
+        <tr>
+          <td><b>Pekerjaan &amp; Kran</b></td>
+          <td class="n">1</td>
+          <td><span class="tag s">SEDANG</span></td>
+          <td>kerja bersama · kerja bergantian · kran pengisi dan saluran buang</td>
+          <td class="n">4</td>
+        </tr>
+        <tr>
+          <td><b>Analisis Data</b></td>
+          <td class="n">1</td>
+          <td><span class="tag b">BERAT</span></td>
+          <td>tabel, grafik batang, garis, lingkaran (dibuat aplikasi)</td>
+          <td class="n">4</td>
+        </tr>
+        <tr class="gr">
+          <td colspan="6">Kemampuan figural · 11 soal</td>
+        </tr>
+        <tr>
+          <td><b>Analogi Figural</b></td>
+          <td>Analogi gambar</td>
+          <td class="n">4</td>
+          <td><span class="tag s">SEDANG</span></td>
+          <td>analogi satu bangun · analogi adegan · pasangan garis dan titik</td>
+          <td class="n">3</td>
+        </tr>
+        <tr>
+          <td><b>Deret Figural</b></td>
+          <td>Serial gambar</td>
+          <td class="n">4</td>
+          <td><span class="tag s">SEDANG</span></td>
+          <td>satu bangun · orbit · ruang · estafet · juring berputar · garis dan titik</td>
+          <td class="n">4</td>
+        </tr>
+        <tr>
+          <td><b>Matriks Figural</b></td>
+          <td>Penalaran matriks</td>
+          <td class="n">3</td>
+          <td><span class="tag s">SEDANG</span></td>
+          <td>matriks 2 × 2, 2 × 3, 3 × 3 · matriks letak</td>
+          <td class="n">4</td>
+        </tr>
       </table>
-      <p style="font-size: 8.4pt; color: var(--ink2); margin-top: 2.5mm">Total: 35 soal, 61 trik. Tipe di luar kisi-kisi terbaru (Transformasi, Figural Berbeda, Ruang dan Kubus, Gabungan Gambar, Sinonim, Antonim, Analogi Verbal, Pemahaman Bacaan, Jarak Waktu Kecepatan) masih ada di Bank Soal dan Lab Pola; usulannya: satu kartu ringkas per tipe di kelompok tertutup "Di luar kisi-kisi terbaru", seperti di Kamus.</p>
+      <p style="font-size: 8.4pt; color: var(--ink2); margin-top: 2.5mm">
+        Total: 35 soal, 61 trik. Tipe di luar kisi-kisi terbaru (Transformasi, Figural Berbeda, Ruang dan Kubus, Gabungan Gambar, Sinonim, Antonim, Analogi Verbal, Pemahaman
+        Bacaan, Jarak Waktu Kecepatan) masih ada di Bank Soal dan Lab Pola; usulannya: satu kartu ringkas per tipe di kelompok tertutup "Di luar kisi-kisi terbaru", seperti di
+        Kamus.
+      </p>
       <div class="ft"><span>SKORIN, proposal Tips &amp; Trik TIU</span><span>4</span></div>
     </section>
 
@@ -213,12 +748,30 @@
       <div class="mk">
         <div class="shot"><img src="img/1-halaman-trik.png" alt="Mockup halaman Tips dan Trik TIU, topik Pasangan Bernilai Sama" /></div>
         <div class="notes">
-          <div class="note"><b>Tiga angka di atas</b><p>16 benar sudah mencapai ambang 80; salah dan kosong sama-sama 0; ±70 detik per soal. Tiga fakta yang paling mengubah cara orang mengerjakan TIU.</p></div>
-          <div class="note"><b>Daftar tipe dengan penguasaan</b><p>Dikelompokkan Verbal, Numerik, Figural seperti Kisi-kisi. Garis di bawah nama memakai data penguasaan yang sudah dihitung untuk Progres.</p></div>
-          <div class="note"><b>Tempo dan target waktu</b><p>Label KILAT, SEDANG, atau BERAT dengan targetnya. Target yang sama dipakai Laporan Skor dan Drill Kilat.</p></div>
-          <div class="note"><b>Kenali dalam 5 detik dan urutan kerja</b><p>Frasa khas di soal, lalu langkah bernomor yang dijalankan sampai tersisa satu opsi.</p></div>
-          <div class="note"><b>Cara biasa vs cara cepat</b><p>Setiap trik membandingkan dua cara pada soal yang sama, dengan perkiraan detik yang dihemat. Angkanya diperiksa unit test.</p></div>
-          <div class="note"><b>Coba sekarang</b><p>Satu soal dengan penghitung waktu ringan. Setelah "Periksa", trik yang menyelesaikannya disorot. Tidak tercatat sebagai ujian.</p></div>
+          <div class="note">
+            <b>Tiga angka di atas</b>
+            <p>16 benar sudah mencapai ambang 80; salah dan kosong sama-sama 0; ±70 detik per soal. Tiga fakta yang paling mengubah cara orang mengerjakan TIU.</p>
+          </div>
+          <div class="note">
+            <b>Daftar tipe dengan penguasaan</b>
+            <p>Dikelompokkan Verbal, Numerik, Figural seperti Kisi-kisi. Garis di bawah nama memakai data penguasaan yang sudah dihitung untuk Progres.</p>
+          </div>
+          <div class="note">
+            <b>Tempo dan target waktu</b>
+            <p>Label KILAT, SEDANG, atau BERAT dengan targetnya. Target yang sama dipakai Laporan Skor dan Drill Kilat.</p>
+          </div>
+          <div class="note">
+            <b>Kenali dalam 5 detik dan urutan kerja</b>
+            <p>Frasa khas di soal, lalu langkah bernomor yang dijalankan sampai tersisa satu opsi.</p>
+          </div>
+          <div class="note">
+            <b>Cara biasa vs cara cepat</b>
+            <p>Setiap trik membandingkan dua cara pada soal yang sama, dengan perkiraan detik yang dihemat. Angkanya diperiksa unit test.</p>
+          </div>
+          <div class="note">
+            <b>Coba sekarang</b>
+            <p>Satu soal dengan penghitung waktu ringan. Setelah "Periksa", trik yang menyelesaikannya disorot. Tidak tercatat sebagai ujian.</p>
+          </div>
         </div>
       </div>
       <div class="ft"><span>SKORIN, proposal Tips &amp; Trik TIU</span><span>5</span></div>
@@ -231,12 +784,30 @@
       <div class="mk">
         <div class="shot"><img src="img/2-strategi-umum.png" alt="Mockup Strategi umum TIU" /></div>
         <div class="notes">
-          <div class="note"><b>Pembagian 100 menit</b><p>Saran: TWK 20, TIU 40, TKP 30, cek ulang 10 menit. Tabel tempo menunjukkan 10 + 20 + 5 soal TIU muat dalam ±39 menit.</p></div>
-          <div class="note"><b>Tidak ada nilai minus</b><p>Benar 5, salah dan kosong 0 (sama dengan aturan skor aplikasi). Tebak terarah: buang dua opsi, peluang naik dari 1/5 menjadi 1/3.</p></div>
-          <div class="note"><b>Ambang dalam jumlah soal</b><p>80 poin = 16 benar dari 35. Batang menunjukkan ambang dan target aman 20.</p></div>
-          <div class="note"><b>Tiga lintasan</b><p>Kilat dulu, tandai ragu, kembali untuk yang sedang dan berat. Memakai tanda ragu-ragu dan grid nomor yang sudah ada di Simulasi.</p></div>
-          <div class="note"><b>Lima jurus soal hitungan</b><p>Lihat opsi, angka satuan, habis dibagi, masukkan opsi, besaran. Dipakai ulang di banyak tipe numerik.</p></div>
-          <div class="note"><b>Kapan trik tidak cukup</b><p>Set Tryout Premium Edisi 2 sengaja dibuat tahan trik cepat. Halaman mengatakannya terus terang.</p></div>
+          <div class="note">
+            <b>Pembagian 100 menit</b>
+            <p>Saran: TWK 20, TIU 40, TKP 30, cek ulang 10 menit. Tabel tempo menunjukkan 10 + 20 + 5 soal TIU muat dalam ±39 menit.</p>
+          </div>
+          <div class="note">
+            <b>Tidak ada nilai minus</b>
+            <p>Benar 5, salah dan kosong 0 (sama dengan aturan skor aplikasi). Tebak terarah: buang dua opsi, peluang naik dari 1/5 menjadi 1/3.</p>
+          </div>
+          <div class="note">
+            <b>Ambang dalam jumlah soal</b>
+            <p>80 poin = 16 benar dari 35. Batang menunjukkan ambang dan target aman 20.</p>
+          </div>
+          <div class="note">
+            <b>Tiga lintasan</b>
+            <p>Kilat dulu, tandai ragu, kembali untuk yang sedang dan berat. Memakai tanda ragu-ragu dan grid nomor yang sudah ada di Simulasi.</p>
+          </div>
+          <div class="note">
+            <b>Lima jurus soal hitungan</b>
+            <p>Lihat opsi, angka satuan, habis dibagi, masukkan opsi, besaran. Dipakai ulang di banyak tipe numerik.</p>
+          </div>
+          <div class="note">
+            <b>Kapan trik tidak cukup</b>
+            <p>Set Tryout Premium Edisi 2 sengaja dibuat tahan trik cepat. Halaman mengatakannya terus terang.</p>
+          </div>
         </div>
       </div>
       <div class="ft"><span>SKORIN, proposal Tips &amp; Trik TIU</span><span>6</span></div>
@@ -249,11 +820,29 @@
       <div class="mk">
         <div class="shot"><img src="img/3-figural.png" alt="Mockup Analogi Figural" /></div>
         <div class="notes">
-          <div class="note"><b>Aturan ditulis sebagai daftar</b><p>A → B diterjemahkan menjadi perubahan bernomor (putar 90° searah jarum jam, hitam menjadi putih) sebelum melihat opsi.</p></div>
-          <div class="note"><b>Tabel coretan</b><p>Satu baris per unsur. Opsi yang gugur dicoret merah dan memudar di baris berikutnya, sampai satu opsi tersisa. Gambar dibuat dengan penggambar SVG Lab Pola, jadi kuncinya pasti benar.</p></div>
-          <div class="note"><b>Putar atau cermin</b><p>Jebakan figural paling umum, diberi trik sendiri: ikuti satu titik khas.</p></div>
-          <div class="note"><b>Pola yang sering salah</b><p>Data "jenis pola gambar yang sering salah" yang sudah ada di Laporan Skor ditampilkan di sini, dengan latihan 5 soal jenis itu.</p></div>
-          <div class="note"><b>Jembatan ke Lab Pola</b><p>Lab Pola tetap tempat menelusuri aturan langkah demi langkah; halaman trik menautkan ke resep yang sesuai.</p></div>
+          <div class="note">
+            <b>Aturan ditulis sebagai daftar</b>
+            <p>A → B diterjemahkan menjadi perubahan bernomor (putar 90° searah jarum jam, hitam menjadi putih) sebelum melihat opsi.</p>
+          </div>
+          <div class="note">
+            <b>Tabel coretan</b>
+            <p>
+              Satu baris per unsur. Opsi yang gugur dicoret merah dan memudar di baris berikutnya, sampai satu opsi tersisa. Gambar dibuat dengan penggambar SVG Lab Pola, jadi
+              kuncinya pasti benar.
+            </p>
+          </div>
+          <div class="note">
+            <b>Putar atau cermin</b>
+            <p>Jebakan figural paling umum, diberi trik sendiri: ikuti satu titik khas.</p>
+          </div>
+          <div class="note">
+            <b>Pola yang sering salah</b>
+            <p>Data "jenis pola gambar yang sering salah" yang sudah ada di Laporan Skor ditampilkan di sini, dengan latihan 5 soal jenis itu.</p>
+          </div>
+          <div class="note">
+            <b>Jembatan ke Lab Pola</b>
+            <p>Lab Pola tetap tempat menelusuri aturan langkah demi langkah; halaman trik menautkan ke resep yang sesuai.</p>
+          </div>
         </div>
       </div>
       <div class="ft"><span>SKORIN, proposal Tips &amp; Trik TIU</span><span>7</span></div>
@@ -263,13 +852,30 @@
     <section class="page">
       <div class="kick">Mockup 4 · Integrasi</div>
       <h1 class="t">Trik muncul tepat setelah soal yang lambat atau salah</h1>
-      <div class="shot" style="margin-top: 4mm; width: 205mm"><img src="img/4-integrasi.png" alt="Mockup integrasi trik di pembahasan, Laporan Skor, Buku Kesalahan, dan Kisi-kisi" /></div>
+      <div class="shot" style="margin-top: 4mm; width: 205mm">
+        <img src="img/4-integrasi.png" alt="Mockup integrasi trik di pembahasan, Laporan Skor, Buku Kesalahan, dan Kisi-kisi" />
+      </div>
       <div class="notes" style="position: absolute; right: 14mm; top: 30mm; width: 58mm">
-        <div class="note"><b>Kartu "Trik cepat" di pembahasan</b><p>Di kartu soal yang menampilkan pembahasan (latihan, Laporan Skor, Bank Soal), tidak saat ujian. Menyebut waktu yang dipakai dan targetnya.</p></div>
-        <div class="note"><b>Tanya AI lebih tepat</b><p>Pilihan "Beri trik cepat" menyertakan trik tertulis topik itu di prompt, sehingga tutor menjelaskan trik yang sama dengan halaman.</p></div>
-        <div class="note"><b>Waktu per tipe di Laporan Skor</b><p>Rata-rata waktu per tipe TIU dibandingkan target, dari <code>timeSpent</code> yang sudah direkam.</p></div>
-        <div class="note"><b>Buku Kesalahan</b><p>Saat alasan "Kehabisan waktu" atau "Salah hitung" dipilih, muncul saran trik untuk tipe itu.</p></div>
-        <div class="note"><b>Kisi-kisi dan Kamus</b><p>Tombol "Tips &amp; Trik" di setiap sub-materi TIU; entri Kamus bertanda Trik menautkan ke trik lengkapnya.</p></div>
+        <div class="note">
+          <b>Kartu "Trik cepat" di pembahasan</b>
+          <p>Di kartu soal yang menampilkan pembahasan (latihan, Laporan Skor, Bank Soal), tidak saat ujian. Menyebut waktu yang dipakai dan targetnya.</p>
+        </div>
+        <div class="note">
+          <b>Tanya AI lebih tepat</b>
+          <p>Pilihan "Beri trik cepat" menyertakan trik tertulis topik itu di prompt, sehingga tutor menjelaskan trik yang sama dengan halaman.</p>
+        </div>
+        <div class="note">
+          <b>Waktu per tipe di Laporan Skor</b>
+          <p>Rata-rata waktu per tipe TIU dibandingkan target, dari <code>timeSpent</code> yang sudah direkam.</p>
+        </div>
+        <div class="note">
+          <b>Buku Kesalahan</b>
+          <p>Saat alasan "Kehabisan waktu" atau "Salah hitung" dipilih, muncul saran trik untuk tipe itu.</p>
+        </div>
+        <div class="note">
+          <b>Kisi-kisi dan Kamus</b>
+          <p>Tombol "Tips &amp; Trik" di setiap sub-materi TIU; entri Kamus bertanda Trik menautkan ke trik lengkapnya.</p>
+        </div>
       </div>
       <div class="ft"><span>SKORIN, proposal Tips &amp; Trik TIU</span><span>8</span></div>
     </section>
@@ -281,11 +887,26 @@
       <div class="mk" style="grid-template-columns: 186mm 1fr">
         <div class="shot"><img src="img/5-hp-drill.png" alt="Mockup HP: halaman trik, Drill Kilat, dan hasilnya" /></div>
         <div class="notes">
-          <div class="note"><b>Navigasi dua baris chip</b><p>Kelompok (Strategi, Verbal, Numerik, Figural), lalu tipe soal. Tanpa gulir ke samping halaman; target sentuh minimal 44 px.</p></div>
-          <div class="note"><b>Trik dilipat</b><p>Dua trik pertama terbuka, sisanya cukup judul. Ketuk untuk membuka.</p></div>
-          <div class="note"><b>Drill Kilat</b><p>5 soal satu tipe dengan cincin waktu sesuai target. Waktu habis tidak memaksa pindah soal: lewat target, cincin menjadi kuning dan waktunya tetap dicatat.</p></div>
-          <div class="note"><b>Sumber soal</b><p>Bank Soal dulu, lalu soal buatan aplikasi untuk tipe gratis (gambar, Tabel Angka, Analisis Data), AI hanya bila kurang, sama seperti Latihan 10 soal.</p></div>
-          <div class="note"><b>Hasil</b><p>Benar, rata-rata waktu terhadap target, dan waktu per soal. Soal salah masuk Buku Kesalahan seperti Mode Latihan.</p></div>
+          <div class="note">
+            <b>Navigasi dua baris chip</b>
+            <p>Kelompok (Strategi, Verbal, Numerik, Figural), lalu tipe soal. Tanpa gulir ke samping halaman; target sentuh minimal 44 px.</p>
+          </div>
+          <div class="note">
+            <b>Trik dilipat</b>
+            <p>Dua trik pertama terbuka, sisanya cukup judul. Ketuk untuk membuka.</p>
+          </div>
+          <div class="note">
+            <b>Drill Kilat</b>
+            <p>5 soal satu tipe dengan cincin waktu sesuai target. Waktu habis tidak memaksa pindah soal: lewat target, cincin menjadi kuning dan waktunya tetap dicatat.</p>
+          </div>
+          <div class="note">
+            <b>Sumber soal</b>
+            <p>Bank Soal dulu, lalu soal buatan aplikasi untuk tipe gratis (gambar, Tabel Angka, Analisis Data), AI hanya bila kurang, sama seperti Latihan 10 soal.</p>
+          </div>
+          <div class="note">
+            <b>Hasil</b>
+            <p>Benar, rata-rata waktu terhadap target, dan waktu per soal. Soal salah masuk Buku Kesalahan seperti Mode Latihan.</p>
+          </div>
         </div>
       </div>
       <div class="ft"><span>SKORIN, proposal Tips &amp; Trik TIU</span><span>9</span></div>
@@ -296,14 +917,74 @@
       <div class="kick">Isi konten · 1 dari 2</div>
       <h1 class="t">Trik per tipe soal: verbal dan numerik</h1>
       <table class="t" style="margin-top: 4mm">
-        <tr><th style="width: 33mm">Tipe soal</th><th style="width: 55mm">Kenali</th><th>Trik</th><th style="width: 58mm">Jebakan utama</th></tr>
-        <tr><td><b>Silogisme</b> <span class="tag k">KILAT</span></td><td>Premis "semua", "sebagian", "tidak ada", kadang tiga premis berantai.</td><td>① Ubah ke huruf: "semua A adalah B" = A di dalam B. ② Ada "sebagian" di premis → kesimpulan "sebagian". ③ Ada premis negatif → kesimpulan negatif; semua A adalah B, Budi bukan B → Budi bukan A. ④ Suku tengah tidak menghubungkan → "tidak dapat disimpulkan".</td><td>Membalik "semua A adalah B" menjadi "semua B adalah A"; menyimpulkan dari "Budi bukan A".</td></tr>
-        <tr><td><b>Penalaran Induktif</b> <span class="tag s">SEDANG</span></td><td>3–4 fakta khusus sejenis; "kesimpulan yang paling mungkin".</td><td>① Cari unsur yang sama di semua fakta. ② Kesimpulan tidak lebih luas dari fakta: waspadai "semua", "pasti", "selalu". ③ Sebab akibat: faktor yang ada setiap kali akibat terjadi.</td><td>Pernyataan yang benar di dunia nyata tetapi tidak didukung fakta di soal.</td></tr>
-        <tr><td><b>Penalaran Analitis</b> <span class="tag b">BERAT</span></td><td>5–6 orang atau benda dengan syarat; urutan, jadwal, tempat duduk; "PASTI benar".</td><td>① Mulai dari syarat paling mengikat, bukan urutan teks. ② Notasi singkat dan kotak posisi. ③ "Pasti benar": cari satu susunan sah yang membantah opsi. ④ Meja bundar: tetapkan satu orang di kursi 1; kiri dan kanan dilihat dari orang yang menghadap ke tengah.</td><td>Opsi yang benar di satu susunan saja (mungkin, bukan pasti). Lewati bila melewati 4 menit.</td></tr>
-        <tr><td><b>Aritmetika</b> <span class="tag k">KILAT</span></td><td>Operasi pecahan, desimal, persen tanpa cerita.</td><td>① Hafal pecahan kelipatan 1/8 dan 1/6 (1/8 = 12,5%). ② a% dari b = b% dari a: 8% dari 25 = 25% dari 8 = 2. ③ × 25 = × 100 ÷ 4; ÷ 0,125 = × 8. ④ Cek angka satuan dan besaran.</td><td>Naik 20% lalu turun 20% tidak kembali: hasilnya 96%.</td></tr>
-        <tr><td><b>Pasangan Bernilai Sama</b> <span class="tag k">KILAT</span></td><td>"Pasangan yang bernilai sama"; opsi a × b = c × d.</td><td>① Angka satuan dulu. ② Faktor prima yang hanya ada di satu sisi: 34 = 2 × 17. ③ a ÷ b = c ÷ d ⇔ a × d = b × c. ④ Bentuk campuran: ubah semua ke desimal (0,475 + 1/8 = 0,6).</td><td>Pengecoh beda satu faktor prima, angka satuannya sama.</td></tr>
-        <tr><td><b>Nilai Paling Mendekati</b> <span class="tag k">KILAT</span></td><td>Pecahan a × b per c, opsi kelipatan 100.</td><td>① Lihat jarak opsi: galat 5% masih aman. ② Bulatkan ke kelipatan penyebut: 717 ≈ 722 = 38 × 19, jadi 19 × 32 = 608 → 600. ③ Sederhanakan dulu: 309 × 24 / 9 = 103 × 8. ④ Bulatkan berlawanan arah.</td><td>Membulatkan semua bilangan ke atas sehingga meleset satu opsi.</td></tr>
-        <tr><td><b>Selisih Kuadrat &amp; Aljabar</b> <span class="tag k">KILAT</span></td><td>Angka besar yang tidak mungkin dihitung langsung.</td><td>① a² − (a − 1)(a + 1) = 1 berapa pun a. ② a² − b² = (a + b)(a − b): 1007² − 993² = 2000 × 14 = 28.000. ③ Kuadrat berakhiran 5: n(n + 1) lalu tulis 25, 105² = 11.025.</td><td>Mulai mengalikan angka lima digit.</td></tr>
+        <tr>
+          <th style="width: 33mm">Tipe soal</th>
+          <th style="width: 55mm">Kenali</th>
+          <th>Trik</th>
+          <th style="width: 58mm">Jebakan utama</th>
+        </tr>
+        <tr>
+          <td><b>Silogisme</b> <span class="tag k">KILAT</span></td>
+          <td>Premis "semua", "sebagian", "tidak ada", kadang tiga premis berantai.</td>
+          <td>
+            ① Ubah ke huruf: "semua A adalah B" = A di dalam B. ② Ada "sebagian" di premis → kesimpulan "sebagian". ③ Ada premis negatif → kesimpulan negatif; semua A adalah B,
+            Budi bukan B → Budi bukan A. ④ Suku tengah tidak menghubungkan → "tidak dapat disimpulkan".
+          </td>
+          <td>Membalik "semua A adalah B" menjadi "semua B adalah A"; menyimpulkan dari "Budi bukan A".</td>
+        </tr>
+        <tr>
+          <td><b>Penalaran Induktif</b> <span class="tag s">SEDANG</span></td>
+          <td>3–4 fakta khusus sejenis; "kesimpulan yang paling mungkin".</td>
+          <td>
+            ① Cari unsur yang sama di semua fakta. ② Kesimpulan tidak lebih luas dari fakta: waspadai "semua", "pasti", "selalu". ③ Sebab akibat: faktor yang ada setiap kali akibat
+            terjadi.
+          </td>
+          <td>Pernyataan yang benar di dunia nyata tetapi tidak didukung fakta di soal.</td>
+        </tr>
+        <tr>
+          <td><b>Penalaran Analitis</b> <span class="tag b">BERAT</span></td>
+          <td>5–6 orang atau benda dengan syarat; urutan, jadwal, tempat duduk; "PASTI benar".</td>
+          <td>
+            ① Mulai dari syarat paling mengikat, bukan urutan teks. ② Notasi singkat dan kotak posisi. ③ "Pasti benar": cari satu susunan sah yang membantah opsi. ④ Meja bundar:
+            tetapkan satu orang di kursi 1; kiri dan kanan dilihat dari orang yang menghadap ke tengah.
+          </td>
+          <td>Opsi yang benar di satu susunan saja (mungkin, bukan pasti). Lewati bila melewati 4 menit.</td>
+        </tr>
+        <tr>
+          <td><b>Aritmetika</b> <span class="tag k">KILAT</span></td>
+          <td>Operasi pecahan, desimal, persen tanpa cerita.</td>
+          <td>
+            ① Hafal pecahan kelipatan 1/8 dan 1/6 (1/8 = 12,5%). ② a% dari b = b% dari a: 8% dari 25 = 25% dari 8 = 2. ③ × 25 = × 100 ÷ 4; ÷ 0,125 = × 8. ④ Cek angka satuan dan
+            besaran.
+          </td>
+          <td>Naik 20% lalu turun 20% tidak kembali: hasilnya 96%.</td>
+        </tr>
+        <tr>
+          <td><b>Pasangan Bernilai Sama</b> <span class="tag k">KILAT</span></td>
+          <td>"Pasangan yang bernilai sama"; opsi a × b = c × d.</td>
+          <td>
+            ① Angka satuan dulu. ② Faktor prima yang hanya ada di satu sisi: 34 = 2 × 17. ③ a ÷ b = c ÷ d ⇔ a × d = b × c. ④ Bentuk campuran: ubah semua ke desimal (0,475 + 1/8 =
+            0,6).
+          </td>
+          <td>Pengecoh beda satu faktor prima, angka satuannya sama.</td>
+        </tr>
+        <tr>
+          <td><b>Nilai Paling Mendekati</b> <span class="tag k">KILAT</span></td>
+          <td>Pecahan a × b per c, opsi kelipatan 100.</td>
+          <td>
+            ① Lihat jarak opsi: galat 5% masih aman. ② Bulatkan ke kelipatan penyebut: 717 ≈ 722 = 38 × 19, jadi 19 × 32 = 608 → 600. ③ Sederhanakan dulu: 309 × 24 / 9 = 103 × 8. ④
+            Bulatkan berlawanan arah.
+          </td>
+          <td>Membulatkan semua bilangan ke atas sehingga meleset satu opsi.</td>
+        </tr>
+        <tr>
+          <td><b>Selisih Kuadrat &amp; Aljabar</b> <span class="tag k">KILAT</span></td>
+          <td>Angka besar yang tidak mungkin dihitung langsung.</td>
+          <td>
+            ① a² − (a − 1)(a + 1) = 1 berapa pun a. ② a² − b² = (a + b)(a − b): 1007² − 993² = 2000 × 14 = 28.000. ③ Kuadrat berakhiran 5: n(n + 1) lalu tulis 25, 105² = 11.025.
+          </td>
+          <td>Mulai mengalikan angka lima digit.</td>
+        </tr>
       </table>
       <div class="ft"><span>SKORIN, proposal Tips &amp; Trik TIU</span><span>10</span></div>
     </section>
@@ -313,16 +994,84 @@
       <div class="kick">Isi konten · 2 dari 2</div>
       <h1 class="t">Trik per tipe soal: numerik (lanjutan) dan figural</h1>
       <table class="t" style="margin-top: 4mm">
-        <tr><th style="width: 33mm">Tipe soal</th><th style="width: 50mm">Kenali</th><th>Trik</th><th style="width: 52mm">Jebakan utama</th></tr>
-        <tr><td><b>Deret Angka</b> <span class="tag k">KILAT</span></td><td>Deret bilangan, cari suku berikutnya atau suku ke-n.</td><td>① Urutan cek: selisih → rasio → selisih bertingkat → loncat → Fibonacci → n² ± c. ② 7 suku atau lebih, naik-turun: curigai dua deret berselang. ③ Naik sangat cepat: kali atau pangkat.</td><td>Pola yang cocok di tiga suku pertama saja.</td></tr>
-        <tr><td><b>Tabel Angka</b> <span class="tag s">SEDANG</span></td><td>Tabel 3 × 3 dengan satu sel kosong.</td><td>① Uji rumus di baris 1, langsung pastikan di baris 2. ② Urutan uji: a + b, a × b, a × b ± k, a² ± b, (a + b) × k. ③ Baris gagal: coba kolom.</td><td>Rumus yang hanya cocok di baris pertama (pengecoh sengaja dari aplikasi).</td></tr>
-        <tr><td><b>Perbandingan Kuantitatif</b> <span class="tag s">SEDANG</span></td><td>"Hubungan P dan Q"; atau pernyataan (1) dan (2).</td><td>① Hitung P − Q atau P/Q saja. ② Pecahan: banding silang, 3/7 vs 4/9 → 27 &lt; 28. ③ Ada variabel: uji positif, nol atau negatif, pecahan; hasil berbeda → tidak dapat ditentukan. ④ Kecukupan data: cukup tahu bisa dihitung, jangan hitung jawabannya.</td><td>Menyimpulkan dari satu nilai uji.</td></tr>
-        <tr><td><b>Soal Cerita</b> <span class="tag b">BERAT</span></td><td>Cerita dengan harga, diskon, tabel, atau pekerja.</td><td>① Diskon 20% lalu 10% = 28%. ② Untung dan rugi dari harga beli. ③ Berbalik nilai: orang × hari tetap, 12 × 15 = 18 × 10. ④ Optimasi: bandingkan harga per unit. ⑤ Masukkan opsi ke cerita.</td><td>Menjumlahkan persen diskon (30%).</td></tr>
-        <tr><td><b>Pekerjaan &amp; Kran</b> <span class="tag s">SEDANG</span></td><td>Bekerja bersama, bergantian, kran pengisi dan buang.</td><td>① Total pekerjaan = KPK waktu: A 6 jam, B 3 jam → 6 bagian, 1 + 2 per jam → 2 jam. ② Dua orang: ab/(a + b). ③ Kran buang dikurangkan: isi 4 jam, buang 6 jam → 12 jam. ④ Bergantian: hitung per siklus lalu sisa.</td><td>Merata-ratakan waktu (6 dan 3 → 4,5 jam).</td></tr>
-        <tr><td><b>Analisis Data</b> <span class="tag b">BERAT</span></td><td>Tabel atau grafik batang, garis, lingkaran.</td><td>① Baca judul, satuan, sumbu dulu. ② Perubahan % = (baru − lama) / lama. ③ Lingkaran: 90° = 25%. ④ Perkirakan dulu, hitung tepat hanya bila opsi rapat.</td><td>Persen vs poin persen; membaca kolom tahun di sebelahnya.</td></tr>
-        <tr><td><b>Analogi Figural</b> <span class="tag s">SEDANG</span></td><td>A : B = C : ?</td><td>① Tulis perubahan A → B sebagai daftar. ② Satu unsur, satu putaran coretan. ③ Putar atau cermin: ikuti satu titik khas.</td><td>Hanya menyalin satu unsur; opsi cermin.</td></tr>
-        <tr><td><b>Deret Figural</b> <span class="tag s">SEDANG</span></td><td>4–5 gambar berurutan, cari berikutnya.</td><td>① Lacak satu elemen saja. ② Hitung langkah sudut (45°, 90°) atau jumlah. ③ Cek selang-seling (gambar 1-3-5 dan 2-4). ④ Orbit dan estafet: langkah tetap searah jarum jam.</td><td>Arah putar terbalik; langkah dihitung dari gambar yang salah.</td></tr>
-        <tr><td><b>Matriks Figural</b> <span class="tag s">SEDANG</span></td><td>Kotak 2 × 2, 2 × 3, atau 3 × 3 dengan satu kosong.</td><td>① Baris dulu, lalu kolom. ② Sudoku: tiap bentuk atau warna sekali per baris. ③ Gabung atau kurang: kotak 3 = kotak 1 dan 2, garis yang sama hilang. ④ 2 × 2: hubungan kiri-kanan = atas-bawah.</td><td>Aturan baris yang tidak berlaku di kolom.</td></tr>
+        <tr>
+          <th style="width: 33mm">Tipe soal</th>
+          <th style="width: 50mm">Kenali</th>
+          <th>Trik</th>
+          <th style="width: 52mm">Jebakan utama</th>
+        </tr>
+        <tr>
+          <td><b>Deret Angka</b> <span class="tag k">KILAT</span></td>
+          <td>Deret bilangan, cari suku berikutnya atau suku ke-n.</td>
+          <td>
+            ① Urutan cek: selisih → rasio → selisih bertingkat → loncat → Fibonacci → n² ± c. ② 7 suku atau lebih, naik-turun: curigai dua deret berselang. ③ Naik sangat cepat:
+            kali atau pangkat.
+          </td>
+          <td>Pola yang cocok di tiga suku pertama saja.</td>
+        </tr>
+        <tr>
+          <td><b>Tabel Angka</b> <span class="tag s">SEDANG</span></td>
+          <td>Tabel 3 × 3 dengan satu sel kosong.</td>
+          <td>① Uji rumus di baris 1, langsung pastikan di baris 2. ② Urutan uji: a + b, a × b, a × b ± k, a² ± b, (a + b) × k. ③ Baris gagal: coba kolom.</td>
+          <td>Rumus yang hanya cocok di baris pertama (pengecoh sengaja dari aplikasi).</td>
+        </tr>
+        <tr>
+          <td><b>Perbandingan Kuantitatif</b> <span class="tag s">SEDANG</span></td>
+          <td>"Hubungan P dan Q"; atau pernyataan (1) dan (2).</td>
+          <td>
+            ① Hitung P − Q atau P/Q saja. ② Pecahan: banding silang, 3/7 vs 4/9 → 27 &lt; 28. ③ Ada variabel: uji positif, nol atau negatif, pecahan; hasil berbeda → tidak dapat
+            ditentukan. ④ Kecukupan data: cukup tahu bisa dihitung, jangan hitung jawabannya.
+          </td>
+          <td>Menyimpulkan dari satu nilai uji.</td>
+        </tr>
+        <tr>
+          <td><b>Soal Cerita</b> <span class="tag b">BERAT</span></td>
+          <td>Cerita dengan harga, diskon, tabel, atau pekerja.</td>
+          <td>
+            ① Diskon 20% lalu 10% = 28%. ② Untung dan rugi dari harga beli. ③ Berbalik nilai: orang × hari tetap, 12 × 15 = 18 × 10. ④ Optimasi: bandingkan harga per unit. ⑤
+            Masukkan opsi ke cerita.
+          </td>
+          <td>Menjumlahkan persen diskon (30%).</td>
+        </tr>
+        <tr>
+          <td><b>Pekerjaan &amp; Kran</b> <span class="tag s">SEDANG</span></td>
+          <td>Bekerja bersama, bergantian, kran pengisi dan buang.</td>
+          <td>
+            ① Total pekerjaan = KPK waktu: A 6 jam, B 3 jam → 6 bagian, 1 + 2 per jam → 2 jam. ② Dua orang: ab/(a + b). ③ Kran buang dikurangkan: isi 4 jam, buang 6 jam → 12 jam. ④
+            Bergantian: hitung per siklus lalu sisa.
+          </td>
+          <td>Merata-ratakan waktu (6 dan 3 → 4,5 jam).</td>
+        </tr>
+        <tr>
+          <td><b>Analisis Data</b> <span class="tag b">BERAT</span></td>
+          <td>Tabel atau grafik batang, garis, lingkaran.</td>
+          <td>① Baca judul, satuan, sumbu dulu. ② Perubahan % = (baru − lama) / lama. ③ Lingkaran: 90° = 25%. ④ Perkirakan dulu, hitung tepat hanya bila opsi rapat.</td>
+          <td>Persen vs poin persen; membaca kolom tahun di sebelahnya.</td>
+        </tr>
+        <tr>
+          <td><b>Analogi Figural</b> <span class="tag s">SEDANG</span></td>
+          <td>A : B = C : ?</td>
+          <td>① Tulis perubahan A → B sebagai daftar. ② Satu unsur, satu putaran coretan. ③ Putar atau cermin: ikuti satu titik khas.</td>
+          <td>Hanya menyalin satu unsur; opsi cermin.</td>
+        </tr>
+        <tr>
+          <td><b>Deret Figural</b> <span class="tag s">SEDANG</span></td>
+          <td>4–5 gambar berurutan, cari berikutnya.</td>
+          <td>
+            ① Lacak satu elemen saja. ② Hitung langkah sudut (45°, 90°) atau jumlah. ③ Cek selang-seling (gambar 1-3-5 dan 2-4). ④ Orbit dan estafet: langkah tetap searah jarum
+            jam.
+          </td>
+          <td>Arah putar terbalik; langkah dihitung dari gambar yang salah.</td>
+        </tr>
+        <tr>
+          <td><b>Matriks Figural</b> <span class="tag s">SEDANG</span></td>
+          <td>Kotak 2 × 2, 2 × 3, atau 3 × 3 dengan satu kosong.</td>
+          <td>
+            ① Baris dulu, lalu kolom. ② Sudoku: tiap bentuk atau warna sekali per baris. ③ Gabung atau kurang: kotak 3 = kotak 1 dan 2, garis yang sama hilang. ④ 2 × 2: hubungan
+            kiri-kanan = atas-bawah.
+          </td>
+          <td>Aturan baris yang tidak berlaku di kolom.</td>
+        </tr>
       </table>
       <div class="ft"><span>SKORIN, proposal Tips &amp; Trik TIU</span><span>11</span></div>
     </section>
@@ -333,7 +1082,7 @@
       <h1 class="t">Data ditulis tangan, diperiksa unit test, dimuat bersama halaman</h1>
       <div class="g2" style="margin-top: 4mm; grid-template-columns: 1.05fr 1fr">
         <div>
-<pre><span class="c">// src/domain/trik.ts</span>
+          <pre><span class="c">// src/domain/trik.ts</span>
 <span class="k">export type</span> Tempo = <span class="s">'kilat'</span> | <span class="s">'sedang'</span> | <span class="s">'berat'</span>;
 <span class="k">export const</span> TEMPO_DETIK = { kilat: 35, sedang: 70, berat: 120 };
 
@@ -363,19 +1112,46 @@
         </div>
         <div>
           <table class="t">
-            <tr><th>Berkas</th><th>Isi</th></tr>
-            <tr><td><code>src/data/trikTiu.ts</code></td><td>16 <code>TrikTopik</code> dan Strategi umum. Dimuat saat halaman dibuka.</td></tr>
-            <tr><td><code>src/domain/trik.ts</code></td><td>Tipe, <code>TEMPO_DETIK</code>, <code>hasTrik</code>, <code>trikPath</code>, <code>tempoOf</code>. Kecil, aman diimpor di mana saja.</td></tr>
-            <tr><td><code>src/pages/Trik.tsx</code></td><td>Rute <code>/trik?topik=…</code> (lazy), menu Materi di <code>Layout.tsx</code>.</td></tr>
-            <tr><td><code>src/components/TrikCallout.tsx</code></td><td>Kartu "Trik cepat" untuk <code>QuestionCard</code> dan Buku Kesalahan.</td></tr>
-            <tr><td><code>materiSkd.ts</code>, <code>Kamus.tsx</code></td><td><code>MateriLinks.trik</code> dan tautan dua arah dengan Kamus.</td></tr>
-            <tr><td><code>Analysis.tsx</code>, <code>tutor.ts</code></td><td>Waktu per tipe vs target; trik tertulis di prompt "Beri trik cepat".</td></tr>
-            <tr><td><code>practice.ts</code>, <code>Practice.tsx</code></td><td>Drill Kilat: <code>targetSeconds</code> opsional pada percobaan latihan; tanpa tabel baru.</td></tr>
+            <tr>
+              <th>Berkas</th>
+              <th>Isi</th>
+            </tr>
+            <tr>
+              <td><code>src/data/trikTiu.ts</code></td>
+              <td>16 <code>TrikTopik</code> dan Strategi umum. Dimuat saat halaman dibuka.</td>
+            </tr>
+            <tr>
+              <td><code>src/domain/trik.ts</code></td>
+              <td>Tipe, <code>TEMPO_DETIK</code>, <code>hasTrik</code>, <code>trikPath</code>, <code>tempoOf</code>. Kecil, aman diimpor di mana saja.</td>
+            </tr>
+            <tr>
+              <td><code>src/pages/Trik.tsx</code></td>
+              <td>Rute <code>/trik?topik=…</code> (lazy), menu Materi di <code>Layout.tsx</code>.</td>
+            </tr>
+            <tr>
+              <td><code>src/components/TrikCallout.tsx</code></td>
+              <td>Kartu "Trik cepat" untuk <code>QuestionCard</code> dan Buku Kesalahan.</td>
+            </tr>
+            <tr>
+              <td><code>materiSkd.ts</code>, <code>Kamus.tsx</code></td>
+              <td><code>MateriLinks.trik</code> dan tautan dua arah dengan Kamus.</td>
+            </tr>
+            <tr>
+              <td><code>Analysis.tsx</code>, <code>tutor.ts</code></td>
+              <td>Waktu per tipe vs target; trik tertulis di prompt "Beri trik cepat".</td>
+            </tr>
+            <tr>
+              <td><code>practice.ts</code>, <code>Practice.tsx</code></td>
+              <td>Drill Kilat: <code>targetSeconds</code> opsional pada percobaan latihan; tanpa tabel baru.</td>
+            </tr>
           </table>
           <div class="box" style="margin-top: 3mm; background: var(--tint); border-color: #bfe0e3">
             <h3>Gerbang kualitas</h3>
             <ul class="d">
-              <li><code>trikTiu.test.ts</code>: setiap topik <code>TOPICS.TIU</code> punya entri; setiap <code>check</code> dihitung mathjs; soal "Coba" punya 5 opsi unik dan kunci yang benar; id Kamus dan resep Lab ada.</li>
+              <li>
+                <code>trikTiu.test.ts</code>: setiap topik <code>TOPICS.TIU</code> punya entri; setiap <code>check</code> dihitung mathjs; soal "Coba" punya 5 opsi unik dan kunci
+                yang benar; id Kamus dan resep Lab ada.
+              </li>
               <li>Soal "Coba" lewat pemeriksa pengecoh (<code>distractors.ts</code>) seperti Tryout Perdana; build berhenti bila tertandai.</li>
               <li>Target tempo × <code>TOPIC_WEIGHTS</code> ≤ 40 menit.</li>
               <li>e2e desktop dan <code>mobile</code>: buka dari menu, ganti tipe, jawab "Coba", axe terang dan gelap, tanpa gulir samping.</li>
@@ -393,7 +1169,10 @@
       <h1 class="t">Tiga fase, masing-masing bisa dirilis sendiri</h1>
       <div class="ph">
         <div class="f" style="border: 2px solid var(--tiu); background: var(--tint)">
-          <div style="display: flex; justify-content: space-between; align-items: center"><h3>Fase 1 · Halaman</h3><span class="v">1.33.0</span></div>
+          <div style="display: flex; justify-content: space-between; align-items: center">
+            <h3>Fase 1 · Halaman</h3>
+            <span class="v">1.33.0</span>
+          </div>
           <p class="e">±9 hari kerja: konten 5, halaman 3, tes 1</p>
           <ul class="d">
             <li>Halaman Tips &amp; Trik TIU: Strategi umum + 16 tipe, 61 trik</li>
@@ -403,7 +1182,10 @@
           </ul>
         </div>
         <div class="f">
-          <div style="display: flex; justify-content: space-between; align-items: center"><h3>Fase 2 · Integrasi</h3><span class="v">1.34.0</span></div>
+          <div style="display: flex; justify-content: space-between; align-items: center">
+            <h3>Fase 2 · Integrasi</h3>
+            <span class="v">1.34.0</span>
+          </div>
           <p class="e">±4 hari kerja</p>
           <ul class="d">
             <li>Kartu "Trik cepat" di pembahasan soal TIU</li>
@@ -413,7 +1195,10 @@
           </ul>
         </div>
         <div class="f">
-          <div style="display: flex; justify-content: space-between; align-items: center"><h3>Fase 3 · Drill Kilat</h3><span class="v">1.35.0</span></div>
+          <div style="display: flex; justify-content: space-between; align-items: center">
+            <h3>Fase 3 · Drill Kilat</h3>
+            <span class="v">1.35.0</span>
+          </div>
           <p class="e">±4 hari kerja</p>
           <ul class="d">
             <li>5 soal satu tipe dengan cincin waktu sesuai target</li>
@@ -427,19 +1212,46 @@
         <div>
           <h3 style="font-size: 11pt; font-weight: 800">Risiko</h3>
           <table class="t" style="margin-top: 1.5mm">
-            <tr><td><b>Trik keliru</b></td><td>Semua hitungan diperiksa unit test; logika verbal dan figural ditinjau pemilik produk sebelum rilis.</td></tr>
-            <tr><td><b>Trik gagal di soal sulit</b></td><td>Urutan kerja lengkap dan bagian "Kapan trik tidak cukup"; Drill memakai tingkat campuran.</td></tr>
-            <tr><td><b>Tumpang tindih dengan Kamus</b></td><td>Kamus tetap untuk rumus; trik merujuk id Kamus, tidak menyalin rumusnya.</td></tr>
-            <tr><td><b>Target dianggap aturan resmi</b></td><td>Ditulis "saran"; nomor keputusan tidak ditampilkan, sesuai kebijakan aplikasi.</td></tr>
+            <tr>
+              <td><b>Trik keliru</b></td>
+              <td>Semua hitungan diperiksa unit test; logika verbal dan figural ditinjau pemilik produk sebelum rilis.</td>
+            </tr>
+            <tr>
+              <td><b>Trik gagal di soal sulit</b></td>
+              <td>Urutan kerja lengkap dan bagian "Kapan trik tidak cukup"; Drill memakai tingkat campuran.</td>
+            </tr>
+            <tr>
+              <td><b>Tumpang tindih dengan Kamus</b></td>
+              <td>Kamus tetap untuk rumus; trik merujuk id Kamus, tidak menyalin rumusnya.</td>
+            </tr>
+            <tr>
+              <td><b>Target dianggap aturan resmi</b></td>
+              <td>Ditulis "saran"; nomor keputusan tidak ditampilkan, sesuai kebijakan aplikasi.</td>
+            </tr>
           </table>
         </div>
         <div>
           <h3 style="font-size: 11pt; font-weight: 800">Keputusan yang diminta</h3>
           <div class="dec">
-            <div><b>Halaman sendiri atau tab di Kamus?</b><p><span class="rec">Usul: halaman sendiri</span> "Tips &amp; Trik TIU" di menu Materi, karena mencakup gambar, penalaran, dan strategi yang tidak punya rumus.</p></div>
-            <div><b>Target waktu ditampilkan sebagai angka?</b><p><span class="rec">Usul: ya</span>, 35 / 70 / 120 detik, ditulis sebagai saran; belum bisa diubah pengguna di Fase 1.</p></div>
-            <div><b>Akses akun trial</b><p><span class="rec">Usul: halaman dan Drill Kilat terbuka untuk semua</span>; Drill memakai Bank Soal dan soal buatan aplikasi, dan permintaan AI tetap mengikuti aturan langganan yang ada.</p></div>
-            <div><b>Tipe di luar kisi-kisi terbaru</b><p><span class="rec">Usul: satu kartu ringkas per tipe</span> di kelompok tertutup, menyusul setelah Fase 1.</p></div>
+            <div>
+              <b>Halaman sendiri atau tab di Kamus?</b>
+              <p><span class="rec">Usul: halaman sendiri</span> "Tips &amp; Trik TIU" di menu Materi, karena mencakup gambar, penalaran, dan strategi yang tidak punya rumus.</p>
+            </div>
+            <div>
+              <b>Target waktu ditampilkan sebagai angka?</b>
+              <p><span class="rec">Usul: ya</span>, 35 / 70 / 120 detik, ditulis sebagai saran; belum bisa diubah pengguna di Fase 1.</p>
+            </div>
+            <div>
+              <b>Akses akun trial</b>
+              <p>
+                <span class="rec">Usul: halaman dan Drill Kilat terbuka untuk semua</span>; Drill memakai Bank Soal dan soal buatan aplikasi, dan permintaan AI tetap mengikuti
+                aturan langganan yang ada.
+              </p>
+            </div>
+            <div>
+              <b>Tipe di luar kisi-kisi terbaru</b>
+              <p><span class="rec">Usul: satu kartu ringkas per tipe</span> di kelompok tertutup, menyusul setelah Fase 1.</p>
+            </div>
           </div>
         </div>
       </div>

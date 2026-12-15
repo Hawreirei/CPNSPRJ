@@ -2,6 +2,13 @@
 
 Perubahan yang terasa bagi pengguna, per versi. Berkas ini dibuat dari `src/data/changelog.ts` dengan `npm run changelog`; jangan diedit langsung.
 
+## 1.33.0 (2026-12-15)
+
+- Halaman baru Tips & Trik TIU di menu Materi: 16 tipe soal TIU dengan 61 trik. Setiap tipe menjelaskan cara mengenalinya dalam 5 detik, urutan kerja, cara biasa dibanding cara cepat dengan perkiraan waktunya, dan jebakan yang sering muncul.
+- Setiap tipe soal punya target waktu (kilat 35, sedang 70, berat 120 detik per soal) dan satu soal untuk dicoba dengan penghitung waktu. Soal gambar, tabel angka, dan analisis data dibuat langsung oleh aplikasi, jadi bisa dicoba berkali-kali.
+- Strategi umum: berapa soal TIU yang perlu benar untuk lolos ambang, saran pembagian waktu ujian sesuai Pengaturan, urutan mengerjakan tiga lintasan, dan lima jurus hitung cepat.
+- Kisi-kisi SKD dan Kamus Rumus TIU kini menautkan ke tipe soal yang sama di Tips & Trik TIU.
+
 ## 1.32.0 (2026-12-15)
 
 - Lima Tryout Premium baru (Tryout Premium 11 sampai 15) untuk pelanggan, sehingga kini ada 15 set Tryout SKD: 2 Tryout Perdana dan 13 Tryout Premium. Setiap set berisi 110 soal tingkat sulit sesuai kisi-kisi terbaru, lengkap dengan kunci dan pembahasan.
