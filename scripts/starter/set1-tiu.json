@@ -128,9 +128,9 @@
     "t": "Nilai Paling Mendekati",
     "d": "sulit",
     "q": "Nilai yang paling mendekati $(2{,}02)^3 \\times 12{,}4$ adalah ….",
-    "o": ["96", "100", "104", "108", "112"],
+    "o": ["96", "100", "102", "104", "108"],
     "a": "C",
-    "e": "$(2{,}02)^3$ ≈ 8,24, bukan 8, sehingga hasilnya ≈ 8,24 × 12,4 ≈ 102,2. Nilai itu lebih dekat ke 104 daripada ke 100. Membulatkan 2,02 menjadi 2 dan 12,4 menjadi 12,5 menghasilkan 100 yang menjebak.",
+    "e": "$(2{,}02)^3$ ≈ 8 + 3 × 4 × 0,02 = 8,24, bukan 8, sehingga hasilnya ≈ 8,24 × 12,4 ≈ 102,2, paling dekat dengan 102. Membulatkan 2,02 menjadi 2 menghasilkan sekitar 100 yang menjebak, dan mengira $(2{,}02)^3$ ≈ 8,4 menghasilkan sekitar 104.",
     "m": "2.02^3*12.4"
   },
   {
@@ -223,9 +223,9 @@
     "t": "Pekerjaan & Kran",
     "d": "sulit",
     "q": "A dapat menyelesaikan sebuah pekerjaan dalam 12 hari dan B dalam 18 hari. Mereka bekerja bersama selama 4 hari, lalu A berhenti. Sisa pekerjaan diselesaikan B sendiri dalam waktu ….",
-    "o": ["6 hari", "7 hari", "8 hari", "9 hari", "10 hari"],
-    "a": "C",
-    "e": "Ambil pekerjaan 36 bagian: A 3 bagian per hari dan B 2 bagian per hari. Dalam 4 hari selesai 20 bagian, sisa 16 bagian dikerjakan B dalam 16 : 2 = 8 hari.",
+    "o": ["8 hari", "9 hari", "12 hari", "14 hari", "16 hari"],
+    "a": "A",
+    "e": "Ambil pekerjaan 36 bagian: A 3 bagian per hari dan B 2 bagian per hari. Dalam 4 hari selesai 20 bagian, sisa 16 bagian dikerjakan B dalam 16 : 2 = 8 hari. Lupa bahwa B ikut bekerja 4 hari pertama menghasilkan 12 hari, menghitung 18 − 4 menghasilkan 14 hari, dan menganggap 16 bagian sebagai 16 hari juga keliru.",
     "m": "(1-4*(1/12+1/18))*18"
   }
 ]

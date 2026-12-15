@@ -212,6 +212,8 @@ export type FlagKind =
   | 'tkp-spread'
   /** The answer (or a graded question's best option) stands out by length alone. */
   | 'option-giveaway'
+  /** A distractor can be struck out, or the key spotted, from a surface cue (escape clause, absolute word, polarity, even spread). */
+  | 'option-weak'
   | 'twk-unverified'
   | 'low-confidence'
   | 'structure'

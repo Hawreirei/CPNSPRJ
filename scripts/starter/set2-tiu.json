@@ -60,28 +60,28 @@
     "d": "sulit",
     "q": "Di lima sekolah, kelas yang memakai metode diskusi kelompok mencatat kenaikan nilai rata-rata pada mata pelajaran IPS, tetapi tidak pada matematika. Kelas yang tetap memakai ceramah tidak mencatat perubahan pada kedua mata pelajaran. Kesimpulan yang paling mungkin adalah ….",
     "o": [
-      "metode diskusi kelompok selalu meningkatkan nilai siswa",
+      "diskusi kelompok cenderung meningkatkan nilai di mata pelajaran mana pun",
       "manfaat diskusi kelompok tampaknya bergantung pada mata pelajarannya",
-      "matematika tidak dapat diajarkan dengan metode diskusi kelompok",
-      "guru matematika di lima sekolah itu kurang menguasai metode diskusi kelompok",
-      "metode ceramah sebaiknya dihapus dari semua mata pelajaran"
+      "nilai matematika kemungkinan turun bila diskusi kelompok terus dipakai",
+      "kenaikan nilai IPS terutama disebabkan materi IPS yang lebih mudah dipahami",
+      "metode ceramah tampaknya sama efektifnya dengan diskusi kelompok untuk IPS"
     ],
     "a": "B",
-    "e": "Kenaikan hanya terjadi pada IPS, sehingga pengaruh metode itu tampak berbeda menurut mata pelajaran. Data tidak menilai kemampuan guru."
+    "e": "Kenaikan hanya terjadi pada IPS di kelas diskusi, sedangkan kelas ceramah tidak berubah, sehingga pengaruh metode tampak berbeda menurut mata pelajaran. Nilai matematika tidak turun, kelas ceramah yang juga belajar IPS tidak naik (jadi kenaikannya bukan karena materinya), dan data tidak mendukung manfaat diskusi untuk semua mata pelajaran."
   },
   {
     "t": "Penalaran Induktif",
     "d": "sulit",
     "q": "Sebuah bank mengirim SMS pengingat tiga hari sebelum jatuh tempo cicilan. Nasabah yang sebelumnya sering terlambat menjadi lebih sering membayar tepat waktu, sedangkan nasabah yang sejak awal selalu tepat waktu tidak berubah. Kesimpulan yang paling mungkin adalah ….",
     "o": [
-      "SMS pengingat membuat semua nasabah membayar cicilan tepat waktu",
+      "SMS pengingat cenderung membuat nasabah membayar lebih awal dari jatuh tempo",
       "SMS pengingat terutama membantu nasabah yang biasa terlambat",
-      "nasabah yang selalu tepat waktu tidak membaca SMS dari bank",
-      "bank sebaiknya menghentikan SMS bagi nasabah yang tepat waktu",
-      "nasabah terlambat membayar karena tidak memiliki cukup uang"
+      "nasabah yang selalu tepat waktu tampaknya mengabaikan SMS pengingat",
+      "keterlambatan cicilan terutama disebabkan kesulitan keuangan nasabah",
+      "SMS pengingat paling efektif bila dikirim tiga hari sebelum jatuh tempo"
     ],
     "a": "B",
-    "e": "Perubahan hanya terlihat pada nasabah yang sebelumnya sering terlambat. Nasabah yang selalu tepat waktu memang tidak punya ruang untuk berubah, bukan berarti tidak membaca SMS."
+    "e": "Perubahan hanya terlihat pada nasabah yang sebelumnya sering terlambat. Nasabah yang selalu tepat waktu memang tidak punya ruang untuk berubah, bukan berarti mengabaikan SMS. Bila keterlambatan terutama karena kesulitan keuangan, pengingat saja tidak akan banyak mengubahnya, dan data tidak membandingkan waktu pengiriman atau tanggal pembayaran."
   },
   {
     "t": "Penalaran Analitis",
@@ -111,9 +111,9 @@
     "t": "Aritmetika",
     "d": "sulit",
     "q": "$\\sqrt{1{,}44}$ + $0{,}6^2$ × 25 − $3^{-1}$ × 27 = ….",
-    "o": ["0,8", "1,0", "1,2", "1,4", "1,6"],
-    "a": "C",
-    "e": "$\\sqrt{1{,}44}$ = 1,2; $0{,}6^2$ × 25 = 0,36 × 25 = 9; $3^{-1}$ × 27 = 9. Hasilnya 1,2 + 9 − 9 = 1,2.",
+    "o": ["0,12", "1,2", "1,44", "10,2", "19,2"],
+    "a": "B",
+    "e": "$\\sqrt{1{,}44}$ = 1,2; $0{,}6^2$ × 25 = 0,36 × 25 = 9; $3^{-1}$ × 27 = 9. Hasilnya 1,2 + 9 − 9 = 1,2. Salah menarik akar menghasilkan 0,12 atau 1,44, lupa mengurangkan 9 menghasilkan 10,2, dan menjumlahkan suku terakhir menghasilkan 19,2.",
     "m": "sqrt(1.44)+0.6^2*25-3^(-1)*27"
   },
   {
@@ -134,9 +134,9 @@
     "t": "Nilai Paling Mendekati",
     "d": "sulit",
     "q": "Nilai yang paling mendekati 39,8% × 1.507 + 2.995 : 6,02 adalah ….",
-    "o": ["1.000", "1.050", "1.100", "1.150", "1.200"],
-    "a": "C",
-    "e": "39,8% × 1.507 ≈ 40% × 1.500 = 600, dan 2.995 : 6,02 ≈ 3.000 : 6 = 500. Hasilnya sekitar 1.100 (tepatnya sekitar 1.097).",
+    "o": ["600", "1.000", "1.050", "1.100", "1.250"],
+    "a": "D",
+    "e": "39,8% × 1.507 ≈ 40% × 1.500 = 600, dan 2.995 : 6,02 ≈ 3.000 : 6 = 500. Hasilnya sekitar 1.100 (tepatnya sekitar 1.097). Menjumlahkan dulu sebelum membagi, (600 + 2.995) : 6,02, menghasilkan sekitar 600.",
     "m": "0.398*1507+2995/6.02"
   },
   {

@@ -160,7 +160,9 @@ describe('validators', () => {
     expect(w.flags.every((f) => f.severity === 'info')).toBe(true);
   });
   it('corrects the key when formula and explanation agree against it', () => {
-    const v = validateQuestion(mkQ({ mathExpression: '2 + 3', explanation: 'Hasilnya 5. Jawaban: C.' }));
+    // Options not evenly spaced around the key, which would flag them as easy to guess.
+    const options = (['A', 'B', 'C', 'D', 'E'] as OptionLabel[]).map((label, i) => ({ label, text: String([3, 4, 5, 6, 8][i]), score: label === 'B' ? 5 : 0 }));
+    const v = validateQuestion(mkQ({ options, mathExpression: '2 + 3', explanation: 'Hasilnya 5. Jawaban: C.' }));
     expect(v.answer).toBe('C');
     expect(v.flags.some((f) => f.severity === 'warn')).toBe(false);
   });

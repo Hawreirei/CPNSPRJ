@@ -1,5 +1,6 @@
 import { EQUAL_PAIRS, NEAREST_VALUE, NUMERIC_TOPICS } from './blueprint';
 import { approxEqual, evaluateExpression, parseNumeric } from './numeric';
+import { checkDistractors } from './distractors';
 import { reportFlag } from './quality';
 import type { Flag, OptionLabel, Question } from './types';
 import { isGraded, scoringOf } from './examPackage';
@@ -32,7 +33,7 @@ export function validateQuestion(q: Question, knownHashes?: Set<string>): Questi
     next = m.question;
     flags.push(...m.flags);
   }
-  flags.push(...checkGiveaway(next));
+  flags.push(...checkGiveaway(next), ...checkDistractors(next));
 
   if (!isGraded(next.subtest) && next.answer) {
     const said = explainedOption(next);

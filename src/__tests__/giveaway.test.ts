@@ -1,6 +1,6 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import { loadMath } from '../domain/numeric';
-import { buildMultiPrompt, buildPrompt, buildRepairPrompt, GRADED_OPTION_RULES, KEYED_OPTION_RULES } from '../domain/prompts';
+import { buildMultiPrompt, buildPrompt, buildRepairPrompt, GRADED_OPTION_RULES, KEYED_OPTION_RULES, TIU_DISTRACTORS } from '../domain/prompts';
 import type { OptionLabel, Question } from '../domain/types';
 import { checkGiveaway, validateQuestion } from '../domain/validators';
 import { needsAutoRepair, needsRepair, onlyGiveaway } from '../engine/repair';
@@ -120,7 +120,8 @@ describe('prompts ask for options that leave the learner in doubt', () => {
     expect(buildPrompt({ subtest: 'TWK', items: [{ topic: 'Integritas', difficulty: 'sedang' }] })).toContain(KEYED_OPTION_RULES);
     const tiu = buildPrompt({ subtest: 'TIU', items: [{ topic: 'Aritmetika', difficulty: 'sedang' }] });
     expect(tiu).toContain(KEYED_OPTION_RULES);
-    expect(tiu).toContain('kesalahan hitung yang umum');
+    expect(tiu).toContain(TIU_DISTRACTORS);
+    expect(tiu).toContain('hasil SATU kesalahan yang khas');
     expect(buildMultiPrompt([{ subtest: 'TKP', items: [{ topic: 'Profesionalisme', difficulty: 'mudah' }] }])).toContain(GRADED_OPTION_RULES);
   });
 

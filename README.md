@@ -21,7 +21,7 @@ Setiap set terdiri dari tiga keluaran yang saling terhubung:
 | Profil kisi-kisi | Daftar topik per sub-tes SKD (dengan bobot opsional), plus jumlah soal, durasi, dan ambang batas bila perlu. Bisa dibuat, diimpor, dan diekspor di Pengaturan tanpa menunggu aplikasi diperbarui. |
 | Panel rencana | Jumlah permintaan API, perkiraan token, biaya, dan waktu sebelum generasi |
 | Generasi | Batch campuran topik, progres, stop/lanjut, coba ulang batch gagal, autosave per batch |
-| Pemeriksaan keandalan | TIU numerik dihitung ulang dengan mathjs (kunci dikoreksi otomatis bila jelas; Perbandingan Kuantitatif lewat tanda P − Q, Nilai Paling Mendekati lewat opsi terdekat, Pasangan Bernilai Sama lewat persamaan yang benar); TKP wajib skor 1–5 tanpa skor tertinggi kembar; TWK wajib rujukan, ditandai bila meragukan; deteksi duplikat |
+| Pemeriksaan keandalan | TIU numerik dihitung ulang dengan mathjs (kunci dikoreksi otomatis bila jelas; Perbandingan Kuantitatif lewat tanda P − Q, Nilai Paling Mendekati lewat opsi terdekat, Pasangan Bernilai Sama lewat persamaan yang benar); TKP wajib skor 1–5 tanpa skor tertinggi kembar; TWK wajib rujukan, ditandai bila meragukan; deteksi duplikat; pengecoh lemah ditandai dan ditulis ulang otomatis (lihat [Rancangan pengecoh](#rancangan-pengecoh)) |
 | TIU figural | Soal gambar dibuat oleh aplikasi (SVG), gratis dan tanpa AI: 23 resep di 7 topik gambar (deret bangun, orbit, ruang, estafet, juring, garis dan titik; analogi; matriks; putar, cermin, dan kertas lipat; figural berbeda; Ruang dan Kubus; Gabungan Gambar). Pemecah aturan memastikan hanya satu pilihan yang bisa dipertahankan; pengecoh berasal dari salah paham yang umum dan disusun agar kunci tidak bisa ditebak tanpa memecahkan pola. Pola yang baru dipakai di bank dihindari. Lihat [docs/rancangan-figural-v2.md](docs/rancangan-figural-v2.md) |
 | Tabel Angka | Tabel 3 × 3 yang setiap baris atau kolomnya mengubah dua angka menjadi angka ketiga dengan satu rumus (tambah, kali, konstanta, kuadrat, campuran; tingkat sulit juga mencari angka awal). Dibuat aplikasi tanpa AI; dibaca per baris dan per kolom dengan puluhan rumus dan hanya dipakai bila jawabannya tepat satu. Pengecoh dari rumus jebakan yang hanya cocok di baris pertama |
 | Lab Pola | Pilih jenis soal gambar atau tabel angka, tingkat, dan aturannya; coba soal contoh, telusuri polanya langkah demi langkah, lalu jadikan latihan 10 soal. Laporan Skor menunjukkan jenis pola gambar yang sering salah, dengan tombol latihan 5 soal jenis itu |
@@ -81,7 +81,7 @@ Gemini, OpenAI, Anthropic Claude, dan endpoint OpenAI-compatible (misal OpenRout
 - Membatasi mode *thinking* Gemini (`thinkingLevel: low`, atau `thinkingBudget` 0 di Gemini 2.5 Flash). Tanpa ini, Gemini 3 berpikir panjang secara default: token pikirannya ikut dihitung, memperlambat pembuatan, dan bisa membuat jawaban terpotong lalu diminta ulang.
 - Membaca jawaban Gemini sambil ditulis (*streaming*): setiap soal disimpan dan tampil begitu objek JSON-nya lengkap, dan progres naik per nomor. Bila sambungan putus di tengah jawaban, soal yang sudah jadi tetap disimpan dan permintaan berikutnya hanya meminta soal yang kurang.
 - Soal bergambar (figural dan Analisis Data) digambar oleh aplikasi sendiri, tidak memakai AI maupun kuota, sehingga tidak terpengaruh pengaturan *thinking*.
-- "Uji koneksi" memeriksa key lewat daftar model, sehingga tidak memakai kuota. Perbaikan otomatis soal yang kunci dan pembahasannya tidak cocok, atau yang jawabannya bisa ditebak karena jauh lebih panjang dari pilihan lain, memakai paling banyak 2 request per set.
+- "Uji koneksi" memeriksa key lewat daftar model, sehingga tidak memakai kuota. Perbaikan otomatis soal yang kunci dan pembahasannya tidak cocok, atau yang jawabannya bisa ditebak (jauh lebih panjang dari pilihan lain, atau pengecohnya mudah dibuang), memakai paling banyak 2 request per set.
 - Menyimpan **batas kuota per key** (preset "Gemini free tier", "tanpa batas", atau kustom) dan menghitung pemakaian sendiri. Aplikasi menunggu bila batas per menit tercapai, dan berhenti rapi bila kuota harian habis; set bisa dilanjutkan setelah reset (Gemini: tengah malam waktu Pasifik).
 - Membaca waktu tunggu dan jenis kuota dari error 429. Request yang ditolak tidak dihitung, dan tidak ada percobaan ulang beruntun yang menghabiskan kuota.
 - Tidak membuang request: soal yang lengkap dari respons yang terpotong tetap disimpan, dan hanya soal yang kurang yang diminta ulang. Soal figural (gratis) dikerjakan lebih dulu.
@@ -92,6 +92,16 @@ API key dienkripsi AES-GCM dengan kunci perangkat non-extractable (WebCrypto) di
 Kunci enkripsi itu juga ada di perangkat yang sama, jadi siapa pun yang bisa membuka profil browser bisa memakai key yang disimpan. Untuk komputer bersama, pilih **"Jangan simpan, hanya untuk sesi ini"** saat menambah key: key hanya ada di `sessionStorage` tab itu, tidak pernah ditulis ke IndexedDB atau cadangan, dan hilang saat tab ditutup (pembuatan soal lalu meminta key dimasukkan lagi).
 
 Galat dicatat di perangkat (paling banyak 200 terakhir, sudah disaring dari API key, isi soal, dan prompt) dan bisa diunduh dari Pengaturan → Log galat untuk dilampirkan saat melaporkan masalah. Tidak ada yang dikirim ke luar.
+
+## Rancangan pengecoh
+
+Pengecoh yang mudah dibuang membuat soal sulit terasa mudah, jadi pengecoh dirancang dan diperiksa, bukan sekadar diisi (`src/domain/prompts.ts` dan `src/domain/distractors.ts`):
+
+- **Prompt.** AI mengerjakan soalnya dulu, lalu membuat setiap pengecoh dari satu kesalahan berpikir yang khas pada langkah tertentu. Paling sedikit dua pengecoh hampir benar (tiga untuk soal sedang, keempatnya untuk soal sulit). Ada sumber pengecoh per jenis soal: pasal, sila, dan lembaga yang bertetangga untuk TWK; kesimpulan yang mungkin tetapi tidak pasti untuk silogisme; susunan yang melanggar satu syarat untuk penalaran analitis; hasil satu kesalahan hitung yang khas untuk soal hitungan; dan pernyataan yang benar di dunia nyata tetapi tidak didukung wacana untuk bacaan. Opsi skor rendah TKP adalah tindakan aktif yang tampak masuk akal, bukan "membiarkan" atau "diam saja".
+- **Jebakan per opsi.** Setiap pengecoh TWK dan TIU membawa satu kalimat jebakannya ("Membalik arah implikasi: …"), yang tampil di pembahasan, unduhan dengan kunci, dan tutor.
+- **Pemeriksaan tanpa AI.** Soal ditandai "perlu dicek" dan ikut perbaikan otomatis bila kuncinya bisa dikenali dari ciri bahasa: satu-satunya opsi tanpa syarat ("asalkan", "kecuali", "hanya bila") di antara pengecoh bersyarat, satu-satunya opsi tanpa kata mutlak atau satu-satunya yang berpelunak, satu-satunya yang sikapnya berbeda ("tidak boleh" di antara "boleh"), atau tepat di tengah lima angka berjarak sama; dan bila soal TKP punya opsi yang jelas buruk (membiarkan, mengabaikan, diam saja, memarahi).
+
+Set Tryout Perdana yang ditulis tangan melewati pemeriksaan yang sama: build berhenti bila ada soal yang tertandai.
 
 ## Privasi
 
