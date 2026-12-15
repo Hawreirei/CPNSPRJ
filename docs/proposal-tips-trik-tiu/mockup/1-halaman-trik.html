@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <title>Mockup 1: Tips &amp; Trik TIU, topik Pasangan Bernilai Sama</title>
+    <link rel="stylesheet" href="app.css" />
+    <style>
+      .strip { display: flex; gap: 10px; margin-top: 16px; }
+      .strip .s { flex: 1; display: flex; gap: 10px; align-items: center; background: #fff; border: 1px solid var(--s200); border-radius: 12px; padding: 9px 12px; font-size: 12.5px; line-height: 1.35; }
+      .strip .big { font-size: 22px; font-weight: 800; color: var(--tiu); min-width: 34px; text-align: center; }
+      .strip .s.link { background: var(--navy); color: #fff; border-color: var(--navy); flex: 0 0 170px; font-weight: 700; justify-content: center; }
+      .cols { display: grid; grid-template-columns: 190px minmax(0, 1fr) 300px; gap: 24px; margin-top: 18px; }
+      .tl .g { font-size: 12px; font-weight: 800; color: var(--tiu); margin: 12px 0 4px 10px; display: flex; justify-content: space-between; }
+      .tl .g span { color: var(--s500); font-weight: 600; margin-right: 4px; }
+      .ti { display: grid; grid-template-columns: 1fr; align-items: center; font-size: 13px; padding: 4px 10px; border-radius: 8px; position: relative; color: var(--s700); }
+      .ti.on { background: #fff; font-weight: 700; color: var(--navy); box-shadow: 0 1px 0 var(--s200); }
+      .ti.on::before { content: ''; position: absolute; left: -1px; top: 5px; bottom: 5px; width: 3px; background: var(--tiu); border-radius: 2px; }
+      .ti .d { width: 8px; height: 8px; border-radius: 50%; }
+      .ti .m { grid-column: 1 / -1; height: 3px; border-radius: 2px; background: var(--s200); margin-top: 4px; overflow: hidden; }
+      .ti .m i { display: block; height: 100%; }
+      .strat { font-weight: 700; color: var(--navy); }
+      .head { display: flex; align-items: flex-end; gap: 12px; border-bottom: 2px solid var(--navy); padding-bottom: 10px; }
+      .head h2 { font-size: 27px; font-weight: 800; letter-spacing: -.5px; }
+      .head .meta { font-size: 13px; color: var(--s600); }
+      .head .act { margin-left: auto; display: flex; gap: 6px; }
+      .kenali { margin-top: 14px; display: grid; grid-template-columns: 1fr; gap: 10px; }
+      .box { background: #fff; border: 1px solid var(--s200); border-radius: 12px; padding: 11px 14px; font-size: 13px; line-height: 1.45; }
+      .box .lbl { margin-bottom: 5px; display: block; }
+      .phr { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+      .phr span { background: var(--tint); color: var(--tiu); font-weight: 700; font-size: 11.5px; padding: 3px 8px; border-radius: 6px; }
+      .steps { display: flex; gap: 0; margin-top: 4px; }
+      .steps div { flex: 1; font-size: 12.3px; line-height: 1.3; padding-right: 8px; position: relative; }
+      .steps b { display: flex; width: 20px; height: 20px; border-radius: 50%; background: var(--tiu); color: #fff; font-size: 11px; align-items: center; justify-content: center; margin-bottom: 4px; }
+      .steps div:not(:last-child)::after { content: ''; position: absolute; top: 10px; left: 24px; right: 4px; border-top: 1.5px dashed var(--s300); }
+      .trik { margin-top: 14px; background: #fff; border: 1px solid var(--s200); border-radius: 14px; padding: 13px 16px 14px; }
+      .trik .t { display: flex; align-items: center; gap: 10px; }
+      .trik .n { font-size: 11px; font-weight: 800; color: #fff; background: var(--tiu); border-radius: 6px; padding: 2px 7px; }
+      .trik h3 { font-size: 16.5px; font-weight: 800; }
+      .trik .save { margin-left: auto; font-size: 12px; font-weight: 800; color: var(--lulus); background: #e3f4ea; padding: 3px 9px; border-radius: 99px; }
+      .trik p.i { font-size: 13px; color: var(--s700); margin: 5px 0 10px; line-height: 1.45; }
+      .vs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+      .vs > div { border-radius: 10px; padding: 9px 12px; font-size: 12.5px; line-height: 1.5; }
+      .vs .b { background: var(--s50); border: 1px dashed var(--s300); color: var(--s700); }
+      .vs .c { background: var(--tint); border: 1px solid #bfe0e3; }
+      .vs .h { display: flex; justify-content: space-between; font-weight: 800; font-size: 11.5px; letter-spacing: .3px; text-transform: uppercase; margin-bottom: 3px; }
+      .vs .b .h { color: var(--s600); }
+      .vs .c .h { color: var(--tiu); }
+      .tw { font-variant-numeric: tabular-nums; }
+      .x { color: var(--red); font-weight: 700; }
+      .ok { color: var(--lulus); font-weight: 700; }
+      .fade { margin-top: 12px; height: 56px; background: #fff; border: 1px solid var(--s200); border-radius: 14px; padding: 13px 16px; display: flex; gap: 10px; align-items: center; opacity: .55; }
+      .coba { background: #fff; border: 1px solid var(--s200); border-radius: 14px; padding: 14px 16px; }
+      .coba .q { font-size: 13.5px; line-height: 1.5; margin: 6px 0 10px; }
+      .opt { display: grid; grid-template-columns: 22px 1fr; gap: 6px; padding: 6px 8px; border-radius: 8px; font-size: 13.5px; border: 1px solid transparent; }
+      .opt b { color: var(--s600); }
+      .opt.sel { border-color: var(--brand-500); background: var(--brand-50); }
+      .row { display: flex; gap: 6px; margin-top: 10px; }
+      .timer { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--s600); margin-top: 10px; }
+      .timer .bar { flex: 1; height: 5px; border-radius: 3px; background: var(--s200); overflow: hidden; }
+      .timer .bar i { display: block; height: 100%; width: 38%; background: var(--tiu); }
+      .jeb { margin-top: 14px; background: var(--red-bg); border: 1px solid #f3cfc9; border-radius: 14px; padding: 12px 16px; font-size: 12.8px; line-height: 1.5; }
+      .jeb .lbl { color: var(--red); }
+      .jeb li { margin-left: 16px; margin-top: 3px; }
+      .lain { margin-top: 14px; font-size: 12.5px; line-height: 1.5; }
+      .lain a { color: var(--brand-600); font-weight: 700; text-decoration: underline; }
+    </style>
+  </head>
+  <body data-on="Tips &amp; Trik TIU">
+    <aside class="side"></aside>
+    <main class="main">
+      <h1>Tips &amp; Trik TIU</h1>
+      <p class="sub">Cara mengenali dan mengerjakan setiap tipe soal TIU dengan cepat, dengan contoh yang sudah dihitung ulang aplikasi. Disusun manual, bukan oleh AI; bukan materi resmi BKN.</p>
+
+      <div class="strip">
+        <div class="s"><span class="big">16</span><span>soal benar dari 35 sudah<br />mencapai ambang TIU (80)</span></div>
+        <div class="s"><span class="big">0</span><span>untuk salah maupun kosong:<br />jangan kosongkan jawaban</span></div>
+        <div class="s"><span class="big">±70</span><span>detik per soal TIU<br />(saran pembagian waktu)</span></div>
+      </div>
+
+      <div class="cols">
+        <nav class="tl">
+          <div class="ti strat">Strategi umum</div>
+          <div class="g">Verbal <span>3</span></div>
+          <div class="ti">Silogisme<div class="m"><i style="width: 80%; background: var(--lulus)"></i></div></div>
+          <div class="ti">Penalaran Induktif<div class="m"><i style="width: 64%; background: var(--lulus)"></i></div></div>
+          <div class="ti">Penalaran Analitis<div class="m"><i style="width: 35%; background: var(--red)"></i></div></div>
+          <div class="g">Numerik <span>10</span></div>
+          <div class="ti">Aritmetika<div class="m"><i style="width: 72%; background: var(--lulus)"></i></div></div>
+          <div class="ti on">Pasangan Bernilai Sama<div class="m"><i style="width: 40%; background: var(--red)"></i></div></div>
+          <div class="ti">Nilai Paling Mendekati<div class="m"><i style="width: 55%; background: #e0a100"></i></div></div>
+          <div class="ti">Selisih Kuadrat &amp; Aljabar<div class="m"><i style="width: 90%; background: var(--lulus)"></i></div></div>
+          <div class="ti">Deret Angka<div class="m"><i style="width: 66%; background: var(--lulus)"></i></div></div>
+          <div class="ti">Tabel Angka<div class="m"><i style="width: 50%; background: #e0a100"></i></div></div>
+          <div class="ti">Perbandingan Kuantitatif<div class="m"><i style="width: 42%; background: var(--red)"></i></div></div>
+          <div class="ti">Soal Cerita<div class="m"><i style="width: 58%; background: #e0a100"></i></div></div>
+          <div class="ti">Pekerjaan &amp; Kran<div class="m"><i style="width: 0%"></i></div></div>
+          <div class="ti">Analisis Data<div class="m"><i style="width: 70%; background: var(--lulus)"></i></div></div>
+          <div class="g">Figural <span>3</span></div>
+          <div class="ti">Analogi Figural<div class="m"><i style="width: 61%; background: var(--lulus)"></i></div></div>
+          <div class="ti">Deret Figural<div class="m"><i style="width: 48%; background: #e0a100"></i></div></div>
+          <div class="ti">Matriks Figural<div class="m"><i style="width: 30%; background: var(--red)"></i></div></div>
+          <p style="font-size: 11px; color: var(--s600); margin: 10px 10px 0; line-height: 1.4">Garis: penguasaan Anda dari ujian dan latihan. Kosong: belum pernah dikerjakan.</p>
+        </nav>
+
+        <section>
+          <div class="head">
+            <div>
+              <h2>Pasangan Bernilai Sama</h2>
+              <div style="display: flex; gap: 8px; align-items: center; margin-top: 4px"><span class="tempo t-kilat">KILAT · target 35 detik</span><span class="meta">4 trik · sub-materi Berhitung</span></div>
+            </div>
+            <div class="act"><span class="btn">Rumus di Kamus</span><span class="btn pri">Latihan 10 soal</span></div>
+          </div>
+
+          <div class="kenali">
+            <div class="box">
+              <span class="lbl">Kenali dalam 5 detik</span>
+              Opsi berupa dua bentuk yang dihubungkan "=" atau "dan"; ditanya mana yang <b>bernilai sama</b>. Jangan hitung hasil kali penuh dulu.
+              <div class="phr"><span>"Pasangan yang bernilai sama"</span><span>a × b = c × d</span><span>a ÷ b = c ÷ d</span><span>0,475 + 1/8 dan …</span></div>
+            </div>
+            <div class="box">
+              <span class="lbl">Urutan kerja</span>
+              <div class="steps">
+                <div><b>1</b>Cek angka satuan, coret yang beda</div>
+                <div><b>2</b>Faktor prima yang hanya ada di satu sisi</div>
+                <div><b>3</b>Banding silang</div>
+                <div><b>4</b>Hitung penuh bila sisa dua</div>
+              </div>
+            </div>
+          </div>
+
+          <article class="trik">
+            <div class="t"><span class="n">TRIK 1</span><h3>Angka satuan dulu</h3><span class="save">hemat ±30 detik</span></div>
+            <p class="i">Angka satuan hasil kali hanya bergantung pada angka satuan kedua faktornya. Bila angka satuan kiri dan kanan berbeda, pasangan itu pasti tidak sama.</p>
+            <div class="vs">
+              <div class="b"><div class="h"><span>Cara biasa</span><span>±90 detik</span></div>Hitung 10 perkalian dua digit: 28 × 45 = 1.260, 35 × 34 = 1.190, … lalu bandingkan satu per satu.</div>
+              <div class="c">
+                <div class="h"><span>Cara cepat</span><span>±20 detik</span></div>
+                <span class="tw">32 × 27 → <b>4</b>, 36 × 25 → <b>0</b></span> <span class="x">coret</span><br />
+                <span class="tw">42 × 15 → <b>0</b>, 18 × 36 → <b>8</b></span> <span class="x">coret</span><br />
+                E juga gugur (0 dan 4). Sisa A dan C: Trik 2.
+              </div>
+            </div>
+          </article>
+
+          <article class="trik">
+            <div class="t"><span class="n">TRIK 2</span><h3>Faktor prima yang hanya ada di satu sisi</h3><span class="save">hemat ±40 detik</span></div>
+            <p class="i">Uraikan seperlunya. Satu faktor prima yang muncul di satu ruas saja sudah cukup untuk mencoret opsi.</p>
+            <div class="vs">
+              <div class="b"><div class="h"><span>Cara biasa</span><span>±40 detik</span></div>28 × 45 = 1.260 dan 35 × 34 = 1.190, ternyata beda.</div>
+              <div class="c"><div class="h"><span>Cara cepat</span><span>±10 detik</span></div>34 = 2 × <b>17</b>, sedangkan 28 dan 45 tidak memuat 17 <span class="x">coret</span>. 26 × 36 = 2³·3²·13 = 24 × 39 <span class="ok">sama</span></div>
+            </div>
+          </article>
+
+          <div class="fade"><span class="n" style="font-size: 11px; font-weight: 800; color: #fff; background: var(--tiu); border-radius: 6px; padding: 2px 7px">TRIK 3</span><b style="font-size: 16px">Banding silang untuk pembagian</b></div>
+        </section>
+
+        <aside>
+          <div class="coba">
+            <span class="lbl">Coba sekarang</span>
+            <p class="q">Sebuah aula menyusun 26 baris kursi, masing-masing 36 kursi. Pasangan yang bernilai sama adalah …</p>
+            <div class="opt"><b>A.</b><span class="tw">28 × 45 = 35 × 34</span></div>
+            <div class="opt"><b>B.</b><span class="tw">32 × 27 = 36 × 25</span></div>
+            <div class="opt sel"><b>C.</b><span class="tw">26 × 36 = 24 × 39</span></div>
+            <div class="opt"><b>D.</b><span class="tw">42 × 15 = 18 × 36</span></div>
+            <div class="opt"><b>E.</b><span class="tw">22 × 35 = 14 × 56</span></div>
+            <div class="timer">17 detik<div class="bar"><i style="width: 49%"></i></div>35 detik</div>
+            <div class="row"><span class="btn pri">Periksa</span><span class="btn">Soal lain</span></div>
+          </div>
+
+          <div class="jeb">
+            <span class="lbl">Jebakan</span>
+            <ul>
+              <li>Pengecoh beda <b>satu faktor prima</b>: angka satuannya bisa sama.</li>
+              <li>Menyamakan 30% + 7/25 dengan 0,6: ubah semua ke desimal dulu (0,58).</li>
+            </ul>
+          </div>
+
+          <p class="lain">Model soal dan rumusnya: <a>Kamus Rumus TIU › Pasangan Bernilai Sama</a>. Tutor AI memakai trik di halaman ini saat Anda menekan "Beri trik cepat".</p>
+        </aside>
+      </div>
+    </main>
+    <script src="nav.js"></script>
+  </body>
+</html>
