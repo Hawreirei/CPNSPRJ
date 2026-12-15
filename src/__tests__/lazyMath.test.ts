@@ -11,7 +11,7 @@ describe('mathjs dimuat malas', () => {
     topic: 'Aritmetika',
     difficulty: 'sedang',
     stem: '2 + 3 = ?',
-    options: (['A', 'B', 'C', 'D', 'E'] as OptionLabel[]).map((label, i) => ({ label, text: String(i + 3), score: label === 'C' ? 5 : 0 })),
+    options: (['A', 'B', 'C', 'D', 'E'] as OptionLabel[]).map((label, i) => ({ label, text: String([3, 4, 5, 6, 8][i]), score: label === 'C' ? 5 : 0 })),
     answer: 'C',
     explanation: '2 + 3 = 5. Jawaban: C.',
     mathExpression: '2 + 3',

@@ -46,7 +46,7 @@ export function tutorContext(q: Question, userAnswer?: OptionLabel): string {
       q.options
         .map(
           (o) =>
-            `${o.label}. ${o.figure ? `[gambar: ${describePic(o.figure)}]` : o.text}${isGraded(q.subtest) ? ` (skor ${o.score}${o.rationale ? `: ${o.rationale}` : ''})` : ''}`,
+            `${o.label}. ${o.figure ? `[gambar: ${describePic(o.figure)}]` : o.text}${isGraded(q.subtest) ? ` (skor ${o.score}${o.rationale ? `: ${o.rationale}` : ''})` : o.rationale ? ` (jebakan: ${o.rationale})` : ''}`,
         )
         .join('\n'),
   );

@@ -1,14 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { hasSignInCode, RETRY_WINDOW_MS, strandedNextStep, withoutSignInCode } from '../auth/strandedLogin';
+import { RETRY_WINDOW_MS, strandedNextStep, withoutSignInCode } from '../auth/strandedLogin';
 
 describe('stranded sign-in', () => {
-  it('spots the code Google and email links come back with, in the query and not the #/route', () => {
-    expect(hasSignInCode('https://skorin.pages.dev/?code=abc')).toBe(true);
-    expect(hasSignInCode('https://skorin.pages.dev/?code=abc#/latihan')).toBe(true);
-    expect(hasSignInCode('https://skorin.pages.dev/')).toBe(false);
-    expect(hasSignInCode('https://skorin.pages.dev/#/akun?code=abc')).toBe(false);
-  });
-
   it('drops the code and flow id but keeps the path, other parameters and the #/route', () => {
     expect(withoutSignInCode('https://skorin.pages.dev/?code=abc')).toBe('https://skorin.pages.dev/');
     expect(withoutSignInCode('https://hawreirei.github.io/CPNSPRJ/?code=abc&sb_flow_id=f1#/latihan')).toBe('https://hawreirei.github.io/CPNSPRJ/#/latihan');

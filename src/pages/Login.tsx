@@ -2,7 +2,7 @@ import { useEffect, useState, type FormEvent } from 'react';
 import Landing from './Landing';
 import { getSupabase } from '../lib/supabase';
 import { isWeakPasswordError, PASSWORD_RULE, passwordProblem } from '../auth/password';
-import { NOTICE_KEY, STRANDED_NOTICE } from '../auth/strandedLogin';
+import { NOTICE_KEY } from '../auth/loginNotice';
 
 type Mode = 'masuk' | 'daftar' | 'lupa';
 
@@ -28,7 +28,7 @@ export default function Login() {
   const [error, setError] = useState<string | null>(null);
   const [info, setInfo] = useState<string | null>(null);
   // Shown once after a sign-in this browser could not finish (auth/strandedLogin.ts).
-  const [notice] = useState(() => (sessionStorage.getItem(NOTICE_KEY) !== null ? STRANDED_NOTICE : null));
+  const [notice] = useState(() => sessionStorage.getItem(NOTICE_KEY));
   useEffect(() => sessionStorage.removeItem(NOTICE_KEY), []);
 
   async function submit(e: FormEvent) {

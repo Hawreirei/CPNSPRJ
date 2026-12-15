@@ -13,10 +13,9 @@
  * what to tap.
  */
 
-/** Set while the one automatic retry is under way, so a second failure shows the notice instead of looping. */
-export const RETRY_KEY = 'skorin.loginRetryAt';
-/** Read once by the login page: the reason it is shown again. */
-export const NOTICE_KEY = 'skorin.loginNotice';
+import type { SupabaseClient } from '@supabase/supabase-js';
+import { NOTICE_KEY, RETRY_KEY } from './loginNotice';
+
 /** A retry older than this is a new attempt, not the same one failing again. */
 export const RETRY_WINDOW_MS = 5 * 60_000;
 
@@ -25,11 +24,6 @@ export const STRANDED_NOTICE =
 
 /** Query parameters of a PKCE sign-in callback: the code, and the flow id newer supabase-js adds. */
 const CALLBACK_PARAMS = ['code', 'sb_flow_id'];
-
-/** Whether this address carries a sign-in code (in the query, before the hash router's #/path). */
-export function hasSignInCode(href: string): boolean {
-  return new URL(href).searchParams.has('code');
-}
 
 /** The same address without the sign-in code, keeping the path and the #/route. */
 export function withoutSignInCode(href: string): string {
@@ -46,4 +40,20 @@ export function strandedNextStep(referrer: string, lastRetryAt: number | null, n
   const fromGoogle = /^https:\/\/accounts\.google\.com\//.test(referrer);
   const retriedJustNow = lastRetryAt !== null && now - lastRetryAt >= 0 && now - lastRetryAt < RETRY_WINDOW_MS;
   return fromGoogle && !retriedJustNow ? 'retry' : 'notice';
+}
+
+/**
+ * Handles a ?code=… that left no session. Returns true when the page is on its way to Google, so the
+ * caller keeps the loading screen; otherwise the login page will show the notice.
+ */
+export async function recoverStrandedSignIn(supabase: SupabaseClient): Promise<boolean> {
+  history.replaceState(history.state, '', withoutSignInCode(location.href));
+  const last = Number(sessionStorage.getItem(RETRY_KEY)) || null;
+  if (strandedNextStep(document.referrer, last, Date.now()) === 'retry') {
+    sessionStorage.setItem(RETRY_KEY, String(Date.now()));
+    const { error } = await supabase.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + location.pathname } });
+    if (!error) return true;
+  }
+  sessionStorage.setItem(NOTICE_KEY, STRANDED_NOTICE);
+  return false;
 }

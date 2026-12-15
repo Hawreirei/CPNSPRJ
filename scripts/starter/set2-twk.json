@@ -4,14 +4,14 @@
     "d": "sulit",
     "q": "Bendera Merah Putih di halaman sebuah kantor sudah luntur dan robek di ujungnya, tetapi tetap dikibarkan karena bendera baru belum dibeli. Penilaian yang paling tepat adalah ….",
     "o": [
-      "boleh, selama bendera itu tetap dikibarkan setiap hari dengan penghormatan",
-      "dilarang, karena bendera yang rusak dan luntur tidak boleh dikibarkan",
-      "boleh, asalkan bendera itu segera diganti sebelum peringatan kemerdekaan",
-      "dilarang hanya bila kerusakannya terlihat jelas dari jalan raya",
-      "boleh, karena yang penting kantor itu tetap mengibarkan bendera negara"
+      "boleh, karena kantor pemerintah wajib mengibarkan bendera negara setiap hari kerja",
+      "dilarang, karena bendera yang rusak, robek, atau luntur tidak boleh dikibarkan",
+      "dilarang, karena bendera di kantor pemerintah wajib diganti setiap tahun",
+      "boleh, sebab larangannya mengenai bendera yang sengaja dirusak untuk menghina",
+      "dilarang, kecuali kantor itu belum mempunyai bendera pengganti"
     ],
     "a": "B",
-    "e": "Setiap orang dilarang mengibarkan bendera negara yang rusak, robek, luntur, kusut, atau kusam.",
+    "e": "Setiap orang dilarang mengibarkan bendera negara yang rusak, robek, luntur, kusut, atau kusam. Larangan ini terpisah dari larangan merusak bendera untuk menghina, dan kewajiban mengibarkan bendera tidak membenarkan pengibaran bendera yang rusak, walaupun bendera baru belum tersedia. Undang-undang juga tidak menetapkan bendera harus diganti setiap tahun.",
     "r": "UU No. 24 Tahun 2009 tentang Bendera, Bahasa, dan Lambang Negara, serta Lagu Kebangsaan, Pasal 24 huruf c"
   },
   {
@@ -370,14 +370,14 @@
     "d": "sulit",
     "q": "Bacalah paragraf berikut.\n\nSaat panen raya, harga cabai segar di kabupaten itu turun 30%. Kelompok tani yang memiliki alat pengering mengolah sebagian panennya menjadi cabai kering yang harganya tetap stabil. Kelompok tani tanpa alat pengering menjual seluruh panennya dalam bentuk segar.\n\nSimpulan yang paling tepat berdasarkan paragraf tersebut adalah ….",
     "o": [
-      "semua kelompok tani di kabupaten itu mengalami kerugian",
-      "alat pengering membantu petani menjaga nilai jual saat harga turun",
-      "harga cabai kering selalu lebih tinggi daripada harga cabai segar di pasar",
-      "kelompok tani tanpa pengering sebaiknya berhenti menanam cabai",
-      "harga cabai segar turun karena produksi cabai kering meningkat tajam"
+      "harga cabai segar turun karena kelompok tani menjual seluruh panennya dalam bentuk segar",
+      "pengolahan menjadi cabai kering membantu petani menahan dampak turunnya harga",
+      "harga cabai kering stabil karena pasokannya berasal dari kelompok tani berpengering",
+      "kelompok tani berpengering memperoleh pendapatan lebih besar daripada tahun sebelumnya",
+      "alat pengering mencegah harga cabai segar di kabupaten itu turun lebih jauh"
     ],
     "a": "B",
-    "e": "Kelompok tani berpengering dapat menjual produk yang harganya stabil ketika harga cabai segar turun. Data tidak menyebut kerugian semua kelompok atau perbandingan harga cabai kering dan segar.",
+    "e": "Paragraf menyebut harga cabai kering tetap stabil ketika harga cabai segar turun, dan hanya kelompok berpengering yang dapat mengolah sebagian panennya menjadi cabai kering. Jadi pengolahan itu membantu menahan dampak turunnya harga. Paragraf tidak menyebut penyebab turunnya harga, asal pasokan cabai kering, pendapatan tahun sebelumnya, atau pengaruh pengering terhadap harga pasar.",
     "r": "Pedoman membaca pemahaman: ide pokok dan simpulan paragraf"
   },
   {

@@ -172,7 +172,7 @@ export function parseAiQuestions(text: string, ctx: { subtest: Subtest; items: B
       label: OPTION_LABELS[i],
       text: o.text.trim(),
       score: isGraded(ctx.subtest) ? Math.round(o.score ?? 0) : 0,
-      ...(isGraded(ctx.subtest) && o.rationale?.trim() ? { rationale: o.rationale.trim() } : {}),
+      ...(o.rationale?.trim() ? { rationale: o.rationale.trim() } : {}),
       origLabel: o.label,
     }));
     let answer: OptionLabel | undefined;
@@ -188,7 +188,12 @@ export function parseAiQuestions(text: string, ctx: { subtest: Subtest; items: B
       topic: slot.topic,
       difficulty: slot.difficulty,
       stem: q.stem.trim(),
-      options: options.map(({ origLabel: _o, ...o }) => ({ ...o, score: isGraded(ctx.subtest) ? o.score : keyedScore(ctx.subtest, o.label === answer) })),
+      // A keyed question's rationale names a distractor's trap; the key needs none (the explanation covers it).
+      options: options.map(({ origLabel: _o, rationale, ...o }) =>
+        isGraded(ctx.subtest)
+          ? { ...o, ...(rationale ? { rationale } : {}) }
+          : { ...o, score: keyedScore(ctx.subtest, o.label === answer), ...(rationale && o.label !== answer ? { rationale } : {}) },
+      ),
       answer,
       explanation: q.explanation.trim(),
       reference: q.reference?.trim() || undefined,

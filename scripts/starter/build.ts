@@ -30,9 +30,9 @@ const DIR = 'scripts/starter';
  * Raise it whenever the questions of the trial sets change. Accounts that already have the sets get
  * the new edition beside the old one (src/auth/starter.ts), so its name has to tell them apart.
  */
-const EDITION = 6;
+const EDITION = 7;
 /** The same for the subscriber-only sets 3–10, per set: 3–6 were rewritten as harder sets in edition 2. */
-const PREMIUM_EDITION: Partial<Record<SetNo, number>> = { 3: 2, 4: 2, 5: 2, 6: 2 };
+const PREMIUM_EDITION: Partial<Record<SetNo, number>> = { 3: 3, 4: 3, 5: 3, 6: 3, 7: 2, 8: 2, 9: 2, 10: 2 };
 const SETS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] as const;
 const TRIAL = 2;
 type SetNo = (typeof SETS)[number];
