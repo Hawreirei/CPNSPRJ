@@ -2,6 +2,11 @@
 
 Perubahan yang terasa bagi pengguna, per versi. Berkas ini dibuat dari `src/data/changelog.ts` dengan `npm run changelog`; jangan diedit langsung.
 
+## 1.31.0 (2026-12-15)
+
+- Tryout Perdana dan Tryout Premium kini satu set per tryout: edisi baru langsung mengganti soal di set yang sama, tidak lagi ditambahkan di samping edisi lama. Salinan edisi lama yang sudah ada di Set Saya digabung menjadi satu set berisi soal terbaru.
+- Riwayat ujian dari edisi lama pindah ke set tersebut dan tetap bisa dibuka dengan soal yang dulu dikerjakan. Soal edisi lama yang masih dipakai riwayat, Buku Kesalahan, atau diberi bintang tetap disimpan.
+
 ## 1.30.1 (2026-12-15)
 
 - Masuk dengan Google kini lebih andal bila SKORIN dibuka dari aplikasi lain, misalnya WhatsApp atau aplikasi Google. Bila proses masuk terputus karena pindah browser, aplikasi mencoba lagi sendiri, atau menjelaskan apa yang perlu diketuk, tidak lagi kembali ke halaman Masuk tanpa penjelasan.
