@@ -2,6 +2,10 @@
 
 Perubahan yang terasa bagi pengguna, per versi. Berkas ini dibuat dari `src/data/changelog.ts` dengan `npm run changelog`; jangan diedit langsung.
 
+## 1.29.1 (2026-12-15)
+
+- Masuk dengan Google kini lebih andal bila SKORIN dibuka dari aplikasi lain, misalnya WhatsApp atau aplikasi Google. Bila proses masuk terputus karena pindah browser, aplikasi mencoba lagi sendiri, atau menjelaskan apa yang perlu diketuk, tidak lagi kembali ke halaman Masuk tanpa penjelasan.
+
 ## 1.29.0 (2026-12-13)
 
 - Halaman depan baru sebelum masuk: memperkenalkan SKORIN, cara kerjanya, contoh tampilan simulasi CAT dan Laporan Skor, daftar lengkap semua fitur yang didapat, serta paket dan harga, dengan kotak Masuk tetap di halaman yang sama.

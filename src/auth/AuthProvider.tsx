@@ -3,6 +3,7 @@ import type { Session } from '@supabase/supabase-js';
 import { getSupabase, SAAS } from '../lib/supabase';
 import { hasAccess, hasPaidAccess, type Profile } from './plan';
 import { ensureCloudKey } from './cloudKey';
+import { hasSignInCode, NOTICE_KEY, RETRY_KEY, strandedNextStep, withoutSignInCode } from './strandedLogin';
 import { importStarterBundles } from './starter';
 import { AuthContext } from './context';
 import { DB_USER, forgetAccount, opensOnReload, switchToAccount } from '../db/account';
@@ -42,6 +43,19 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         unsubscribe = () => sub.subscription.unsubscribe();
         const { data } = await supabase.auth.getSession();
         if (!live) return;
+        if (data.session) sessionStorage.removeItem(RETRY_KEY);
+        else if (hasSignInCode(location.href)) {
+          // Back from Google (or an email link) with a code this browser cannot trade in (strandedLogin.ts).
+          history.replaceState(history.state, '', withoutSignInCode(location.href));
+          const last = Number(sessionStorage.getItem(RETRY_KEY)) || null;
+          if (strandedNextStep(document.referrer, last, Date.now()) === 'retry') {
+            sessionStorage.setItem(RETRY_KEY, String(Date.now()));
+            // Stays on the loading screen: the page goes to Google and comes back signed in.
+            const { error } = await supabase.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + location.pathname } });
+            if (!error) return;
+          }
+          sessionStorage.setItem(NOTICE_KEY, '1');
+        }
         setSession(data.session);
         setReady(true);
       })
