@@ -37,8 +37,8 @@ test('analogy, series and matrix figures are drawn by the app and work everywher
   await expect(page.getByText('(6 dari 6 soal)')).toBeVisible({ timeout: 30_000 });
   const setUrl = page.url();
 
-  // Stem figures and options are described for screen readers.
-  await expect(page.getByRole('img', { name: /^Baris 1: .*Baris 3: .*tanda tanya$/ }).first()).toBeVisible();
+  // Stem figures and options are described for screen readers. A matrix has 2 or 3 rows (3 × 3, 2 × 3, 2 × 2).
+  await expect(page.getByRole('img', { name: /^Baris 1: .*Baris 2: .*tanda tanya$/ }).first()).toBeVisible();
   // Every figural question draws its stem figure and its five options.
   for (const t of GRID_FIGURAL) {
     const q = page.locator('article', { has: page.getByText(t, { exact: true }) }).first();
