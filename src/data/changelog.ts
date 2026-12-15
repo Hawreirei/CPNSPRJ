@@ -17,6 +17,13 @@ export interface Release {
 
 export const CHANGELOG: Release[] = [
   {
+    version: '1.30.1',
+    date: '2026-12-15',
+    items: [
+      'Masuk dengan Google kini lebih andal bila SKORIN dibuka dari aplikasi lain, misalnya WhatsApp atau aplikasi Google. Bila proses masuk terputus karena pindah browser, aplikasi mencoba lagi sendiri, atau menjelaskan apa yang perlu diketuk, tidak lagi kembali ke halaman Masuk tanpa penjelasan.',
+    ],
+  },
+  {
     version: '1.30.0',
     date: '2026-12-15',
     items: [

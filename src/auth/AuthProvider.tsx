@@ -3,6 +3,7 @@ import type { Session } from '@supabase/supabase-js';
 import { getSupabase, SAAS } from '../lib/supabase';
 import { hasAccess, hasPaidAccess, type Profile } from './plan';
 import { ensureCloudKey } from './cloudKey';
+import { RETRY_KEY } from './loginNotice';
 import { importStarterBundles } from './starter';
 import { AuthContext } from './context';
 import { DB_USER, forgetAccount, opensOnReload, switchToAccount } from '../db/account';
@@ -42,6 +43,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         unsubscribe = () => sub.subscription.unsubscribe();
         const { data } = await supabase.auth.getSession();
         if (!live) return;
+        if (data.session) sessionStorage.removeItem(RETRY_KEY);
+        else if (new URLSearchParams(location.search).has('code')) {
+          // Back from Google (or an email link) with a code this browser cannot trade in (strandedLogin.ts).
+          const { recoverStrandedSignIn } = await import('./strandedLogin');
+          if ((await recoverStrandedSignIn(supabase)) || !live) return;
+        }
         setSession(data.session);
         setReady(true);
       })

@@ -1,7 +1,8 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import Landing from './Landing';
 import { getSupabase } from '../lib/supabase';
 import { isWeakPasswordError, PASSWORD_RULE, passwordProblem } from '../auth/password';
+import { NOTICE_KEY } from '../auth/loginNotice';
 
 type Mode = 'masuk' | 'daftar' | 'lupa';
 
@@ -26,6 +27,9 @@ export default function Login() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [info, setInfo] = useState<string | null>(null);
+  // Shown once after a sign-in this browser could not finish (auth/strandedLogin.ts).
+  const [notice] = useState(() => sessionStorage.getItem(NOTICE_KEY));
+  useEffect(() => sessionStorage.removeItem(NOTICE_KEY), []);
 
   async function submit(e: FormEvent) {
     e.preventDefault();
@@ -76,6 +80,11 @@ export default function Login() {
             Masuk dengan Google
           </button>
           <p className="muted text-center text-xs">Akun baru otomatis dibuat saat pertama kali masuk.</p>
+          {notice && (
+            <p role="alert" className="rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-900 dark:border-amber-800 dark:bg-amber-950 dark:text-amber-200">
+              {notice}
+            </p>
+          )}
           {error && !withEmail && (
             <p role="alert" className="text-sm text-red-700 dark:text-red-300">
               {error}

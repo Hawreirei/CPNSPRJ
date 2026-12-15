@@ -2,6 +2,10 @@
 
 Perubahan yang terasa bagi pengguna, per versi. Berkas ini dibuat dari `src/data/changelog.ts` dengan `npm run changelog`; jangan diedit langsung.
 
+## 1.30.1 (2026-12-15)
+
+- Masuk dengan Google kini lebih andal bila SKORIN dibuka dari aplikasi lain, misalnya WhatsApp atau aplikasi Google. Bila proses masuk terputus karena pindah browser, aplikasi mencoba lagi sendiri, atau menjelaskan apa yang perlu diketuk, tidak lagi kembali ke halaman Masuk tanpa penjelasan.
+
 ## 1.30.0 (2026-12-15)
 
 - Pengecoh soal baru lebih sulit dibuang: setiap pilihan salah dibuat dari satu kesalahan berpikir yang khas, dan paling sedikit dua di antaranya hampir benar. Jawaban tidak lagi bisa dikenali dari ciri bahasanya, misalnya satu-satunya pilihan tanpa "asalkan" atau "kecuali", satu-satunya "tidak boleh", atau angka yang tepat di tengah pilihan.
