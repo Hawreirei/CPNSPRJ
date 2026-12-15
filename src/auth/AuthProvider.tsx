@@ -4,7 +4,6 @@ import { getSupabase, SAAS } from '../lib/supabase';
 import { hasAccess, hasPaidAccess, type Profile } from './plan';
 import { ensureCloudKey } from './cloudKey';
 import { RETRY_KEY } from './loginNotice';
-import { importStarterBundles } from './starter';
 import { AuthContext } from './context';
 import { DB_USER, forgetAccount, opensOnReload, switchToAccount } from '../db/account';
 import { startSync, stopSync, syncNow, trackChanges, whenPulled } from '../sync/cloudSync';
@@ -104,7 +103,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (!syncing) return;
     let live = true;
     void whenPulled()
-      .then(() => (live ? importStarterBundles() : 0))
+      // Loaded here, not at startup: the bundle import is needed only once the account's data is in.
+      .then(() => (live ? import('./starter').then((m) => m.importStarterBundles()) : 0))
       .catch((e) => console.warn('Paket soal belum bisa dimuat:', e));
     return () => {
       live = false;

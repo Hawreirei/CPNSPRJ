@@ -28,7 +28,8 @@ const LABELS: OptionLabel[] = ['A', 'B', 'C', 'D', 'E'];
 const DIR = 'scripts/starter';
 /**
  * Raise it whenever the questions of the trial sets change. Accounts that already have the sets get
- * the new edition beside the old one (src/auth/starter.ts), so its name has to tell them apart.
+ * the new edition's questions in the same set, renamed (src/auth/starter.ts), so the name shows which
+ * edition a learner has and which one past attempts were taken on.
  */
 const EDITION = 7;
 /** The same for the subscriber-only sets 3–10, per set: 3–6 were rewritten as harder sets in edition 2. */

@@ -174,6 +174,29 @@ export async function deleteSet(id: string, alsoQuestions: boolean) {
   });
 }
 
+/**
+ * Fold sets into the one kept: their attempts move to it, so its history holds them all, and the
+ * sets go. Of `candidates` (questions that were in those sets or in the kept one before it changed),
+ * the ones that came from a shared file and that nothing uses any more go too. A question stays
+ * while a set, an attempt or the mistake notebook uses it, or the learner starred it.
+ */
+export async function mergeSetsInto(keepId: string, ids: string[], candidates: string[]) {
+  await db.transaction('rw', [db.sets, db.questions, db.attempts, db.reviews], async () => {
+    if (ids.length) {
+      await db.attempts.where('setId').anyOf(ids).modify({ setId: keepId });
+      await db.sets.bulkDelete(ids);
+    }
+    const maybe = [...new Set(candidates)];
+    if (!maybe.length) return;
+    const used = new Set<string>();
+    await db.sets.each((s) => s.questionIds.forEach((id) => used.add(id)));
+    await db.attempts.each((a) => a.questionIds.forEach((id) => used.add(id)));
+    const reviewed = new Set((await db.reviews.bulkGet(maybe)).flatMap((r) => (r ? [r.questionId] : [])));
+    const unused = (await db.questions.bulkGet(maybe)).flatMap((q) => (q && q.importedFrom && !q.starred && !used.has(q.id) && !reviewed.has(q.id) ? [q.id] : []));
+    await db.questions.bulkDelete(unused);
+  });
+}
+
 export async function removeFromSet(setId: string, questionId: string) {
   const set = await db.sets.get(setId);
   if (!set) return;

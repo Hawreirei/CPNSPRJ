@@ -17,6 +17,14 @@ export interface Release {
 
 export const CHANGELOG: Release[] = [
   {
+    version: '1.31.0',
+    date: '2026-12-15',
+    items: [
+      'Tryout Perdana dan Tryout Premium kini satu set per tryout: edisi baru langsung mengganti soal di set yang sama, tidak lagi ditambahkan di samping edisi lama. Salinan edisi lama yang sudah ada di Set Saya digabung menjadi satu set berisi soal terbaru.',
+      'Riwayat ujian dari edisi lama pindah ke set tersebut dan tetap bisa dibuka dengan soal yang dulu dikerjakan. Soal edisi lama yang masih dipakai riwayat, Buku Kesalahan, atau diberi bintang tetap disimpan.',
+    ],
+  },
+  {
     version: '1.30.1',
     date: '2026-12-15',
     items: [
