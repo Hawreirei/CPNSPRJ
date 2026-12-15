@@ -151,8 +151,8 @@ export function batchLabel(b: PlanBatch): string {
   return `${b.subtest} · ${topics.length > 2 ? `${topics.slice(0, 2).join(', ')} +${topics.length - 2}` : topics.join(', ')} (${b.count})`;
 }
 
-export const OUT_PER_Q: Record<string, number> = { TWK: 420, TIU: 420, TKP: 650 };
-/** Graded sub-tests write a rationale per option, so their replies run longer. */
+/** Keyed sub-tests name each distractor's trap; graded ones explain every option's score, so their replies run longer still. */
+export const OUT_PER_Q: Record<string, number> = { TWK: 500, TIU: 500, TKP: 650 };
 const outPerQuestion = (s: Subtest) => OUT_PER_Q[s] ?? (isGraded(s) ? OUT_PER_Q.TKP : OUT_PER_Q.TWK);
 
 /** USD per million input and output tokens for a model: the learner's own price first, then the known ones. */

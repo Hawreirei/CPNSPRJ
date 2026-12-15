@@ -203,9 +203,9 @@ describe('TKP dilemmas', () => {
     };
     const [q] = parseAiQuestions(JSON.stringify(raw), { subtest: 'TKP', items: [{ topic: 'Pelayanan Publik', difficulty: 'sulit' }] });
     expect(q.options.map((o) => o.rationale)).toEqual(['Alasan 5', 'Alasan 4', 'Alasan 3', 'Alasan 2', 'Alasan 1']);
-    // Only TKP options have reasons.
+    // A keyed question keeps the trap of each distractor, and none on its key.
     const [t] = parseAiQuestions(JSON.stringify({ questions: [{ ...raw.questions[0], answer: 'A' }] }), { subtest: 'TWK', items: [{ topic: 'Pancasila', difficulty: 'sulit' }] });
-    expect(t.options.every((o) => o.rationale === undefined)).toBe(true);
+    expect(t.options.map((o) => o.rationale)).toEqual([undefined, 'Alasan 4', 'Alasan 3', 'Alasan 2', 'Alasan 1']);
   });
 });
 

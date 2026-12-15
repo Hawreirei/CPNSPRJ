@@ -19,13 +19,14 @@ const FIXABLE = new Set<FlagKind>([
   'explanation-mismatch',
   'tkp-spread',
   'option-giveaway',
+  'option-weak',
   'twk-unverified',
   'low-confidence',
   'structure',
   'cross-check-mismatch',
 ]);
-/** Fixed right after generation without being asked: a key, explanation or scores that contradict each other, or an answer that gives itself away. */
-const AUTO_FIX = new Set<FlagKind>(['math-mismatch', 'explanation-mismatch', 'tkp-spread', 'option-giveaway']);
+/** Fixed right after generation without being asked: a key, explanation or scores that contradict each other, or an answer that gives itself away (by length or by a weak distractor). */
+const AUTO_FIX = new Set<FlagKind>(['math-mismatch', 'explanation-mismatch', 'tkp-spread', 'option-giveaway', 'option-weak']);
 /** Extra requests a new set may spend on fixing its questions right after generation. */
 export const AUTO_REPAIR_REQUESTS = 2;
 /** Questions per repair request: each comes back whole, so replies stay short enough not to be cut off. */
@@ -43,7 +44,7 @@ export const needsRepair = (q: Question) => q.source === 'ai' && !q.locked && pr
 export const needsAutoRepair = (q: Question) => q.source === 'ai' && !q.locked && problems(q, AUTO_FIX).length > 0;
 
 /** Its only problem is an answer that gives itself away: fixed after the ones whose key is in doubt. */
-export const onlyGiveaway = (q: Question) => problems(q, AUTO_FIX).every((f) => f.kind === 'option-giveaway');
+export const onlyGiveaway = (q: Question) => problems(q, AUTO_FIX).every((f) => f.kind === 'option-giveaway' || f.kind === 'option-weak');
 
 /** A rewrite is kept when it solves every fixable problem, or at least fewer remain. */
 const improved = (before: Question, after: Question) => problems(after).length === 0 || problems(after).length < problems(before).length;

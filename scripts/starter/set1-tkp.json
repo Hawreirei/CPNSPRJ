@@ -21,7 +21,7 @@
       ["Meneruskan keluhan itu langsung kepada kepala unit yang dikeluhkan", 4],
       ["Menyarankan warga menyampaikan sendiri keluhannya melalui kanal pengaduan resmi", 3],
       ["Menyampaikan bahwa keluhan itu bukan urusan unit Anda", 2],
-      ["Mengabaikan pesan itu karena tidak disampaikan melalui jalur pengaduan resmi", 1]
+      ["Mencatat keluhan itu sebagai bahan evaluasi pribadi tanpa meneruskannya ke unit terkait", 1]
     ],
     "e": "Keluhan dicatat di kanal resmi agar tertangani dan dapat dipantau warga, tanpa membebaninya mengulang laporan."
   },
@@ -59,7 +59,7 @@
       ["Membalas dengan sopan, menjelaskan prosedurnya, dan menawarkan bantuan", 5],
       ["Membalas dengan sopan dan menjelaskan bahwa Anda sudah melayani sesuai prosedur", 4],
       ["Melaporkan ulasan itu kepada pengelola aplikasi agar dihapus", 3],
-      ["Tidak menanggapinya karena Anda merasa sudah bekerja dengan benar sesuai prosedur", 2],
+      ["Menyampaikan kepada atasan bahwa ulasan itu tidak sesuai dengan kejadian sebenarnya", 2],
       ["Membalas ulasan itu dengan menjelaskan kesalahan yang dilakukan warga agar pembaca lain mengetahuinya", 1]
     ],
     "e": "Kritik ditanggapi secara profesional dengan penjelasan dan tawaran bantuan."
@@ -99,7 +99,7 @@
       ["Mengingatkannya secara pribadi agar tetap bersikap ramah kepada warga", 4],
       ["Meminta maaf kepada warga atas sikap rekan Anda tanpa menegurnya", 3],
       ["Melaporkan sikap rekan itu kepada atasan agar ia mendapat pembinaan yang semestinya", 2],
-      ["Membiarkannya karena semua orang bisa lelah menjelang akhir hari kerja", 1]
+      ["Menegur rekan itu di depan warga agar warga tahu sikapnya tidak dibenarkan", 1]
     ],
     "e": "Pelayanan dipulihkan segera dan rekan diingatkan tanpa dipermalukan."
   },
@@ -112,7 +112,7 @@
       ["Mengusulkan kepada atasan agar pengumpulan data digabung dengan unit lain", 4],
       ["Tetap memakai formulir unit Anda karena kebutuhan datanya memang sedikit berbeda", 3],
       ["Meminta warga menyalin data dari formulir unit lain agar lebih cepat", 2],
-      ["Membiarkannya karena masing-masing unit punya kewenangan sendiri", 1]
+      ["Menyalin data dari unit lain tanpa persetujuan agar warga tidak perlu mengisi lagi", 1]
     ],
     "e": "Koordinasi langsung antarunit menghilangkan beban ganda bagi warga."
   },
@@ -177,7 +177,7 @@
       ["Menengahi keduanya dan meminta mereka berhenti saling menyalahkan", 4],
       ["Melaporkan pertengkaran itu kepada ketua tim agar diselesaikan", 3],
       ["Mendukung anggota dari instansi yang menurut Anda benar agar masalahnya cepat selesai", 2],
-      ["Membiarkannya karena bukan urusan instansi Anda", 1]
+      ["Mencatat kesalahan masing-masing pihak untuk dilaporkan ke instansi asal mereka", 1]
     ],
     "e": "Konflik dialihkan menjadi evaluasi bersama yang berorientasi pada perbaikan."
   },
@@ -229,7 +229,7 @@
       ["Mengadakan kegiatan olahraga yang tidak berkaitan dengan agama mana pun", 4],
       ["Mengadakan kegiatan pada hari besar setiap agama secara bergiliran", 3],
       ["Menyerahkan bentuk kegiatan kepada pegawai yang paling banyak jumlahnya di kantor", 2],
-      ["Membiarkan setiap kelompok membuat kegiatannya sendiri", 1]
+      ["Mengadakan kegiatan terpisah per kelompok agama agar setiap pegawai merasa nyaman", 1]
     ],
     "e": "Kegiatan dirancang inklusif agar semua pegawai merasa diterima."
   },
@@ -242,7 +242,7 @@
       ["Menjelaskan kepada rekan baru bahwa candaan itu tidak bermaksud buruk", 4],
       ["Mengingatkan rekan-rekan agar tidak bercanda di depan rekan baru", 3],
       ["Menyarankan rekan baru belajar menerima candaan di kantor", 2],
-      ["Membiarkannya karena ia akan terbiasa sendiri dengan kebiasaan kantor seiring berjalannya waktu", 1]
+      ["Menyarankan atasan memindahkan rekan baru itu ke tim lain yang suasananya lebih serius dan jarang bercanda", 1]
     ],
     "e": "Kedua pihak dibantu saling memahami, bukan hanya satu pihak yang menyesuaikan."
   },
@@ -281,7 +281,7 @@
       ["Mengingatkan perangkat desa agar membagikan bantuan secara adil", 4],
       ["Membagikan sendiri bantuan berikutnya kepada warga yang menurut Anda layak", 3],
       ["Melaporkan perangkat desa kepada aparat tanpa membicarakannya lebih dulu", 2],
-      ["Membiarkannya karena kebiasaan itu sudah lama berlangsung", 1]
+      ["Mengunggah keluhan itu di media sosial agar perangkat desa segera berbenah", 1]
     ],
     "e": "Keadilan dijamin melalui kriteria yang terbuka dan dapat diawasi warga."
   },
@@ -333,7 +333,7 @@
       ["Melaporkan akun itu ke platform agar segera ditutup sebelum memakan korban lebih banyak", 4],
       ["Memberi tahu atasan dan menunggu arahan", 3],
       ["Membuat unggahan di akun pribadi Anda bahwa akun itu palsu agar teman-teman tidak tertipu", 2],
-      ["Membiarkannya karena masyarakat seharusnya sudah mengetahui akun resmi milik instansi", 1]
+      ["Mengirim pesan ke akun itu dan memintanya berhenti mengatasnamakan instansi", 1]
     ],
     "e": "Penipuan ditangani dari dua sisi: akunnya dilaporkan dan publik diperingatkan."
   },
@@ -372,7 +372,7 @@
       ["Mengingatkannya agar segera mengganti kata sandi dan tidak menempelkannya di monitor", 4],
       ["Melepas kertas kata sandi itu tanpa memberi tahu dia agar akun-akun dinasnya tetap aman", 3],
       ["Melaporkannya kepada tim TI agar akunnya dikunci", 2],
-      ["Membiarkannya karena itu urusan pribadi rekan Anda", 1]
+      ["Menyimpan salinan kata sandi itu agar bisa membantu bila rekan Anda lupa", 1]
     ],
     "e": "Kebiasaan berisiko diperbaiki dengan solusi praktis yang aman."
   },
@@ -409,7 +409,7 @@
     "o": [
       ["Membicarakannya secara pribadi dan menegaskan aturan yang berlaku", 5],
       ["Menegurnya secara pribadi sesuai aturan disiplin pegawai", 4],
-      ["Membiarkannya sementara karena hubungan baik perlu dijaga", 3],
+      ["Menunggu penilaian kinerja akhir tahun untuk membahas keterlambatannya", 3],
       ["Menegurnya di depan rekan lain agar menjadi contoh", 2],
       ["Langsung memberinya sanksi tertulis", 1]
     ],
@@ -463,7 +463,7 @@
       ["Menerima kritik itu dan memperbaiki pekerjaan sesuai pemahaman Anda", 4],
       ["Menjelaskan bahwa hasil kerja Anda sudah sesuai arahan sebelumnya", 3],
       ["Meminta pendapat rekan apakah kritik atasan itu adil sebelum menanggapinya", 2],
-      ["Diam saja karena kecewa dengan kritik itu", 1]
+      ["Meminta atasan mengalihkan tugas itu kepada rekan yang lebih sesuai", 1]
     ],
     "e": "Kritik dijadikan bahan perbaikan dengan memahami maksudnya secara jelas."
   },
@@ -488,7 +488,7 @@
       ["Menyusun prioritas, menuntaskan yang mendesak, dan melaporkan rencananya ke atasan", 5],
       ["Menyelesaikan pekerjaan sesuai urutan masuknya", 4],
       ["Meminta rekan membantu menyelesaikan sebagian pekerjaan", 3],
-      ["Mengeluhkan kepada atasan karena tidak ada pengganti selama Anda cuti sehingga pekerjaan menumpuk", 2],
+      ["Meminta atasan menunda semua tenggat sampai pekerjaan Anda kembali normal", 2],
       ["Mengerjakannya perlahan karena tumpukan pekerjaan itu sama sekali bukan kesalahan Anda", 1]
     ],
     "e": "Pekerjaan ditangani secara terencana dan terkomunikasikan."
@@ -502,7 +502,7 @@
       ["Melaporkan unggahan itu ke platform sebagai ujaran kebencian", 4],
       ["Menulis komentar yang membantah isi unggahan itu dengan argumen yang keras", 3],
       ["Membatalkan pertemanan dengan orang yang menyukai unggahan itu", 2],
-      ["Mengabaikannya karena hanya unggahan di media sosial", 1]
+      ["Membagikan unggahan itu disertai komentar bahwa Anda tidak setuju dengan isinya", 1]
     ],
     "e": "Ujaran kebencian dilaporkan dan lingkungan terdekat diajak memahami bahayanya."
   },
@@ -528,7 +528,7 @@
       ["Menyampaikan sanggahan di grup dengan argumen yang jelas", 4],
       ["Meminta admin grup menghapus materi itu dan mengeluarkan anggota yang membagikannya", 3],
       ["Keluar dari grup itu tanpa berkata apa-apa agar tidak ikut terseret masalah", 2],
-      ["Membiarkannya karena hanya berupa diskusi", 1]
+      ["Meneruskan materi itu ke grup lain untuk meminta pendapat tentang kebenarannya", 1]
     ],
     "e": "Paham yang bertentangan dengan Pancasila dibantah dan penyebarannya dilaporkan."
   },
@@ -540,8 +540,8 @@
       ["Berdialog dengan tokoh itu dan berkoordinasi dengan desa dan aparat", 5],
       ["Menjelaskan kepada warga bahwa membayar pajak adalah kewajiban setiap warga negara", 4],
       ["Melaporkan tokoh itu kepada aparat agar ia segera ditangkap dan diproses hukum", 3],
-      ["Menghindari berurusan dengan tokoh itu agar tugas Anda di desa tetap berjalan lancar", 2],
-      ["Membiarkannya karena itu pendapat pribadi tokoh tersebut yang dilindungi kebebasan berpendapat", 1]
+      ["Menunggu perintah atasan sebelum menanggapi ajakan tokoh itu kepada warga", 2],
+      ["Menyatakan di depan warga bahwa tokoh itu sesat dan tidak perlu didengarkan", 1]
     ],
     "e": "Pengaruh ajakan melawan negara ditangani bersama pemangku kepentingan secara persuasif dan tertib."
   },
@@ -553,8 +553,8 @@
       ["Mengajaknya berdiskusi terbuka dan mengenalkan sumber agama yang moderat", 5],
       ["Mengawasi tontonan daringnya dengan lebih ketat dan memasang aplikasi pengendali konten", 4],
       ["Melarangnya menonton video apa pun di internet sampai pemahamannya kembali lurus", 3],
-      ["Memarahinya agar berhenti menonton video itu dan menyita ponselnya untuk sementara", 2],
-      ["Membiarkannya karena ia sudah cukup dewasa", 1]
+      ["Menyita ponselnya untuk sementara sampai ia berjanji berhenti menonton video itu", 2],
+      ["Menyerahkan pembinaannya sepenuhnya kepada guru agama di sekolahnya", 1]
     ],
     "e": "Pencegahan dilakukan dengan dialog dan alternatif pemahaman yang sehat."
   },
@@ -580,7 +580,7 @@
       ["Menanyakan langsung kepadanya untuk apa panduan itu sebelum memutuskan melapor", 4],
       ["Mengingatkannya agar menghapus panduan itu dan tidak pernah mengunduh hal serupa lagi", 3],
       ["Menyimpan bukti dan mengawasinya diam-diam sampai ada tanda-tanda yang lebih jelas", 2],
-      ["Membiarkannya karena belum ada tindakan nyata yang membahayakan orang lain", 1]
+      ["Menceritakannya kepada rekan-rekan lain agar mereka berhati-hati terhadapnya", 1]
     ],
     "e": "Indikasi persiapan aksi kekerasan segera dilaporkan kepada pihak berwenang."
   }

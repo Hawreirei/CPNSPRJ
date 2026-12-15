@@ -17,6 +17,18 @@ export interface Release {
 
 export const CHANGELOG: Release[] = [
   {
+    version: '1.30.0',
+    date: '2026-12-15',
+    items: [
+      'Pengecoh soal baru lebih sulit dibuang: setiap pilihan salah dibuat dari satu kesalahan berpikir yang khas, dan paling sedikit dua di antaranya hampir benar. Jawaban tidak lagi bisa dikenali dari ciri bahasanya, misalnya satu-satunya pilihan tanpa "asalkan" atau "kecuali", satu-satunya "tidak boleh", atau angka yang tepat di tengah pilihan.',
+      'Pilihan TKP berskor rendah kini tindakan yang tampak masuk akal, bukan "membiarkannya" atau "diam saja", sehingga setiap pilihan perlu ditimbang.',
+      'Pembahasan soal TWK dan TIU yang baru menjelaskan jebakan di balik setiap pilihan salah.',
+      'Soal yang pengecohnya masih mudah dibuang ditandai "perlu dicek" dan diperbaiki otomatis setelah set dibuat.',
+      'Tryout Perdana Edisi 7: pengecoh yang mudah ditebak di kedua set diganti. Akun yang sudah punya edisi lama mendapat Edisi 7 di sampingnya.',
+      'Tryout Premium 3 sampai 10 diperbarui: pengecoh yang mudah dibuang diganti di semua set (set 3 sampai 6 menjadi Edisi 3, set 7 sampai 10 menjadi Edisi 2), dan muncul di samping edisi lama.',
+    ],
+  },
+  {
     version: '1.29.0',
     date: '2026-12-13',
     items: [
