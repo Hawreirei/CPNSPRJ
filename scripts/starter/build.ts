@@ -1,10 +1,10 @@
 /**
- * Builds the ten ready-made SKD sets from the hand-written questions in scripts/starter/set{k}-*.json
- * plus figural questions drawn by the app itself: sets 1–2 for every account (trial), sets 3–10 for
+ * Builds the 15 ready-made SKD sets from the hand-written questions in scripts/starter/set{k}-*.json
+ * plus figural questions drawn by the app itself: sets 1–2 for every account (trial), sets 3–15 for
  * subscribers only (a trial account sees them locked). Every question goes through the same checks as
  * an AI-written one; the build stops on any warning.
  *
- * The questions of sets 3–10 are not in this public repository: pull them first with
+ * The questions of sets 3–15 are not in this public repository: pull them first with
  * `node scripts/starter/premium.mjs pull`, and push them back after changing them. Sets whose files
  * are missing are skipped.
  *
@@ -32,13 +32,13 @@ const DIR = 'scripts/starter';
  * edition a learner has and which one past attempts were taken on.
  */
 const EDITION = 7;
-/** The same for the subscriber-only sets 3–10, per set: 3–6 were rewritten as harder sets in edition 2. */
+/** The same for the subscriber-only sets 3–15, per set (1 when absent): 3–6 were rewritten as harder sets in edition 2. */
 const PREMIUM_EDITION: Partial<Record<SetNo, number>> = { 3: 3, 4: 3, 5: 3, 6: 3, 7: 2, 8: 2, 9: 2, 10: 2 };
-const SETS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] as const;
+const SETS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15] as const;
 const TRIAL = 2;
 type SetNo = (typeof SETS)[number];
-/** Sets whose drawn questions (pictures and tables) are all of the hardest level. */
-const HARD: SetNo[] = [1, 2, 3, 4, 5, 6];
+/** Sets whose drawn questions (pictures and tables) are all of the hardest level: 11–15 were written hard from the start. */
+const HARD: SetNo[] = [1, 2, 3, 4, 5, 6, 11, 12, 13, 14, 15];
 const ONLY = process.env.SETS?.split(',').map(Number);
 const outFile = (k: SetNo) => `${DIR}/out/${k <= TRIAL ? 'skd-starter' : 'skd-premium'}-${k}.cpnsbundle.json`;
 

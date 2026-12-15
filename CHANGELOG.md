@@ -2,6 +2,12 @@
 
 Perubahan yang terasa bagi pengguna, per versi. Berkas ini dibuat dari `src/data/changelog.ts` dengan `npm run changelog`; jangan diedit langsung.
 
+## 1.32.0 (2026-12-15)
+
+- Lima Tryout Premium baru (Tryout Premium 11 sampai 15) untuk pelanggan, sehingga kini ada 15 set Tryout SKD: 2 Tryout Perdana dan 13 Tryout Premium. Setiap set berisi 110 soal tingkat sulit sesuai kisi-kisi terbaru, lengkap dengan kunci dan pembahasan.
+- Pilihan jawaban di set baru tidak bisa ditebak dari panjangnya: jawaban benar dan jawaban TKP terbaik tidak selalu pilihan terpanjang atau terpendek.
+- Perbaikan pemeriksaan soal hitungan yang memuat pecahan setelah tanda bagi, misalnya 1,25 : 5/6.
+
 ## 1.31.0 (2026-12-15)
 
 - Tryout Perdana dan Tryout Premium kini satu set per tryout: edisi baru langsung mengganti soal di set yang sama, tidak lagi ditambahkan di samping edisi lama. Salinan edisi lama yang sudah ada di Set Saya digabung menjadi satu set berisi soal terbaru.

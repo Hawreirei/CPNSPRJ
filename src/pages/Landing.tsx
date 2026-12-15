@@ -41,7 +41,7 @@ const featureGroups: { icon: IconName; title: string; items: [string, string][] 
     icon: 'exam',
     title: 'Latihan ujian',
     items: [
-      ['10 set Tryout SKD', '2 Tryout Perdana untuk semua akun dan 8 Tryout Premium untuk pelanggan, semuanya soal tingkat sulit.'],
+      ['15 set Tryout SKD', '2 Tryout Perdana untuk semua akun dan 13 Tryout Premium untuk pelanggan, semuanya soal tingkat sulit.'],
       ['Simulasi CAT', 'Timer, grid nomor, tanda ragu-ragu, layar penuh, dan jawaban terkirim otomatis saat waktu habis.'],
       ['Mode Latihan', 'Kunci dan pembahasan tampil langsung setelah menjawab, untuk topik yang kamu pilih.'],
       ['Penilaian SKD', 'TWK dan TIU benar 5, TKP 1 sampai 5 per pilihan, ambang batas per sub-tes.'],
@@ -118,13 +118,13 @@ const plans = [
     name: 'Langganan 1 bulan',
     price: 'Rp60.000',
     per: 'per 30 hari',
-    items: ['Semua fitur', '10 set Tryout SKD, termasuk 8 Tryout Premium', 'Buat soal dengan AI tanpa API key', 'Tidak diperpanjang otomatis'],
+    items: ['Semua fitur', '15 set Tryout SKD, termasuk 13 Tryout Premium', 'Buat soal dengan AI tanpa API key', 'Tidak diperpanjang otomatis'],
   },
   {
     name: 'Akses selamanya',
     price: 'Rp99.000',
     per: 'sekali bayar',
-    items: ['Semua fitur tanpa batas waktu', '10 set Tryout SKD, termasuk 8 Tryout Premium', 'Buat soal dengan AI tanpa API key', 'Paling hemat'],
+    items: ['Semua fitur tanpa batas waktu', '15 set Tryout SKD, termasuk 13 Tryout Premium', 'Buat soal dengan AI tanpa API key', 'Paling hemat'],
     best: true,
   },
 ];
