@@ -17,6 +17,15 @@ export interface Release {
 
 export const CHANGELOG: Release[] = [
   {
+    version: '1.32.0',
+    date: '2026-12-15',
+    items: [
+      'Lima Tryout Premium baru (Tryout Premium 11 sampai 15) untuk pelanggan, sehingga kini ada 15 set Tryout SKD: 2 Tryout Perdana dan 13 Tryout Premium. Setiap set berisi 110 soal tingkat sulit sesuai kisi-kisi terbaru, lengkap dengan kunci dan pembahasan.',
+      'Pilihan jawaban di set baru tidak bisa ditebak dari panjangnya: jawaban benar dan jawaban TKP terbaik tidak selalu pilihan terpanjang atau terpendek.',
+      'Perbaikan pemeriksaan soal hitungan yang memuat pecahan setelah tanda bagi, misalnya 1,25 : 5/6.',
+    ],
+  },
+  {
     version: '1.31.0',
     date: '2026-12-15',
     items: [
