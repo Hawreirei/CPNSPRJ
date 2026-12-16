@@ -23,6 +23,8 @@ export interface MateriLinks {
   lab?: boolean;
   /** Pola Jawaban TWK & TKP: the topic it opens on. */
   pola?: string;
+  /** Tips & Trik TIU: the topic it opens on. */
+  trik?: string;
 }
 
 export interface SubMateri {
@@ -106,7 +108,7 @@ export const MATERI_SKD: SubMateri[] = [
     count: 3,
     form: 'Menarik kesimpulan dari dua atau tiga premis.',
     topics: ['Silogisme'],
-    links: { kamus: ['Silogisme'] },
+    links: { trik: 'Silogisme', kamus: ['Silogisme'] },
   },
   {
     id: 'tiu-induktif',
@@ -117,7 +119,7 @@ export const MATERI_SKD: SubMateri[] = [
     count: 3,
     form: 'Kesimpulan yang paling mungkin dari beberapa fakta khusus.',
     topics: ['Penalaran Induktif'],
-    links: { kamus: ['Penalaran Induktif'] },
+    links: { trik: 'Penalaran Induktif', kamus: ['Penalaran Induktif'] },
   },
   {
     id: 'tiu-analitis',
@@ -128,7 +130,7 @@ export const MATERI_SKD: SubMateri[] = [
     count: 3,
     form: 'Urutan, analisis tabel, dan tempat duduk.',
     topics: ['Penalaran Analitis'],
-    links: { kamus: ['Penalaran Analitis'] },
+    links: { trik: 'Penalaran Analitis', kamus: ['Penalaran Analitis'] },
   },
   {
     id: 'tiu-berhitung',
@@ -139,7 +141,7 @@ export const MATERI_SKD: SubMateri[] = [
     count: 4,
     form: 'Operasi setara: pecahan, desimal, dan persen; a² − b².',
     topics: ['Aritmetika', 'Pasangan Bernilai Sama', 'Nilai Paling Mendekati', 'Selisih Kuadrat & Aljabar'],
-    links: { kamus: ['Aritmetika', 'Pasangan Bernilai Sama', 'Nilai Paling Mendekati', 'Selisih Kuadrat & Aljabar'] },
+    links: { trik: 'Aritmetika', kamus: ['Aritmetika', 'Pasangan Bernilai Sama', 'Nilai Paling Mendekati', 'Selisih Kuadrat & Aljabar'] },
   },
   {
     id: 'tiu-deret-angka',
@@ -150,7 +152,7 @@ export const MATERI_SKD: SubMateri[] = [
     count: 4,
     form: 'Pola tabel bilangan dan suku ke-n deret.',
     topics: ['Deret Angka', 'Tabel Angka'],
-    links: { kamus: ['Deret Angka'], lab: true },
+    links: { trik: 'Deret Angka', kamus: ['Deret Angka'], lab: true },
   },
   {
     id: 'tiu-perbandingan-kuantitatif',
@@ -161,7 +163,7 @@ export const MATERI_SKD: SubMateri[] = [
     count: 4,
     form: 'Hubungan X dan Y, serta kecukupan data.',
     topics: ['Perbandingan Kuantitatif'],
-    links: { kamus: ['Perbandingan Kuantitatif'] },
+    links: { trik: 'Perbandingan Kuantitatif', kamus: ['Perbandingan Kuantitatif'] },
   },
   {
     id: 'tiu-soal-cerita',
@@ -172,7 +174,7 @@ export const MATERI_SKD: SubMateri[] = [
     count: 3,
     form: 'Analisis optimasi biaya dan soal tabel; perbandingan senilai dan berbalik nilai, diskon bertingkat, untung dan rugi.',
     topics: ['Soal Cerita', 'Pekerjaan & Kran', 'Analisis Data'],
-    links: { kamus: ['Soal Cerita', 'Pekerjaan & Kran'] },
+    links: { trik: 'Soal Cerita', kamus: ['Soal Cerita', 'Pekerjaan & Kran'] },
   },
   {
     id: 'tiu-analogi-figural',
@@ -183,7 +185,7 @@ export const MATERI_SKD: SubMateri[] = [
     count: 4,
     form: 'Hubungan antargambar.',
     topics: ['Analogi Figural'],
-    links: { lab: true },
+    links: { trik: 'Analogi Figural', lab: true },
   },
   {
     id: 'tiu-serial',
@@ -194,7 +196,7 @@ export const MATERI_SKD: SubMateri[] = [
     count: 4,
     form: 'Melanjutkan urutan gambar.',
     topics: ['Deret Figural'],
-    links: { lab: true },
+    links: { trik: 'Deret Figural', lab: true },
   },
   {
     id: 'tiu-matriks',
@@ -205,7 +207,7 @@ export const MATERI_SKD: SubMateri[] = [
     count: 3,
     form: 'Pola gambar dalam susunan 4, 6, atau 9 kotak.',
     topics: ['Matriks Figural'],
-    links: { lab: true },
+    links: { trik: 'Matriks Figural', lab: true },
   },
 
   {

@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import { db } from '../db';
 import { feedback } from '../domain/practice';
 import { TUTOR_ASKS, type TutorAsk, type TutorTurn } from '../domain/tutor';
+import { hasTrik, loadTrikTiu, trikForTutor } from '../domain/trik';
 import type { OptionLabel, Question } from '../domain/types';
 import { moreLikeThis } from '../engine/generator';
 import { addNote } from '../engine/notes';
@@ -65,7 +66,9 @@ export default function TutorDialog({
     setTurns((t) => [...t, { role: 'user', text: question.trim() }]);
     setDraft('');
     try {
-      const r = await askTutor(q, { question, userAnswer, history }, ctrl.current.signal);
+      // "Beri trik cepat" on a type the page covers: the page's own tricks, so the answer matches them.
+      const t = question === TUTOR_ASKS.trick && hasTrik(q.subtest, q.topic) ? (await loadTrikTiu()).TRIK_TIU.find((x) => x.topic === q.topic) : undefined;
+      const r = await askTutor(q, { question, userAnswer, history, tricks: t && trikForTutor(t) }, ctrl.current.signal);
       setTurns((t) => [...t, { role: 'tutor', text: r.answer, keyLooksWrong: r.keyLooksWrong }]);
     } catch (e) {
       if ((e as Error).name !== 'AbortError') {

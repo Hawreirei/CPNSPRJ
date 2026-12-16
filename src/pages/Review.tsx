@@ -11,6 +11,8 @@ import { AnswerOptions, FeedbackBanner } from '../components/AnswerOptions';
 import { StemMedia } from '../components/DataView';
 import { PassageView } from '../components/PassageView';
 import { Explanation } from '../components/QuestionCard';
+import { TrikCallout } from '../components/TrikCallout';
+import { trikNudge } from '../domain/trik';
 import { FeedbackDialog } from '../components/FeedbackDialog';
 import { RichText } from '../components/RichText';
 import { Badge, Empty, PageHeader, SubtestBadge } from '../components/ui';
@@ -19,6 +21,8 @@ import { mistakeOrigins, type MistakeOrigin } from '../domain/origins';
 import { fmtDay } from '../lib/format';
 
 const GRADE_LABEL: Record<Grade, string> = { lupa: 'Lupa', sulit: 'Sulit', baik: 'Baik', mudah: 'Mudah' };
+/** Reasons a written trick addresses. */
+const TRIK_REASONS: ReasonTag[] = ['waktu', 'hitung'];
 const TAG_LABEL = Object.fromEntries(REASON_TAGS.map((t) => [t.id, t.label])) as Record<ReasonTag, string>;
 
 export default function Review() {
@@ -253,9 +257,9 @@ function ReviewCard({ q, item, origin, onGrade }: { q: Question; item: ReviewIte
               Fokus TKP: pahami <b>mengapa opsi {best}</b> paling sesuai dengan nilai pelayanan publik dan profesionalisme, lalu bandingkan dengan pilihan Anda.
             </p>
           )}
-          <Explanation q={q} userAnswer={chosen} onFeedback={() => setFeedbackOpen(true)} />
+          <Explanation q={q} userAnswer={chosen} onFeedback={() => setFeedbackOpen(true)} trik={false} />
           {feedbackOpen && <FeedbackDialog q={q} onClose={() => setFeedbackOpen(false)} />}
-          <ReasonTags item={item} />
+          <ReasonTags item={item} q={q} />
 
           <div className="mt-4 border-t border-slate-200 pt-3 dark:border-slate-800">
             <div className="mb-2 text-sm font-medium">Seberapa ingat Anda?</div>
@@ -278,8 +282,10 @@ function ReviewCard({ q, item, origin, onGrade }: { q: Question; item: ReviewIte
 }
 
 /** Optional one-tap tags saying why the question went wrong. Saved immediately. */
-function ReasonTags({ item }: { item: ReviewItem }) {
+function ReasonTags({ item, q }: { item: ReviewItem; q: Question }) {
   const [tags, setTags] = useState<ReasonTag[]>(item.reasonTags);
+  // Out of time or a slip in the arithmetic: the type's quick trick is the fix.
+  const nudge = tags.some((t) => TRIK_REASONS.includes(t)) ? trikNudge(q) : undefined;
   const toggle = (t: ReasonTag) => {
     const next = tags.includes(t) ? tags.filter((x) => x !== t) : [...tags, t];
     setTags(next);
@@ -304,6 +310,7 @@ function ReasonTags({ item }: { item: ReviewItem }) {
           );
         })}
       </div>
+      {nudge && <TrikCallout nudge={nudge} variant="saran" />}
     </div>
   );
 }

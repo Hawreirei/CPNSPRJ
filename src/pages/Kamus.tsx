@@ -5,6 +5,7 @@ import { isLegacyTopic } from '../domain/blueprint';
 import { KAMUS_LOGIC, KAMUS_TOPICS, kamusPath, type KamusEntry, type KamusTopic } from '../domain/kamus';
 import { startGeneration } from '../engine/generator';
 import { createRemedialSet } from '../engine/sets';
+import { hasTrik, trikPath } from '../domain/trik';
 import { normalizeText } from '../lib/id';
 import { RichText } from '../components/RichText';
 import { PageHeader } from '../components/ui';
@@ -162,6 +163,11 @@ function Entry({ e }: { e: KamusEntry }) {
           <p className="mt-1.5 text-[13px] leading-snug text-slate-600 dark:text-slate-300">
             <b className={`block text-xs font-extrabold ${kind === 'jebakan' ? 'text-amber-700 dark:text-kuning' : 'text-tiu'}`}>{NOTE_LABEL[kind]}</b>
             <RichText text={e.note} />
+            {kind === 'trik' && hasTrik('TIU', e.topic) && (
+              <Link className="mt-1 block text-xs font-semibold text-brand-600 underline dark:text-brand-300" to={trikPath(e.topic)}>
+                Trik lengkap di Tips & Trik TIU
+              </Link>
+            )}
           </p>
         )}
       </div>
@@ -292,6 +298,11 @@ export default function Kamus() {
                   <Link className="btn btn-sm" to="/kisi?sub=TIU">
                     Lihat di Kisi-kisi
                   </Link>
+                  {hasTrik('TIU', topic) && (
+                    <Link className="btn btn-sm" to={trikPath(topic)}>
+                      Tips & trik
+                    </Link>
+                  )}
                   {!old(topic) && (
                     <button type="button" className="btn btn-primary btn-sm" disabled={busy} onClick={() => void practise()}>
                       {busy ? 'Menyiapkan…' : `Latihan ${PRACTICE_SIZE} soal ${topic}`}

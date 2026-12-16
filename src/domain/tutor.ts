@@ -13,6 +13,7 @@ import { isGraded } from './examPackage';
 export const TUTOR_SYSTEM = `Anda tutor SKD CPNS yang sabar dan teliti. Jawab dalam Bahasa Indonesia yang jelas, paling banyak 200 kata.
 Jelaskan HANYA berdasarkan soal, kunci jawaban, pembahasan, dan rujukan yang diberikan. Jangan mengganti kunci jawaban.
 Jika menurut Anda kunci atau pembahasan tampak keliru, katakan terus terang, jelaskan alasannya, sarankan pengguna mencocokkan dengan sumber resmi, dan isi "keyLooksWrong": true.
+Bila diberi trik tertulis dari Tips & Trik TIU, jelaskan dengan trik itu dan sebut namanya; jangan mengarang trik lain bila salah satunya cocok. Bila tidak ada yang cocok untuk soal ini, katakan begitu, lalu beri cara tercepat yang Anda yakini benar.
 Untuk TWK, sebut rujukannya (pasal, sila, peristiwa) dan katakan bila Anda tidak yakin. Jangan mengarang nomor pasal.
 Gunakan $...$ hanya untuk rumus. Balas HANYA dengan JSON: {"answer": "jawaban Anda", "keyLooksWrong": false}`;
 
@@ -57,8 +58,9 @@ export function tutorContext(q: Question, userAnswer?: OptionLabel): string {
   return lines.join('\n');
 }
 
-export function buildTutorPrompt(q: Question, opts: { question: string; userAnswer?: OptionLabel; history?: TutorTurn[] }): string {
+export function buildTutorPrompt(q: Question, opts: { question: string; userAnswer?: OptionLabel; history?: TutorTurn[]; tricks?: string }): string {
   const parts = [tutorContext(q, opts.userAnswer)];
+  if (opts.tricks) parts.push(`Trik tertulis untuk tipe soal ${q.topic} (Tips & Trik TIU di aplikasi):\n${opts.tricks}`);
   const history = (opts.history ?? []).slice(-TUTOR_HISTORY);
   if (history.length) parts.push(`Percakapan sebelumnya:\n${history.map((t) => `${t.role === 'user' ? 'Pengguna' : 'Tutor'}: ${t.text}`).join('\n')}`);
   parts.push(`Pertanyaan pengguna: ${opts.question.trim()}`);

@@ -46,6 +46,7 @@ const NAV: { group?: string; items: NavItem[] }[] = [
       { to: '/kisi', label: 'Kisi-kisi SKD', icon: 'list' },
       { to: '/kartu', label: 'Kartu Hafalan TWK', icon: 'cards' },
       { to: '/kamus', label: 'Kamus Rumus TIU', icon: 'formula' },
+      { to: '/trik', label: 'Tips & Trik TIU', icon: 'bolt' },
       { to: '/lab', label: 'Lab Pola', icon: 'shapes' },
       { to: '/pola', label: 'Pola Jawaban TWK & TKP', icon: 'target' },
     ],

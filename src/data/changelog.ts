@@ -17,6 +17,37 @@ export interface Release {
 
 export const CHANGELOG: Release[] = [
   {
+    version: '1.35.0',
+    date: '2026-12-16',
+    items: [
+      'Drill Kilat: 5 soal satu tipe TIU dengan cincin waktu sesuai target dari Tips & Trik TIU. Lewat target, cincin menjadi kuning dan waktunya tetap dicatat, tanpa memaksa pindah soal.',
+      'Hasil Drill Kilat di Laporan Skor: jumlah benar, rata-rata waktu dibanding target, berapa soal selesai dalam target, dan waktu setiap soal. Soal yang salah masuk Buku Kesalahan, dan drill dihitung untuk streak seperti latihan.',
+      'Soal drill diambil dari Bank Soal dulu; soal gambar, Tabel Angka, dan Analisis Data dibuat langsung oleh aplikasi tanpa AI.',
+      'Drill Kilat bisa dibuka dari halaman Tips & Trik TIU, kartu "Trik cepat" di pembahasan, dan tabel waktu per tipe soal di Laporan Skor.',
+    ],
+  },
+  {
+    version: '1.34.0',
+    date: '2026-12-15',
+    items: [
+      'Kartu "Trik cepat" di pembahasan soal TIU yang Anda jawab salah atau lebih lama dari targetnya: trik utama tipe soal itu, waktu yang Anda pakai dibanding target, dan tautan ke semua triknya di Tips & Trik TIU.',
+      'Laporan Skor kini menampilkan waktu rata-rata setiap tipe soal TIU dibanding targetnya, dengan tautan "Pelajari trik" untuk tipe yang terlalu lama.',
+      'Di Buku Kesalahan, memilih alasan "Kehabisan waktu" atau "Salah hitung" pada soal TIU memunculkan saran trik untuk tipe soal itu.',
+      'Tanya AI "Beri trik cepat" untuk soal TIU kini memakai trik tertulis di Tips & Trik TIU, sehingga penjelasannya sama dengan halaman trik dan tidak mengarang trik lain.',
+      'Catatan bertanda Trik di Kamus Rumus TIU menautkan ke trik lengkapnya.',
+    ],
+  },
+  {
+    version: '1.33.0',
+    date: '2026-12-15',
+    items: [
+      'Halaman baru Tips & Trik TIU di menu Materi: 16 tipe soal TIU dengan 61 trik. Setiap tipe menjelaskan cara mengenalinya dalam 5 detik, urutan kerja, cara biasa dibanding cara cepat dengan perkiraan waktunya, dan jebakan yang sering muncul.',
+      'Setiap tipe soal punya target waktu (kilat 35, sedang 70, berat 120 detik per soal) dan satu soal untuk dicoba dengan penghitung waktu. Soal gambar, tabel angka, dan analisis data dibuat langsung oleh aplikasi, jadi bisa dicoba berkali-kali.',
+      'Strategi umum: berapa soal TIU yang perlu benar untuk lolos ambang, saran pembagian waktu ujian sesuai Pengaturan, urutan mengerjakan tiga lintasan, dan lima jurus hitung cepat.',
+      'Kisi-kisi SKD dan Kamus Rumus TIU kini menautkan ke tipe soal yang sama di Tips & Trik TIU.',
+    ],
+  },
+  {
     version: '1.32.0',
     date: '2026-12-15',
     items: [

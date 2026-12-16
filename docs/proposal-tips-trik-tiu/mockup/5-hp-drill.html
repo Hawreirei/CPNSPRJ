@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <title>Mockup 5: Tips &amp; Trik TIU di HP dan Drill Kilat</title>
+    <link rel="stylesheet" href="app.css" />
+    <style>
+      body {
+        width: 1240px;
+        height: 830px;
+        display: flex;
+        gap: 40px;
+        justify-content: center;
+        align-items: flex-start;
+        background: var(--canvas);
+        padding: 26px 30px;
+      }
+      .ph {
+        width: 360px;
+        flex: none;
+      }
+      .cap {
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 0.4px;
+        text-transform: uppercase;
+        color: var(--brand-600);
+        margin: 0 0 8px 4px;
+      }
+      .scr {
+        width: 360px;
+        height: 760px;
+        border-radius: 34px;
+        border: 9px solid #1b1d24;
+        background: var(--canvas);
+        overflow: hidden;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+      }
+      .bar {
+        height: 26px;
+        flex: none;
+        font-size: 11px;
+        font-weight: 700;
+        display: flex;
+        justify-content: space-between;
+        padding: 6px 18px 0;
+      }
+      .top {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 14px 8px;
+        background: #fff;
+        border-bottom: 1px solid var(--s200);
+        font-weight: 800;
+        font-size: 15px;
+      }
+      .top .back {
+        font-size: 18px;
+        color: var(--s600);
+      }
+      .body {
+        padding: 12px 14px;
+        flex: 1;
+        overflow: hidden;
+      }
+      .tabs {
+        display: flex;
+        gap: 6px;
+        overflow: hidden;
+        margin-bottom: 10px;
+      }
+      .tabs span {
+        white-space: nowrap;
+        font-size: 12px;
+        font-weight: 700;
+        padding: 6px 10px;
+        border-radius: 99px;
+        border: 1px solid var(--s300);
+        background: #fff;
+      }
+      .tabs span.on {
+        background: var(--tiu);
+        color: #fff;
+        border-color: var(--tiu);
+      }
+      h2 {
+        font-size: 22px;
+        font-weight: 800;
+        letter-spacing: -0.4px;
+      }
+      .c {
+        background: #fff;
+        border: 1px solid var(--s200);
+        border-radius: 12px;
+        padding: 10px 12px;
+        margin-top: 10px;
+        font-size: 13px;
+        line-height: 1.45;
+      }
+      .c .lbl {
+        display: block;
+        margin-bottom: 4px;
+      }
+      .n {
+        font-size: 10.5px;
+        font-weight: 800;
+        color: #fff;
+        background: var(--tiu);
+        border-radius: 6px;
+        padding: 2px 6px;
+      }
+      .save {
+        font-size: 11px;
+        font-weight: 800;
+        color: var(--lulus);
+        background: #e3f4ea;
+        padding: 2px 8px;
+        border-radius: 99px;
+      }
+      .vs {
+        border-radius: 9px;
+        padding: 7px 10px;
+        font-size: 12.3px;
+        margin-top: 6px;
+      }
+      .nav {
+        height: 58px;
+        flex: none;
+        background: #fff;
+        border-top: 1px solid var(--s200);
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        font-size: 10.5px;
+        font-weight: 700;
+        color: var(--s600);
+        text-align: center;
+        padding-top: 8px;
+      }
+      .nav div::before {
+        content: '';
+        display: block;
+        width: 20px;
+        height: 20px;
+        margin: 0 auto 3px;
+        border-radius: 6px;
+        background: var(--s200);
+      }
+      .nav .on {
+        color: var(--brand-600);
+      }
+      .nav .on::before {
+        background: var(--brand-600);
+      }
+      .ring {
+        width: 104px;
+        height: 104px;
+        margin: 4px auto 6px;
+        position: relative;
+      }
+      .ring svg {
+        width: 104px;
+        height: 104px;
+        transform: rotate(-90deg);
+      }
+      .ring b {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        font-size: 28px;
+        font-weight: 800;
+      }
+      .ring small {
+        font-size: 10.5px;
+        font-weight: 600;
+        color: var(--s600);
+      }
+      .opt {
+        display: grid;
+        grid-template-columns: 24px 1fr;
+        padding: 10px 12px;
+        border-radius: 10px;
+        background: #fff;
+        border: 1px solid var(--s200);
+        margin-top: 7px;
+        font-size: 15px;
+        min-height: 44px;
+        align-items: center;
+      }
+      .opt b {
+        color: var(--s600);
+      }
+      .frac {
+        display: inline-flex;
+        flex-direction: column;
+        text-align: center;
+        vertical-align: middle;
+        font-size: 17px;
+        margin: 0 3px;
+      }
+      .frac span:first-child {
+        border-bottom: 1.5px solid var(--navy);
+        padding: 0 4px;
+      }
+      .dots {
+        display: flex;
+        gap: 5px;
+        justify-content: center;
+        margin-bottom: 8px;
+      }
+      .dots i {
+        width: 26px;
+        height: 5px;
+        border-radius: 3px;
+        background: var(--s300);
+      }
+      .big {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        margin-top: 10px;
+      }
+      .big div {
+        background: #fff;
+        border: 1px solid var(--s200);
+        border-radius: 12px;
+        padding: 10px;
+        text-align: center;
+        font-size: 11.5px;
+        color: var(--s600);
+      }
+      .big b {
+        display: block;
+        font-size: 24px;
+        color: var(--navy);
+      }
+      .row {
+        display: grid;
+        grid-template-columns: 26px 1fr 48px;
+        gap: 8px;
+        align-items: center;
+        font-size: 12px;
+        padding: 6px 0;
+        border-top: 1px solid var(--s100);
+      }
+      .row:first-of-type {
+        border-top: 0;
+      }
+      .tb {
+        height: 7px;
+        border-radius: 4px;
+        background: var(--s100);
+        position: relative;
+      }
+      .tb i {
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        border-radius: 4px;
+      }
+      .tb em {
+        position: absolute;
+        top: -3px;
+        bottom: -3px;
+        left: 58%;
+        width: 2px;
+        background: var(--navy);
+      }
+      .btn {
+        justify-content: center;
+        padding: 11px;
+        font-size: 13.5px;
+        border-radius: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="ph">
+      <div class="cap">HP · halaman trik</div>
+      <div class="scr">
+        <div class="bar"><span>09.41</span><span>●●● 85%</span></div>
+        <div class="top"><span class="back">‹</span>Tips &amp; Trik TIU</div>
+        <div class="body">
+          <div class="tabs"><span>Strategi</span><span>Verbal</span><span class="on">Numerik</span><span>Figural</span></div>
+          <div class="tabs" style="margin-top: -4px">
+            <span style="font-weight: 600">Aritmetika</span><span class="on" style="background: var(--navy); border-color: var(--navy)">Pasangan Bernilai Sama</span
+            ><span style="font-weight: 600">Nilai Paling…</span>
+          </div>
+          <h2>Pasangan Bernilai Sama</h2>
+          <div style="display: flex; gap: 6px; margin-top: 4px">
+            <span class="tempo t-kilat">KILAT · 35 detik</span><span class="tempo" style="background: var(--s100); color: var(--s700)">penguasaan 40%</span>
+          </div>
+          <div class="c"><span class="lbl">Kenali dalam 5 detik</span>Opsi berupa dua bentuk yang dihubungkan "="; ditanya mana yang <b>bernilai sama</b>.</div>
+          <div class="c">
+            <div style="display: flex; gap: 6px; align-items: center"><span class="n">TRIK 1</span><b style="font-size: 14.5px">Angka satuan dulu</b></div>
+            <p style="margin-top: 5px; color: var(--s700)">Angka satuan kiri dan kanan berbeda: pasti tidak sama.</p>
+            <div class="vs" style="background: var(--tint); border: 1px solid #bfe0e3">
+              32 × 27 → <b>4</b>, 36 × 25 → <b>0</b> <span style="color: var(--red); font-weight: 700">coret</span>
+            </div>
+            <div style="margin-top: 6px; display: flex; justify-content: space-between; font-size: 11.5px; color: var(--s600)">
+              <span>Cara biasa ±90 dtk</span><span class="save">hemat ±30 detik</span>
+            </div>
+          </div>
+          <div class="c" style="opacity: 0.6">
+            <div style="display: flex; gap: 6px; align-items: center"><span class="n">TRIK 2</span><b style="font-size: 14.5px">Faktor prima di satu sisi</b></div>
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px"><span class="btn">Coba 1 soal</span><span class="btn pri">Drill Kilat</span></div>
+        </div>
+        <div class="nav">
+          <div>Beranda</div>
+          <div>Latihan</div>
+          <div>Kesalahan</div>
+          <div class="on">Menu</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ph">
+      <div class="cap">Drill Kilat · mengerjakan</div>
+      <div class="scr">
+        <div class="bar"><span>09.43</span><span>●●● 85%</span></div>
+        <div class="top"><span class="back">×</span>Drill Kilat<span style="margin-left: auto; font-size: 12px; color: var(--s600); font-weight: 700">3 / 5</span></div>
+        <div class="body">
+          <div class="dots"><i style="background: var(--lulus)"></i><i style="background: var(--lulus)"></i><i style="background: var(--tiu)"></i><i></i><i></i></div>
+          <div class="ring">
+            <svg viewBox="0 0 104 104">
+              <circle cx="52" cy="52" r="46" fill="none" stroke="#e2e0da" stroke-width="9" />
+              <circle cx="52" cy="52" r="46" fill="none" stroke="#0e7783" stroke-width="9" stroke-linecap="round" stroke-dasharray="289" stroke-dashoffset="116" />
+            </svg>
+            <b>21<small>dari 35 detik</small></b>
+          </div>
+          <p style="font-size: 11.5px; color: var(--s600); text-align: center">Nilai Paling Mendekati · target 35 detik</p>
+          <p style="font-size: 15px; line-height: 1.5; margin: 10px 0 4px">
+            Nilai yang paling mendekati <span class="frac"><span>717 × 32</span><span>38</span></span> adalah …
+          </p>
+          <div class="opt"><b>A.</b>500</div>
+          <div class="opt" style="border-color: var(--brand-500); background: var(--brand-50)"><b>B.</b>600</div>
+          <div class="opt"><b>C.</b>700</div>
+          <div class="opt"><b>D.</b>800</div>
+          <div class="opt"><b>E.</b>900</div>
+          <p style="font-size: 11.5px; color: var(--s600); margin-top: 10px; line-height: 1.4">
+            Waktu habis tidak menghentikan soal: lewat target, cincin berubah kuning dan waktunya tetap dicatat.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="ph">
+      <div class="cap">Drill Kilat · hasil</div>
+      <div class="scr">
+        <div class="bar"><span>09.46</span><span>●●● 85%</span></div>
+        <div class="top"><span class="back">×</span>Hasil Drill Kilat</div>
+        <div class="body">
+          <h2 style="font-size: 19px">Nilai Paling Mendekati</h2>
+          <div class="big">
+            <div><b>4/5</b>benar</div>
+            <div><b>31 dtk</b>rata-rata · target 35</div>
+          </div>
+          <div class="c">
+            <span class="lbl">Waktu per soal</span>
+            <div class="row">
+              <b>1</b>
+              <div class="tb"><i style="width: 40%; background: var(--lulus)"></i><em></em></div>
+              <span>24 dtk</span>
+            </div>
+            <div class="row">
+              <b>2</b>
+              <div class="tb"><i style="width: 45%; background: var(--lulus)"></i><em></em></div>
+              <span>27 dtk</span>
+            </div>
+            <div class="row">
+              <b>3</b>
+              <div class="tb"><i style="width: 38%; background: var(--lulus)"></i><em></em></div>
+              <span>23 dtk</span>
+            </div>
+            <div class="row">
+              <b style="color: var(--red)">4</b>
+              <div class="tb"><i style="width: 97%; background: var(--red)"></i><em></em></div>
+              <span>58 dtk</span>
+            </div>
+            <div class="row">
+              <b>5</b>
+              <div class="tb"><i style="width: 38%; background: var(--lulus)"></i><em></em></div>
+              <span>23 dtk</span>
+            </div>
+          </div>
+          <div class="c" style="background: var(--tint); border-color: #bfe0e3">
+            <b>Soal 4: salah dan lewat target.</b> Trik yang dipakai pembahasannya: <b>bulatkan ke kelipatan penyebut</b>. Soal ini masuk Buku Kesalahan.
+          </div>
+          <div style="display: grid; gap: 8px; margin-top: 12px"><span class="btn pri">5 soal lagi</span><span class="btn">Kembali ke trik</span></div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
