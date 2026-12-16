@@ -1,4 +1,4 @@
-import type { Difficulty, OptionLabel, Question } from './types';
+import type { Attempt, Difficulty, OptionLabel, Question } from './types';
 
 /*
  * Tips & Trik TIU: for each TIU question type of the newest SKD grid, how to recognise it, the order
@@ -225,4 +225,49 @@ export function tempoRows(stats: { subtest: string; topic: string; total: number
       return { topic: s.topic, total: s.total, correct: s.total - s.wrong, avgMs: s.avgMs, target, over: s.avgMs > target * 1000 };
     })
     .sort((a, b) => b.avgMs / b.target - a.avgMs / a.target);
+}
+
+/* ------------------------------------------------------------------ Drill Kilat (Fase 3) */
+
+/** Questions in a Drill Kilat. */
+export const DRILL_SIZE = 5;
+
+/** The Drill Kilat page, at one type. */
+export const drillPath = (topic?: string) => (topic ? `/drill?topik=${encodeURIComponent(topic)}` : '/drill');
+
+export interface DrillSummary {
+  topic: string;
+  target: number;
+  total: number;
+  correct: number;
+  /** Average over answered questions; 0 when none was answered. */
+  avgMs: number;
+  /** Answered within the target. */
+  inTime: number;
+  perQuestion: { index: number; ms: number; answered: boolean; correct: boolean; over: boolean }[];
+}
+
+/** A finished drill at a glance: right answers, average time against the target, and each question's time. */
+export function drillSummary(
+  a: Pick<Attempt, 'drill' | 'answers' | 'timeSpent'>,
+  questions: Question[],
+  isRight: (q: Question, answer: OptionLabel) => boolean,
+): DrillSummary | undefined {
+  if (!a.drill) return undefined;
+  const target = a.drill.targetSeconds;
+  const perQuestion = questions.map((q, index) => {
+    const answer = a.answers[q.id];
+    const ms = a.timeSpent[q.id] ?? 0;
+    return { index, ms, answered: !!answer, correct: !!answer && isRight(q, answer), over: ms > target * 1000 };
+  });
+  const answered = perQuestion.filter((p) => p.answered);
+  return {
+    topic: a.drill.topic,
+    target,
+    total: questions.length,
+    correct: perQuestion.filter((p) => p.correct).length,
+    avgMs: answered.length ? answered.reduce((n, p) => n + p.ms, 0) / answered.length : 0,
+    inTime: answered.filter((p) => !p.over).length,
+    perQuestion,
+  };
 }

@@ -1,7 +1,7 @@
 import { db, getSetQuestions } from '../db';
 import { computeResult } from '../domain/scoring';
 import { filterQuestions, UNTIMED, type QuestionFilter } from '../domain/practice';
-import type { Attempt, AttemptMode, Question } from '../domain/types';
+import type { Attempt, AttemptMode, DrillInfo, Question } from '../domain/types';
 import { uid } from '../lib/id';
 import { shuffleUnits } from '../domain/groups';
 import { recordMistakes } from './review';
@@ -20,6 +20,8 @@ export async function startAttempt(
     catMode?: boolean;
     /** Exam in Mode CAT only: sub-tests one after another, no way back. */
     lockedOrder?: boolean;
+    /** Practice only: a Drill Kilat of one TIU type against its time target. */
+    drill?: DrillInfo;
   },
 ): Promise<Attempt> {
   const set = await db.sets.get(setId);
@@ -51,6 +53,7 @@ export async function startAttempt(
     currentIndex: 0,
     passing: await passingForSet(set, questions),
     ...(catMode && { catMode, lockedOrder, tabAways: [] }),
+    ...(mode === 'practice' && opts.drill && { drill: opts.drill }),
   };
   await db.attempts.add(attempt);
   return attempt;

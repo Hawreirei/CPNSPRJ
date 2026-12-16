@@ -406,6 +406,14 @@ export interface Attempt {
   lockedOrder?: boolean;
   /** Mode CAT: each time the exam tab was hidden, when and for how long. Recorded only, never penalised. */
   tabAways?: TabAway[];
+  /** Drill Kilat (Tips & Trik TIU): a practice of one TIU type against its time target. */
+  drill?: DrillInfo;
+}
+
+export interface DrillInfo {
+  topic: string;
+  /** Target seconds per question; going over is recorded, never enforced. */
+  targetSeconds: number;
 }
 
 export interface TabAway {

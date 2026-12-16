@@ -2,6 +2,13 @@
 
 Perubahan yang terasa bagi pengguna, per versi. Berkas ini dibuat dari `src/data/changelog.ts` dengan `npm run changelog`; jangan diedit langsung.
 
+## 1.35.0 (2026-12-16)
+
+- Drill Kilat: 5 soal satu tipe TIU dengan cincin waktu sesuai target dari Tips & Trik TIU. Lewat target, cincin menjadi kuning dan waktunya tetap dicatat, tanpa memaksa pindah soal.
+- Hasil Drill Kilat di Laporan Skor: jumlah benar, rata-rata waktu dibanding target, berapa soal selesai dalam target, dan waktu setiap soal. Soal yang salah masuk Buku Kesalahan, dan drill dihitung untuk streak seperti latihan.
+- Soal drill diambil dari Bank Soal dulu; soal gambar, Tabel Angka, dan Analisis Data dibuat langsung oleh aplikasi tanpa AI.
+- Drill Kilat bisa dibuka dari halaman Tips & Trik TIU, kartu "Trik cepat" di pembahasan, dan tabel waktu per tipe soal di Laporan Skor.
+
 ## 1.34.0 (2026-12-15)
 
 - Kartu "Trik cepat" di pembahasan soal TIU yang Anda jawab salah atau lebih lama dari targetnya: trik utama tipe soal itu, waktu yang Anda pakai dibanding target, dan tautan ke semua triknya di Tips & Trik TIU.

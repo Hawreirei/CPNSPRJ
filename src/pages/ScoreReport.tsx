@@ -12,7 +12,8 @@ import { attemptQuestions } from '../engine/attempts';
 import { startGeneration } from '../engine/generator';
 import { createFiguralSet, createRemedialSet } from '../engine/sets';
 import { figuralMisses } from '../domain/figuralNames';
-import { Recommendations, TempoCard, TimingCard, TkpCard, UnsureCard } from '../components/Analysis';
+import { DrillCard, Recommendations, TempoCard, TimingCard, TkpCard, UnsureCard } from '../components/Analysis';
+import { drillPath } from '../domain/trik';
 import { CompareCard } from '../components/CompareCard';
 import { earlierExams } from '../domain/compare';
 import { fmtSec } from '../engine/analytics';
@@ -149,7 +150,7 @@ export default function ScoreReport() {
       <BackupNudge finishedAt={a.finishedAt} />
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1>Laporan skor {practice && <Badge tone="blue">Latihan</Badge>}</h1>
+          <h1>Laporan skor {practice && <Badge tone="blue">{a.drill ? 'Drill Kilat' : 'Latihan'}</Badge>}</h1>
           <p className="muted mt-1">
             {a.setName}, dikerjakan {fmtWhen(a.startedAt)}
             <span className="sr-only">, durasi {fmtSec(durationMs)}</span>
@@ -159,12 +160,19 @@ export default function ScoreReport() {
           <Link className="btn" to="/progress">
             Progres
           </Link>
-          <Link className="btn btn-primary" to={`/simulation?set=${a.setId}${practice ? '&mode=practice' : ''}`}>
-            {practice ? 'Ulangi latihan' : 'Ulangi ujian'}
-          </Link>
+          {a.drill ? (
+            <Link className="btn btn-primary" to={drillPath(a.drill.topic)}>
+              Drill lagi
+            </Link>
+          ) : (
+            <Link className="btn btn-primary" to={`/simulation?set=${a.setId}${practice ? '&mode=practice' : ''}`}>
+              {practice ? 'Ulangi latihan' : 'Ulangi ujian'}
+            </Link>
+          )}
         </div>
       </div>
 
+      <DrillCard a={a} questions={questions} />
       {a.catMode && <CatModeCard aways={a.tabAways} lockedOrder={!!a.lockedOrder} />}
 
       <ScoreBoard
@@ -249,7 +257,8 @@ export default function ScoreReport() {
         <TimingCard a={a} questions={questions} practice={practice} />
       </div>
 
-      <TempoCard a={a} questions={questions} />
+      {/* A drill is one type: its own card already sets the time against the target. */}
+      {!a.drill && <TempoCard a={a} questions={questions} />}
       <FiguralCard questions={questions} answers={a.answers} />
 
       <div className="grid gap-4 md:grid-cols-2">

@@ -90,7 +90,9 @@ export default function Help() {
             waktu per soal. Mulai dari Strategi umum untuk pembagian waktu dan urutan mengerjakan. Setiap tipe punya satu soal untuk dicoba dengan penghitung waktu; soal gambar,
             tabel angka, dan analisis data dibuat langsung oleh aplikasi dan bisa diganti dengan "Soal lain". Target waktu hanya saran, bukan aturan resmi BKN. Triknya juga muncul
             di pembahasan soal TIU yang salah atau lebih lambat dari target (kartu "Trik cepat"), di Laporan Skor (waktu per tipe soal dibanding target), di Buku Kesalahan setelah
-            Anda memilih "Kehabisan waktu" atau "Salah hitung", dan di Tanya AI saat Anda meminta "Beri trik cepat".
+            Anda memilih "Kehabisan waktu" atau "Salah hitung", dan di Tanya AI saat Anda meminta "Beri trik cepat". <b>Drill Kilat</b> melatih kecepatan: 5 soal satu tipe dengan
+            cincin waktu sesuai target. Lewat target, cincin menjadi kuning tetapi soal tidak berpindah sendiri. Hasilnya menunjukkan jumlah benar, rata-rata waktu dibanding
+            target, dan waktu setiap soal; soal yang salah masuk Buku Kesalahan.
           </li>
           <li>
             <b>Pola Jawaban TWK &amp; TKP</b>: untuk setiap bentuk soal di kisi-kisi, ciri jawaban terbaik, jebakan yang sering muncul, dan satu contoh. Jawaban contoh TWK dan

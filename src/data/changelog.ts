@@ -17,6 +17,16 @@ export interface Release {
 
 export const CHANGELOG: Release[] = [
   {
+    version: '1.35.0',
+    date: '2026-12-16',
+    items: [
+      'Drill Kilat: 5 soal satu tipe TIU dengan cincin waktu sesuai target dari Tips & Trik TIU. Lewat target, cincin menjadi kuning dan waktunya tetap dicatat, tanpa memaksa pindah soal.',
+      'Hasil Drill Kilat di Laporan Skor: jumlah benar, rata-rata waktu dibanding target, berapa soal selesai dalam target, dan waktu setiap soal. Soal yang salah masuk Buku Kesalahan, dan drill dihitung untuk streak seperti latihan.',
+      'Soal drill diambil dari Bank Soal dulu; soal gambar, Tabel Angka, dan Analisis Data dibuat langsung oleh aplikasi tanpa AI.',
+      'Drill Kilat bisa dibuka dari halaman Tips & Trik TIU, kartu "Trik cepat" di pembahasan, dan tabel waktu per tipe soal di Laporan Skor.',
+    ],
+  },
+  {
     version: '1.34.0',
     date: '2026-12-15',
     items: [

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { headline, loadTrikTiu, nudgeLine, trikPath, type TrikNudge, type TrikTopik } from '../domain/trik';
+import { DRILL_SIZE, drillPath, headline, loadTrikTiu, nudgeLine, trikPath, type TrikNudge, type TrikTopik } from '../domain/trik';
 import { RichText } from './RichText';
 
 /** A TIU type's written tricks, loaded on first use. Undefined while loading or when the page does not cover it. */
@@ -48,7 +48,12 @@ export function TrikCallout({ nudge, variant = 'pembahasan' }: { nudge: TrikNudg
         <RichText text={x.inti} />
       </div>
       <p className="mt-1 text-slate-700 dark:text-slate-300">{nudgeLine(nudge)}</p>
-      <p className="mt-1 text-xs">{all}</p>
+      <p className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-xs">
+        {all}
+        <a className={link} href={`#${drillPath(t.topic)}`} target="_blank" rel="noreferrer">
+          Drill Kilat {DRILL_SIZE} soal (tab baru)
+        </a>
+      </p>
     </aside>
   );
 }

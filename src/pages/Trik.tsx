@@ -13,7 +13,7 @@ import { TOPIC_WEIGHTS } from '../domain/blueprint';
 import { maxPerQuestion } from '../domain/examPackage';
 import { hasKamus, kamusPath } from '../domain/kamus';
 import { feedback } from '../domain/practice';
-import { cobaQuestion, STRATEGI, TEMPO, TEMPO_DETIK, TEMPO_LABEL, TRIK_GROUPS, trikPath, type Tempo, type Trik, type TrikTopik } from '../domain/trik';
+import { cobaQuestion, DRILL_SIZE, drillPath, STRATEGI, TEMPO, TEMPO_DETIK, TEMPO_LABEL, TRIK_GROUPS, trikPath, type Tempo, type Trik, type TrikTopik } from '../domain/trik';
 import type { OptionLabel, Question, Settings } from '../domain/types';
 import { topicMastery, type TopicMastery } from '../engine/analytics';
 import { startGeneration } from '../engine/generator';
@@ -350,6 +350,12 @@ function Coba({ t }: { t: TrikTopik }) {
                 , dalam {took} detik{over ? `, lewat dari target ${target} detik` : ''}.
               </p>
               <Explanation q={q} />
+              <p className="mt-3 text-sm">
+                Sudah paham triknya?{' '}
+                <Link className="font-semibold text-brand-600 underline dark:text-brand-300" to={drillPath(t.topic)}>
+                  Lanjut Drill Kilat {DRILL_SIZE} soal {t.topic}
+                </Link>
+              </p>
             </div>
           )}
         </>
@@ -402,6 +408,9 @@ function Topik({ t }: { t: TrikTopik }) {
               Buka di Lab Pola
             </Link>
           )}
+          <Link className="btn btn-sm" to={drillPath(t.topic)}>
+            Drill Kilat {DRILL_SIZE} soal
+          </Link>
           <button type="button" className="btn btn-primary btn-sm" disabled={busy} onClick={() => void practise()}>
             {busy ? 'Menyiapkan…' : `Latihan ${PRACTICE_SIZE} soal`}
           </button>

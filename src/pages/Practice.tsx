@@ -11,6 +11,7 @@ import { passageLabel } from '../domain/groups';
 import { Explanation } from '../components/QuestionCard';
 import { FeedbackDialog } from '../components/FeedbackDialog';
 import { RichText } from '../components/RichText';
+import { TimeRing } from '../components/TimeRing';
 import { Badge, Modal, SubtestBadge } from '../components/ui';
 import { isGraded } from '../domain/examPackage';
 
@@ -100,6 +101,14 @@ export default function Practice() {
     if (attempt && timed && now >= attempt.endsAt) void submit();
   }, [now, attempt, timed, submit]);
 
+  // Drill Kilat: the ring counts each second until the question is answered.
+  const drillWaiting = !!attempt?.drill && !!questions.length && !attempt.answers[questions[attempt.currentIndex]?.id];
+  useEffect(() => {
+    if (!drillWaiting) return;
+    const t = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(t);
+  }, [drillWaiting, currentIndex]);
+
   useEffect(() => {
     if (!attempt) return;
     const onKey = (e: KeyboardEvent) => {
@@ -129,6 +138,9 @@ export default function Practice() {
   const answeredCount = questions.filter((x) => attempt.answers[x.id]).length;
   const correctCount = questions.filter((x) => attempt.answers[x.id] && feedback(x, attempt.answers[x.id]).correct).length;
   const remaining = Math.max(0, attempt.endsAt - now);
+  const drill = attempt.drill;
+  // Time on this question: what is recorded, plus the stretch since entering it while unanswered.
+  const drillSeconds = Math.floor(((attempt.timeSpent[q.id] ?? 0) + (chosen ? 0 : Math.max(0, now - enteredAt.current))) / 1000);
   const mm = Math.floor(remaining / 60000);
   const ss = Math.floor((remaining % 60000) / 1000);
 
@@ -187,7 +199,7 @@ export default function Practice() {
     <div className="flex min-h-screen flex-col">
       <header className="sticky top-0 z-10 flex items-center gap-3 border-b border-slate-200 bg-white px-4 py-2 dark:border-slate-800 dark:bg-slate-900">
         <h1 className="min-w-0 flex-1 truncate text-sm font-semibold tracking-normal">
-          <Badge tone="blue">Latihan</Badge> {attempt.setName}
+          <Badge tone="blue">{drill ? 'Drill Kilat' : 'Latihan'}</Badge> {attempt.setName}
         </h1>
         <div className="hidden text-sm sm:block">
           Benar <b>{correctCount}</b> / {answeredCount}
@@ -218,7 +230,21 @@ export default function Practice() {
             <SubtestBadge subtest={q.subtest} />
             <Badge>{q.topic}</Badge>
             {isFlagged && <span className="badge bg-amber-100 text-amber-800">ragu-ragu</span>}
+            {drill && (
+              <span className="muted ml-auto text-sm tabular-nums">
+                {idx + 1} / {questions.length}
+              </span>
+            )}
           </div>
+          {drill && (
+            <div
+              role="timer"
+              className="mb-4 rounded-xl bg-slate-50 px-3 py-2 dark:bg-slate-800/60"
+              aria-label={`Waktu soal ini ${drillSeconds} detik, target ${drill.targetSeconds} detik`}
+            >
+              <TimeRing seconds={drillSeconds} target={drill.targetSeconds} />
+            </div>
+          )}
           {/* Every question of a passage group shows the passage, so it stays in view while moving through the group. */}
           {q.passage && <PassageView passage={q.passage} label={passageLabel(questions, q)} />}
           <div className="text-[15px] leading-relaxed">
@@ -280,7 +306,7 @@ export default function Practice() {
         </div>
       </Modal>
 
-      <Modal open={confirmOpen} onClose={() => setConfirmOpen(false)} title="Akhiri latihan?">
+      <Modal open={confirmOpen} onClose={() => setConfirmOpen(false)} title={drill ? 'Akhiri Drill Kilat?' : 'Akhiri latihan?'}>
         <p className="text-sm">
           Terjawab {answeredCount} dari {questions.length} soal, {correctCount} benar.
           {questions.length - answeredCount > 0 && ` ${questions.length - answeredCount} soal dilewati dan dihitung kosong.`}
