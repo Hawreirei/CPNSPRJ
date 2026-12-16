@@ -1,6 +1,6 @@
 # Menjual akses SKORIN di Lynk.id
 
-Teks produk Lynk.id untuk aplikasi versi 1.29.0: akun, trial 2 hari, AI sudah termasuk, 15 set Tryout SKD untuk pelanggan, dan pembayaran lewat Lynk.id.
+Teks produk Lynk.id untuk aplikasi versi 1.29.0: akun, trial 2 hari, AI sudah termasuk, 18 set Tryout SKD untuk pelanggan, dan pembayaran lewat Lynk.id.
 
 Paket aktif otomatis lewat webhook `lynk-webhook` untuk akun dengan email yang diisi saat checkout (lihat [docs/saas-setup.md](saas-setup.md#4-produk-dan-webhook-lynkid)). Judul produk bulanan harus memuat `Langganan 1 Bulan` (kolom `plans.lynk_title`); akses selamanya dikenali dari harganya. Bila akses tidak aktif, lihat [Bila akses tidak aktif otomatis](#bila-akses-tidak-aktif-otomatis).
 
@@ -27,7 +27,7 @@ Latihan SKD CPNS, sekolah kedinasan, dan PPPK dalam satu web: soal, kunci jawaba
 
 Yang kamu dapat
 • Akses selamanya ke SKORIN untuk 1 akun, tanpa biaya bulanan
-• 15 set Tryout SKD lengkap (TWK 30, TIU 35, TKP 45 soal) dengan kunci dan pembahasan, termasuk 13 Tryout Premium khusus pelanggan
+• 18 set Tryout SKD lengkap (TWK 30, TIU 35, TKP 45 soal) dengan kunci dan pembahasan, termasuk 16 Tryout Premium khusus pelanggan
 • Buat set soal baru dengan AI tanpa API key sendiri (dalam batas wajar per bulan)
 • Data belajar tersimpan di akun: buka di HP dan laptop, progres tetap sama
 
@@ -80,7 +80,7 @@ Latihan SKD CPNS, sekolah kedinasan, dan PPPK dalam satu web: soal, kunci jawaba
 
 Yang kamu dapat
 • Akses penuh SKORIN selama 30 hari untuk 1 akun
-• 15 set Tryout SKD lengkap (TWK 30, TIU 35, TKP 45 soal) dengan kunci dan pembahasan, termasuk 13 Tryout Premium khusus pelanggan
+• 18 set Tryout SKD lengkap (TWK 30, TIU 35, TKP 45 soal) dengan kunci dan pembahasan, termasuk 16 Tryout Premium khusus pelanggan
 • Buat set soal baru dengan AI tanpa API key sendiri (dalam batas wajar per bulan)
 • Data belajar tersimpan di akun: buka di HP dan laptop, progres tetap sama
 

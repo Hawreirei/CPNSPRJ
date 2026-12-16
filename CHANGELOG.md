@@ -2,6 +2,11 @@
 
 Perubahan yang terasa bagi pengguna, per versi. Berkas ini dibuat dari `src/data/changelog.ts` dengan `npm run changelog`; jangan diedit langsung.
 
+## 1.36.0 (2026-12-16)
+
+- Tiga Tryout Premium baru (Tryout Premium 16 sampai 18) untuk pelanggan, sehingga kini ada 18 set Tryout SKD: 2 Tryout Perdana dan 16 Tryout Premium. Setiap set berisi 110 soal tingkat sulit sesuai kisi-kisi terbaru, lengkap dengan kunci dan pembahasan.
+- Soal di set baru memakai kasus dan konteks yang berbeda dari set sebelumnya, dan pilihan jawabannya tetap tidak bisa ditebak dari panjangnya.
+
 ## 1.35.0 (2026-12-16)
 
 - Drill Kilat: 5 soal satu tipe TIU dengan cincin waktu sesuai target dari Tips & Trik TIU. Lewat target, cincin menjadi kuning dan waktunya tetap dicatat, tanpa memaksa pindah soal.
