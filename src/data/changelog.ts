@@ -17,6 +17,13 @@ export interface Release {
 
 export const CHANGELOG: Release[] = [
   {
+    version: '1.36.1',
+    date: '2026-12-16',
+    items: [
+      'Soal Tryout Perdana 2 dan beberapa Tryout Premium dirapikan: soal Anti Radikalisme tidak lagi mengaitkan paham radikal dengan agama tertentu, dan soal penalaran induktif memakai bentuk "kesimpulan yang paling mungkin" sesuai kisi-kisi terbaru.',
+    ],
+  },
+  {
     version: '1.36.0',
     date: '2026-12-16',
     items: [

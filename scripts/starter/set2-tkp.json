@@ -535,13 +535,13 @@
   {
     "t": "Anti Radikalisme",
     "d": "sulit",
-    "q": "Anda melihat akun media sosial yang merekrut anak muda untuk \"pelatihan fisik\" di tempat tertutup dengan ajakan berjihad melawan pemerintah. Anda ….",
+    "q": "Anda melihat akun media sosial yang merekrut anak muda untuk \"pelatihan fisik\" di tempat tertutup dengan ajakan melawan pemerintah dengan kekerasan. Anda ….",
     "o": [
       ["Melaporkannya kepada aparat dan kanal pengaduan konten resmi", 5],
-      ["Melaporkan akun itu ke platform", 4],
-      ["Memperingatkan teman-teman dan keluarga agar tidak tertarik pada ajakan akun itu", 3],
-      ["Mengirim pesan langsung untuk mendebat pengelolanya dan menyadarkan para pengikutnya", 2],
-      ["Mengikuti akun itu untuk memantau kegiatannya sebelum memutuskan melapor", 1]
+      ["Melaporkan akun itu melalui fitur laporan di platform media sosial", 4],
+      ["Memperingatkan teman dan keluarga agar tidak tertarik pada ajakan itu", 3],
+      ["Mengirim pesan langsung untuk mendebat pengelola akun tersebut", 2],
+      ["Mengikuti akun itu untuk memantau kegiatannya sebelum melapor", 1]
     ],
     "e": "Indikasi perekrutan kekerasan dilaporkan kepada aparat yang berwenang."
   },
@@ -550,24 +550,24 @@
     "d": "sulit",
     "q": "Sebuah kelompok di lingkungan Anda menolak memasang bendera Merah Putih pada peringatan kemerdekaan karena menganggapnya bertentangan dengan keyakinan. Anda ….",
     "o": [
-      ["Mengajak tokoh agama dan pengurus lingkungan berdialog dengan kelompok itu tentang makna bendera", 5],
-      ["Berdialog langsung dengan kelompok itu tentang makna bendera", 4],
-      ["Melaporkan kelompok itu kepada aparat karena menolak memasang bendera pada peringatan kemerdekaan", 3],
-      ["Memasangkan bendera di rumah mereka", 2],
-      ["Mengucilkan kelompok itu dari kegiatan peringatan kemerdekaan di lingkungan", 1]
+      ["Mengajak tokoh masyarakat berdialog dengan kelompok itu tentang makna bendera", 5],
+      ["Berdialog langsung dengan kelompok itu tentang makna bendera Merah Putih", 4],
+      ["Melaporkan kelompok itu kepada aparat karena menolak memasang bendera negara", 3],
+      ["Memasangkan bendera di depan rumah mereka tanpa meminta izin", 2],
+      ["Mengucilkan kelompok itu dari kegiatan peringatan kemerdekaan", 1]
     ],
-    "e": "Dialog bersama tokoh yang dipercaya lebih efektif mengubah pandangan yang keliru."
+    "e": "Dialog bersama tokoh yang dipercaya warga lebih efektif mengubah pandangan yang keliru."
   },
   {
     "t": "Anti Radikalisme",
     "d": "sulit",
-    "q": "Rekan kerja Anda mengunggah ulang video ceramah yang menyebut Pancasila sebagai \"berhala\" di akun pribadinya. Anda ….",
+    "q": "Rekan kerja Anda mengunggah ulang video sebuah kelompok yang menyebut Pancasila sebagai ideologi yang tidak perlu ditaati di akun pribadinya. Anda ….",
     "o": [
-      ["Mengingatkannya secara pribadi tentang kewajiban ASN setia kepada Pancasila dan memintanya menghapus unggahan itu", 5],
-      ["Mengingatkannya secara pribadi bahwa unggahan semacam itu tidak pantas dilakukan oleh seorang aparatur negara", 4],
-      ["Melaporkannya kepada atasan", 3],
-      ["Mengomentari unggahannya dengan bantahan", 2],
-      ["Menyebarkan tangkapan layar unggahan itu ke grup kantor sebagai peringatan", 1]
+      ["Mengingatkannya tentang kewajiban ASN setia kepada Pancasila dan memintanya menghapus unggahan", 5],
+      ["Mengingatkannya secara pribadi bahwa unggahan semacam itu tidak pantas dilakukan aparatur negara", 4],
+      ["Melaporkan unggahan itu kepada atasan tanpa membicarakannya lebih dulu dengan rekan itu", 3],
+      ["Menuliskan bantahan panjang di kolom komentar unggahan itu agar dibaca semua pengikutnya", 2],
+      ["Menyebarkan tangkapan layar unggahan itu ke grup kantor sebagai peringatan bagi semua", 1]
     ],
     "e": "ASN diingatkan akan kewajibannya, dan konten yang menolak Pancasila dihentikan penyebarannya."
   },
