@@ -2,6 +2,10 @@
 
 Perubahan yang terasa bagi pengguna, per versi. Berkas ini dibuat dari `src/data/changelog.ts` dengan `npm run changelog`; jangan diedit langsung.
 
+## 1.36.1 (2026-12-16)
+
+- Soal Tryout Perdana 2 dan beberapa Tryout Premium dirapikan: soal Anti Radikalisme tidak lagi mengaitkan paham radikal dengan agama tertentu, dan soal penalaran induktif memakai bentuk "kesimpulan yang paling mungkin" sesuai kisi-kisi terbaru.
+
 ## 1.36.0 (2026-12-16)
 
 - Tiga Tryout Premium baru (Tryout Premium 16 sampai 18) untuk pelanggan, sehingga kini ada 18 set Tryout SKD: 2 Tryout Perdana dan 16 Tryout Premium. Setiap set berisi 110 soal tingkat sulit sesuai kisi-kisi terbaru, lengkap dengan kunci dan pembahasan.
