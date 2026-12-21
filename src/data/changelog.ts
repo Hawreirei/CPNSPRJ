@@ -17,6 +17,13 @@ export interface Release {
 
 export const CHANGELOG: Release[] = [
   {
+    version: '1.37.0',
+    date: '2026-12-21',
+    items: [
+      'Tiga Tryout Premium baru (Tryout Premium 19 sampai 21) untuk pelanggan, sehingga kini ada 21 set Tryout SKD: 2 Tryout Perdana dan 19 Tryout Premium. Setiap set berisi 110 soal tingkat sulit sesuai kisi-kisi terbaru, lengkap dengan kunci dan pembahasan.',
+    ],
+  },
+  {
     version: '1.36.1',
     date: '2026-12-16',
     items: [
