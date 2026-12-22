@@ -1,6 +1,6 @@
 # Rencana: Video Pembahasan per Tipe Soal
 
-Status: **rencana, belum ada kode aplikasi yang diubah.** Artstyle menunggu brief dari pemilik (lihat [§9](#9-brief-artstyle-yang-dibutuhkan)).
+Status: **rencana, belum ada kode aplikasi yang diubah.** Artstyle sudah diputuskan pemilik: **Sketchnote, 16:9 (1920×1080), tanpa voice-over**. Semua penjelasan ditulis di layar dan suaranya hanya bunyi pena serta musik ringan (lihat [§10](#10-keputusan-yang-diminta)). Pilot Deret Angka ada di `video/deret-angka/`.
 
 ## 1. Ringkasan
 
@@ -63,11 +63,15 @@ Fase integrasi (menyusul, murah karena satuannya sama):
 - Elemen `<video>` bawaan browser (MP4 progresif). Tidak perlu HLS untuk video ≤ 2 menit; Safari/iOS, Android, dan desktop memutarnya tanpa pustaka tambahan.
 - **Hemat kuota:** `preload="none"` dan poster gambar kecil. Video tidak diunduh sama sekali sampai tombol putar ditekan. Ukuran berkas ditampilkan di poster ("1:24 · 5,2 MB").
 - Tidak pernah autoplay. Menghormati "kurangi gerakan".
-- Subtitle WebVTT (Bahasa Indonesia) aktif secara default, karena banyak yang menonton tanpa suara.
+- Tanpa voice-over, jadi tidak perlu subtitle. Semua penjelasan sudah tertulis di video dan setiap teks ditahan cukup lama untuk dibaca (diperiksa `readcheck`).
 - Daftar bab di bawah video; klik bab untuk melompat.
 - "Baca naskah" (bisa dilipat) untuk yang tidak bisa memutar video.
 - Kecepatan putar 1×/1,25×/1,5×.
-- Layar ponsel 360 px: video 9:16 dibatasi tingginya (±70% layar) supaya judul tetap terlihat.
+- Video 16:9 untuk layar laptop, lebarnya mengikuti kartu.
+- **Tombol layar penuh (wajib untuk HP):**
+  - Android/desktop: `requestFullscreen()` pada wadah video, lalu `screen.orientation.lock('landscape')` bila didukung. Kunci dilepas saat keluar dari layar penuh.
+  - iOS Safari tidak mendukung `requestFullscreen` pada elemen biasa, jadi memakai `video.webkitEnterFullscreen()` (layar penuh bawaan iOS, ikut memutar saat HP dimiringkan).
+  - Di HP yang sedang tegak, poster menampilkan petunjuk kecil "Miringkan HP untuk layar penuh". Dengan begitu video 16:9 tetap memenuhi layar HP.
 - Tidak masuk precache PWA (pola `globPatterns` sekarang tidak mencakup `.mp4`, jadi sudah aman). Saat offline, kartu video menampilkan "Butuh koneksi internet" alih-alih pemutar rusak.
 
 ## 5. Rancangan teknis
@@ -100,7 +104,7 @@ Kemajuan menonton (opsional, fase integrasi): tabel Dexie `videoViews` (`videoId
 
 ### Penyimpanan berkas video
 
-Perkiraan ukuran: 720×1280, H.264 CRF ±28, AAC 96 kbps, grafis datar → ±3–6 MB per menit. 28 video ≈ **100–250 MB**. Poster (±30 KB) dan `.vtt` (±3 KB) kecil, jadi disimpan di repo (`public/video/`), satu asal dengan aplikasi.
+Perkiraan ukuran: 1920×1080, H.264 CRF ±26, AAC 96 kbps, grafis datar (kertas dan tinta) → ±3–6 MB per menit; diukur ulang dari pilot. 28 video ≈ **100–250 MB**. Poster (±30 KB) dan `.vtt` (±3 KB) kecil, jadi disimpan di repo (`public/video/`), satu asal dengan aplikasi.
 
 **Keputusan (22 Desember 2026): Supabase Storage dulu**, di proyek yang sudah ada (`aehnismvyxgihmsftane`, paket Free).
 
@@ -156,7 +160,7 @@ video/
   out/                    hasil render (di .gitignore)
 scripts/video/
   naskah.mjs              draf naskah dari data trik/pola
-  encode.sh               master 1080×1920 → versi aplikasi 720×1280 + poster + faststart
+  encode.sh               master 1920×1080 → versi aplikasi (1920×1080, CRF lebih tinggi) + poster + faststart
   manifest.mjs            tulis durasi, ukuran, bab, dataHash ke src/data/videoMateri.ts
   upload.mjs              unggah MP4 ke bucket Supabase `video` (§5)
 ```
@@ -164,8 +168,8 @@ scripts/video/
 Langkah per video:
 1. Draf naskah dari data → sunting → **disetujui pemilik**.
 2. Draf bisu (tanpa suara) + contact sheet → **dikoreksi pemilik**.
-3. Suara: rekaman pemilik atau suara sintetis (lihat §10). Sinkronkan adegan ke suara.
-4. Render master 1080×1920 (untuk media sosial) dan versi aplikasi 720×1280, poster, `.vtt` dari naskah yang sudah diselaraskan.
+3. Suara: tanpa voice-over (keputusan pemilik). Hanya bunyi pena dan musik sintetis yang mengikuti kejadian di halaman (`mix.py`).
+4. Render master 1920×1080, versi aplikasi, poster, dan daftar bab (`chapters` dari halaman).
 5. QA (§6), unggah, perbarui manifest, commit.
 
 Bila artstyle memakai toolchain yang sudah ada di repo `Hawreirei/Content` (gaya kertas `vmath` atau `toon3d`), sumber adegan dan alat render tetap di sana (`films/cpns-<slug>/`), dan repo ini hanya menyimpan naskah, manifest, poster, dan subtitle. Diputuskan setelah brief diterima.
@@ -201,13 +205,14 @@ Supaya pilot bisa langsung dibuat, mohon brief mencakup:
 
 | # | Keputusan | Usul |
 |---|---|---|
-| 1 | Rasio video | 9:16 |
+| 1 | Rasio video | **Diputuskan:** 16:9, 1920×1080 (layar laptop); di HP lewat tombol layar penuh |
 | 2 | Gratis atau premium | Strategi umum + 2–3 tipe gratis, sisanya premium (dengan URL bertanda tangan) |
 | 3 | Penyimpanan | **Diputuskan:** Supabase Storage dulu; Pro atau R2 bila egress ±70% |
-| 4 | Suara | Ikut brief; rekaman sendiri paling otentik, suara sintetis paling cepat untuk 28 video |
+| 4 | Suara | **Diputuskan:** tanpa voice-over; penjelasan teknis ditulis di layar |
 | 5 | Video pilot | Deret Angka |
 | 6 | Urutan | TIU dulu (datanya paling lengkap dan ada target waktu), lalu TWK & TKP |
-| 7 | Tempat sumber adegan | Repo ini atau `Hawreirei/Content`, tergantung toolchain artstyle |
+| 7 | Tempat sumber adegan | **Diputuskan:** repo ini, `video/<slug>/` (gaya Sketchnote, dirender dengan Chromium + ffmpeg) |
+| 8 | Gaya visual | **Diputuskan:** Sketchnote (kertas bertitik, satu fineliner, marker abu-abu, satu kuning) |
 
 ## 11. Risiko
 
