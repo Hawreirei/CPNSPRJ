@@ -102,14 +102,22 @@ Kemajuan menonton (opsional, fase integrasi): tabel Dexie `videoViews` (`videoId
 
 Perkiraan ukuran: 720×1280, H.264 CRF ±28, AAC 96 kbps, grafis datar → ±3–6 MB per menit. 28 video ≈ **100–250 MB**. Poster (±30 KB) dan `.vtt` (±3 KB) kecil, jadi disimpan di repo (`public/video/`), satu asal dengan aplikasi.
 
+**Keputusan (22 Desember 2026): Supabase Storage dulu**, di proyek yang sudah ada (`aehnismvyxgihmsftane`, paket Free).
+
 | Opsi | Kelebihan | Kekurangan |
 |---|---|---|
-| **A. Cloudflare R2** (rekomendasi) | Egress gratis, situs sudah di Cloudflare Pages, mendukung range request, bisa pakai domain sendiri | Perlu bucket dan token baru; video premium butuh Worker untuk URL bertanda tangan |
-| B. Supabase Storage | Sudah dipakai, bisa signed URL untuk akses premium | Egress paket gratis kecil (±5 GB/bulan); 1.000 pengguna × 10 video ≈ 50 GB |
+| **A. Supabase Storage** (dipilih) | Sudah dipakai; tanpa domain atau akun baru; berjalan di Cloudflare Pages maupun GitHub Pages; video premium bisa dikunci sungguhan dengan bucket privat + `has_paid_access()` + signed URL | Egress paket Free kecil: 5 GB + 5 GB cached per bulan (±2.000 tonton penuh video 5 MB). Melewati kuota bisa membatasi **seluruh proyek**, termasuk login dan sinkron |
+| B. Cloudflare R2 | Egress gratis | Produksi butuh domain sendiri (r2.dev dibatasi dan hanya untuk pengembangan), atau Pages Functions di skorin.pages.dev; video premium butuh Worker |
 | C. Di repo (`public/`) | Tanpa infrastruktur baru, tanpa ubah CSP | Repo membengkak permanen (setiap render ulang menambah riwayat git); batas 25 MiB per berkas di Cloudflare Pages; tidak bisa dikunci premium |
 | D. YouTube unlisted | Gratis, streaming adaptif | Iklan dan rekomendasi membawa pengguna keluar aplikasi, cookie pihak ketiga, tidak bisa dikunci premium, CSP `frame-src` |
 
-Perubahan CSP (`vite.config.ts`): tambah `media-src 'self' https://<host-video>`. Subtitle dan poster tetap satu asal, jadi tidak perlu CORS untuk `<track>`.
+Rancangan Supabase:
+- Bucket privat `video`. Kebijakan `storage.objects` (select): objek di `free/` boleh dibaca semua pengguna yang login; objek di `premium/` hanya bila `public.has_paid_access()`.
+- Klien meminta signed URL (`createSignedUrl`, berlaku ±1 jam) saat tombol putar ditekan, bukan saat halaman dibuka. Build tanpa Supabase (tanpa login) hanya menampilkan naskah.
+- Batas kuota Free: penyimpanan 1 GB (28 video versi aplikasi ±140 MB; master 1080p untuk media sosial tidak diunggah) dan 50 MB per berkas.
+- **Pemantauan egress:** cek pemakaian di dashboard Supabase setiap minggu. Pada ±70% kuota bulanan, pilih: naik ke Pro ($25/bulan, 250 GB egress) atau pindahkan berkas ke R2. Pindah tidak mengubah komponen, karena URL hanya dibentuk di `domain/video.ts`.
+
+Perubahan CSP (`vite.config.ts`): tambah `media-src 'self' https://aehnismvyxgihmsftane.supabase.co`. Subtitle dan poster tetap satu asal, jadi tidak perlu CORS untuk `<track>`.
 
 Cache: nama berkas memuat versi (`tiu-deret-angka.v2.mp4`), sehingga video baru tidak tertahan cache CDN atau browser.
 
@@ -150,7 +158,7 @@ scripts/video/
   naskah.mjs              draf naskah dari data trik/pola
   encode.sh               master 1080×1920 → versi aplikasi 720×1280 + poster + faststart
   manifest.mjs            tulis durasi, ukuran, bab, dataHash ke src/data/videoMateri.ts
-  upload.mjs              unggah MP4 ke penyimpanan (§5)
+  upload.mjs              unggah MP4 ke bucket Supabase `video` (§5)
 ```
 
 Langkah per video:
@@ -166,7 +174,7 @@ Bila artstyle memakai toolchain yang sudah ada di repo `Hawreirei/Content` (gaya
 
 | Fase | Isi | Hasil |
 |---|---|---|
-| **0. Pilot** | Brief artstyle diterima. Satu video end-to-end: **Deret Angka** (tipe kilat, visual angka kuat, cocok untuk contoh). Penyimpanan dipasang. | 1 video disetujui; template episode dan toolchain terkunci |
+| **0. Pilot** | Brief artstyle diterima. Satu video end-to-end: **Deret Angka** (tipe kilat, visual angka kuat, cocok untuk contoh). Bucket Supabase `video` dipasang. | 1 video disetujui; template episode dan toolchain terkunci |
 | **1. Pemutar di aplikasi** | `VideoCard`, `videoMateri.ts`, `domain/video.ts`, CSP, kartu video di `/trik`, unit test manifest + dataHash, e2e (poster tampil, video tidak diunduh sebelum diputar, subtitle ada, layar 360 px, axe), README, Bantuan, changelog | Rilis kecil dengan 1 video pilot |
 | **2. TIU** | 15 tipe sisanya + Strategi umum, dalam batch: Verbal (3), Numerik (10, dua batch), Figural (3) | 17 video TIU |
 | **3. TWK & TKP** | Kartu video di `/pola`; 5 video TWK + 6 video TKP | 11 video |
@@ -195,7 +203,7 @@ Supaya pilot bisa langsung dibuat, mohon brief mencakup:
 |---|---|---|
 | 1 | Rasio video | 9:16 |
 | 2 | Gratis atau premium | Strategi umum + 2–3 tipe gratis, sisanya premium (dengan URL bertanda tangan) |
-| 3 | Penyimpanan | Cloudflare R2 |
+| 3 | Penyimpanan | **Diputuskan:** Supabase Storage dulu; Pro atau R2 bila egress ±70% |
 | 4 | Suara | Ikut brief; rekaman sendiri paling otentik, suara sintetis paling cepat untuk 28 video |
 | 5 | Video pilot | Deret Angka |
 | 6 | Urutan | TIU dulu (datanya paling lengkap dan ada target waktu), lalu TWK & TKP |
@@ -207,7 +215,7 @@ Supaya pilot bisa langsung dibuat, mohon brief mencakup:
 |---|---|
 | Video usang saat trik diubah | `dataHash` + test gagal (§6) |
 | Angka di video salah | Angka hanya dari data yang diperiksa mathjs; test naskah |
-| Biaya bandwidth membengkak | R2 (egress gratis), `preload="none"`, 720p untuk aplikasi |
+| Kuota egress Supabase Free habis dan proyek dibatasi | `preload="none"`, signed URL hanya saat diputar, 720p/480p untuk aplikasi, pantau mingguan, ambang 70% untuk naik Pro atau pindah ke R2 |
 | Kuota data pengguna | Tidak diunduh sebelum diputar; ukuran ditampilkan; naskah bisa dibaca |
 | Video premium bocor | URL bertanda tangan, bukan sekadar menyembunyikan tombol |
 | Produksi 28 video lama | Template episode tetap, naskah dari data, batch per kelompok, pilot dulu |
