@@ -3,6 +3,7 @@
 <style>
 @font-face{font-family:KB;src:url(fonts/Kalam-Bold.ttf);font-display:block}
 @font-face{font-family:PH;src:url(fonts/PatrickHand-Regular.ttf);font-display:block}
+@font-face{font-family:PJS;src:url(brand/PlusJakartaSans.woff2);font-weight:200 800;font-display:block}
 html,body{margin:0;background:#fbfaf6;overflow:hidden}
 canvas{display:block}
 </style></head>
@@ -17,12 +18,39 @@ const OC = document.createElement('canvas'); OC.width = W; OC.height = H; const 
 
 // ---------- palette: paper, one fineliner, grey marker in three strengths, one yellow ----------
 // The accent (yellow) is a multiply marker; the volume colour (grey) is the same marker laid in three strengths.
-const PL = { paper: '#fbfaf6', ink: [30, 30, 34], ink2: '#5b5852',
-  acc: [255, 205, 40], accA: 0.80, accD: [245, 170, 0], accS: [232, 140, 0],
-  shd: [100, 100, 110], shd2: [80, 80, 92], shd3: [52, 52, 64], dot: [150, 144, 132] };
+// LOOK (?look=…): 'asli' is the first cut; the others follow the SKORIN brand guide (docs/brand):
+// navy #0B1B45 text, blue #2259BD as the face, yellow #FFC93C as the accent, the logo as a watermark.
+const NAVY = [11, 27, 69], BLUE = [34, 89, 189];
+const LOOKS = {
+  asli: { paper: '#fbfaf6', ink: [30, 30, 34], ink2: '#5b5852',
+    acc: [255, 205, 40], accA: 0.80, accD: [245, 170, 0], accS: [232, 140, 0],
+    shd: [100, 100, 110], shd2: [80, 80, 92], shd3: [52, 52, 64], dot: [150, 144, 132], grain: [90, 80, 60], mark: null },
+  // Sketchnote SKORIN: white paper with a blue dot grid, navy pen, yellow marker, blue ribbons with white letters.
+  brand: { paper: '#fcfdff', ink: NAVY, ink2: '#5b6b8c',
+    acc: [255, 201, 60], accA: 0.85, accD: [240, 165, 0], accS: [232, 140, 0],
+    shd: BLUE, shd2: [34, 89, 189], shd3: [29, 74, 153], dot: [147, 187, 246], grain: [40, 60, 120],
+    rib: 'rgba(34,89,189,0.92)', ribText: '#ffffff', mark: 'blue' },
+  // Kartu SKORIN: light-blue page, white rounded cards, a cut yellow circle and a light-blue ring in the corners.
+  kartu: { paper: '#eef3fd', card: '#ffffff', ink: NAVY, ink2: '#5b6b8c',
+    acc: [255, 201, 60], accA: 0.85, accD: [240, 165, 0], accS: [232, 140, 0],
+    shd: BLUE, shd2: [34, 89, 189], shd3: [29, 74, 153], dot: null, grain: [40, 60, 120],
+    ornament: true, cardFill: true, mark: 'blue' },
+  // Bingkai biru: Sketchnote SKORIN with a blue bar at the bottom (white logo, topic).
+  bingkai: { paper: '#fcfdff', ink: NAVY, ink2: '#5b6b8c',
+    acc: [255, 201, 60], accA: 0.85, accD: [240, 165, 0], accS: [232, 140, 0],
+    shd: BLUE, shd2: [34, 89, 189], shd3: [29, 74, 153], dot: [147, 187, 246], grain: [40, 60, 120],
+    rib: 'rgba(34,89,189,0.92)', ribText: '#ffffff', mark: 'bar' },
+  // Tinta biru: the whole drawing in SKORIN blue on squared paper, yellow ribbons with navy letters.
+  tinta: { paper: '#ffffff', ink: BLUE, ink2: '#5b6b8c',
+    acc: [255, 201, 60], accA: 0.85, accD: [240, 165, 0], accS: [232, 140, 0],
+    shd: [255, 201, 60], shd2: [230, 170, 30], shd3: [200, 140, 20], dot: null, grid: '#dce6fa', grain: [40, 60, 120],
+    ribText: '#0b1b45', mark: 'blue' },
+};
+const LOOK_ID = new URLSearchParams(location.search).get('look') || 'asli';
+const PL = LOOKS[LOOK_ID] || LOOKS.asli;
 const rgba = (c, a) => `rgba(${c.map(v => Math.round(v)).join(',')},${a})`;
 const hex = c => '#' + c.map(v => Math.round(v).toString(16).padStart(2, '0')).join('');
-const PAPER = PL.paper, DOT = rgba(PL.dot || PL.shd.map(v => v * 0.5 + 95), 0.55);
+const PAPER = PL.paper, CARD = PL.card || PL.paper, DOT = PL.dot ? rgba(PL.dot, 0.55) : null;
 const INK = hex(PL.ink), INK2 = PL.ink2;                       // pen, secondary pen (small notes)
 const YEL = rgba(PL.acc, PL.accA), YELD = rgba(PL.accD, 0.95), YELS = rgba(PL.accS, 0.22);   // the one accent colour
 const GRY = rgba(PL.shd, 0.16), GRY2 = rgba(PL.shd2 || PL.shd.map(v => v * 0.8), 0.28), GRYD = rgba(PL.shd3 || PL.shd.map(v => v * 0.52), 0.45);
@@ -190,7 +218,7 @@ const cen = pts => { const b = bbox(pts); return (b[0] + b[2]) / 2; };
 const INK_ = (pts, o, t0, d) => addEl(t0, d, 'pen', p => inkDraw(pts, o, p), cen(pts));
 const MRK = (clips, o, t0, d) => addEl(t0, d, 'marker', p => markerDraw(clips, o, p), cen(clips[0]));
 const MST = (pts, o, t0, d) => addEl(t0, d, 'marker', p => mstrokeDraw(pts, o, p), cen(pts));
-const FILL = (pts, t0) => addEl(t0, 0, 'fill', () => { ctx.save(); ctx.fillStyle = PAPER; ctx.fill(pathOf(pts)); ctx.restore(); }, cen(pts));
+const FILL = (pts, t0) => addEl(t0, 0, 'fill', () => { ctx.save(); ctx.fillStyle = CARD; ctx.fill(pathOf(pts)); ctx.restore(); }, cen(pts));
 const PAGE_TEXTS = [];   // every written text, for window.TEXTS (reading-time check)
 function TXT(s, x, y, size, o, t0, d) {
   const T = textLayout(s, x, y, size, o);
@@ -203,11 +231,12 @@ function TXT(s, x, y, size, o, t0, d) {
 function dropShadow(pts, dx, dy, t0, d = 0.12, o = {}) { MRK([shift(pts, dx, dy), pts], { col: GRY2, w: 12, ...o }, t0, d); }
 function box(x, y, w, h, t0, d = 0.32) {
   const p = rrect(x, y, w, h, 28);
+  if (PL.cardFill) { FILL(p, t0); EL.unshift(EL.pop()); }   // the white card goes under everything, also under text written before its frame
   dropShadow(p, 9, 10, t0 + d * 0.9);
   return INK_(p, { closed: true, w: 3.2, amp: 1.6 }, t0, d) + 0.12;
 }
 function ribbon(cx, cy, w, h, label, size, t0, o = {}) {
-  const { fill = YEL, arc = 3, f = 'KB', d = 0.3 } = o;
+  const { fill = PL.rib || YEL, arc = 3, f = 'KB', d = 0.3 } = o;
   const dy = h * 0.34, tl = h * 0.95;
   for (const sd of [-1, 1]) {
     const xe = cx + sd * w / 2;
@@ -224,7 +253,7 @@ function ribbon(cx, cy, w, h, label, size, t0, o = {}) {
   if (fill) MRK([body], { col: fill, w: 20 }, t0 + d * 0.55, d * 0.45);
   INK_(body, { closed: true, w: 3.2, amp: 1 }, t0, d * 0.6);
   let end = t0 + d;
-  if (label) end = TXT(label, cx, cy + size * 0.36 - arc, size, { f, align: 'center', jit: 0.7 }, t0 + d * 0.8, o.td);
+  if (label) end = TXT(label, cx, cy + size * 0.36 - arc, size, { f, align: 'center', jit: 0.7, col: PL.ribText || INK }, t0 + d * 0.8, o.td);
   return end;
 }
 function fatArrow(x1, y, x2, t0, o = {}) {
@@ -547,13 +576,25 @@ let GRAIN = null; const GX0 = -300, GY0 = -300, GS = 1.0;
 function makeGrain() {
   GRAIN = document.createElement('canvas'); GRAIN.width = 4100; GRAIN.height = 2400;
   const g = GRAIN.getContext('2d'); SEED = 9;
-  for (let i = 0; i < 110000; i++) { g.fillStyle = `rgba(90,80,60,${rr(0.015, 0.05)})`; g.fillRect(rr(0, GRAIN.width), rr(0, GRAIN.height), rr(0.8, 2.6), rr(0.8, 2.6)); }
+  for (let i = 0; i < 110000; i++) { g.fillStyle = rgba(PL.grain, rr(0.015, 0.05)); g.fillRect(rr(0, GRAIN.width), rr(0, GRAIN.height), rr(0.8, 2.6), rr(0.8, 2.6)); }
 }
 function paper(c) {
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = PAPER; ctx.fillRect(0, 0, W, H);
-  ctx.setTransform(c.z, 0, 0, c.z, W / 2 - c.x * c.z, H / 2 - c.y * c.z);
+  if (PL.ornament) {   // brand ornament, fixed to the screen: a cut yellow circle and a light-blue ring in the opposite corner
+    ctx.fillStyle = '#ffc93c'; ctx.beginPath(); ctx.arc(W + 40, -70, 300, 0, TAU); ctx.fill();
+    ctx.strokeStyle = '#dce6fa'; ctx.lineWidth = 70; ctx.beginPath(); ctx.arc(-30, H + 30, 230, 0, TAU); ctx.stroke();
+  }
+  const VH = PL.mark === 'bar' ? H - BAR : H;   // the bar look draws the page above its bar
+  ctx.setTransform(c.z * VH / H, 0, 0, c.z * VH / H, W / 2 - c.x * c.z * VH / H, VH / 2 - c.y * c.z * VH / H);
   ctx.drawImage(GRAIN, GX0, GY0);
   const x0 = c.x - W / 2 / c.z, x1 = c.x + W / 2 / c.z, y0 = c.y - H / 2 / c.z, y1 = c.y + H / 2 / c.z;
+  if (PL.grid) {   // squared paper
+    ctx.strokeStyle = PL.grid; ctx.lineWidth = 1.4 / c.z; const g = 52; ctx.beginPath();
+    for (let x = Math.floor(x0 / g) * g; x < x1 + g; x += g) { ctx.moveTo(x, y0); ctx.lineTo(x, y1); }
+    for (let y = Math.floor(y0 / g) * g; y < y1 + g; y += g) { ctx.moveTo(x0, y); ctx.lineTo(x1, y); }
+    ctx.stroke();
+  }
+  if (!DOT) return;
   ctx.fillStyle = DOT; const st = 26;
   for (let y = Math.floor((y0 - 13) / st) * st + 13; y < y1 + st; y += st) for (let x = Math.floor((x0 - 13) / st) * st + 13; x < x1 + st; x += st) { ctx.beginPath(); ctx.arc(x, y, 1.3, 0, TAU); ctx.fill(); }
 }
@@ -580,11 +621,35 @@ window.render = function (t) {
     SEED = e.seed;
     e.draw(clamp((t - e.t0) / e.d));
   }
+  watermark();
 };
+// ---------- SKORIN watermark, fixed to the screen (logo as it is: no effects, ≥ 110 px wide, clear space) ----------
+const LOGO = {}, BAR = 60;
+function watermark() {
+  if (!PL.mark) return;
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+  if (PL.mark === 'bar') {
+    const bh = BAR;
+    ctx.fillStyle = '#2259bd'; ctx.fillRect(0, H - bh, W, bh);
+    const lw = 150, lh = lw * 56 / 257;
+    ctx.drawImage(LOGO.white, 40, H - bh / 2 - lh / 2, lw, lh);
+    ctx.font = '600 24px PJS'; ctx.fillStyle = '#ffffff'; ctx.textBaseline = 'middle'; ctx.textAlign = 'right';
+    ctx.fillText('Tips & Trik TIU  ·  Deret Angka', W - 40, H - bh / 2 + 1);
+    ctx.fillStyle = '#ffc93c'; ctx.beginPath(); ctx.arc(W - 40 - ctx.measureText('Tips & Trik TIU  ·  Deret Angka').width - 22, H - bh / 2, 6, 0, TAU); ctx.fill();
+    ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+    return;
+  }
+  // on a small white plate, so a zoomed-in drawing never runs into the logo (the guide's clear space)
+  const lw = 150, lh = lw * 56 / 257, px = 22, py = 16, bw = lw + 2 * px, bhh = lh + 2 * py, bx = W - 28 - bw, by = H - 26 - bhh;
+  ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.roundRect(bx, by, bw, bhh, 18); ctx.fill();
+  ctx.drawImage(LOGO.blue, bx + px, by + py, lw, lh);
+}
+const loadImg = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
 async function boot() {
   GLY = await (await fetch('glyphs.json')).json();
   await Promise.all(['KB', 'PH'].map(f => document.fonts.load(`40px ${f}`, 'Ag')));
   makeGrain();
+  if (PL.mark) { [LOGO.blue, LOGO.white] = await Promise.all([loadImg('brand/logo-skorin.svg'), loadImg('brand/logo-skorin-putih.svg')]); await document.fonts.load('600 24px PJS'); }
   window.DUR = Math.ceil(buildPage() * 2) / 2;
   window.CHAPTERS = CHAPTERS;
   window.EV = EL.filter(e => e.kind !== 'fill').map(e => { const c = cam(e.t0 + e.d / 2), x = toScreen(c, e.wx, 0)[0]; return { t: +e.t0.toFixed(4), type: e.kind, d: +e.d.toFixed(4), pan: +clamp((x / W) * 2 - 1, -1, 1).toFixed(3) }; });
