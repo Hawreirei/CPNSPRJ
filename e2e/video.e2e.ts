@@ -1,0 +1,70 @@
+import { expect, seriousViolations, test } from './fixtures';
+import { fakeVideo } from './videoMock';
+
+/** Video Pembahasan in Tips & Trik TIU (#177). */
+
+test('a question type with a video: poster first and nothing downloaded, then chapters, speed, the script', async ({ page }) => {
+  const asked = await fakeVideo(page);
+  await page.goto('#/trik?topik=Deret%20Angka');
+  const card = page.getByRole('region', { name: 'Video pembahasan' });
+  await expect(card).toContainText('1:47 · 11,8 MB · tanpa suara narasi');
+  const video = card.locator('video');
+  await expect(video).toHaveAttribute('poster', /video\/tiu-deret-angka\.jpg$/);
+  await expect(video).toHaveAttribute('preload', 'none');
+  expect((await page.request.get('video/tiu-deret-angka.jpg')).ok()).toBe(true);
+  await expect(card.getByRole('button', { name: 'Putar video Deret Angka, 1 menit 47 detik' })).toBeVisible();
+  // Waiting a moment on the page does not fetch the video.
+  await page.waitForTimeout(500);
+  expect(asked).toEqual([]);
+
+  for (const scheme of ['light', 'dark'] as const) {
+    await page.emulateMedia({ colorScheme: scheme });
+    expect(await seriousViolations(page), scheme).toEqual([]);
+  }
+  await page.emulateMedia({ colorScheme: 'light' });
+
+  // A chapter starts the video there.
+  const chapters = card.getByRole('list', { name: 'Bab video' });
+  await expect(chapters.getByRole('button')).toHaveText(['0:00 Hook', '0:10 Kenali', '0:22 Cara cepat', '0:55 Trik lain', '1:21 Jebakan', '1:36 Penutup']);
+  await chapters.getByRole('button', { name: /Trik lain/ }).click();
+  await expect.poll(() => asked.length).toBeGreaterThan(0);
+  await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.currentTime)).toBeGreaterThanOrEqual(55.9);
+  await expect(chapters.getByRole('button', { name: /Trik lain/ })).toHaveAttribute('aria-current', 'true');
+  await expect(video).toHaveAttribute('controls', '');
+  // Then another chapter jumps back, without fetching a second time from scratch.
+  await chapters.getByRole('button', { name: /Kenali/ }).click();
+  await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.currentTime)).toBeLessThan(22.5);
+  await expect(chapters.getByRole('button', { name: /Kenali/ })).toHaveAttribute('aria-current', 'true');
+
+  await card.getByLabel('Kecepatan').selectOption({ label: '1,5×' });
+  await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.playbackRate)).toBe(1.5);
+
+  // The script: what each chapter writes, for those who cannot play it.
+  await card.getByText('Baca naskah').click();
+  await expect(card.getByText('Selisih berikutnya 9 + 2 = 11, jadi 28 + 11 = 39. Sekitar 20 detik.')).toBeVisible();
+  await expect(card.getByText(/Contoh pengecoh di soal tadi: 37 = 28 \+ 9 salah/)).toBeVisible();
+
+  // A type without a video has no card.
+  await page
+    .getByRole('link', { name: /^Silogisme/ })
+    .first()
+    .click();
+  await expect(page.getByRole('heading', { name: /Silogisme$/, level: 2 })).toBeVisible();
+  await expect(page.getByRole('region', { name: 'Video pembahasan' })).toHaveCount(0);
+});
+
+test('offline, the video says it needs a connection and the script stays; back online, it plays', async ({ page, context }) => {
+  const asked = await fakeVideo(page);
+  await page.goto('#/trik?topik=Deret%20Angka');
+  const card = page.getByRole('region', { name: 'Video pembahasan' });
+  await expect(card.getByRole('button', { name: /^Putar video/ })).toBeVisible();
+  await context.setOffline(true);
+  await expect(card).toContainText('Butuh koneksi internet untuk memutar video.');
+  await expect(card.getByRole('button', { name: /^Putar video/ })).toHaveCount(0);
+  await expect(card.getByRole('button', { name: 'Layar penuh' })).toBeDisabled();
+  await card.getByText('Baca naskah').click();
+  await expect(card.getByText('Tipe KILAT: target 35 detik per soal.')).toBeVisible();
+  await context.setOffline(false);
+  await card.getByRole('button', { name: /^Putar video/ }).click();
+  await expect.poll(() => asked.length).toBeGreaterThan(0);
+});

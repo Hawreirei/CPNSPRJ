@@ -1,0 +1,35 @@
+{
+  "tiu-deret-angka": {
+    "file": "tiu-deret-angka.v1.mp4",
+    "durationSec": 107.5,
+    "bytes": 11772385,
+    "chapters": [
+      {
+        "at": 0,
+        "label": "Hook"
+      },
+      {
+        "at": 10.4,
+        "label": "Kenali"
+      },
+      {
+        "at": 22.5,
+        "label": "Cara cepat"
+      },
+      {
+        "at": 55.9,
+        "label": "Trik lain"
+      },
+      {
+        "at": 81,
+        "label": "Jebakan"
+      },
+      {
+        "at": 96.9,
+        "label": "Penutup"
+      }
+    ],
+    "dataHash": "f2851459",
+    "renderedAt": "2026-12-22"
+  }
+}

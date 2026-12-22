@@ -115,13 +115,14 @@ Perkiraan ukuran: 1920×1080, H.264 CRF ±26, AAC 96 kbps, grafis datar (kertas 
 | C. Di repo (`public/`) | Tanpa infrastruktur baru, tanpa ubah CSP | Repo membengkak permanen (setiap render ulang menambah riwayat git); batas 25 MiB per berkas di Cloudflare Pages; tidak bisa dikunci premium |
 | D. YouTube unlisted | Gratis, streaming adaptif | Iklan dan rekomendasi membawa pengguna keluar aplikasi, cookie pihak ketiga, tidak bisa dikunci premium, CSP `frame-src` |
 
-Rancangan Supabase:
-- Bucket privat `video`. Kebijakan `storage.objects` (select): objek di `free/` boleh dibaca semua pengguna yang login; objek di `premium/` hanya bila `public.has_paid_access()`.
-- Klien meminta signed URL (`createSignedUrl`, berlaku ±1 jam) saat tombol putar ditekan, bukan saat halaman dibuka. Build tanpa Supabase (tanpa login) hanya menampilkan naskah.
+Rancangan Supabase (dibangun di 1.38.0, `supabase/migrations/20261222000000_video_storage.sql`):
+- Bucket **publik** `video` untuk video gratis: dibaca lewat URL publik dan CDN Supabase (kuota *cached egress* terpisah), bisa diputar di semua build, termasuk tanpa akun.
+- Bucket **privat** `video-premium` untuk video premium: kebijakan `storage.objects` (select) hanya bila `public.has_paid_access()`. Klien meminta signed URL (`createSignedUrl`, berlaku 1 jam) saat tombol putar ditekan, bukan saat halaman dibuka; URL kedaluwarsa diminta ulang sekali dan video lanjut di detik yang sama. Build tanpa akun hanya menampilkan naskah video premium.
+- Hanya MP4, paling besar 50 MB per berkas. Berkas diunggah lewat dashboard atau CLI (service role); tidak ada kebijakan yang mengizinkan pengguna menulis.
 - Batas kuota Free: penyimpanan 1 GB (28 video versi aplikasi ±140 MB; master 1080p untuk media sosial tidak diunggah) dan 50 MB per berkas.
 - **Pemantauan egress:** cek pemakaian di dashboard Supabase setiap minggu. Pada ±70% kuota bulanan, pilih: naik ke Pro ($25/bulan, 250 GB egress) atau pindahkan berkas ke R2. Pindah tidak mengubah komponen, karena URL hanya dibentuk di `domain/video.ts`.
 
-Perubahan CSP (`vite.config.ts`): tambah `media-src 'self' https://aehnismvyxgihmsftane.supabase.co`. Subtitle dan poster tetap satu asal, jadi tidak perlu CORS untuk `<track>`.
+Perubahan CSP (`vite.config.ts`): `media-src 'self' https://aehnismvyxgihmsftane.supabase.co`. Poster dan track keterangan suara (`public/video/tanpa-narasi.vtt`, "tanpa narasi") satu asal dengan aplikasi, jadi tidak perlu CORS untuk `<track>`.
 
 Cache: nama berkas memuat versi (`tiu-deret-angka.v2.mp4`), sehingga video baru tidak tertahan cache CDN atau browser.
 
