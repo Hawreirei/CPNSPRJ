@@ -1,0 +1,10 @@
+Deret Angka · Whiteboard Explainer · demo 10 detik untuk SKORIN
+Semua gambar dibuat dengan kode (engine/wb.js, dari pustaka Lemo-Opuscar, lisensi MIT). Tanpa gambar hasil generator, tanpa karya pihak ketiga.
+
+Huruf di papan
+  EMS Tech — SIL Open Font License 1.1. Font satu garis oleh Sheldon B. Michaels, turunan "Architects Daughter"
+  karya Kimberly Geswein; konversi SVG oleh Windell H. Oskay (Evil Mad Scientist). Disalin dari pustaka Lemo-Opuscar.
+Suara
+  Tanpa narasi. Bunyi spidol, penghapus, dan nada marimba/woodblock/glockenspiel disintesis dengan kode (mix.py), tanpa sampel.
+Isi soal
+  src/data/trikTiu.ts (SKORIN), tipe Deret Angka, soal coba: 3, 4, 7, 12, 19, 28 → 39.

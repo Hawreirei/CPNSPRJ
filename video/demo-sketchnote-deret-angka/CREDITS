@@ -1,0 +1,7 @@
+Deret Angka · Sketchnote demo (10 s, 1080×1920, no voice)
+
+Content    SKORIN, src/data/trikTiu.ts (Deret Angka: 3, 4, 7, 12, 19, 28, … → 39)
+Fonts      Kalam Bold (Indian Type Foundry) and Patrick Hand (Patrick Wagesreiter), SIL Open Font License 1.1
+           (fonts/OFL-kalam.txt, fonts/OFL-patrickhand.txt), from github.com/google/fonts
+Sound      all synthesized in mix.py (pen/marker foley, kalimba, pizzicato, marimba, glockenspiel); no samples, no voice
+Engine     paper, fineliner, marker and lettering code adapted from the Lemo-Opuscar Sketchnote style
