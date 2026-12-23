@@ -1,8 +1,8 @@
 {
   "tiu-deret-angka": {
-    "file": "tiu-deret-angka.v1.mp4",
+    "file": "tiu-deret-angka.v2.mp4",
     "durationSec": 107.5,
-    "bytes": 11772385,
+    "bytes": 11239754,
     "chapters": [
       {
         "at": 0,
@@ -30,6 +30,6 @@
       }
     ],
     "dataHash": "f2851459",
-    "renderedAt": "2026-12-22"
+    "renderedAt": "2026-12-23"
   }
 }

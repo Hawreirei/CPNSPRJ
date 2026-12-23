@@ -198,7 +198,7 @@ Supaya pilot bisa langsung dibuat, mohon brief mencakup:
 3. **Host/karakter**: ada pembawa acara atau hanya tangan/kursor/teks?
 4. **Suara**: direkam sendiri atau suara sintetis; nada (santai, tegas, guru).
 5. **Musik dan efek suara**: ada/tidak, seberapa keras.
-6. **Elemen tetap**: intro (berapa detik), logo/watermark SKORIN, penutup, ajakan di akhir.
+6. **Elemen tetap**: intro (berapa detik), logo/watermark SKORIN (diputuskan: bilah biru di bawah layar, lihat §10 no. 8), penutup, ajakan di akhir.
 7. **Teks di layar**: subtitle dibakar ke video (untuk media sosial) atau hanya subtitle terpisah (aplikasi), ukuran minimum.
 8. **Contoh**: satu video atau gambar yang paling mendekati keinginan.
 
@@ -213,7 +213,7 @@ Supaya pilot bisa langsung dibuat, mohon brief mencakup:
 | 5 | Video pilot | Deret Angka |
 | 6 | Urutan | TIU dulu (datanya paling lengkap dan ada target waktu), lalu TWK & TKP |
 | 7 | Tempat sumber adegan | **Diputuskan:** repo ini, `video/<slug>/` (gaya Sketchnote, dirender dengan Chromium + ffmpeg) |
-| 8 | Gaya visual | **Diputuskan:** Sketchnote (kertas bertitik, satu fineliner, marker abu-abu, satu kuning) |
+| 8 | Gaya visual | **Diputuskan:** Sketchnote, tampilan C "Bingkai biru": palet brand SKORIN (tinta navy, marker dan pita biru #2259BD, satu aksen kuning #FFC93C, kertas bertitik biru muda), dan bilah biru di bawah layar sebagai watermark (logo putih dan "Tips & Trik TIU · {topik}") |
 
 ## 11. Risiko
 

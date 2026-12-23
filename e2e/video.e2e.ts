@@ -7,7 +7,7 @@ test('a question type with a video: poster first and nothing downloaded, then ch
   const asked = await fakeVideo(page);
   await page.goto('#/trik?topik=Deret%20Angka');
   const card = page.getByRole('region', { name: 'Video pembahasan' });
-  await expect(card).toContainText('1:47 · 11,8 MB · tanpa suara narasi');
+  await expect(card).toContainText('1:47 · 11,2 MB · tanpa suara narasi');
   const video = card.locator('video');
   await expect(video).toHaveAttribute('poster', /video\/tiu-deret-angka\.jpg$/);
   await expect(video).toHaveAttribute('preload', 'none');

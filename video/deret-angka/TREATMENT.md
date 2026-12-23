@@ -27,9 +27,13 @@ Fat yellow arrows lead from one panel to the next.
 
 ## Look
 
-- Paper: dot grid on #FBFAF6.
-- Ink: one fineliner, #1E1E22 for headings and numbers, #5B5852 for notes.
-- Grey marker in three strengths. Yellow is the only accent, used for: the arcs that carry a pattern, answers, step numbers and arrows.
+Look C, "Bingkai biru" (chosen on 22 Dec 2026; `?look=asli` renders the first cut). Colours follow the SKORIN brand guide (`docs/brand/panduan-brand-skorin.pdf`).
+
+- Paper: #FCFDFF with a light-blue dot grid (#93BBF6).
+- Ink: one navy fineliner (#0B1B45) for headings and numbers, #5B6B8C for notes.
+- Marker: SKORIN blue (#2259BD) in three strengths for shading and shadows. The ribbons are blue with white lettering.
+- Yellow (#FFC93C) is the only accent, used for: the arcs that carry a pattern, answers, step numbers and arrows.
+- Watermark: a 60 px SKORIN-blue bar fixed to the bottom of the screen, with the white logo (150 px wide) on the left and "Tips & Trik TIU · Deret Angka" in Plus Jakarta Sans on the right, after a yellow dot. The page is drawn in the 1020 px above the bar, so nothing is hidden behind it.
 - Lettering: Kalam Bold for headings and numbers, Patrick Hand for notes. Both are written stroke by stroke along glyph skeletons.
 - No hands, no pen prop.
 

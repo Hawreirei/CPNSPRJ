@@ -46,7 +46,7 @@ const LOOKS = {
     shd: [255, 201, 60], shd2: [230, 170, 30], shd3: [200, 140, 20], dot: null, grid: '#dce6fa', grain: [40, 60, 120],
     ribText: '#0b1b45', mark: 'blue' },
 };
-const LOOK_ID = new URLSearchParams(location.search).get('look') || 'asli';
+const LOOK_ID = new URLSearchParams(location.search).get('look') || 'bingkai';   // chosen look (22 Dec 2026); ?look=asli for the first cut
 const PL = LOOKS[LOOK_ID] || LOOKS.asli;
 const rgba = (c, a) => `rgba(${c.map(v => Math.round(v)).join(',')},${a})`;
 const hex = c => '#' + c.map(v => Math.round(v).toString(16).padStart(2, '0')).join('');
@@ -556,7 +556,7 @@ function buildPage() {
 }
 
 // ---------- camera ----------
-const toScreen = (c, x, y) => [(x - c.x) * c.z + W / 2, (y - c.y) * c.z + H / 2];
+const toScreen = (c, x, y) => { const k = (PL.mark === 'bar' ? H - BAR : H) / H; return [(x - c.x) * c.z * k + W / 2, (y - c.y) * c.z * k + (H / 2) * k]; };
 function cam(t) {
   const K = CAM;
   if (t <= K[0][0]) return { x: K[0][1], y: K[0][2], z: K[0][3] };
