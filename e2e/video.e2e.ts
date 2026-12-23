@@ -7,12 +7,12 @@ test('a question type with a video: poster first and nothing downloaded, then ch
   const asked = await fakeVideo(page);
   await page.goto('#/trik?topik=Deret%20Angka');
   const card = page.getByRole('region', { name: 'Video pembahasan' });
-  await expect(card).toContainText('1:47 · 11,2 MB · tanpa suara narasi');
+  await expect(card).toContainText('1:50 · 10,7 MB · tanpa suara narasi');
   const video = card.locator('video');
   await expect(video).toHaveAttribute('poster', /video\/tiu-deret-angka\.jpg$/);
   await expect(video).toHaveAttribute('preload', 'none');
   expect((await page.request.get('video/tiu-deret-angka.jpg')).ok()).toBe(true);
-  await expect(card.getByRole('button', { name: 'Putar video Deret Angka, 1 menit 47 detik' })).toBeVisible();
+  await expect(card.getByRole('button', { name: 'Putar video Deret Angka, 1 menit 50 detik' })).toBeVisible();
   // Waiting a moment on the page does not fetch the video.
   await page.waitForTimeout(500);
   expect(asked).toEqual([]);
@@ -25,15 +25,15 @@ test('a question type with a video: poster first and nothing downloaded, then ch
 
   // A chapter starts the video there.
   const chapters = card.getByRole('list', { name: 'Bab video' });
-  await expect(chapters.getByRole('button')).toHaveText(['0:00 Hook', '0:10 Kenali', '0:22 Cara cepat', '0:55 Trik lain', '1:21 Jebakan', '1:36 Penutup']);
+  await expect(chapters.getByRole('button')).toHaveText(['0:00 Hook', '0:12 Kenali', '0:24 Cara cepat', '0:58 Trik lain', '1:23 Jebakan', '1:39 Penutup']);
   await chapters.getByRole('button', { name: /Trik lain/ }).click();
   await expect.poll(() => asked.length).toBeGreaterThan(0);
-  await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.currentTime)).toBeGreaterThanOrEqual(55.9);
+  await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.currentTime)).toBeGreaterThanOrEqual(58.1);
   await expect(chapters.getByRole('button', { name: /Trik lain/ })).toHaveAttribute('aria-current', 'true');
   await expect(video).toHaveAttribute('controls', '');
   // Then another chapter jumps back, without fetching a second time from scratch.
   await chapters.getByRole('button', { name: /Kenali/ }).click();
-  await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.currentTime)).toBeLessThan(22.5);
+  await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.currentTime)).toBeLessThan(24.7);
   await expect(chapters.getByRole('button', { name: /Kenali/ })).toHaveAttribute('aria-current', 'true');
 
   await card.getByLabel('Kecepatan').selectOption({ label: '1,5×' });
@@ -46,10 +46,10 @@ test('a question type with a video: poster first and nothing downloaded, then ch
 
   // A type without a video has no card.
   await page
-    .getByRole('link', { name: /^Matriks Figural/ })
+    .getByRole('link', { name: /^Aritmetika/ })
     .first()
     .click();
-  await expect(page.getByRole('heading', { name: /Matriks Figural$/, level: 2 })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /Aritmetika$/, level: 2 })).toBeVisible();
   await expect(page.getByRole('region', { name: 'Video pembahasan' })).toHaveCount(0);
 });
 

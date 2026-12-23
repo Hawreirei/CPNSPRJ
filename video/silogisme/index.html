@@ -325,9 +325,9 @@ function warn(cx, cy, s, t0) {
 }
 
 // ================= THE PAGE =================
-// World = the finished page, 3440×1720 (seen whole at the end). Six panels in a snake: 1 2 3 / 6 5 4.
+// World = the finished page, 3440×2020 (question card on top) (seen whole at the end). Six panels in a snake: 1 2 3 / 6 5 4.
 // The page is written with a time cursor t; every text then leaves reading time before the next one starts.
-const PW = 1040, PHh = 640, PX = [80, 1200, 2320], PY = [320, 1050];
+const PW = 1040, PHh = 640, PX = [80, 1200, 2320], PY = [620, 1350];   // the question card sits above the panels
 const PAN = [[0, 0], [1, 0], [2, 0], [2, 1], [1, 1], [0, 1]].map(([c, r]) => ({ x: PX[c], y: PY[r] }));
 const CAM = [], CHAPTERS = [];
 const key = (tt, x, y, z, e) => CAM.push([+tt.toFixed(3), x, y, z, e]);
@@ -364,32 +364,49 @@ function answerBox(bx, by, bw, bh, s, hi, size, t0) {   // a boxed conclusion; `
   Wr(s, x0, by + bh / 2 + size * 0.36, size, { f: 'KB', jit: 0.4, read: 0.4 });
 }
 
+// ---------- the question card at the top of the page: the full question, then its options A–E ----------
+const QCARD = { x: 1180, y: 60, w: 2180 };
+function soalCard(S) {
+  const X = QCARD.x, Y = QCARD.y, sx = X + 60, ox = X + (S.ox || 1150), oy = k => Y + 112 + k * 74;
+  const ys = S.stem.map((_, k) => Y + 112 + k * S.lh);
+  const H2 = Math.max(ys[ys.length - 1] + 50, oy(4) + 50) - Y;
+  const v1 = X + Math.min(560, (S.ox || 1150) / 2 + 60), W = S.w || QCARD.w, v2 = X + W / 2, z2 = Math.min(1.62, 1760 / W);   // options: the whole card, stem and options together
+  key(0, v1, Y + 230, 1.62);
+  t = 0.15;
+  INK_(rrect(X, Y, S.w || QCARD.w, H2, 24), { closed: true, w: 2.8, amp: 1.3 }, t, 0.35); t += 0.4;
+  S.stem.forEach(([s, size, f, col], k) => Wr(s, sx, ys[k], size, { f, col: col || INK, jit: 0.5, read: k === S.stem.length - 1 ? 0.9 : 0.15 }));
+  cue('music', t);
+  key(t, v1, Y + 230, 1.62); key(t + 0.8, v2, Y + 230, z2); cue('move', t); t += 0.6;
+  S.opts.forEach((o, k) => {
+    const y = oy(k);
+    INK_(ell(ox + 22, y - 11, 20, 20, 0, TAU, 30), { closed: true, w: 2.4, amp: 0.4 }, t, 0.08);
+    TXT('ABCDE'[k], ox + 22, y - 1, 26, { f: 'KB', align: 'center', jit: 0.3 }, t + 0.06, 0.08); t += 0.16;
+    Wr(o, ox + 62, y, 32, { f: 'PH', cps: 3600, read: 0.15 });
+  });
+  t += S.hold;
+  key(t, v2, Y + 230, z2);
+  return t;
+}
+function hookAndTitle(S, title, titleW, titleSize, target, dial) {
+  chapter('Hook', 0);
+  t = soalCard(S);
+  key(t + 0.55, 600, 300, 1.6, 'whip'); cue('move', t); t += 0.45;
+  t = ribbon(600, 150, titleW, 104, title, titleSize, t, { d: 0.4, td: 0.5 }) + 0.1;
+  Wr('tips & trik TIU · cara cepat menjawab', 600, 262, 32, { f: 'PH', align: 'center', col: INK2, read: 0.6 });
+  t = clock(330, 440, 56, dial, t);
+  Wr(`target ${target} detik per soal`, 420, 458, 40, { f: 'KB', read: 2.2 });
+  key(t, 600, 300, 1.6);
+  move(0, t, 0.9, 1.5, 10); t += 0.5;
+  chapter('Kenali', t);
+}
+
 function buildPage() {
   SEED = 42;
   let p = PAN[0];
-  // ── HOOK: the question card and the stopwatch
-  chapter('Hook', 0);
-  key(0, p.x + 420, p.y + 180, 2.2);
-  t = 0.15;
-  INK_(rrect(p.x + 40, p.y + 60, 960, 250, 22), { closed: true, w: 2.6, amp: 1.2 }, t, 0.3); t += 0.35;
-  Wr('Semua pegawai yang lulus pelatihan', p.x + 80, p.y + 122, 36, { f: 'KB', jit: 0.5, read: 0.1 });
-  Wr('mendapat sertifikat.', p.x + 80, p.y + 168, 36, { f: 'KB', jit: 0.5, read: 0.6 });
-  Wr('Sebagian pegawai baru lulus pelatihan.', p.x + 80, p.y + 222, 36, { f: 'KB', jit: 0.5, read: 0.6 });
-  Wr('Kesimpulan yang tepat adalah …', p.x + 80, p.y + 278, 32, { f: 'PH', col: INK2, read: 0.4 });
-  key(t, p.x + 420, p.y + 185, 2.1);
-  const tc = t; key(tc + 0.8, p.x + 540, p.y + 190, 1.72);
-  t = clock(p.x + 880, p.y + 160, 50, 35 / 60, tc + 0.5);
-  Wr('target 35 detik', p.x + 880, p.y + 252, 28, { f: 'PH', align: 'center', col: INK2, read: 2.1 });
-  cue('music', t - 1.4);
-  // ── title (whip up), then the panel
-  key(t, p.x + 540, p.y + 190, 1.72); key(t + 0.55, 600, 175, 1.7, 'whip'); cue('move', t);
-  t += 0.45;
-  t = ribbon(600, 150, 600, 104, 'SILOGISME', 62, t, { d: 0.4, td: 0.5 }) + 0.1;
-  Wr('tips & trik TIU · cara cepat menjawab', 600, 262, 32, { f: 'PH', align: 'center', col: INK2, read: 2.5 });
-  key(t, 600, 185, 1.66);
-  move(0, t, 0.9, 1.5, 10); t += 0.5;
-  chapter('Kenali', t);
+  // ── HOOK: the question with its options, then the title and the time target
+  hookAndTitle({ ox: 900, w: 1940, lh: 58, hold: 3.6, stem: [['Semua pegawai yang lulus pelatihan', 40, 'KB'], ['mendapat sertifikat.', 40, 'KB'], ['Sebagian pegawai baru lulus pelatihan.', 40, 'KB'], ['Kesimpulan yang tepat adalah …', 34, 'PH', INK2]], opts: ['Semua pegawai baru mendapat sertifikat.', 'Sebagian pegawai yang mendapat sertifikat bukan pegawai baru.', 'Semua yang mendapat sertifikat lulus pelatihan.', 'Sebagian pegawai baru mendapat sertifikat.', 'Sebagian pegawai baru tidak mendapat sertifikat.'] }, 'SILOGISME', 600, 62, 35, 35 / 60);
   t = panelBox(0, '1  KENALI', t) + 0.1;
+  p = { x: PAN[0].x, y: PAN[0].y - 120 };   // the panel holds only the Ciri soal now: centre it
   Wr('Ciri soal:', p.x + 60, p.y + 372, 40, { f: 'KB', read: 0.15 });
   const B1 = [['2 atau 3 pernyataan: semua, sebagian, tidak ada', 428], ['ditanya: kesimpulan yang tepat', 476], ['dinilai hubungannya, bukan isinya di dunia nyata', 524]];
   for (const [s, y] of B1) { bullet(p.x + 78, p.y + y - 10, t); t += 0.1; Wr(s, p.x + 104, p.y + y, 32, { f: 'PH' }); }
@@ -397,6 +414,7 @@ function buildPage() {
   const kx = p.x + 104 + tw('tipe ', 34, 'KB');
   Wr('tipe KILAT: target 35 detik per soal', p.x + 104, p.y + 578, 34, { f: 'KB', read: 0.2 });
   swash(kx, kx + tw('KILAT', 34, 'KB'), p.y + 568, 30, t); t += 0.3;
+  p = PAN[0];
   key(t, p.x + 520, p.y + 320, 1.55); t += 2.2;
 
   // ── CARA CEPAT 1: the fixed order
@@ -530,7 +548,7 @@ function buildPage() {
   key(t, p.x + 520, p.y + 320, 1.58); t += 2.2;
   // ── the whole page
   key(t, p.x + 520, p.y + 320, 1.58); cue('pull', t);
-  key(t + 1.8, 1720, 885, 0.535); key(t + 5.2, 1720, 885, 0.55);
+  key(t + 1.8, 1720, 1030, 0.505); key(t + 5.2, 1720, 1030, 0.52);
   cue('done', t + 1.8);
   return t + 5.2;
 }

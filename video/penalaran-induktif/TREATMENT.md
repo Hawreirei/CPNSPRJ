@@ -13,8 +13,8 @@ The stopwatch is a two-minute dial, so 70 seconds shades a little more than half
 
 | Chapter | Panel | What gets written |
 |---|---|---|
-| Hook | 1 (question card) | the facts of the `coba` question, shortened: 3 kecamatan with online registration have shorter queues, 2 with in-person service only keep long queues, the same staff everywhere; "target 70 detik" |
-| Kenali | 1 | Ciri soal: three bullets from `kenali` and the SEDANG tempo |
+| Hook | question card (above the panels) | the `coba` question in full, then its options A–E, as in the app; then the title ribbon and a clock with the target |
+| Kenali | 1 KENALI | Ciri soal: the `kenali` bullets and the SEDANG tempo |
 | Cara cepat | 2 URUTAN KERJA | the four steps of `urutan`, each with a one-line hint; "urutan tetap = hanya pakai fakta di soal" |
 | Cara cepat | 3 CONTOH | ind-sebab on the `coba` question as a table (kecamatan, daring, petugas, antrean): the staff column, the same in every row, is shaded grey and crossed (not the cause); the online column and the short queues are marked yellow and ticked; "daring memperpendek antrean" (boxed), option C in full; "± 25 detik" |
 | Trik lain | 4 YANG SAMA | ind-sama: the three villages, with "posyandu aktif" and "gizi buruk menurun" underlined yellow in each; "posyandu aktif → gizi buruk menurun" (boxed); options without these are decoys |

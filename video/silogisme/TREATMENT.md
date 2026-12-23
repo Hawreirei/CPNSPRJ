@@ -16,8 +16,8 @@ The title ribbon sits at the top left. Below it are six panels in a snake order:
 
 | Chapter | Panel | What gets written |
 |---|---|---|
-| Hook | 1 (question card) | the two premises of the `coba` question, "Kesimpulan yang tepat adalah …", a clock with 35 of its 60 seconds shaded, "target 35 detik" |
-| Kenali | 1 | Ciri soal: three bullets from `kenali` and the KILAT tempo |
+| Hook | question card (above the panels) | the `coba` question in full, then its options A–E, as in the app; then the title ribbon and a clock with the target |
+| Kenali | 1 KENALI | Ciri soal: three bullets from `kenali` and the KILAT tempo |
 | Cara cepat | 2 URUTAN KERJA | the four steps of `urutan`, each with a one-line hint; "urutan tetap = tidak menimbang mana yang terasa benar" |
 | Cara cepat | 3 CONTOH | the `coba` question in letters (L, S, B) and circles: L inside S; B overlaps L, and the overlap is marked yellow; it lies inside S, so "sebagian B adalah S" (boxed), option D; "± 15 detik" |
 | Trik lain | 4 SEBAGIAN & NEGATIF | silo-sebagian: a "sebagian" premise gives a "sebagian" conclusion, options with "semua" are crossed out. silo-negatif: the NIK example with circles and Dina's dot outside them; "Dina bukan peserta seleksi" (boxed) |

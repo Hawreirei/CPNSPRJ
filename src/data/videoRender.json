@@ -1,31 +1,31 @@
 {
   "tiu-deret-angka": {
-    "file": "tiu-deret-angka.v2.mp4",
-    "durationSec": 107.5,
-    "bytes": 11239754,
+    "file": "tiu-deret-angka.v3.mp4",
+    "durationSec": 110,
+    "bytes": 10679628,
     "chapters": [
       {
         "at": 0,
         "label": "Hook"
       },
       {
-        "at": 10.4,
+        "at": 12.7,
         "label": "Kenali"
       },
       {
-        "at": 22.5,
+        "at": 24.8,
         "label": "Cara cepat"
       },
       {
-        "at": 55.9,
+        "at": 58.2,
         "label": "Trik lain"
       },
       {
-        "at": 81,
+        "at": 83.3,
         "label": "Jebakan"
       },
       {
-        "at": 96.9,
+        "at": 99.2,
         "label": "Penutup"
       }
     ],
@@ -33,32 +33,32 @@
     "renderedAt": "2026-12-23"
   },
   "tiu-silogisme": {
-    "file": "tiu-silogisme.v1.mp4",
-    "durationSec": 109,
-    "bytes": 13004304,
+    "file": "tiu-silogisme.v2.mp4",
+    "durationSec": 115,
+    "bytes": 12248056,
     "chapters": [
       {
         "at": 0,
         "label": "Hook"
       },
       {
-        "at": 12.9,
+        "at": 18.9,
         "label": "Kenali"
       },
       {
-        "at": 26.4,
+        "at": 32.4,
         "label": "Cara cepat"
       },
       {
-        "at": 59.2,
+        "at": 65.2,
         "label": "Trik lain"
       },
       {
-        "at": 87.1,
+        "at": 93.1,
         "label": "Jebakan"
       },
       {
-        "at": 98.3,
+        "at": 104.3,
         "label": "Penutup"
       }
     ],
@@ -66,32 +66,32 @@
     "renderedAt": "2026-12-23"
   },
   "tiu-penalaran-induktif": {
-    "file": "tiu-penalaran-induktif.v1.mp4",
-    "durationSec": 109.5,
-    "bytes": 12987765,
+    "file": "tiu-penalaran-induktif.v2.mp4",
+    "durationSec": 119,
+    "bytes": 12432043,
     "chapters": [
       {
         "at": 0,
         "label": "Hook"
       },
       {
-        "at": 13.7,
+        "at": 23.2,
         "label": "Kenali"
       },
       {
-        "at": 28.4,
+        "at": 37.8,
         "label": "Cara cepat"
       },
       {
-        "at": 61.3,
+        "at": 70.7,
         "label": "Trik lain"
       },
       {
-        "at": 88.8,
+        "at": 98.2,
         "label": "Jebakan"
       },
       {
-        "at": 98.8,
+        "at": 108.2,
         "label": "Penutup"
       }
     ],

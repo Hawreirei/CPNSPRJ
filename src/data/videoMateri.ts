@@ -21,7 +21,7 @@ export const VIDEO_MATERI: VideoMateri[] = [
     captions: 'video/tanpa-narasi.vtt',
     ...R['tiu-deret-angka'],
     naskah: {
-      Hook: ['3, 4, 7, 12, 19, 28, … Suku berikutnya adalah …', 'Target 35 detik.'],
+      Hook: ['3, 4, 7, 12, 19, 28, … Suku berikutnya adalah …', 'Pilihan: (A) 37, (B) 39, (C) 41, (D) 38, (E) 46.', 'Target 35 detik.'],
       Kenali: [
         'Ciri soal: deretan bilangan dengan satu atau dua suku kosong.',
         'Ditanya: suku berikutnya, suku yang hilang, atau suku ke-n.',
@@ -56,7 +56,11 @@ export const VIDEO_MATERI: VideoMateri[] = [
     captions: 'video/tanpa-narasi.vtt',
     ...R['tiu-silogisme'],
     naskah: {
-      Hook: ['Semua pegawai yang lulus pelatihan mendapat sertifikat. Sebagian pegawai baru lulus pelatihan. Kesimpulan yang tepat adalah …', 'Target 35 detik.'],
+      Hook: [
+        'Semua pegawai yang lulus pelatihan mendapat sertifikat. Sebagian pegawai baru lulus pelatihan. Kesimpulan yang tepat adalah …',
+        'Pilihan: (A) Semua pegawai baru mendapat sertifikat. (B) Sebagian pegawai yang mendapat sertifikat bukan pegawai baru. (C) Semua yang mendapat sertifikat lulus pelatihan. (D) Sebagian pegawai baru mendapat sertifikat. (E) Sebagian pegawai baru tidak mendapat sertifikat.',
+        'Target 35 detik.',
+      ],
       Kenali: [
         'Ciri soal: 2 atau 3 pernyataan dengan semua, sebagian, atau tidak ada.',
         'Ditanya: kesimpulan yang tepat.',
@@ -92,7 +96,8 @@ export const VIDEO_MATERI: VideoMateri[] = [
     ...R['tiu-penalaran-induktif'],
     naskah: {
       Hook: [
-        '3 kecamatan buka pendaftaran daring: antrean lebih pendek. 2 kecamatan hanya layanan langsung: antrean tetap panjang. Petugas sama. Kesimpulan yang paling mungkin …',
+        'Di tiga kecamatan, layanan KTP yang membuka pendaftaran daring mencatat antrean lebih pendek. Di dua kecamatan lain yang hanya melayani secara langsung, antrean tetap panjang. Jumlah petugas di kelima kecamatan itu sama. Kesimpulan yang paling mungkin adalah …',
+        'Pilihan: (A) Antrean di semua layanan publik akan hilang dengan pendaftaran daring. (B) Jumlah petugas menjadi penyebab utama panjangnya antrean. (C) Pendaftaran daring membantu memperpendek antrean layanan KTP. (D) Warga di dua kecamatan lain belum terbiasa memakai internet. (E) Layanan langsung perlu dihapus di kecamatan yang antreannya panjang.',
         'Target 70 detik.',
       ],
       Kenali: [

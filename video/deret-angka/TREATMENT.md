@@ -16,8 +16,8 @@ Fat yellow arrows lead from one panel to the next.
 
 | Chapter | Panel | What gets written |
 |---|---|---|
-| Hook | 1 (question card) | 3, 4, 7, 12, 19, 28, … / Suku berikutnya adalah … / a clock with 35 of its 60 seconds shaded yellow, "target 35 detik" |
-| Kenali | 1 | Ciri soal: three bullets from `kenali` and the KILAT tempo |
+| Hook | question card (above the panels) | the `coba` question in full, then its options A–E, as in the app; then the title ribbon and a clock with the target |
+| Kenali | 1 KENALI | Ciri soal: three bullets from `kenali` and the KILAT tempo |
 | Cara cepat | 2 URUTAN CEK | the fixed order selisih → rasio → selisih tingkat dua → loncat → Fibonacci/pangkat, each with a one-line hint; "urutan tetap, tidak menebak-nebak" |
 | Cara cepat | 3 CONTOH | the order applied to the `coba` question: selisih 1, 3, 5, 7, 9 ✗ not constant; rasio ✗; second level +2 +2 +2 +2 ✓; next +2 → +11; boxed 28 + 11 = 39; "± 20 detik" |
 | Trik lain | 4 DUA DERET | trick deret-loncat: 2, 10, 4, 15, 8, 20, ?; yellow hops over the odd terms (×2) and grey hops under the even terms (+5); the 7th term is odd: 8 × 2 = 16 |
@@ -52,3 +52,10 @@ The video is 16:9 for laptop screens. On a phone, the app's player offers a full
 On Android it enters full screen and locks the screen to landscape. On iOS it uses the
 native video full screen, which rotates with the phone. That way the video fills a phone
 screen too (issue #177).
+
+## The question card (all episodes)
+
+The film opens on the question exactly as the app shows it: the full stem, then options A–E. Only
+then do the title and the time target appear. Every later "opsi C", "opsi D" or "pengecoh 37" refers
+to an option the viewer has already seen. The card sits above the six panels and stays in the
+final pull-back of the whole page.
