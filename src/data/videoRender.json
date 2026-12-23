@@ -64,5 +64,38 @@
     ],
     "dataHash": "5526064e",
     "renderedAt": "2026-12-23"
+  },
+  "tiu-penalaran-induktif": {
+    "file": "tiu-penalaran-induktif.v1.mp4",
+    "durationSec": 109.5,
+    "bytes": 12987765,
+    "chapters": [
+      {
+        "at": 0,
+        "label": "Hook"
+      },
+      {
+        "at": 13.7,
+        "label": "Kenali"
+      },
+      {
+        "at": 28.4,
+        "label": "Cara cepat"
+      },
+      {
+        "at": 61.3,
+        "label": "Trik lain"
+      },
+      {
+        "at": 88.8,
+        "label": "Jebakan"
+      },
+      {
+        "at": 98.8,
+        "label": "Penutup"
+      }
+    ],
+    "dataHash": "6814789b",
+    "renderedAt": "2026-12-23"
   }
 }

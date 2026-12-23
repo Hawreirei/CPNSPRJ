@@ -82,6 +82,44 @@ export const VIDEO_MATERI: VideoMateri[] = [
       Penutup: ['Target paling lama 35 detik. Latihan berikutnya: Drill Kilat Silogisme.'],
     },
   },
+  {
+    id: 'tiu-penalaran-induktif',
+    subtest: 'TIU',
+    topic: 'Penalaran Induktif',
+    access: 'free',
+    poster: 'video/tiu-penalaran-induktif.jpg',
+    captions: 'video/tanpa-narasi.vtt',
+    ...R['tiu-penalaran-induktif'],
+    naskah: {
+      Hook: [
+        '3 kecamatan buka pendaftaran daring: antrean lebih pendek. 2 kecamatan hanya layanan langsung: antrean tetap panjang. Petugas sama. Kesimpulan yang paling mungkin …',
+        'Target 70 detik.',
+      ],
+      Kenali: [
+        'Ciri soal: beberapa fakta khusus yang sejenis, misalnya data atau kejadian.',
+        'Ditanya: kesimpulan atau dugaan sebab yang paling mungkin.',
+        'Kata kunci: "berdasarkan fakta di atas".',
+        'Tipe SEDANG: target 70 detik per soal.',
+      ],
+      'Cara cepat': [
+        'Selalu kerjakan dengan urutan yang sama: (1) tandai yang sama, yang muncul di semua fakta; (2) tandai yang beda, pembeda antar kelompok; (3) pilih opsi yang memakai keduanya; (4) coret opsi yang lebih luas dari fakta.',
+        'Urutan tetap = hanya pakai fakta di soal.',
+        'Contoh sebagai tabel: kecamatan A, B, C memakai pendaftaran daring dan antreannya pendek; D dan E tidak memakai daring dan antreannya panjang; petugas sama di semua kecamatan.',
+        'Petugas sama di semua baris, jadi bukan penyebab. Daring hadir setiap kali antrean pendek, jadi daring memperpendek antrean. Jawabannya opsi C: pendaftaran daring membantu memperpendek antrean layanan KTP. Sekitar 25 detik.',
+      ],
+      'Trik lain': [
+        'Unsur yang sama di semua fakta = kunci. Desa 1, 2, dan 3: posyandu aktif, gizi buruk menurun. Unsur yang sama: posyandu aktif dan gizi buruk menurun; kuncinya menghubungkan keduanya. Opsi yang tidak memakai unsur ini hampir pasti pengecoh.',
+        'Kesimpulan tidak boleh lebih luas dari fakta. Fakta: tiga sekolah. Coret "seluruh sekolah di provinsi …" (melampaui fakta), "pasti selalu …" (terlalu pasti), dan "perlu, harus …" (saran, bukan kesimpulan). "Di ketiga sekolah itu …" sesuai fakta.',
+        'Cakupan kesimpulan = cakupan fakta.',
+      ],
+      Jebakan: [
+        'Benar di dunia nyata, tetapi tidak ada di fakta, misalnya opsi D: warga belum terbiasa memakai internet.',
+        'Faktor yang sama dianggap penyebab: petugas sama di kelima kecamatan, jadi bukan penyebab.',
+        'Saran tindakan, padahal yang ditanya kesimpulan, misalnya opsi E: layanan langsung "perlu dihapus".',
+      ],
+      Penutup: ['Target paling lama 70 detik. Latihan berikutnya: Drill Kilat Penalaran Induktif.'],
+    },
+  },
 ];
 
 /** The video of a question type, if it has one. */
