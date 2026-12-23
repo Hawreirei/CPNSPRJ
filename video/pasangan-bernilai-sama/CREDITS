@@ -1,6 +1,6 @@
 Pasangan Bernilai Sama · Tips & Trik TIU · Sketchnote (1920×1080, no voice)
 
-Content    SKORIN: src/data/trikTiu.ts (Pasangan Bernilai Sama: kenali, urutan, trik pbs-satuan, pbs-prima, pbs-silang, pbs-desimal,
+Content    SKORIN: src/data/trikTiu.ts (Pasangan Bernilai Sama: kenali, urutan, trik pbs-satuan, pbs-akar-digit, pbs-prima, pbs-silang, pbs-desimal,
            jebakan, coba) and src/domain/trik.ts (TEMPO kilat = 35 s)
 Fonts      Kalam Bold (Indian Type Foundry) and Patrick Hand (Patrick Wagesreiter), SIL Open Font License 1.1
            (fonts/OFL-kalam.txt, fonts/OFL-patrickhand.txt), from github.com/google/fonts

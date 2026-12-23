@@ -165,9 +165,9 @@
     "renderedAt": "2026-12-23"
   },
   "tiu-pasangan-bernilai-sama": {
-    "file": "tiu-pasangan-bernilai-sama.v2.mp4",
-    "durationSec": 98,
-    "bytes": 9893964,
+    "file": "tiu-pasangan-bernilai-sama.v3.mp4",
+    "durationSec": 109,
+    "bytes": 10933735,
     "chapters": [
       {
         "at": 0,
@@ -182,19 +182,19 @@
         "label": "Cara cepat"
       },
       {
-        "at": 58.2,
+        "at": 58.3,
         "label": "Trik lain"
       },
       {
-        "at": 80.5,
+        "at": 88.8,
         "label": "Jebakan"
       },
       {
-        "at": 87.6,
+        "at": 98.2,
         "label": "Penutup"
       }
     ],
-    "dataHash": "7be784aa",
+    "dataHash": "6bf9470a",
     "renderedAt": "2026-12-23"
   }
 }

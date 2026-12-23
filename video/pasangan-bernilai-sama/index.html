@@ -416,7 +416,7 @@ function buildPage() {
   p = PAN[1]; chapter('Cara cepat', t);
   t = panelBox(1, '2  URUTAN KERJA', t) + 0.1;
   Wr('Selalu kerjakan dengan urutan yang sama:', p.x + 60, p.y + 108, 32, { f: 'PH', col: INK2 });
-  const STEPS = [['Cek angka satuan', 'coret yang beda'], ['Faktor prima satu sisi', 'ada di satu ruas: coret'],
+  const STEPS = [['Satuan, lalu akar digit', 'coret yang beda'], ['Faktor prima satu sisi', 'ada di satu ruas: coret'],
     ['Banding silang', 'untuk pembagian'], ['Hitung penuh', 'hanya bila sisa dua']];
   INK_(line(p.x + 92, p.y + 180, p.x + 92, p.y + 180 + 3 * 92), { w: 2, amp: 0.4, passes: 1, col: INK2, dash: [8, 7] }, t, 0.3);
   STEPS.forEach(([a, b], k) => {
@@ -449,7 +449,7 @@ function buildPage() {
   });
   t += 0.4;
   t = numCircle(p.x + 82, p.y + 420, 2, t, 18) + 0.03;
-  Wr('A: 34 = 2 × 17, ruas kiri tanpa 17', p.x + 114, p.y + 431, 30, { f: 'PH', read: 0.2 });
+  Wr('A: satuan 0 dan 0, akar digit 9 dan 2', p.x + 114, p.y + 431, 30, { f: 'PH', read: 0.2 });
   t = strike(p.x + 110, OY(0), OPTS[0][1], 32, 'KB', t); t = cross(p.x + 690, OY(0) - 10, t, 0.6) + 0.2;
   Wr('C: kedua ruas 2³ · 3² · 13', p.x + 114, p.y + 475, 30, { f: 'PH', read: 0.3 });
   t = check(p.x + 690, OY(2) - 10, t, 0.7) + 0.2;
@@ -458,51 +458,70 @@ function buildPage() {
   Wr('± 20 detik', p.x + 900, p.y + 548, 28, { f: 'PH', align: 'center', col: INK2 });
   key(t, p.x + 520, p.y + 320, 1.56); t += 2.6;
 
-  // ── TRIK LAIN 1: cross-multiplying
+  // ── TRIK LAIN 1: digital root, when every option ends in the same digit
   fatArrowDir(PAN[2].x + PW / 2, PAN[2].y + PHh + 14, PAN[3].x + PW / 2, PAN[3].y - 34, t, { d: 0.35 });
   move(3, t, 0.95); t += 0.6;
   p = PAN[3]; chapter('Trik lain', t);
-  t = panelBox(3, '4  BANDING SILANG', t) + 0.1;
-  Wr('a ÷ b = c ÷ d benar bila a × d = b × c', p.x + 60, p.y + 112, 36, { f: 'KB', read: 0.5 });
-  Wr('tanpa pembagian yang tidak habis', p.x + 60, p.y + 158, 30, { f: 'PH', col: INK2, read: 0.4 });
-  { const fx = [p.x + 180, p.x + 380], ny = p.y + 250, dy = p.y + 330;
-    [['84', '12'], ['42', '6']].forEach(([n, d], k) => {
-      Wr(n, fx[k], ny, 48, { f: 'KB', align: 'center', read: 0.05 });
-      INK_(line(fx[k] - 50, ny + 18, fx[k] + 50, ny + 18), { w: 3, amp: 0.5 }, t, 0.12); t += 0.14;
-      Wr(d, fx[k], dy, 48, { f: 'KB', align: 'center', read: 0.1 });
-    });
-    Wr('=', p.x + 280, ny + 34, 48, { f: 'KB', align: 'center', read: 0.3 });
-    // the two cross lines, each with a gap where the "=" sits
-    const seg = (x0, y0, x1, y1, f0, f1) => line(x0 + (x1 - x0) * f0, y0 + (y1 - y0) * f0, x0 + (x1 - x0) * f1, y0 + (y1 - y0) * f1);
-    const L1 = [fx[0] + 36, ny - 10, fx[1] - 30, dy - 30], L2 = [fx[0] + 36, dy - 30, fx[1] - 30, ny - 10];
-    MST(seg(...L1, 0, 0.36), { w: 4, col: YEL, amp: 0.6 }, t, 0.1); MST(seg(...L1, 0.64, 1), { w: 4, col: YEL, amp: 0.6 }, t + 0.1, 0.1); t += 0.25;
-    MST(seg(...L2, 0, 0.36), { w: 4, col: GRYD, amp: 0.6 }, t, 0.1); MST(seg(...L2, 0.64, 1), { w: 4, col: GRYD, amp: 0.6 }, t + 0.1, 0.1); t += 0.3;
-    Wr('84 × 6 = 504', p.x + 540, p.y + 252, 38, { f: 'KB', read: 0.3 }); cue('note10', t);
-    Wr('12 × 42 = 504', p.x + 540, p.y + 330, 38, { f: 'KB', read: 0.4 }); cue('note11', t); }
-  answerBox(p.x + 60, p.y + 420, 520, 80, '504 = 504: sama', 'sama', 36, t);
-  Wr('84 ÷ 12 = 42 ÷ 6 benar', p.x + 80, p.y + 560, 30, { f: 'PH', col: INK2, read: 0.4 });
-  Wr('± 15 detik', p.x + 80, p.y + 612, 28, { f: 'PH', col: INK2 });
-  key(t, p.x + 520, p.y + 320, 1.56); t += 2.4;
+  t = panelBox(3, '4  AKAR DIGIT', t) + 0.1;
+  Wr('angka satuan sama semua? pakai akar digit', p.x + 60, p.y + 108, 34, { f: 'KB', read: 0.3 });
+  Wr('jumlahkan angkanya sampai tinggal satu angka', p.x + 60, p.y + 152, 28, { f: 'PH', col: INK2, read: 0.3 });
+  { const y = p.y + 204; Wr('48 → 4 + 8 = 12 → 1 + 2 = 3', p.x + 80, y, 32, { f: 'KB', read: 0.4 });
+    Wr('48 × 25 → 3 × 7 = 21 → 3', p.x + 560, y, 32, { f: 'KB', read: 0.6 }); }
+  Wr('semua berakhiran 0:', p.x + 60, p.y + 262, 26, { f: 'PH', col: INK2, read: 0.1 });
+  const DR = [['36 × 15 = 24 × 25', '9', '6'], ['45 × 16 = 32 × 25', '9', '8'], ['48 × 25 = 40 × 30', '3', '3'], ['35 × 22 = 28 × 25', '5', '7'], ['64 × 15 = 32 × 35', '6', '4']];
+  const DY = k => p.y + 304 + k * 40;
+  DR.forEach(([e], k) => { Wr('ABCDE'[k], p.x + 80, DY(k), 26, { f: 'KB', align: 'center', read: 0.02 }); Wr(e, p.x + 110, DY(k), 28, { f: 'KB', jit: 0.4, read: 0.04 }); });
+  t += 0.2;
+  DR.forEach(([e, a, b], k) => {
+    const y = DY(k), same = a === b;
+    Wr(a, p.x + 470, y, 28, { f: 'KB', align: 'center', read: 0.02 }); Wr(b, p.x + 530, y, 28, { f: 'KB', align: 'center', read: 0.04 });
+    MRK([rrect(p.x + 452, y - 26, 96, 34, 9)], { col: same ? YEL : GRY, w: 11 }, t, 0.1); t += 0.12;
+    if (same) t = check(p.x + 590, y - 9, t, 0.55) + 0.05;
+    else { t = strike(p.x + 110, y, e, 28, 'KB', t); t = cross(p.x + 590, y - 9, t, 0.5) + 0.05; }
+    cue('wood' + (5 + k), t);
+  });
+  Wr('akar digit', p.x + 500, p.y + 262, 24, { f: 'PH', align: 'center', col: INK2, read: 0.3 });
+  answerBox(p.x + 640, p.y + 330, 340, 76, 'beda = coret', 'coret', 34, t);
+  Wr('sama belum tentu sama:', p.x + 650, p.y + 452, 26, { f: 'PH', col: INK2, read: 0.1 });
+  Wr('kelipatan 9 selalu 9', p.x + 650, p.y + 490, 28, { f: 'KB', read: 0.5 });
+  Wr('± 15 detik, bukan 60', p.x + 80, p.y + 616, 28, { f: 'PH', col: INK2 });
+  key(t, p.x + 520, p.y + 320, 1.56); t += 2.6;
 
-  // ── TRIK LAIN 2: mixed forms, all to decimals
+  // ── TRIK LAIN 2: cross-multiplying, then mixed forms
   fatArrowDir(PAN[3].x - 12, PAN[3].y + 320, PAN[4].x + PW + 12, PAN[4].y + 320, t, { d: 0.35 });
   move(4, t, 0.95); t += 0.6;
   p = PAN[4];
-  t = panelBox(4, '5  SEMUA KE DESIMAL', t) + 0.1;
-  Wr('pecahan, desimal, dan persen bercampur?', p.x + 60, p.y + 112, 36, { f: 'KB', read: 0.2 });
-  Wr('ubah semuanya ke desimal dulu', p.x + 60, p.y + 160, 32, { f: 'PH', col: INK2, read: 0.5 });
+  t = panelBox(4, '5  SILANG DAN DESIMAL', t) + 0.1;
+  Wr('a ÷ b = c ÷ d benar bila a × d = b × c', p.x + 60, p.y + 108, 32, { f: 'KB', read: 0.4 });
+  { const fx = [p.x + 150, p.x + 310], ny = p.y + 186, dy = p.y + 252;
+    [['84', '12'], ['42', '6']].forEach(([n, d], k) => {
+      Wr(n, fx[k], ny, 40, { f: 'KB', align: 'center', read: 0.05 });
+      INK_(line(fx[k] - 42, ny + 15, fx[k] + 42, ny + 15), { w: 3, amp: 0.5 }, t, 0.12); t += 0.14;
+      Wr(d, fx[k], dy, 40, { f: 'KB', align: 'center', read: 0.1 });
+    });
+    Wr('=', p.x + 230, ny + 28, 40, { f: 'KB', align: 'center', read: 0.3 });
+    const seg = (x0, y0, x1, y1, f0, f1) => line(x0 + (x1 - x0) * f0, y0 + (y1 - y0) * f0, x0 + (x1 - x0) * f1, y0 + (y1 - y0) * f1);
+    const L1 = [fx[0] + 30, ny - 8, fx[1] - 24, dy - 26], L2 = [fx[0] + 30, dy - 26, fx[1] - 24, ny - 8];
+    MST(seg(...L1, 0, 0.34), { w: 4, col: YEL, amp: 0.6 }, t, 0.1); MST(seg(...L1, 0.66, 1), { w: 4, col: YEL, amp: 0.6 }, t + 0.1, 0.1); t += 0.25;
+    MST(seg(...L2, 0, 0.34), { w: 4, col: GRYD, amp: 0.6 }, t, 0.1); MST(seg(...L2, 0.66, 1), { w: 4, col: GRYD, amp: 0.6 }, t + 0.1, 0.1); t += 0.3;
+    Wr('84 × 6 = 504', p.x + 440, ny + 4, 34, { f: 'KB', read: 0.3 }); cue('note10', t);
+    Wr('12 × 42 = 504', p.x + 440, dy - 4, 34, { f: 'KB', read: 0.3 }); cue('note11', t);
+    t = check(p.x + 720, p.y + 214, t, 0.8) + 0.05;
+    Wr('sama', p.x + 760, p.y + 226, 34, { f: 'KB', read: 0.4 });
+    Wr('± 15 detik', p.x + 762, p.y + 270, 26, { f: 'PH', col: INK2 }); }
+  INK_(line(p.x + 60, p.y + 300, p.x + PW - 60, p.y + 300), { w: 1.6, amp: 0.6, passes: 1, col: INK2, dash: [12, 9] }, t, 0.2); t += 0.2;
+  Wr('bentuk campuran: semua ke desimal dulu', p.x + 60, p.y + 356, 32, { f: 'KB', read: 0.3 });
   [['0,475 + 1/8', '0,475 + 0,125', '0,6'], ['85% - 1/4', '0,85 - 0,25', '0,6']].forEach(([a, b, c], k) => {
-    const y = p.y + 248 + k * 96;
-    Wr(a, p.x + 80, y, 36, { f: 'KB', read: 0.1 });
-    t = fatArrowDir(p.x + 320, y - 12, p.x + 370, y - 12, t, { d: 0.15, h: 16, hh: 20, hl: 20 });
-    Wr(b, p.x + 390, y, 36, { f: 'KB', read: 0.1 });
-    Wr('=', p.x + 680, y, 36, { f: 'KB', read: 0.05 });
-    Wr(c, p.x + 720, y, 40, { f: 'KB', read: 0.2 });
-    MRK([rrect(p.x + 710, y - 36, tw(c, 40, 'KB') + 20, 48, 10)], { col: YEL, w: 12 }, t, 0.15); cue('note' + (12 + k), t); t += 0.4;
+    const y = p.y + 430 + k * 72;
+    Wr(a, p.x + 80, y, 34, { f: 'KB', read: 0.1 });
+    t = fatArrowDir(p.x + 300, y - 12, p.x + 350, y - 12, t, { d: 0.15, h: 16, hh: 20, hl: 20 });
+    Wr(b, p.x + 370, y, 34, { f: 'KB', read: 0.1 });
+    Wr('=', p.x + 650, y, 34, { f: 'KB', read: 0.05 });
+    Wr(c, p.x + 690, y, 38, { f: 'KB', read: 0.2 });
+    MRK([rrect(p.x + 680, y - 34, tw(c, 38, 'KB') + 20, 46, 10)], { col: YEL, w: 12 }, t, 0.15); cue('note' + (12 + k), t); t += 0.4;
   });
-  answerBox(p.x + 60, p.y + 446, 640, 80, 'keduanya 0,6: bernilai sama', 'bernilai sama', 34, t);
-  Wr('atau semua ke pecahan berpenyebut sama', p.x + 80, p.y + 580, 30, { f: 'PH', col: INK2, read: 0.4 });
-  Wr('± 20 detik', p.x + 80, p.y + 620, 28, { f: 'PH', col: INK2 });
+  Wr('keduanya 0,6: bernilai sama', p.x + 80, p.y + 604, 30, { f: 'KB', read: 0.3 });
+  Wr('± 20 detik', p.x + 900, p.y + 604, 26, { f: 'PH', align: 'center', col: INK2 });
   key(t, p.x + 520, p.y + 320, 1.56); t += 2.4;
 
   // ── JEBAKAN + PENUTUP
@@ -511,9 +530,10 @@ function buildPage() {
   p = PAN[5]; chapter('Jebakan', t);
   t = panelBox(5, '6  JEBAKAN', t) + 0.1;
   const J = [['Hanya beda satu faktor prima', 'angka satuannya bisa sama: opsi A, 0 dan 0, tetap tidak sama'],
+    ['Akar digit sama dianggap sama', 'hanya bisa mencoret: B, C, D di soal semuanya 9'],
     ['30% + 7/25 dianggap 0,6', 'ke desimal dulu: 0,30 + 0,28 hasilnya 0,58']];
   J.forEach(([a, b], k) => {
-    const y = p.y + 140 + k * 140;
+    const y = p.y + 124 + k * 118;
     t = warn(p.x + 90, y - 4, 0.8, t) + 0.1;
     Wr(a, p.x + 150, y, 34, { f: 'KB', read: 0.2 });
     Wr(b, p.x + 150, y + 46, 30, { f: 'PH', col: INK2, read: 0.6 });

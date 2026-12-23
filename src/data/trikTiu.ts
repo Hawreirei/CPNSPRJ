@@ -231,7 +231,7 @@ export const TRIK_TIU: TrikTopik[] = [
       teks: 'Opsi berupa dua bentuk yang dihubungkan "=" atau "dan"; ditanya pasangan mana yang bernilai sama. Jangan hitung hasil kali penuh dulu.',
       frasa: ['pasangan yang bernilai sama', 'a × b = c × d', 'a ÷ b = c ÷ d', '0,475 + 1/8 dan …'],
     },
-    urutan: ['Cek angka satuan, coret yang beda', 'Faktor prima yang hanya ada di satu sisi', 'Banding silang', 'Hitung penuh bila sisa dua'],
+    urutan: ['Cek angka satuan, lalu akar digit; coret yang beda', 'Faktor prima yang hanya ada di satu sisi', 'Banding silang', 'Hitung penuh bila sisa dua'],
     trik: [
       {
         id: 'pbs-satuan',
@@ -244,6 +244,19 @@ export const TRIK_TIU: TrikTopik[] = [
           { expression: 'mod(36 * 25, 10)', answer: 0 },
           { expression: 'mod(42 * 15, 10)', answer: 0 },
           { expression: 'mod(18 * 36, 10)', answer: 8 },
+        ],
+      },
+      {
+        id: 'pbs-akar-digit',
+        title: 'Akar digit bila angka satuannya sama',
+        inti: 'Jumlahkan angka-angka sebuah bilangan sampai tinggal satu angka: itu akar digitnya, sama dengan sisa bagi 9 (sisa 0 ditulis 9). Akar digit hasil kali sama dengan akar digit dari perkalian akar digit faktor-faktornya. Bila akar digit kedua ruas berbeda, pasangan itu pasti tidak sama. Akar digit yang sama belum membuktikan sama, dan semua kelipatan 9 berakar digit 9.',
+        biasa: { langkah: 'Semua opsi berakhiran 0, jadi angka satuan tidak mencoret apa pun, lalu kelima pasangan dihitung penuh.', detik: 60 },
+        cepat: { langkah: '36 × 15 = 24 × 25: akar digit **9** dan **6**, coret. 48 × 25 = 40 × 30: akar digit **3** dan **3**, sisa.', detik: 15 },
+        check: [
+          { expression: 'mod(36 * 15, 9)', answer: 0 },
+          { expression: 'mod(24 * 25, 9)', answer: 6 },
+          { expression: 'mod(48 * 25, 9)', answer: 3 },
+          { expression: 'mod(40 * 30, 9)', answer: 3 },
         ],
       },
       {
@@ -278,14 +291,18 @@ export const TRIK_TIU: TrikTopik[] = [
         ],
       },
     ],
-    jebakan: ['Pengecoh yang hanya beda satu faktor prima: angka satuannya bisa sama.', 'Menyamakan 30% + 7/25 dengan 0,6: ubah ke desimal dulu, hasilnya 0,58.'],
+    jebakan: [
+      'Pengecoh yang hanya beda satu faktor prima: angka satuannya bisa sama.',
+      'Akar digit yang sama belum membuktikan sama: akar digit hanya bisa mencoret, dan semua kelipatan 9 berakar digit 9.',
+      'Menyamakan 30% + 7/25 dengan 0,6: ubah ke desimal dulu, hasilnya 0,58.',
+    ],
     coba: {
       difficulty: 'sedang',
       stem: 'Sebuah aula menyusun 26 baris kursi, masing-masing 36 kursi.\n\nPasangan yang bernilai sama adalah …',
       options: ['28 × 45 = 35 × 34', '32 × 27 = 36 × 25', '26 × 36 = 24 × 39', '42 × 15 = 18 × 36', '22 × 35 = 14 × 56'],
       answer: 'C',
       explanation:
-        'Jawaban: C. Angka satuan dulu (Trik 1): B (4 dan 0), D (0 dan 8), dan E (0 dan 4) gugur. Faktor prima (Trik 2): di A, 34 = 2 × 17 dan 17 tidak ada di ruas kiri, jadi gugur. Di C, kedua ruas sama-sama 2³ · 3² · 13 = 936.',
+        'Jawaban: C. Angka satuan dulu (Trik 1): B (4 dan 0), D (0 dan 8), dan E (0 dan 4) gugur. A berakhiran 0 dan 0, tetapi akar digitnya 9 dan 2 (Trik 2), jadi gugur. Faktor prima juga mencoretnya (Trik 3): 34 = 2 × 17 dan 17 tidak ada di ruas kiri. Di C, kedua ruas sama-sama 2³ · 3² · 13 = 936.',
     },
   },
   {

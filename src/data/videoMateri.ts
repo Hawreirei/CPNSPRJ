@@ -224,13 +224,17 @@ export const VIDEO_MATERI: VideoMateri[] = [
         'Tipe KILAT: target 35 detik per soal.',
       ],
       'Cara cepat': [
-        'Selalu kerjakan dengan urutan yang sama: (1) cek angka satuan dan coret yang beda; (2) cari faktor prima yang hanya ada di satu ruas, lalu coret; (3) banding silang untuk pembagian; (4) hitung penuh hanya bila tersisa dua opsi.',
+        'Selalu kerjakan dengan urutan yang sama: (1) cek angka satuan, lalu akar digit, dan coret yang beda; (2) cari faktor prima yang hanya ada di satu ruas, lalu coret; (3) banding silang untuk pembagian; (4) hitung penuh hanya bila tersisa dua opsi.',
         'Urutan tetap = coret dulu, hitung belakangan.',
         'Contoh, angka satuan tiap ruas: A 0 dan 0, B 4 dan 0, C 6 dan 6, D 0 dan 8, E 0 dan 4. B, D, dan E langsung dicoret.',
-        'Faktor prima: di A, 34 = 2 × 17, dan ruas kiri tidak memuat 17, jadi A dicoret. Di C, kedua ruas sama-sama 2³ · 3² · 13: 26 × 36 = 24 × 39 = 936.',
+        'Lalu akar digit: A berakhiran 0 dan 0, tetapi akar digitnya 9 dan 2, jadi A dicoret. Di C, kedua ruas sama-sama 2³ · 3² · 13: 26 × 36 = 24 × 39 = 936.',
         'Jawabannya opsi C: 26 × 36 = 24 × 39. Sekitar 20 detik.',
       ],
       'Trik lain': [
+        'Bila angka satuan semua opsi sama, misalnya berakhiran 0 semua, pakai akar digit: jumlahkan angka-angkanya sampai tinggal satu angka. Contoh: 48 menjadi 4 + 8 = 12, lalu 1 + 2 = 3.',
+        'Akar digit hasil kali dihitung dari akar digit faktornya: untuk 48 × 25, akar digitnya 3 dan 7, lalu 3 × 7 = 21, jadi 3.',
+        'Contoh, semua berakhiran 0: (A) 36 × 15 dan 24 × 25, akar digit 9 dan 6, coret. (B) 45 × 16 dan 32 × 25, akar digit 9 dan 8, coret. (C) 48 × 25 dan 40 × 30, akar digit 3 dan 3, sisa. (D) 35 × 22 dan 28 × 25, akar digit 5 dan 7, coret. (E) 64 × 15 dan 32 × 35, akar digit 6 dan 4, coret.',
+        'Akar digit berbeda = coret. Akar digit sama belum tentu bernilai sama, dan kelipatan 9 selalu berakar digit 9. Sekitar 15 detik, bukan 60.',
         'Banding silang: a ÷ b = c ÷ d benar bila a × d = b × c, tanpa pembagian yang tidak habis.',
         'Contoh: 84 ÷ 12 = 42 ÷ 6? Hitung 84 × 6 = 504 dan 12 × 42 = 504. Keduanya 504, jadi sama. Sekitar 15 detik.',
         'Bila pecahan, desimal, dan persen bercampur, ubah semuanya ke desimal dulu.',
@@ -238,6 +242,7 @@ export const VIDEO_MATERI: VideoMateri[] = [
       ],
       Jebakan: [
         'Pengecoh yang hanya beda satu faktor prima: angka satuannya bisa sama, seperti opsi A (0 dan 0), tetapi tetap tidak sama.',
+        'Akar digit yang sama dianggap bernilai sama: akar digit hanya bisa mencoret. Di soal tadi, B, C, dan D semuanya berakar digit 9.',
         'Menyamakan 30% + 7/25 dengan 0,6: ubah ke desimal dulu, 0,30 + 0,28, hasilnya 0,58.',
       ],
       Penutup: ['Target paling lama 35 detik. Latihan berikutnya: Drill Kilat Pasangan Bernilai Sama.'],

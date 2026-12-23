@@ -14,5 +14,5 @@ node core/render/video.mjs "$HERE" --size 1920x1080 --fps 24 --workers ${WORKERS
 sh core/render/mux.sh "$HERE/out/video.mp4" "$HERE/out/mix.wav" "$HERE/pasangan-bernilai-sama.mp4" 24 1
 # app version: same 1920×1080, lighter encode (±12 MB instead of ±49 MB), faststart for streaming
 ffmpeg -v error -y -i "$HERE/pasangan-bernilai-sama.mp4" -c:v libx264 -preset slow -crf 30 -tune animation -pix_fmt yuv420p -c:a aac -b:a 96k -movflags +faststart "$HERE/pasangan-bernilai-sama-app.mp4"
-node core/render/still.mjs "$HERE" 97 --size 1920x1080 --prefix poster_ --out "$HERE/out" && cp "$HERE/out/poster_97.jpg" "$HERE/poster.jpg"
+node core/render/still.mjs "$HERE" 108 --size 1920x1080 --prefix poster_ --out "$HERE/out" && cp "$HERE/out/poster_108.jpg" "$HERE/poster.jpg"
 echo "built $HERE/pasangan-bernilai-sama.mp4"
