@@ -196,5 +196,38 @@
     ],
     "dataHash": "6bf9470a",
     "renderedAt": "2026-12-23"
+  },
+  "tiu-nilai-paling-mendekati": {
+    "file": "tiu-nilai-paling-mendekati.v1.mp4",
+    "durationSec": 98,
+    "bytes": 10037553,
+    "chapters": [
+      {
+        "at": 0,
+        "label": "Hook"
+      },
+      {
+        "at": 13.6,
+        "label": "Kenali"
+      },
+      {
+        "at": 26.5,
+        "label": "Cara cepat"
+      },
+      {
+        "at": 55.9,
+        "label": "Trik lain"
+      },
+      {
+        "at": 79.9,
+        "label": "Jebakan"
+      },
+      {
+        "at": 87.1,
+        "label": "Penutup"
+      }
+    ],
+    "dataHash": "7b5e25af",
+    "renderedAt": "2026-12-23"
   }
 }

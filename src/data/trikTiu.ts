@@ -341,6 +341,12 @@ export const TRIK_TIU: TrikTopik[] = [
         id: 'npm-arah',
         title: 'Bulatkan berlawanan arah',
         inti: 'Bila dua bilangan perlu dibulatkan, bulatkan satu ke atas dan satu ke bawah supaya galatnya saling menutup. Membulatkan keduanya ke atas bisa meleset satu opsi.',
+        cepat: { langkah: '47 × 53 ≈ 50 × 50 = **2.500**, tepatnya 2.491. Keduanya ke atas, 50 × 60 = 3.000: meleset jauh.', detik: 5 },
+        check: [
+          { expression: '47 * 53', answer: 2491 },
+          { expression: '50 * 50', answer: 2500 },
+          { expression: '50 * 60', answer: 3000 },
+        ],
       },
     ],
     jebakan: ['Membulatkan semua bilangan ke atas sehingga meleset satu opsi.', 'Menghitung tepat sampai desimal: tidak perlu, opsinya kelipatan 100.'],

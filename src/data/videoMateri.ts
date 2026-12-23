@@ -248,6 +248,42 @@ export const VIDEO_MATERI: VideoMateri[] = [
       Penutup: ['Target paling lama 35 detik. Latihan berikutnya: Drill Kilat Pasangan Bernilai Sama.'],
     },
   },
+  {
+    id: 'tiu-nilai-paling-mendekati',
+    subtest: 'TIU',
+    topic: 'Nilai Paling Mendekati',
+    access: 'free',
+    poster: 'video/tiu-nilai-paling-mendekati.jpg',
+    captions: 'video/tanpa-narasi.vtt',
+    ...R['tiu-nilai-paling-mendekati'],
+    naskah: {
+      Hook: ['Nilai yang paling mendekati 717 × 32 per 38 adalah …', 'Pilihan: (A) 500, (B) 600, (C) 700, (D) 800, (E) 900.', 'Target 35 detik.'],
+      Kenali: [
+        'Ciri soal: pecahan a × b per c yang tidak habis dibagi.',
+        'Ditanya: nilai yang paling mendekati.',
+        'Opsinya biasanya kelipatan 100 atau 10.',
+        'Tipe KILAT: target 35 detik per soal.',
+      ],
+      'Cara cepat': [
+        'Selalu kerjakan dengan urutan yang sama: (1) lihat jarak antaropsi; bila berjarak 100, boleh kasar; (2) bulatkan ke kelipatan penyebut supaya pembagian hilang; (3) sederhanakan dulu dengan mencoret faktor yang sama; (4) pilih opsi terdekat, bukan nilai tepat.',
+        'Urutan tetap = bulatkan, jangan hitung tepat.',
+        'Contoh: 717 × 32 per 38. Opsi berjarak 100, jadi boleh kasar. Kelipatan 38 terdekat dari 717 adalah 722, karena 38 × 19 = 722.',
+        'Jadi hasilnya kira-kira 722 ÷ 38 × 32 = 19 × 32 = 608.',
+        'Di garis bilangan, 608 paling dekat ke 600. Jawabannya opsi B: 600; nilai tepatnya sekitar 603,8. Sekitar 15 detik, bukan 75.',
+      ],
+      'Trik lain': [
+        'Sederhanakan dulu: coret faktor yang sama dari atas dan bawah; sering hasilnya bulat.',
+        'Contoh: 309 × 24 per 9. 24 dan 9 dibagi 3 menjadi 309 × 8 per 3. Lalu 309 dibagi 3 menjadi 103 × 8 = 824, paling dekat 800. Sekitar 15 detik.',
+        'Jarak opsi: bila opsi berjarak 100 dan hasilnya sekitar 600, galat sampai 5% masih aman. Makin jauh jarak opsi, makin kasar pembulatan yang boleh dipakai.',
+        'Bila dua bilangan perlu dibulatkan, bulatkan berlawanan arah: 47 × 53 menjadi 50 × 50 = 2500, padahal 47 × 53 = 2491. Bila keduanya ke atas, 50 × 60 = 3000, meleset. Satu ke atas, satu ke bawah: galatnya saling menutup.',
+      ],
+      Jebakan: [
+        'Membulatkan semua bilangan ke atas sehingga meleset satu opsi: 3000, padahal sekitar 2500.',
+        'Menghitung tepat sampai desimal: tidak perlu, opsinya kelipatan 100. Nilai 603,8 cukup dibaca sekitar 600.',
+      ],
+      Penutup: ['Target paling lama 35 detik. Latihan berikutnya: Drill Kilat Nilai Paling Mendekati.'],
+    },
+  },
 ];
 
 /** The video of a question type, if it has one. */
