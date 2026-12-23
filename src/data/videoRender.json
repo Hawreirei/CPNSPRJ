@@ -130,5 +130,38 @@
     ],
     "dataHash": "730781e5",
     "renderedAt": "2026-12-23"
+  },
+  "tiu-aritmetika": {
+    "file": "tiu-aritmetika.v1.mp4",
+    "durationSec": 96.5,
+    "bytes": 9686421,
+    "chapters": [
+      {
+        "at": 0,
+        "label": "Hook"
+      },
+      {
+        "at": 13.2,
+        "label": "Kenali"
+      },
+      {
+        "at": 26.7,
+        "label": "Cara cepat"
+      },
+      {
+        "at": 55.1,
+        "label": "Trik lain"
+      },
+      {
+        "at": 76.7,
+        "label": "Jebakan"
+      },
+      {
+        "at": 86,
+        "label": "Penutup"
+      }
+    ],
+    "dataHash": "058f5300",
+    "renderedAt": "2026-12-23"
   }
 }

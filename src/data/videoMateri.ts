@@ -166,6 +166,43 @@ export const VIDEO_MATERI: VideoMateri[] = [
       Penutup: ['Target paling lama 120 detik. Latihan berikutnya: Drill Kilat Penalaran Analitis.'],
     },
   },
+  {
+    id: 'tiu-aritmetika',
+    subtest: 'TIU',
+    topic: 'Aritmetika',
+    access: 'free',
+    poster: 'video/tiu-aritmetika.jpg',
+    captions: 'video/tanpa-narasi.vtt',
+    ...R['tiu-aritmetika'],
+    naskah: {
+      Hook: ['Hasil dari 16% dari 25 ditambah 12,5% dari 48 adalah …', 'Pilihan: (A) 9, (B) 12, (C) 10, (D) 7, (E) 14.', 'Target 35 detik.'],
+      Kenali: [
+        'Ciri soal: pecahan, desimal, dan persen tanpa cerita, kadang dengan pangkat dan akar.',
+        'Kata kunci: "12,5% dari …", "0,375 × …", "Hasil dari …".',
+        'Tipe KILAT: target 35 detik per soal.',
+      ],
+      'Cara cepat': [
+        'Selalu kerjakan dengan urutan yang sama: (1) lihat jarak antaropsi; bila jauh, cukup perkiraan; (2) ubah persen dan desimal ke pecahan, misalnya 12,5% sama dengan 1/8; (3) tukar persen bila lebih mudah: a% dari b sama dengan b% dari a; (4) cek angka satuan dan besaran untuk mencoret opsi yang mustahil.',
+        'Urutan tetap = hitung sesedikit mungkin.',
+        'Contoh, bagian pertama: 16% dari 25 ditukar menjadi 25% dari 16, yaitu 16 ÷ 4 = 4.',
+        'Bagian kedua: 12,5% sama dengan 1/8, jadi 12,5% dari 48 adalah 48 ÷ 8 = 6.',
+        'Jumlahnya 4 + 6 = 10. Jawabannya opsi C: 10. Sekitar 15 detik.',
+      ],
+      'Trik lain': [
+        'Hafal pecahan kelipatan 1/8: 12,5% sama dengan 1/8, 37,5% sama dengan 3/8, 62,5% sama dengan 5/8, 87,5% sama dengan 7/8, dan 0,125 juga 1/8.',
+        'Jadi 0,375 × 64 menjadi 3/8 × 64, yaitu 64 ÷ 8 × 3 = 24, tanpa perkalian desimal. Sekitar 10 detik, bukan 40 detik dengan perkalian bersusun.',
+        'Kali 25 sama dengan kali 100 lalu bagi 4; kali 125 sama dengan kali 1000 lalu bagi 8; bagi 0,125 sama dengan kali 8; bagi 0,25 sama dengan kali 4.',
+        'Contoh: 48 × 25 = 4800 ÷ 4 = 1200. Lalu 7 ÷ 0,125 sama dengan 7 × 8 = 56.',
+        'Cek angka satuan dan besaran dulu: sering dua atau tiga opsi langsung gugur.',
+      ],
+      Jebakan: [
+        'Naik 20% lalu turun 20% tidak kembali ke awal: 100 menjadi 120, lalu 96. Hasilnya 96%.',
+        'Menjumlahkan persen dari bilangan yang berbeda: hitung tiap bagian dulu, 4 dan 6, bukan 16% ditambah 12,5%.',
+        'Salah menaruh koma: 0,375 sama dengan 3/8, sedangkan 0,0375 sama dengan 3/80.',
+      ],
+      Penutup: ['Target paling lama 35 detik. Latihan berikutnya: Drill Kilat Aritmetika.'],
+    },
+  },
 ];
 
 /** The video of a question type, if it has one. */
