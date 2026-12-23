@@ -97,5 +97,38 @@
     ],
     "dataHash": "6814789b",
     "renderedAt": "2026-12-23"
+  },
+  "tiu-penalaran-analitis": {
+    "file": "tiu-penalaran-analitis.v1.mp4",
+    "durationSec": 112,
+    "bytes": 11643163,
+    "chapters": [
+      {
+        "at": 0,
+        "label": "Hook"
+      },
+      {
+        "at": 16.9,
+        "label": "Kenali"
+      },
+      {
+        "at": 34.6,
+        "label": "Cara cepat"
+      },
+      {
+        "at": 66.8,
+        "label": "Trik lain"
+      },
+      {
+        "at": 91.6,
+        "label": "Jebakan"
+      },
+      {
+        "at": 101.2,
+        "label": "Penutup"
+      }
+    ],
+    "dataHash": "730781e5",
+    "renderedAt": "2026-12-23"
   }
 }

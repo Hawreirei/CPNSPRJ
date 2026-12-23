@@ -95,10 +95,10 @@ export default function Help() {
             target, dan waktu setiap soal; soal yang salah masuk Buku Kesalahan.
           </li>
           <li>
-            <b>Video pembahasan</b>: tipe soal yang sudah punya video menampilkannya di atas "Kenali" di Tips &amp; Trik TIU (sudah ada: Deret Angka, Silogisme, dan Penalaran
-            Induktif). Videonya tanpa suara narasi: semua penjelasan ditulis di layar, jadi bisa ditonton tanpa suara. Video baru diunduh saat Anda menekan putar, dan ukurannya
-            tertulis di kartu. Klik bab untuk melompat, ubah kecepatan, atau buka "Baca naskah" bila video tidak bisa diputar. Di HP, tekan <b>Layar penuh</b> lalu miringkan HP
-            supaya video memenuhi layar. Video butuh koneksi internet.
+            <b>Video pembahasan</b>: tipe soal yang sudah punya video menampilkannya di atas "Kenali" di Tips &amp; Trik TIU (sudah ada: Deret Angka, Silogisme, Penalaran Induktif,
+            dan Penalaran Analitis). Videonya tanpa suara narasi: semua penjelasan ditulis di layar, jadi bisa ditonton tanpa suara. Video baru diunduh saat Anda menekan putar, dan
+            ukurannya tertulis di kartu. Klik bab untuk melompat, ubah kecepatan, atau buka "Baca naskah" bila video tidak bisa diputar. Di HP, tekan <b>Layar penuh</b> lalu
+            miringkan HP supaya video memenuhi layar. Video butuh koneksi internet.
           </li>
           <li>
             <b>Pola Jawaban TWK &amp; TKP</b>: untuk setiap bentuk soal di kisi-kisi, ciri jawaban terbaik, jebakan yang sering muncul, dan satu contoh. Jawaban contoh TWK dan

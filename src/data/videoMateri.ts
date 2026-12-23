@@ -125,6 +125,47 @@ export const VIDEO_MATERI: VideoMateri[] = [
       Penutup: ['Target paling lama 70 detik. Latihan berikutnya: Drill Kilat Penalaran Induktif.'],
     },
   },
+  {
+    id: 'tiu-penalaran-analitis',
+    subtest: 'TIU',
+    topic: 'Penalaran Analitis',
+    access: 'free',
+    poster: 'video/tiu-penalaran-analitis.jpg',
+    captions: 'video/tanpa-narasi.vtt',
+    ...R['tiu-penalaran-analitis'],
+    naskah: {
+      Hook: [
+        'Lima pegawai, P, Q, R, S, dan T, tiba di kantor satu per satu. Q tiba sebelum R. S tiba tepat sesudah P. T tiba paling akhir. Pernyataan yang pasti benar adalah …',
+        'Pilihan: (A) Q tiba paling awal. (B) P tiba sebagai orang pertama. (C) S tiba sebelum R. (D) R tiba di urutan genap. (E) Q tiba tepat sebelum R.',
+        'Target 120 detik.',
+      ],
+      Kenali: [
+        'Ciri soal: 5 atau 6 orang atau benda dengan beberapa syarat.',
+        'Bentuknya urutan, jadwal dalam tabel, atau tempat duduk.',
+        'Kata kunci: "tepat sebelum", "tidak bersebelahan".',
+        'Ditanya: yang PASTI benar, kadang yang MUNGKIN benar.',
+        'Tipe BERAT: target 120 detik per soal.',
+      ],
+      'Cara cepat': [
+        'Selalu kerjakan dengan urutan yang sama: (1) gambar kotak posisi 1 sampai 5; (2) kerjakan dulu syarat yang paling mengikat; (3) tulis semua susunan yang sah, biasanya 2 sampai 4; (4) uji opsi ke semua susunan: pasti berarti benar di semua.',
+        'Urutan tetap = tidak menebak susunan.',
+        'Contoh: T paling akhir, jadi T di kotak 5. S tepat sesudah P, jadi blok PS. Q sebelum R, jadi Q < R.',
+        'Susunan yang sah: P S Q R T, Q P S R T, dan Q R P S T. R ada di urutan 4, 4, dan 2, selalu genap. R di urutan genap: pasti. Jawabannya opsi D: R tiba di urutan genap. Sekitar 60 detik.',
+      ],
+      'Trik lain': [
+        'Tulis syarat sebagai simbol, bukan kalimat: Q sebelum R menjadi Q < R; P tepat sebelum S menjadi PS; A dan B tidak bersebelahan menjadi A ≠ B; T paling akhir menjadi T = 5. Simbol lebih cepat diperiksa.',
+        'Meja bundar: kunci satu orang di kursi 1, lalu isi yang lain relatif terhadapnya.',
+        'PASTI benar = benar di SEMUA susunan. MUNGKIN benar = benar di satu susunan sudah cukup.',
+        'Opsi A, "Q tiba paling awal", salah di susunan pertama (P S Q R T), benar di dua susunan lain. Pasti? Tidak, coret. Mungkin? Ya. Satu susunan salah = bukan pasti. Sekitar 20 detik.',
+      ],
+      Jebakan: [
+        'Opsi yang benar di satu susunan saja itu MUNGKIN benar, bukan PASTI benar: opsi A, B, C, dan E.',
+        'Kiri dan kanan di meja bundar dilihat dari sudut pandang pembaca. Yang benar: lihat dari orang yang duduk menghadap ke tengah meja.',
+        'Lebih dari 4 menit di satu soal: tandai ragu, lanjut, lalu kembali di lintasan terakhir.',
+      ],
+      Penutup: ['Target paling lama 120 detik. Latihan berikutnya: Drill Kilat Penalaran Analitis.'],
+    },
+  },
 ];
 
 /** The video of a question type, if it has one. */

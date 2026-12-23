@@ -4,7 +4,7 @@ Perubahan yang terasa bagi pengguna, per versi. Berkas ini dibuat dari `src/data
 
 ## 1.38.0 (2026-12-22)
 
-- Video pembahasan di Tips & Trik TIU, dimulai dari Deret Angka, Silogisme, dan Penalaran Induktif (masing-masing kurang dari 2 menit). Videonya tanpa suara narasi: cara mengenali soal, urutan kerja, contoh soal, trik lain, dan jebakannya ditulis langsung di layar, jadi bisa ditonton tanpa suara.
+- Video pembahasan di Tips & Trik TIU, dimulai dari Deret Angka, Silogisme, Penalaran Induktif, dan Penalaran Analitis (masing-masing paling lama 2 menit). Videonya tanpa suara narasi: cara mengenali soal, urutan kerja, contoh soal, trik lain, dan jebakannya ditulis langsung di layar, jadi bisa ditonton tanpa suara.
 - Video baru diunduh saat Anda menekan putar, dan ukurannya tertulis di kartu. Klik bab untuk melompat ke bagian yang dibutuhkan, ubah kecepatan, atau buka "Baca naskah" bila video tidak bisa diputar.
 - Di HP, tekan "Layar penuh" lalu miringkan HP supaya video memenuhi layar.
 
