@@ -31,5 +31,38 @@
     ],
     "dataHash": "f2851459",
     "renderedAt": "2026-12-23"
+  },
+  "tiu-silogisme": {
+    "file": "tiu-silogisme.v1.mp4",
+    "durationSec": 109,
+    "bytes": 13004304,
+    "chapters": [
+      {
+        "at": 0,
+        "label": "Hook"
+      },
+      {
+        "at": 12.9,
+        "label": "Kenali"
+      },
+      {
+        "at": 26.4,
+        "label": "Cara cepat"
+      },
+      {
+        "at": 59.2,
+        "label": "Trik lain"
+      },
+      {
+        "at": 87.1,
+        "label": "Jebakan"
+      },
+      {
+        "at": 98.3,
+        "label": "Penutup"
+      }
+    ],
+    "dataHash": "5526064e",
+    "renderedAt": "2026-12-23"
   }
 }

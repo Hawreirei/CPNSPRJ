@@ -3,11 +3,13 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import { TRIK_TIU } from '../data/trikTiu';
 import { VIDEO_MATERI, videoFor } from '../data/videoMateri';
 import { approxEqual, evaluateExpression, loadMath } from '../domain/numeric';
-import { STRATEGI, TEMPO, TEMPO_DETIK, TRIK_TOPICS } from '../domain/trik';
+import { STRATEGI, TEMPO, TEMPO_DETIK, TRIK_GROUPS, TRIK_TOPICS } from '../domain/trik';
 import { CHAPTER_LABELS, fmtClock, fmtLength, fmtMB, fmtSpeed, publicVideoUrl, videoState } from '../domain/video';
 import { dataHash, stableJson } from '../domain/videoHash';
 
 beforeAll(loadMath);
+
+const TOPIC_GROUP_NUMERIC = new Set(TRIK_GROUPS.find(([g]) => g === 'Numerik')?.[1]);
 
 /** Sums written in a script line, e.g. "28 + 11 = 39", "6² + 1 = 37": both sides numbers and operators. */
 const TERM = String.raw`\d+(?:²|\s*[+×÷−-]\s*\d+)*(?:²)?`;
@@ -26,7 +28,7 @@ describe('Video Pembahasan', () => {
       expect(readFileSync(`public/${v.captions}`, 'utf8')).toMatch(/^WEBVTT\n/);
       expect(v.file).toMatch(new RegExp(`^${v.id}\\.v\\d+\\.mp4$`));
     }
-    expect(videoFor('TIU', 'Silogisme')).toBeUndefined();
+    expect(videoFor('TIU', 'Penalaran Induktif')).toBeUndefined();
   });
 
   it('fits the template: at most 2 minutes, chapters in order inside the video, a script for each', () => {
@@ -52,7 +54,8 @@ describe('Video Pembahasan', () => {
     for (const v of VIDEO_MATERI.filter((x) => x.subtest === 'TIU' && x.topic !== STRATEGI)) {
       const text = Object.values(v.naskah).flat().join('\n');
       const sums = [...text.matchAll(SUM)];
-      expect(sums.length, v.id).toBeGreaterThan(0);
+      // A numeric type works its example through in sums; a verbal one (Silogisme) has none.
+      if (TOPIC_GROUP_NUMERIC.has(v.topic)) expect(sums.length, v.id).toBeGreaterThan(0);
       for (const [, a, b] of sums) {
         const x = value(a),
           y = value(b);
@@ -63,7 +66,12 @@ describe('Video Pembahasan', () => {
       // Each trick with a checked answer that the video works through ends on that answer.
       const t = TRIK_TIU.find((x) => x.topic === v.topic)!;
       const shown = t.trik.filter((k) => k.check?.length && k.check.some((c) => text.includes(c.expression.replace(/\s*\*\s*/g, ' × ').replace(/\^2/g, '²'))));
-      expect(shown.length, `${v.id}: the tricks it shows`).toBeGreaterThan(0);
+      if (t.trik.some((k) => k.check?.length)) expect(shown.length, `${v.id}: the tricks it shows`).toBeGreaterThan(0);
+      // A verbal type has no sums: its example must end on the try-it question's key, option and wording.
+      if (!TOPIC_GROUP_NUMERIC.has(v.topic) && t.coba) {
+        const key = t.coba.options['ABCDE'.indexOf(t.coba.answer)].replace(/\.$/, '').toLowerCase();
+        expect(text.toLowerCase(), `${v.id}: coba key`).toContain(`opsi ${t.coba.answer.toLowerCase()}: ${key}`);
+      }
       for (const k of shown) for (const c of k.check!) expect(text, `${v.id}: ${k.id}`).toContain(`= ${c.answer}`);
       expect(text, `${v.id}: time target`).toContain(`${TEMPO_DETIK[TEMPO[v.topic]]} detik`);
     }

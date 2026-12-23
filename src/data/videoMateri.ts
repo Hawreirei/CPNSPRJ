@@ -47,6 +47,41 @@ export const VIDEO_MATERI: VideoMateri[] = [
       Penutup: ['Target paling lama 35 detik. Latihan berikutnya: Drill Kilat Deret Angka.'],
     },
   },
+  {
+    id: 'tiu-silogisme',
+    subtest: 'TIU',
+    topic: 'Silogisme',
+    access: 'free',
+    poster: 'video/tiu-silogisme.jpg',
+    captions: 'video/tanpa-narasi.vtt',
+    ...R['tiu-silogisme'],
+    naskah: {
+      Hook: ['Semua pegawai yang lulus pelatihan mendapat sertifikat. Sebagian pegawai baru lulus pelatihan. Kesimpulan yang tepat adalah …', 'Target 35 detik.'],
+      Kenali: [
+        'Ciri soal: 2 atau 3 pernyataan dengan semua, sebagian, atau tidak ada.',
+        'Ditanya: kesimpulan yang tepat.',
+        'Yang dinilai hubungannya, bukan isinya di dunia nyata.',
+        'Tipe KILAT: target 35 detik per soal.',
+      ],
+      'Cara cepat': [
+        'Selalu kerjakan dengan urutan yang sama: (1) ubah ke huruf, tulis tiap premis sebagai huruf; (2) cari suku tengah, suku yang sama di kedua premis; (3) pakai aturan sebagian dan negatif; (4) coret opsi yang lebih luas dari premis.',
+        'Urutan tetap = tidak menimbang mana yang terasa benar.',
+        'Contoh: L = lulus pelatihan, S = mendapat sertifikat, B = pegawai baru. Semua L adalah S: lingkaran L di dalam lingkaran S. Sebagian B adalah L: lingkaran B beririsan dengan L.',
+        'Irisan B dan L pasti di dalam S, jadi sebagian B adalah S. Jawabannya opsi D: sebagian pegawai baru mendapat sertifikat. Sekitar 15 detik.',
+      ],
+      'Trik lain': [
+        'Premis sebagian, kesimpulan sebagian: opsi "semua …" langsung dicoret.',
+        'Premis negatif, kesimpulan negatif. Semua peserta seleksi memiliki NIK. Dina tidak memiliki NIK. Dina di luar lingkaran NIK, berarti di luar lingkaran peserta: Dina bukan peserta seleksi.',
+        'Dua premis sebagian: tidak ada kesimpulan pasti. Sebagian guru suka membaca. Sebagian yang suka membaca adalah penulis. Guru dan penulis bisa bersinggungan, bisa tidak, jadi jawabannya tidak dapat disimpulkan.',
+      ],
+      Jebakan: [
+        'Membalik arah: semua kucing adalah hewan, tetapi itu tidak berarti semua hewan adalah kucing.',
+        'Menyangkal yang depan: dari "semua A adalah B" dan "Budi bukan A" belum tentu Budi bukan B.',
+        'Memilih opsi yang benar di dunia nyata tetapi tidak mengikuti premis.',
+      ],
+      Penutup: ['Target paling lama 35 detik. Latihan berikutnya: Drill Kilat Silogisme.'],
+    },
+  },
 ];
 
 /** The video of a question type, if it has one. */
