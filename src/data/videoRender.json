@@ -229,5 +229,38 @@
     ],
     "dataHash": "7b5e25af",
     "renderedAt": "2026-12-23"
+  },
+  "tiu-selisih-kuadrat": {
+    "file": "tiu-selisih-kuadrat.v1.mp4",
+    "durationSec": 93.5,
+    "bytes": 9369459,
+    "chapters": [
+      {
+        "at": 0,
+        "label": "Hook"
+      },
+      {
+        "at": 12.9,
+        "label": "Kenali"
+      },
+      {
+        "at": 26.4,
+        "label": "Cara cepat"
+      },
+      {
+        "at": 54.4,
+        "label": "Trik lain"
+      },
+      {
+        "at": 76.2,
+        "label": "Jebakan"
+      },
+      {
+        "at": 83,
+        "label": "Penutup"
+      }
+    ],
+    "dataHash": "d69b6bd6",
+    "renderedAt": "2026-12-23"
   }
 }

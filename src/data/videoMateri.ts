@@ -284,6 +284,42 @@ export const VIDEO_MATERI: VideoMateri[] = [
       Penutup: ['Target paling lama 35 detik. Latihan berikutnya: Drill Kilat Nilai Paling Mendekati.'],
     },
   },
+  {
+    id: 'tiu-selisih-kuadrat',
+    subtest: 'TIU',
+    topic: 'Selisih Kuadrat & Aljabar',
+    access: 'free',
+    poster: 'video/tiu-selisih-kuadrat.jpg',
+    captions: 'video/tanpa-narasi.vtt',
+    ...R['tiu-selisih-kuadrat'],
+    naskah: {
+      Hook: ['Nilai dari 1007² - 993² adalah …', 'Pilihan: (A) 196, (B) 2.000, (C) 14.000, (D) 28.000, (E) 56.000.', 'Target 35 detik.'],
+      Kenali: [
+        'Ciri soal: angka besar yang tidak mungkin dihitung langsung.',
+        'Bentuknya kuadrat dikurangi kuadrat, a² - b², atau kuadrat dikurangi hasil kali dua tetangganya.',
+        'Tipe KILAT: target 35 detik per soal.',
+      ],
+      'Cara cepat': [
+        'Selalu kerjakan dengan urutan yang sama: (1) kenali bentuk aljabarnya; (2) ganti angka dengan huruf, di sini a adalah 1007 dan b adalah 993; (3) pakai rumus a² - b² sama dengan (a + b)(a - b); (4) hitung angka kecil yang tersisa.',
+        'Urutan tetap: jangan kuadratkan angka besar.',
+        'Contoh: 1007 + 993 = 2000, dan 1007 - 993 = 14.',
+        'Lalu 2000 × 14 = 28000. Jadi 1007² - 993² = 28000: opsi D, 28.000.',
+        'Opsi A, 196, adalah (1007 - 993)², jebakan yang khas. Sekitar 10 detik, bukan 120.',
+      ],
+      'Trik lain': [
+        'Dua tetangga: a² - (a - 1)(a + 1) selalu bernilai 1, sebab (a - 1)(a + 1) sama dengan a² - 1.',
+        'Contoh: 65432² - 65431 × 65433 = 1, berapa pun a-nya. Sekitar 5 detik, bukan 240.',
+        'Varian: a² - (a - 2)(a + 2) selalu bernilai 4.',
+        'Kuadrat bilangan berakhiran 5: untuk n5, kalikan n × (n + 1), lalu tulis 25 di belakangnya.',
+        'Contoh: 105², n adalah 10, 10 × 11 = 110, jadi 105² = 11025. Lalu 65², n adalah 6, 6 × 7 = 42, jadi 65² = 4225. Sekitar 5 detik.',
+      ],
+      Jebakan: [
+        'Mulai mengalikan angka lima digit: tanda soal ini punya bentuk aljabar, cari a² - b².',
+        '(a - b)² dikira sama dengan a² - b²: (1007 - 993)² adalah 196, opsi A yang keliru.',
+      ],
+      Penutup: ['Target paling lama 35 detik. Latihan berikutnya: Drill Kilat Selisih Kuadrat & Aljabar.'],
+    },
+  },
 ];
 
 /** The video of a question type, if it has one. */
