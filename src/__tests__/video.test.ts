@@ -28,7 +28,7 @@ describe('Video Pembahasan', () => {
       expect(readFileSync(`public/${v.captions}`, 'utf8')).toMatch(/^WEBVTT\n/);
       expect(v.file).toMatch(new RegExp(`^${v.id}\\.v\\d+\\.mp4$`));
     }
-    expect(videoFor('TIU', 'Pasangan Bernilai Sama')).toBeUndefined();
+    expect(videoFor('TIU', 'Nilai Paling Mendekati')).toBeUndefined();
   });
 
   it('fits the template: at most 2 minutes, chapters in order inside the video, a script for each', () => {
@@ -53,7 +53,12 @@ describe('Video Pembahasan', () => {
   it('adds up every sum in the script, gives the answers the tricks check, and names the time target', () => {
     for (const v of VIDEO_MATERI.filter((x) => x.subtest === 'TIU' && x.topic !== STRATEGI)) {
       const text = Object.values(v.naskah).flat().join('\n');
-      const sums = [...text.matchAll(SUM)];
+      // The line that lists the options is not worked through: a decoy such as "28 × 45 = 35 × 34" is meant to be false.
+      const worked = Object.values(v.naskah)
+        .flat()
+        .filter((l) => !l.startsWith('Pilihan:'))
+        .join('\n');
+      const sums = [...worked.matchAll(SUM)];
       // A numeric type works its example through in sums; a verbal one (Silogisme) has none.
       if (TOPIC_GROUP_NUMERIC.has(v.topic)) expect(sums.length, v.id).toBeGreaterThan(0);
       for (const [, a, b] of sums) {

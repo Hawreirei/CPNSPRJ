@@ -203,6 +203,46 @@ export const VIDEO_MATERI: VideoMateri[] = [
       Penutup: ['Target paling lama 35 detik. Latihan berikutnya: Drill Kilat Aritmetika.'],
     },
   },
+  {
+    id: 'tiu-pasangan-bernilai-sama',
+    subtest: 'TIU',
+    topic: 'Pasangan Bernilai Sama',
+    access: 'free',
+    poster: 'video/tiu-pasangan-bernilai-sama.jpg',
+    captions: 'video/tanpa-narasi.vtt',
+    ...R['tiu-pasangan-bernilai-sama'],
+    naskah: {
+      Hook: [
+        'Sebuah aula menyusun 26 baris kursi, masing-masing 36 kursi. Pasangan yang bernilai sama adalah …',
+        'Pilihan: (A) 28 × 45 = 35 × 34, (B) 32 × 27 = 36 × 25, (C) 26 × 36 = 24 × 39, (D) 42 × 15 = 18 × 36, (E) 22 × 35 = 14 × 56.',
+        'Target 35 detik.',
+      ],
+      Kenali: [
+        'Ciri soal: opsi berupa dua bentuk yang dihubungkan "=" atau "dan".',
+        'Ditanya: pasangan mana yang bernilai sama.',
+        'Jangan hitung hasil kali penuh dulu.',
+        'Tipe KILAT: target 35 detik per soal.',
+      ],
+      'Cara cepat': [
+        'Selalu kerjakan dengan urutan yang sama: (1) cek angka satuan dan coret yang beda; (2) cari faktor prima yang hanya ada di satu ruas, lalu coret; (3) banding silang untuk pembagian; (4) hitung penuh hanya bila tersisa dua opsi.',
+        'Urutan tetap = coret dulu, hitung belakangan.',
+        'Contoh, angka satuan tiap ruas: A 0 dan 0, B 4 dan 0, C 6 dan 6, D 0 dan 8, E 0 dan 4. B, D, dan E langsung dicoret.',
+        'Faktor prima: di A, 34 = 2 × 17, dan ruas kiri tidak memuat 17, jadi A dicoret. Di C, kedua ruas sama-sama 2³ · 3² · 13: 26 × 36 = 24 × 39 = 936.',
+        'Jawabannya opsi C: 26 × 36 = 24 × 39. Sekitar 20 detik.',
+      ],
+      'Trik lain': [
+        'Banding silang: a ÷ b = c ÷ d benar bila a × d = b × c, tanpa pembagian yang tidak habis.',
+        'Contoh: 84 ÷ 12 = 42 ÷ 6? Hitung 84 × 6 = 504 dan 12 × 42 = 504. Keduanya 504, jadi sama. Sekitar 15 detik.',
+        'Bila pecahan, desimal, dan persen bercampur, ubah semuanya ke desimal dulu.',
+        'Contoh: 0,475 + 1/8 menjadi 0,475 + 0,125, yaitu 0,6. Lalu 85% − 1/4 menjadi 0,85 − 0,25, yaitu 0,6. Keduanya 0,6, jadi bernilai sama. Bisa juga semua ke pecahan berpenyebut sama. Sekitar 20 detik.',
+      ],
+      Jebakan: [
+        'Pengecoh yang hanya beda satu faktor prima: angka satuannya bisa sama, seperti opsi A (0 dan 0), tetapi tetap tidak sama.',
+        'Menyamakan 30% + 7/25 dengan 0,6: ubah ke desimal dulu, 0,30 + 0,28, hasilnya 0,58.',
+      ],
+      Penutup: ['Target paling lama 35 detik. Latihan berikutnya: Drill Kilat Pasangan Bernilai Sama.'],
+    },
+  },
 ];
 
 /** The video of a question type, if it has one. */

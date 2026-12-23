@@ -46,10 +46,10 @@ test('a question type with a video: poster first and nothing downloaded, then ch
 
   // A type without a video has no card.
   await page
-    .getByRole('link', { name: /^Pasangan Bernilai Sama/ })
+    .getByRole('link', { name: /^Nilai Paling Mendekati/ })
     .first()
     .click();
-  await expect(page.getByRole('heading', { name: /Pasangan Bernilai Sama$/, level: 2 })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /Nilai Paling Mendekati$/, level: 2 })).toBeVisible();
   await expect(page.getByRole('region', { name: 'Video pembahasan' })).toHaveCount(0);
 });
 
