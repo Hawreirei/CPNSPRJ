@@ -524,6 +524,87 @@ export const VIDEO_MATERI: VideoMateri[] = [
       Penutup: ['Target paling lama 120 detik. Latihan berikutnya: Drill Kilat Analisis Data.'],
     },
   },
+  {
+    id: 'tiu-analogi-figural',
+    subtest: 'TIU',
+    topic: 'Analogi Figural',
+    access: 'free',
+    poster: 'video/tiu-analogi-figural.jpg',
+    captions: 'video/tanpa-narasi.vtt',
+    ...R['tiu-analogi-figural'],
+    naskah: {
+      Hook: [
+        'Gambar 1 berubah menjadi gambar 2. Dengan aturan yang sama, gambar 3 menjadi …',
+        'Gambar 1: panah hitam ke atas. Gambar 2: panah putih ke kanan. Gambar 3: panah hitam serong kanan atas (45°).',
+        'Pilihan: (A) panah hitam serong kanan bawah, (B) panah putih serong kiri atas, (C) panah putih serong kanan bawah, (D) panah putih serong kiri bawah, (E) dua panah putih serong kanan bawah.',
+        'Target 70 detik.',
+      ],
+      Kenali: [
+        'Ciri soal: tiga gambar dan satu tanda tanya. Gambar 1 berubah menjadi gambar 2, maka gambar 3 berubah menjadi …',
+        'Tugasnya menyalin aturan, bukan bentuk.',
+        'Tipe SEDANG: target 70 detik per soal.',
+      ],
+      'Cara cepat': [
+        'Selalu kerjakan dengan urutan yang sama: (1) tulis perubahan gambar 1 ke 2; (2) cek satu unsur per putaran; (3) coret opsi yang gagal; (4) cek putar atau cermin paling akhir.',
+        'Salin aturan, bukan bentuk.',
+        'Daftar perubahan gambar 1 ke 2: putar 90° searah jarum jam; hitam menjadi putih; jumlah tetap satu.',
+        'Terapkan ke gambar 3: 45° ditambah 90° menjadi 135°, yaitu serong kanan bawah, dan warnanya putih. Jawabannya opsi C.',
+        'Daftar dulu, baru lihat opsi.',
+      ],
+      'Trik lain': [
+        'Satu unsur, satu putaran coretan: periksa kelima opsi untuk satu unsur saja. Warna putih? Coret A. Jumlah satu? Coret E. Arah 135°? Coret B dan D. Tersisa satu: opsi C. Sekitar 45 detik, bukan 90.',
+        'Putar atau cermin? Ikuti satu titik khas, misalnya titik hitam di kaki tiang bendera. Putaran menjaga urutan titik-titik searah jarum jam; cermin membaliknya.',
+        'Opsi cermin selalu disiapkan sebagai pengecoh.',
+      ],
+      Jebakan: [
+        'Hanya menyalin satu unsur: arah benar, warna lupa, seperti opsi A.',
+        'Opsi cermin yang tampak seperti hasil putaran: ikuti satu titik khas.',
+        'Putar 90° ke arah yang salah: opsi 270°, di sini opsi B, hampir selalu ada.',
+      ],
+      Penutup: ['Target paling lama 70 detik. Latihan berikutnya: Drill Kilat Analogi Figural.'],
+    },
+  },
+  {
+    id: 'tiu-deret-figural',
+    subtest: 'TIU',
+    topic: 'Deret Figural',
+    access: 'free',
+    poster: 'video/tiu-deret-figural.jpg',
+    captions: 'video/tanpa-narasi.vtt',
+    ...R['tiu-deret-figural'],
+    naskah: {
+      Hook: [
+        'Gambar berikutnya dalam deret ini adalah …',
+        'Gambar 1 sampai 4: panah hitam ke atas, panah putih serong kanan atas, panah hitam ke kanan, panah putih serong kanan bawah.',
+        'Pilihan: (A) panah hitam serong kanan bawah, (B) panah putih ke bawah, (C) panah hitam ke kanan, (D) panah hitam ke bawah, (E) panah hitam serong kiri bawah.',
+        'Target 70 detik.',
+      ],
+      Kenali: [
+        'Ciri soal: empat atau lima gambar berurutan dan satu tanda tanya di akhir atau di tengah.',
+        'Ada satu atau dua unsur yang berubah dengan langkah tetap.',
+        'Tipe SEDANG: target 70 detik per soal.',
+      ],
+      'Cara cepat': [
+        'Selalu kerjakan dengan urutan yang sama: (1) lacak satu elemen saja; (2) hitung langkahnya; (3) cek elemen kedua; (4) cek pola selang-seling.',
+        'Satu elemen dulu, baru yang lain.',
+        'Lacak arah panah saja: bertambah 45° tiap gambar. 135° ditambah 45° menjadi 180°: menghadap ke bawah.',
+        'Baru elemen kedua, warna: hitam, putih, hitam, putih, maka hitam. Jawabannya opsi D.',
+        'Opsi B adalah pengecoh: arahnya benar, warnanya lupa.',
+      ],
+      'Trik lain': [
+        'Hitung langkahnya sebagai angka: putaran biasanya 45° atau 90° per langkah; jumlah garis atau titik biasanya bertambah tetap.',
+        'Cek selang-seling: titik 1, 4, 2, 5, 3, lalu tanda tanya. Langkahnya +3, -2, +3, -2, tidak tetap, jadi pisahkan. Gambar 1, 3, 5: 1, 2, 3 titik. Gambar 2, 4, 6: 4, 5, maka 6 titik.',
+        'Orbit: beri nomor posisi 1 sampai 8 searah jarum jam dan hitung lompatannya. Titik melompat 1, 4, 7, 2: tiap langkah +3 posisi. 7 + 3 = 10, lewat 8 kembali ke awal: 10 - 8 = 2. Berikutnya 2 + 3 = 5, yaitu posisi 5.',
+        'Cara yang sama berlaku untuk deret estafet.',
+      ],
+      Jebakan: [
+        'Arah putar terbalik: searah atau berlawanan jarum jam? Cek gambar 1 dan 2.',
+        'Langkah dihitung dari gambar yang salah: hitung berurutan, 1 ke 2, lalu 2 ke 3.',
+        'Dua elemen berputar ke arah berbeda, tetapi hanya satu yang diperiksa: periksa keduanya, satu per satu.',
+      ],
+      Penutup: ['Target paling lama 70 detik. Latihan berikutnya: Drill Kilat Deret Figural.'],
+    },
+  },
 ];
 
 /** The video of a question type, if it has one. */

@@ -427,5 +427,71 @@
     ],
     "dataHash": "d1c9f724",
     "renderedAt": "2026-12-24"
+  },
+  "tiu-deret-figural": {
+    "file": "tiu-deret-figural.v1.mp4",
+    "durationSec": 102.5,
+    "bytes": 10765520,
+    "chapters": [
+      {
+        "at": 0,
+        "label": "Hook"
+      },
+      {
+        "at": 17.3,
+        "label": "Kenali"
+      },
+      {
+        "at": 30.3,
+        "label": "Cara cepat"
+      },
+      {
+        "at": 57.9,
+        "label": "Trik lain"
+      },
+      {
+        "at": 82.9,
+        "label": "Jebakan"
+      },
+      {
+        "at": 92.1,
+        "label": "Penutup"
+      }
+    ],
+    "dataHash": "1bc34625",
+    "renderedAt": "2026-12-24"
+  },
+  "tiu-analogi-figural": {
+    "file": "tiu-analogi-figural.v1.mp4",
+    "durationSec": 97.5,
+    "bytes": 10285802,
+    "chapters": [
+      {
+        "at": 0,
+        "label": "Hook"
+      },
+      {
+        "at": 17.2,
+        "label": "Kenali"
+      },
+      {
+        "at": 28.9,
+        "label": "Cara cepat"
+      },
+      {
+        "at": 55.4,
+        "label": "Trik lain"
+      },
+      {
+        "at": 78.2,
+        "label": "Jebakan"
+      },
+      {
+        "at": 86.9,
+        "label": "Penutup"
+      }
+    ],
+    "dataHash": "cc5a6d55",
+    "renderedAt": "2026-12-24"
   }
 }

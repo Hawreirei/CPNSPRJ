@@ -97,9 +97,9 @@ export default function Help() {
           <li>
             <b>Video pembahasan</b>: tipe soal yang sudah punya video menampilkannya di atas "Kenali" di Tips &amp; Trik TIU (sudah ada: Silogisme, Penalaran Induktif, Penalaran
             Analitis, Aritmetika, Pasangan Bernilai Sama, Nilai Paling Mendekati, Selisih Kuadrat & Aljabar, Tabel Angka, Perbandingan Kuantitatif, Soal Cerita, Pekerjaan & Kran,
-            Analisis Data, dan Deret Angka). Videonya tanpa suara narasi: semua penjelasan ditulis di layar, jadi bisa ditonton tanpa suara. Video baru diunduh saat Anda menekan
-            putar, dan ukurannya tertulis di kartu. Klik bab untuk melompat, ubah kecepatan, atau buka "Baca naskah" bila video tidak bisa diputar. Di HP, tekan <b>Layar penuh</b>{' '}
-            lalu miringkan HP supaya video memenuhi layar. Video butuh koneksi internet.
+            Analisis Data, Analogi Figural, Deret Figural, dan Deret Angka). Videonya tanpa suara narasi: semua penjelasan ditulis di layar, jadi bisa ditonton tanpa suara. Video
+            baru diunduh saat Anda menekan putar, dan ukurannya tertulis di kartu. Klik bab untuk melompat, ubah kecepatan, atau buka "Baca naskah" bila video tidak bisa diputar.
+            Di HP, tekan <b>Layar penuh</b> lalu miringkan HP supaya video memenuhi layar. Video butuh koneksi internet.
           </li>
           <li>
             <b>Pola Jawaban TWK &amp; TKP</b>: untuk setiap bentuk soal di kisi-kisi, ciri jawaban terbaik, jebakan yang sering muncul, dan satu contoh. Jawaban contoh TWK dan

@@ -20,7 +20,7 @@ export const CHANGELOG: Release[] = [
     version: '1.38.0',
     date: '2026-12-22',
     items: [
-      'Video pembahasan di Tips & Trik TIU, untuk Silogisme, Penalaran Induktif, Penalaran Analitis, Aritmetika, Pasangan Bernilai Sama, Nilai Paling Mendekati, Selisih Kuadrat & Aljabar, Tabel Angka, Perbandingan Kuantitatif, Soal Cerita, Pekerjaan & Kran, Analisis Data, dan Deret Angka (masing-masing paling lama 2 menit). Videonya tanpa suara narasi: cara mengenali soal, urutan kerja, contoh soal, trik lain, dan jebakannya ditulis langsung di layar, jadi bisa ditonton tanpa suara.',
+      'Video pembahasan di Tips & Trik TIU, untuk Silogisme, Penalaran Induktif, Penalaran Analitis, Aritmetika, Pasangan Bernilai Sama, Nilai Paling Mendekati, Selisih Kuadrat & Aljabar, Tabel Angka, Perbandingan Kuantitatif, Soal Cerita, Pekerjaan & Kran, Analisis Data, Analogi Figural, Deret Figural, dan Deret Angka (masing-masing paling lama 2 menit). Videonya tanpa suara narasi: cara mengenali soal, urutan kerja, contoh soal, trik lain, dan jebakannya ditulis langsung di layar, jadi bisa ditonton tanpa suara.',
       'Tips & Trik Pasangan Bernilai Sama punya trik baru, akar digit: cara mencoret opsi saat angka satuannya sama semua, misalnya berakhiran 0 semua.',
       'Video baru diunduh saat Anda menekan putar, dan ukurannya tertulis di kartu. Klik bab untuk melompat ke bagian yang dibutuhkan, ubah kecepatan, atau buka "Baca naskah" bila video tidak bisa diputar.',
       'Di HP, tekan "Layar penuh" lalu miringkan HP supaya video memenuhi layar.',
