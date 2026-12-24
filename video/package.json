@@ -1,0 +1,24 @@
+{
+  "name": "video-iklan-skorin",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Video iklan SKORIN (1080 x 1920) dibuat dengan Remotion",
+  "scripts": {
+    "studio": "remotion studio --no-open",
+    "render": "remotion render IklanSkorin out/iklan-skorin.mp4",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.551",
+    "@remotion/fonts": "4.0.551",
+    "@remotion/media": "4.0.551",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.551"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.0",
+    "@types/web": "0.0.166",
+    "typescript": "5.9.3"
+  }
+}
