@@ -805,6 +805,86 @@ export const VIDEO_MATERI: VideoMateri[] = [
       Penutup: ['Saran sekitar 40 detik per soal. Latihan berikutnya: Latihan 10 soal Bela Negara di halaman ini.'],
     },
   },
+  {
+    id: 'twk-bhinneka-tunggal-ika',
+    subtest: 'TWK',
+    topic: 'Bhinneka Tunggal Ika',
+    access: 'free',
+    poster: 'video/twk-bhinneka-tunggal-ika.jpg',
+    captions: 'video/tanpa-narasi.vtt',
+    ...R['twk-bhinneka-tunggal-ika'],
+    naskah: {
+      Hook: [
+        'Panitia lomba 17 Agustus di lingkungan Anda menjadwalkan acara pada Minggu pagi, saat sebagian warga beribadah. Sikap yang paling tepat adalah …',
+        'Pilihan: (A) Tetap menjalankan jadwal karena sudah disepakati mayoritas. (B) Meminta warga yang beribadah tidak usah ikut. (C) Mengusulkan agar jadwal digeser ke waktu yang memungkinkan semua warga ikut. (D) Membatalkan seluruh lomba. (E) Ikut beribadah bersama mereka agar kompak.',
+        'Saran sekitar 40 detik per soal TWK.',
+      ],
+      Kenali: [
+        'Soal sikap: "Sikap yang paling tepat adalah …" atau "Sikap Anda …"',
+        'Dua bentuk soal di kisi-kisi: toleransi antarumat beragama; keberagaman di tempat kerja.',
+        'Nilai: satu jawaban benar bernilai 5; jawaban lain dan soal yang dikosongkan bernilai 0.',
+      ],
+      'Ciri jawaban': [
+        'Toleransi antarumat beragama: jawaban terbaik memenuhi keduanya. (1) Hormati ibadah: beri kesempatan beribadah, tanpa mencampuri keyakinan. (2) Cari jalan tengah yang melibatkan semua pihak.',
+        'Singkatnya: ibadah dihormati, semua tetap ikut.',
+        'Soal tadi. Kuncinya: ibadah dihormati dan kebersamaan terjaga. A "sudah disepakati mayoritas": menyingkirkan warga. B yang beribadah tidak usah ikut: menyingkirkan. C jadwal digeser: ibadah dihormati, semua ikut. D membatalkan seluruh lomba: berlebihan. E ikut beribadah agar kompak: mencampuri keyakinan.',
+        'Jawaban: opsi C.',
+      ],
+      'Bentuk lain': [
+        'Keberagaman di tempat kerja. Ciri jawaban terbaik: nilai orang dari kinerja, bukan asal daerah, suku, atau logatnya; tegur perilaku yang merendahkan, dengan cara yang baik.',
+        'Yang ditanggapi dari rekan: bukan logatnya, tetapi isi pendapatnya. Yang dinilai: isi dan kinerja.',
+        'Contoh: rekan baru dari daerah lain sering ditertawakan karena logatnya, setiap kali berbicara dalam rapat. A ikut tertawa agar tidak tegang: merendahkan. B menyarankan mengubah logat: merendahkan. C diam, bukan urusan Anda: membiarkan. D melaporkan semua rekan: berlebihan sebelum ditegur langsung. E ingatkan dengan baik, tanggapi isi pendapatnya.',
+        'Jawaban: opsi E.',
+      ],
+      Jebakan: [
+        'Tampak baik, tetapi bernilai 0.',
+        '"Sudah disepakati mayoritas": suara terbanyak tidak boleh menyingkirkan yang lain.',
+        'Ikut beribadah agama lain: toleransi berlebihan, mencampuri keyakinan.',
+        'Ikut tertawa "agar suasana cair", atau meminta yang berbeda menyesuaikan diri.',
+      ],
+      Penutup: ['Saran sekitar 40 detik per soal. Latihan berikutnya: Latihan 10 soal Bhinneka Tunggal Ika di halaman ini.'],
+    },
+  },
+  {
+    id: 'twk-bahasa-indonesia',
+    subtest: 'TWK',
+    topic: 'Bahasa Indonesia',
+    access: 'free',
+    poster: 'video/twk-bahasa-indonesia.jpg',
+    captions: 'video/tanpa-narasi.vtt',
+    ...R['twk-bahasa-indonesia'],
+    naskah: {
+      Hook: [
+        'Sampah plastik sulit terurai dan mencemari laut. Ikan dan penyu sering memakan serpihannya. Sebagian serpihan itu akhirnya masuk ke tubuh manusia melalui makanan laut. Karena itu, pemakaian plastik sekali pakai perlu segera dikurangi. Ide pokok paragraf tersebut adalah …',
+        'Pilihan: (A) Ikan dan penyu memakan serpihan plastik. (B) Plastik sulit terurai di alam. (C) Manusia mengonsumsi makanan laut. (D) Pemakaian plastik sekali pakai perlu segera dikurangi. (E) Laut tercemar oleh sampah.',
+        'Saran sekitar 40 detik per soal TWK.',
+      ],
+      Kenali: [
+        'Soal bacaan: paragraf atau kalimat pendek, lalu satu pertanyaan tentang isinya.',
+        'Tiga bentuk soal di kisi-kisi: ide pokok paragraf; simpulan bacaan; kalimat efektif.',
+        'Nilai: satu jawaban benar bernilai 5; jawaban lain dan soal yang dikosongkan bernilai 0.',
+      ],
+      'Ciri jawaban': [
+        'Ide pokok paragraf: ada di kalimat utama, di awal, di akhir, atau keduanya; bersifat umum, kalimat lain menjelaskan atau memberi contoh; penanda di akhir: "jadi", "karena itu", "dengan demikian".',
+        'Paragraf deduktif: kalimat utama di awal. Paragraf induktif: kalimat utama di akhir.',
+        'Soal tadi. Kalimat 1 sampai 3 memberi alasan; kalimat 4, diawali "Karena itu", menyimpulkan: paragraf induktif. A ikan dan penyu: rincian kalimat 2. B plastik sulit terurai: rincian kalimat 1. C makanan laut: rincian kalimat 3. D kalimat 4, simpulannya: ide pokok. E laut tercemar: rincian kalimat 1.',
+        'Jawaban: opsi D.',
+      ],
+      'Bentuk lain': [
+        'Simpulan bacaan: didukung seluruh isi bacaan, bukan hanya satu kalimat; tidak menambah informasi atau pendapat dari luar.',
+        'Contoh: sejak ada perpanjangan SIM daring, antrean berkurang hampir separuh; namun warga desa yang sinyalnya lemah masih harus datang langsung. A menghapus antrean: terlalu luas. B tidak mau: alasannya sinyal, bukan kemauan. C mengurangi antrean, belum menjangkau semua warga. D kantor ditutup: saran dari luar bacaan. E sinyal di semua desa: terlalu luas. Jawaban: opsi C.',
+        'Kalimat efektif: subjek dan predikat jelas, kata depan tidak mendahului subjek; hemat, tanpa pleonasme seperti "naik ke atas" atau "agar supaya"; logis dan memakai bentuk baku.',
+        'Contoh, kalimat yang efektif. A Para hadirin-hadirin …: kata ulang setelah "para". B Di dalam rapat itu membahas …: tidak bersubjek. C Kami sangat senang sekali …: pleonasme. D Rapat itu membahas anggaran tahun depan. E Agar supaya tertib, …: pleonasme. Jawaban: opsi D.',
+      ],
+      Jebakan: [
+        'Tampak baik, tetapi bernilai 0.',
+        'Memilih kalimat pertama, padahal paragrafnya induktif: cek penanda "jadi" atau "karena itu" di akhir.',
+        'Simpulan terlalu luas, dengan "selalu" atau "semua", atau saran yang tidak ada di bacaan.',
+        'Kalimat panjang yang terdengar resmi, tetapi tidak bersubjek.',
+      ],
+      Penutup: ['Saran sekitar 40 detik per soal. Latihan berikutnya: Latihan 10 soal Bahasa Indonesia di halaman ini.'],
+    },
+  },
 ];
 
 /** The video of a question type, if it has one. */

@@ -658,5 +658,71 @@
     ],
     "dataHash": "f1f25483",
     "renderedAt": "2026-12-24"
+  },
+  "twk-bhinneka-tunggal-ika": {
+    "file": "twk-bhinneka-tunggal-ika.v1.mp4",
+    "durationSec": 100,
+    "bytes": 10903142,
+    "chapters": [
+      {
+        "at": 0,
+        "label": "Hook"
+      },
+      {
+        "at": 22.6,
+        "label": "Kenali"
+      },
+      {
+        "at": 32.5,
+        "label": "Ciri jawaban"
+      },
+      {
+        "at": 55.6,
+        "label": "Bentuk lain"
+      },
+      {
+        "at": 79.5,
+        "label": "Jebakan"
+      },
+      {
+        "at": 88.6,
+        "label": "Penutup"
+      }
+    ],
+    "dataHash": "d65168fd",
+    "renderedAt": "2026-12-24"
+  },
+  "twk-bahasa-indonesia": {
+    "file": "twk-bahasa-indonesia.v1.mp4",
+    "durationSec": 108.5,
+    "bytes": 11519627,
+    "chapters": [
+      {
+        "at": 0,
+        "label": "Hook"
+      },
+      {
+        "at": 24,
+        "label": "Kenali"
+      },
+      {
+        "at": 34.5,
+        "label": "Ciri jawaban"
+      },
+      {
+        "at": 57.2,
+        "label": "Bentuk lain"
+      },
+      {
+        "at": 88,
+        "label": "Jebakan"
+      },
+      {
+        "at": 97.1,
+        "label": "Penutup"
+      }
+    ],
+    "dataHash": "79545775",
+    "renderedAt": "2026-12-24"
   }
 }

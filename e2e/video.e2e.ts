@@ -70,10 +70,10 @@ test('Pola Jawaban: a topic with a video shows it under the scoring, with its ow
   await page.emulateMedia({ colorScheme: 'light' });
 
   await page
-    .getByRole('link', { name: /Bhinneka Tunggal Ika$/ })
+    .getByRole('link', { name: /Pelayanan Publik$/ })
     .first()
     .click();
-  await expect(page.getByRole('heading', { name: /Bhinneka Tunggal Ika$/, level: 2 })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /Pelayanan Publik$/, level: 2 })).toBeVisible();
   await expect(page.getByRole('region', { name: 'Video pembahasan' })).toHaveCount(0);
 });
 

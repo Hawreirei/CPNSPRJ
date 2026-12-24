@@ -39,9 +39,10 @@ describe('Video Pembahasan', () => {
       expect(readFileSync(`public/${v.captions}`, 'utf8')).toMatch(/^WEBVTT\n/);
       expect(v.file).toMatch(new RegExp(`^${v.id}\\.v\\d+\\.mp4$`));
     }
-    // Every TIU type has its video, and Strategi umum too; Pola Jawaban topics are getting theirs.
+    // Every TIU type has its video, and Strategi umum too; so has every TWK topic; TKP is getting its own.
     for (const t of [...TRIK_TOPICS, STRATEGI]) expect(videoFor('TIU', t), t).toBeDefined();
-    expect(videoFor('TWK', 'Bhinneka Tunggal Ika')).toBeUndefined();
+    for (const t of POLA_TOPICS.TWK) expect(videoFor('TWK', t), t).toBeDefined();
+    expect(videoFor('TKP', 'Pelayanan Publik')).toBeUndefined();
   });
 
   it('fits the template: at most 2 minutes, chapters in order inside the video, a script for each', () => {
