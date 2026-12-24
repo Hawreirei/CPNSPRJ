@@ -10,9 +10,9 @@ test('Pola Jawaban TWK & TKP: one topic at a time, the answer and the TKP scores
   const hoaks = page.getByRole('article', { name: 'Hoaks dan isu SARA di media sosial' });
   await expect(hoaks).toContainText('Ciri jawaban terbaik');
   await expect(hoaks).toContainText('Jebakan');
-  await expect(hoaks).not.toContainText('Jawaban: C.');
+  await expect(hoaks).not.toContainText('Jawaban: D.');
   await hoaks.getByRole('button', { name: /^Lihat jawaban/ }).click();
-  await expect(hoaks).toContainText('Jawaban: C.');
+  await expect(hoaks).toContainText('Jawaban: D.');
 
   // TKP: every option scored 1 to 5, hidden at first.
   await page

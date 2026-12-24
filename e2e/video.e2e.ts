@@ -61,7 +61,7 @@ test('Pola Jawaban: a topic with a video shows it under the scoring, with its ow
   await expect(card.getByRole('button', { name: /^Putar video Nasionalisme, / })).toBeVisible();
   await expect(card.getByRole('list', { name: 'Bab video' }).getByRole('button')).toHaveText([/ Hook$/, / Kenali$/, / Ciri jawaban$/, / Bentuk lain$/, / Jebakan$/, / Penutup$/]);
   await card.getByText('Baca naskah').click();
-  await expect(card.getByText('Jawaban: opsi C.')).toBeVisible();
+  await expect(card.getByText('Jawaban: opsi D.')).toBeVisible();
   expect(asked).toEqual([]);
   for (const scheme of ['light', 'dark'] as const) {
     await page.emulateMedia({ colorScheme: scheme });

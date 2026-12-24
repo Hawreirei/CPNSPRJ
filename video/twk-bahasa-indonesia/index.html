@@ -327,7 +327,7 @@ function warn(cx, cy, s, t0) {
 // ================= THE PAGE =================
 // World = the finished page, 3440×2110 (question card on top) (seen whole at the end). Six panels in a snake: 1 2 3 / 6 5 4.
 // The page is written with a time cursor t; every text then leaves reading time before the next one starts.
-const PW = 1040, PHh = 640, PX = [80, 1200, 2320], PY = [730, 1450];   // the question card sits above the panels (four lines of text, so lower than in the other films)
+const PW = 1040, PHh = 640, PX = [80, 1200, 2320], PY = [730, 1450];   // the question card sits above the panels (four lines of text)
 const PAN = [[0, 0], [1, 0], [2, 0], [2, 1], [1, 1], [0, 1]].map(([c, r]) => ({ x: PX[c], y: PY[r] }));
 const CAM = [], CHAPTERS = [];
 const key = (tt, x, y, z, e) => CAM.push([+tt.toFixed(3), x, y, z, e]);
@@ -562,20 +562,21 @@ function paraFig(x, y, label, main, note) {   // a paragraph as four lines; the 
   Wr(note, x, y + 200, 26, { f: 'PH', col: INK2, read: 0.4 });
 }
 
-// Bahasa Indonesia in Pola Jawaban TWK (src/data/polaJawaban.ts): bi-ide-pokok (the opening question, answer D),
-// bi-simpulan (answer C) and bi-kalimat-efektif (answer D), with their ciri and jebakan, and POLA_SCORING.TWK.
+// Bahasa Indonesia in Pola Jawaban TWK (src/data/polaJawaban.ts): bi-ide-pokok (the opening question, answer C),
+// bi-simpulan (answer E) and bi-kalimat-efektif (answer A), with their ciri and jebakan, and POLA_SCORING.TWK.
 // The time is the page's suggestion for TWK with the default settings (Strategi umum in src/pages/Trik.tsx): 40 s a question.
 function buildPage() {
   SEED = 42;
   let p = PAN[0];
   // ── HOOK: the page's first example, word for word, then the title and the time
   chapter('Hook', 0);
-  t = soalTWK([['Sampah plastik sulit terurai dan mencemari laut. Ikan dan penyu sering memakan serpihannya.', 34, 'KB'],
-    ['Sebagian serpihan itu akhirnya masuk ke tubuh manusia melalui makanan laut.', 34, 'KB'],
-    ['Karena itu, pemakaian plastik sekali pakai perlu segera dikurangi.', 34, 'KB'],
+  t = soalTWK([['Serpihan plastik di laut termakan oleh ikan dan kerang, lalu berpindah ke tubuh manusia', 34, 'KB'],
+    ['melalui makanan laut. Penelitian bahkan menemukan partikel plastik dalam darah manusia.', 34, 'KB'],
+    ['Dengan demikian, sampah plastik di laut pada akhirnya kembali mengancam kesehatan manusia.', 34, 'KB'],
     ['Ide pokok paragraf tersebut adalah …', 34, 'KB']],
-  ['Ikan dan penyu memakan serpihan plastik.', 'Plastik sulit terurai di alam.', 'Manusia mengonsumsi makanan laut.',
-    'Pemakaian plastik sekali pakai perlu segera dikurangi.', 'Laut tercemar oleh sampah.'], 4.8);
+  ['Ikan dan kerang di laut memakan serpihan plastik.', 'Makanan laut tidak lagi aman untuk dikonsumsi manusia.',
+    'Plastik di laut berbalik mengancam kesehatan manusia.', 'Partikel plastik telah ditemukan dalam darah manusia.',
+    'Pembuangan sampah plastik ke laut harus segera dihentikan.'], 6.0);
   titleTWK('BAHASA INDONESIA');
 
   // ── KENALI: the forms of question and how they are scored
@@ -605,12 +606,12 @@ function buildPage() {
   move(2, t, 0.95); t += 0.6;
   p = PAN[2];
   t = panelBox(2, '3  CONTOH: SOAL TADI', t) + 0.1;
-  Wr('Kalimat 1 sampai 3 memberi alasan; kalimat 4,', p.x + 60, p.y + 108, 28, { f: 'KB', read: 0.1 });
-  Wr('diawali "Karena itu", menyimpulkan: paragraf induktif', p.x + 60, p.y + 148, 26, { f: 'PH', col: INK2, read: 0.4 });
-  rows(p, 214, 66, [[false, 'ikan dan penyu: rincian kalimat 2'], [false, 'plastik sulit terurai: rincian kalimat 1'],
-    [false, 'makanan laut: rincian kalimat 3'], [true, 'kalimat 4, simpulannya: ide pokok'], [false, 'laut tercemar: rincian kalimat 1']], 27);
+  Wr('Kalimat 1 dan 2 rincian; kalimat 3, "Dengan demikian",', p.x + 60, p.y + 108, 28, { f: 'KB', read: 0.1 });
+  Wr('menyimpulkan. Ide pokoknya ditulis dengan kata lain', p.x + 60, p.y + 148, 26, { f: 'PH', col: INK2, read: 0.4 });
+  rows(p, 214, 66, [[false, 'ikan dan kerang: rincian kalimat 1'], [false, 'makanan laut tidak aman: terlalu luas'],
+    [true, 'kalimat 3 dengan kata lain: ide pokok'], [false, 'plastik dalam darah: rincian kalimat 2'], [false, 'harus dihentikan: saran yang tidak ada di paragraf']], 27);
   cue('note2', t);
-  answerBox(p.x + 60, p.y + 540, 520, 70, 'jawaban: opsi D', 'opsi D', 32, t);
+  answerBox(p.x + 60, p.y + 540, 520, 70, 'jawaban: opsi C', 'opsi C', 32, t);
   key(t, p.x + 520, p.y + 320, 1.56); t += 2.4;
 
   // ── BENTUK LAIN: the conclusion of a text
@@ -622,10 +623,10 @@ function buildPage() {
     .forEach(([s, y]) => { t = bullet(p.x + 80, p.y + y - 9, t) + 0.03; Wr(s, p.x + 104, p.y + y, 28, { f: 'KB', read: 0.35 }); });
   Wr('Bacaan: sejak ada perpanjangan SIM daring, antrean berkurang hampir separuh;', p.x + 60, p.y + 214, 24, { f: 'PH', col: INK2, read: 0.1 });
   Wr('namun warga desa yang sinyalnya lemah masih harus datang langsung', p.x + 60, p.y + 248, 24, { f: 'PH', col: INK2, read: 0.4 });
-  rows(p, 310, 52, [[false, 'menghapus antrean: terlalu luas'], [false, 'tidak mau: alasannya sinyal, bukan kemauan'],
-    [true, 'mengurangi antrean, belum menjangkau semua warga'], [false, 'kantor ditutup: saran dari luar bacaan'], [false, 'sinyal di semua desa: terlalu luas']], 26);
+  rows(p, 310, 52, [[false, 'menyelesaikan antrean: terlalu luas, hanya berkurang'], [false, 'enggan, lebih percaya petugas: sebab dari luar bacaan'],
+    [false, 'sinyal lemah: benar, tetapi hanya kalimat kedua'], [false, 'warga kota lebih paham: sebab dari luar bacaan'], [true, 'mengurangi antrean, belum menjangkau semua warga']], 26);
   cue('note10', t);
-  answerBox(p.x + 60, p.y + 556, 480, 62, 'jawaban: opsi C', 'opsi C', 30, t);
+  answerBox(p.x + 60, p.y + 556, 480, 62, 'jawaban: opsi E', 'opsi E', 30, t);
   key(t, p.x + 520, p.y + 320, 1.56); t += 2.4;
 
   // ── BENTUK LAIN: the effective sentence
@@ -633,17 +634,17 @@ function buildPage() {
   move(4, t, 0.95); t += 0.6;
   p = PAN[4];
   t = panelBox(4, '5  BENTUK LAIN: KALIMAT EFEKTIF', t) + 0.1;
-  [['subjek dan predikat jelas; kata depan tidak mendahului subjek', 114], ['hemat: tanpa pleonasme, seperti "naik ke atas", "agar supaya"', 156], ['logis dan memakai bentuk baku', 198]]
+  [['subjek jelas; kata depan tidak mendahului subjek', 114], ['hemat: tanpa pleonasme, seperti "saling … satu sama lain"', 156], ['kata kerja langsung diikuti objek: "membahas anggaran"', 198]]
     .forEach(([s, y]) => { t = bullet(p.x + 80, p.y + y - 9, t) + 0.03; Wr(s, p.x + 104, p.y + y, 27, { f: 'KB', read: 0.35 }); });
-  rows(p, 270, 54, [[false, 'Para hadirin-hadirin …: kata ulang setelah "para"'], [false, 'Di dalam rapat itu membahas …: tidak bersubjek'],
-    [false, 'Kami sangat senang sekali …: pleonasme'], [true, 'Rapat itu membahas anggaran tahun depan.'], [false, 'Agar supaya tertib, …: pleonasme']], 27);
+  rows(p, 270, 54, [[true, 'Rapat itu membahas rencana anggaran untuk tahun depan.'], [false, 'Dalam rapat itu membahas …: tidak bersubjek'],
+    [false, '… membahas tentang …: kata depan yang tidak perlu'], [false, 'Bagi seluruh peserta … diharapkan …: tidak bersubjek'], [false, '… saling … satu sama lain: pleonasme']], 27);
   cue('note11', t);
-  answerBox(p.x + 60, p.y + 534, 480, 66, 'jawaban: opsi D', 'opsi D', 30, t);
+  answerBox(p.x + 60, p.y + 534, 480, 66, 'jawaban: opsi A', 'opsi A', 30, t);
   key(t, p.x + 520, p.y + 320, 1.56); t += 2.4;
 
   // ── JEBAKAN + PENUTUP
-  jebakanPenutup([['kalimat pertama, padahal paragrafnya induktif', 'cek penanda "jadi", "karena itu" di akhir'], ['simpulan terlalu luas: "selalu", "semua"', 'atau saran yang tidak ada di bacaan'],
-    ['kalimat panjang yang terdengar resmi', 'tetapi tidak bersubjek']], 'Latihan 10 soal Bahasa Indonesia');
+  jebakanPenutup([['detail yang benar, tetapi bukan inti', 'atau simpulan yang lebih luas dari paragraf'], ['benar, tetapi hanya dari satu kalimat', 'simpulan harus didukung seluruh bacaan'],
+    ['terdengar resmi, tetapi tidak bersubjek', '"Dalam …", "Bagi …" di awal kalimat']], 'Latihan 10 soal Bahasa Indonesia');
   return pullBack();
 }
 

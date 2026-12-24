@@ -325,9 +325,9 @@ function warn(cx, cy, s, t0) {
 }
 
 // ================= THE PAGE =================
-// World = the finished page, 3440×2040 (question card on top) (seen whole at the end). Six panels in a snake: 1 2 3 / 6 5 4.
+// World = the finished page, 3440×2110 (question card on top) (seen whole at the end). Six panels in a snake: 1 2 3 / 6 5 4.
 // The page is written with a time cursor t; every text then leaves reading time before the next one starts.
-const PW = 1040, PHh = 640, PX = [80, 1200, 2320], PY = [660, 1380];   // the question card sits above the panels
+const PW = 1040, PHh = 640, PX = [80, 1200, 2320], PY = [730, 1450];   // the question card sits above the panels (four lines of text)
 const PAN = [[0, 0], [1, 0], [2, 0], [2, 1], [1, 1], [0, 1]].map(([c, r]) => ({ x: PX[c], y: PY[r] }));
 const CAM = [], CHAPTERS = [];
 const key = (tt, x, y, z, e) => CAM.push([+tt.toFixed(3), x, y, z, e]);
@@ -515,10 +515,10 @@ function scoring(p) {   // POLA_SCORING.TWK, at the foot of panel 1
   t = cross(p.x + 92, p.y + 552, t, 0.8) + 0.04;
   Wr('jawaban lain dan soal kosong bernilai 0', p.x + 130, p.y + 562, 30, { f: 'KB', read: 0.4 });
 }
-function steps(p, S) {   // numbered steps down the panel, joined by a dashed line
-  INK_(line(p.x + 92, p.y + 216, p.x + 92, p.y + 216 + (S.length - 1) * 108), { w: 2, amp: 0.4, passes: 1, col: INK2, dash: [8, 7] }, t, 0.3);
+function steps(p, S, y0 = 216, dy = 108) {   // numbered steps down the panel, joined by a dashed line
+  INK_(line(p.x + 92, p.y + y0, p.x + 92, p.y + y0 + (S.length - 1) * dy), { w: 2, amp: 0.4, passes: 1, col: INK2, dash: [8, 7] }, t, 0.3);
   S.forEach(([a, b], k) => {
-    const y = p.y + 216 + k * 108;
+    const y = p.y + y0 + k * dy;
     t = numCircle(p.x + 92, y, k + 1, t) + 0.04;
     Wr(a, p.x + 136, y + 12, 34, { f: 'KB', read: 0.15 });
     Wr(b, p.x + 136, y + 50, 28, { f: 'PH', col: INK2, read: 0.5 });
@@ -548,10 +548,10 @@ function jebakanPenutup(J, latihan) {   // panel 6: three traps, then the time a
   swash(dx0 + 80, dx0 + 80 + tw(latihan, 30, 'PH'), p.y + 581, 26, t); t += 0.3;
   key(t, p.x + 520, p.y + 320, 1.58); t += 2.4;
 }
-function pullBack() {   // the whole page
-  const p = PAN[5];
+function pullBack() {   // the whole page, from the question card to the foot of the panels
+  const p = PAN[5], cy = (PY[1] + PHh + 40) / 2;
   key(t, p.x + 520, p.y + 320, 1.58); cue('pull', t);
-  key(t + 1.8, 1720, 1040, 0.5); key(t + 5.2, 1720, 1040, 0.515);
+  key(t + 1.8, 1720, cy, 0.5); key(t + 5.2, 1720, cy, 0.515);
   cue('done', t + 1.8);
   return t + 5.2;
 }
@@ -567,23 +567,29 @@ function stepBox(x, y, w, a, b) {   // a step of a procedure: a word and what it
   Wr(b, x + w / 2, y + 88, 24, { f: 'PH', align: 'center', col: INK2, read: 0.3 });
 }
 
-// Bela Negara in Pola Jawaban TWK (src/data/polaJawaban.ts): bn-nilai-dasar (the opening question, answer A) and
-// bn-nonmiliter (answer D), with their ciri and jebakan, and POLA_SCORING.TWK. No law numbers on screen (the grid's rule).
+// Bela Negara in Pola Jawaban TWK (src/data/polaJawaban.ts): bn-nilai-dasar (the opening question, answer D) and
+// bn-nonmiliter (answer A), with their ciri and jebakan, and POLA_SCORING.TWK. No law numbers on screen (the grid's rule).
 // The time is the page's suggestion for TWK with the default settings (Strategi umum in src/pages/Trik.tsx): 40 s a question.
 function buildPage() {
   SEED = 42;
   let p = PAN[0];
   // ── HOOK: the page's first example, word for word, then the title and the time
   chapter('Hook', 0);
-  t = soalTWK([['Contoh sikap "rela berkorban untuk bangsa dan negara"', 34, 'KB'], ['yang paling sesuai bagi seorang ASN adalah …', 34, 'KB']],
-    ['Bersedia ditempatkan di daerah terpencil untuk memberi layanan publik.', 'Mengikuti latihan militer setiap akhir pekan.',
-      'Menolak mutasi agar tetap dekat keluarga.', 'Mengkritik kebijakan pemerintah di media sosial.', 'Menyumbang kepada partai politik pilihannya.'], 5.0);
+  t = soalTWK([['Masa wajib seorang dokter ASN di puskesmas pulau terluar telah selesai. Ia mendapat tawaran', 34, 'KB'],
+    ['bekerja di rumah sakit kota dengan penghasilan dua kali lipat, tetapi memilih tetap bertugas', 34, 'KB'],
+    ['di pulau itu karena belum ada dokter pengganti.', 34, 'KB'],
+    ['Nilai dasar bela negara yang paling tercermin dari sikapnya adalah …', 34, 'KB']],
+  ['Cinta tanah air, karena ia memilih tetap bertugas di wilayah terluar negara.',
+    'Kemampuan awal bela negara, karena ia sanggup bekerja di daerah yang serba terbatas.',
+    'Sadar berbangsa dan bernegara, karena ia menjalankan kewajibannya sebagai ASN.',
+    'Rela berkorban, karena ia mendahulukan tugas negara di atas kepentingan pribadinya.',
+    'Setia pada Pancasila, karena ia mewujudkan keadilan sosial bagi warga pulau terluar.'], 7.8);
   titleTWK('BELA NEGARA');
 
   // ── KENALI: the form of question and how it is scored
   t = panelBox(0, '1  KENALI', t) + 0.1;
-  Wr('Soal sikap: contoh bela negara yang paling', p.x + 60, p.y + 120, 32, { f: 'KB', read: 0.1 });
-  Wr('sesuai bagi ASN, atau tindakan pertamanya', p.x + 60, p.y + 166, 32, { f: 'KB', read: 0.4 });
+  Wr('Soal sikap: nilai yang paling tercermin,', p.x + 60, p.y + 120, 32, { f: 'KB', read: 0.1 });
+  Wr('atau tindakan pertama yang paling tepat', p.x + 60, p.y + 166, 32, { f: 'KB', read: 0.4 });
   Wr('Dua bentuk soal di kisi-kisi:', p.x + 60, p.y + 246, 30, { f: 'KB', read: 0.2 });
   [['nilai dasar bela negara sehari-hari', 296], ['ancaman nonmiliter: siber, narkoba, bencana', 342]].forEach(([s, y]) => { t = bullet(p.x + 80, p.y + y - 9, t) + 0.03; Wr(s, p.x + 104, p.y + y, 28, { f: 'PH', read: 0.3 }); });
   cue('note0', t);
@@ -602,24 +608,23 @@ function buildPage() {
   NV.forEach((s, k) => {
     const x = k < 3 ? p.x + 92 : p.x + 580, y = p.y + 300 + (k % 3) * 66;
     t = numCircle(x, y - 10, k + 1, t, 20) + 0.03;
-    if (k === 3) { swash(x + 40, x + 40 + tw(s, 30, 'KB'), y - 9, 28, t); t += 0.2; }
-    Wr(s, x + 40, y, k === 3 ? 30 : 28, { f: k === 3 ? 'KB' : 'PH', read: 0.3 });
+    Wr(s, x + 40, y, 28, { f: 'PH', read: 0.3 });
   });
   cue('note1', t);
-  answerBox(p.x + 60, p.y + 530, 640, 72, 'soal tadi: nilai rela berkorban', 'rela berkorban', 30, t);
-  key(t, p.x + 520, p.y + 320, 1.56); t += 2.4;
+  answerBox(p.x + 60, p.y + 530, 720, 72, 'yang paling tercermin: cari detail penentunya', 'detail penentunya', 30, t);
+  key(t, p.x + 520, p.y + 320, 1.56); t += 2.9;
 
   // ── CIRI JAWABAN: the opening question, option by option
   fatArrowDir(PAN[1].x + PW + 12, PAN[1].y + 320, PAN[2].x - 12, PAN[2].y + 320, t, { d: 0.35 });
   move(2, t, 0.95); t += 0.6;
   p = PAN[2];
   t = panelBox(2, '3  CONTOH: SOAL TADI', t) + 0.1;
-  Wr('Kuncinya: berkorban untuk negara lewat profesi ASN', p.x + 60, p.y + 110, 28, { f: 'KB', read: 0.4 });
-  rows(p, 180, 68, [[true, 'daerah terpencil: kepentingan negara didahulukan'], [false, 'latihan militer tiap akhir pekan: bukan kewajiban ASN'],
-    [false, 'menolak mutasi: mendahulukan diri sendiri'], [false, 'mengkritik di media sosial: bukan pengorbanan'],
-    [false, 'menyumbang ke partai: bahkan melanggar netralitas']]);
+  Wr('Detail penentu: melepas penghasilan dua kali lipat', p.x + 60, p.y + 110, 28, { f: 'KB', read: 0.4 });
+  rows(p, 180, 68, [[false, 'cinta tanah air: tempat tugas bukan inti sikapnya'], [false, 'kemampuan awal: soal kesiapan diri, bukan pilihannya'],
+    [false, 'menjalankan kewajiban: masa wajibnya sudah selesai'], [true, 'rela berkorban: kepentingan pribadi dilepas'],
+    [false, 'setia pada Pancasila: manfaatnya bukan inti sikapnya']]);
   cue('note2', t);
-  answerBox(p.x + 60, p.y + 540, 520, 70, 'jawaban: opsi A', 'opsi A', 32, t);
+  answerBox(p.x + 60, p.y + 540, 520, 70, 'jawaban: opsi D', 'opsi D', 32, t);
   key(t, p.x + 520, p.y + 320, 1.56); t += 2.4;
 
   // ── BENTUK LAIN: non-military threats
@@ -646,18 +651,18 @@ function buildPage() {
   move(4, t, 0.95); t += 0.6;
   p = PAN[4];
   t = panelBox(4, '5  CONTOH: AKUN KANTOR DIRETAS', t) + 0.1;
-  Wr('Akun media sosial kantor diretas, menyebarkan', p.x + 60, p.y + 108, 28, { f: 'KB', read: 0.1 });
-  Wr('propaganda separatis. Tindakan pertama yang paling tepat?', p.x + 60, p.y + 148, 26, { f: 'PH', col: INK2, read: 0.4 });
-  rows(p, 214, 66, [[false, 'menghapus akun: buktinya ikut hilang'], [false, 'membalas tiap unggahan: peretasan tidak berhenti'],
-    [false, 'mengumumkan di akun pribadi: peretasan tidak berhenti'], [true, 'lapor ke pengelola TI dan atasan, bukti disimpan'],
-    [false, 'membiarkan, "bukan tugas saya": pasif']], 27);
+  Wr('Pukul 22.00 akun kantor diretas, menyebarkan propaganda', p.x + 60, p.y + 108, 28, { f: 'KB', read: 0.1 });
+  Wr('separatis; Anda masih bisa masuk. Tindakan pertama yang paling tepat?', p.x + 60, p.y + 148, 26, { f: 'PH', col: INK2, read: 0.4 });
+  rows(p, 214, 66, [[true, 'simpan bukti, segera lapor ke tim TI dan atasan'], [false, 'hapus unggahan: bukti hilang, peretas tetap masuk'],
+    [false, 'klarifikasi di akun pribadi: diumumkan sebelum ditangani'], [false, 'lapor sebagai akun palsu: akun resmi ikut hilang'],
+    [false, 'balas dengan bantahan: propagandanya makin ramai']], 27);
   cue('note11', t);
-  answerBox(p.x + 60, p.y + 540, 520, 70, 'jawaban: opsi D', 'opsi D', 32, t);
+  answerBox(p.x + 60, p.y + 540, 520, 70, 'jawaban: opsi A', 'opsi A', 32, t);
   key(t, p.x + 520, p.y + 320, 1.56); t += 2.4;
 
   // ── JEBAKAN + PENUTUP
-  jebakanPenutup([['bela negara hanya mengangkat senjata', 'bela negara juga lewat profesi'], ['tampak heroik, tetapi di luar hukum', 'misalnya bertindak sendiri di luar wewenang'],
-    ['mengumumkan ke publik sebelum ditangani', 'masalahnya belum berhenti']], 'Latihan 10 soal Bela Negara');
+  jebakanPenutup([['nilai yang juga tampak di soal', 'bukan yang paling tercermin dari detailnya'], ['menghapus unggahan peretas', 'buktinya hilang, peretasnya tetap masuk'],
+    ['bertindak sendiri di luar wewenang', 'misalnya melaporkan akun resmi sebagai palsu']], 'Latihan 10 soal Bela Negara');
   return pullBack();
 }
 

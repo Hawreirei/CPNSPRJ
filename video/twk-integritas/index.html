@@ -515,10 +515,10 @@ function scoring(p) {   // POLA_SCORING.TWK, at the foot of panel 1
   t = cross(p.x + 92, p.y + 552, t, 0.8) + 0.04;
   Wr('jawaban lain dan soal kosong bernilai 0', p.x + 130, p.y + 562, 30, { f: 'KB', read: 0.4 });
 }
-function steps(p, S) {   // numbered steps down the panel, joined by a dashed line
-  INK_(line(p.x + 92, p.y + 216, p.x + 92, p.y + 216 + (S.length - 1) * 108), { w: 2, amp: 0.4, passes: 1, col: INK2, dash: [8, 7] }, t, 0.3);
+function steps(p, S, y0 = 216, dy = 108) {   // numbered steps down the panel, joined by a dashed line
+  INK_(line(p.x + 92, p.y + y0, p.x + 92, p.y + y0 + (S.length - 1) * dy), { w: 2, amp: 0.4, passes: 1, col: INK2, dash: [8, 7] }, t, 0.3);
   S.forEach(([a, b], k) => {
-    const y = p.y + 216 + k * 108;
+    const y = p.y + y0 + k * dy;
     t = numCircle(p.x + 92, y, k + 1, t) + 0.04;
     Wr(a, p.x + 136, y + 12, 34, { f: 'KB', read: 0.15 });
     Wr(b, p.x + 136, y + 50, 28, { f: 'PH', col: INK2, read: 0.5 });
@@ -548,10 +548,10 @@ function jebakanPenutup(J, latihan) {   // panel 6: three traps, then the time a
   swash(dx0 + 80, dx0 + 80 + tw(latihan, 30, 'PH'), p.y + 581, 26, t); t += 0.3;
   key(t, p.x + 520, p.y + 320, 1.58); t += 2.4;
 }
-function pullBack() {   // the whole page
-  const p = PAN[5];
+function pullBack() {   // the whole page, from the question card to the foot of the panels
+  const p = PAN[5], cy = (PY[1] + PHh + 40) / 2;
   key(t, p.x + 520, p.y + 320, 1.58); cue('pull', t);
-  key(t + 1.8, 1720, 1040, 0.5); key(t + 5.2, 1720, 1040, 0.515);
+  key(t + 1.8, 1720, cy, 0.5); key(t + 5.2, 1720, cy, 0.515);
   cue('done', t + 1.8);
   return t + 5.2;
 }
@@ -571,7 +571,7 @@ function eye(cx, cy, s, open) {   // an open eye (watched) or a closed one (not 
   for (const u of [-0.6, -0.2, 0.2, 0.6]) { const x = cx + u * 50 * s, y = cy + 28.5 * s * (1 - u * u); INK_(line(x, y, x + u * 8 * s, y + 16 * s), { w: 2.4, amp: 0.2, passes: 1 }, t, 0.04); t += 0.04; }
 }
 
-// Integritas in Pola Jawaban TWK (src/data/polaJawaban.ts): int-gratifikasi (the opening question, answer B) and
+// Integritas in Pola Jawaban TWK (src/data/polaJawaban.ts): int-gratifikasi (the opening question, answer C) and
 // int-jujur (answer E), with their ciri and jebakan, and POLA_SCORING.TWK. The time is the page's suggestion for
 // TWK with the default settings (Strategi umum in src/pages/Trik.tsx): 40 seconds a question.
 function buildPage() {
@@ -579,13 +579,14 @@ function buildPage() {
   let p = PAN[0];
   // ── HOOK: the page's first example, word for word, then the title and the time
   chapter('Hook', 0);
-  t = soalTWK([['Seorang pegawai bagian pengadaan menerima parsel bernilai tinggi', 34, 'KB'],
-    ['dari rekanan yang sedang mengikuti lelang di kantornya.', 34, 'KB'],
-    ['Tindakan yang paling tepat adalah …', 34, 'KB']],
-  ['Menerimanya karena diberikan saat hari raya.',
-    'Menolak dengan santun, dan bila sudah terlanjur diterima, melaporkannya kepada KPK melalui unit pengendalian gratifikasi.',
-    'Menerima lalu membagikannya kepada rekan kerja.', 'Menerima asalkan penilaian lelang tetap objektif.',
-    'Mengembalikannya dan meminta rekanan memberi dalam bentuk lain.'], 6.4);
+  t = soalTWK([['Dua hari setelah pemenang lelang diumumkan, seorang pegawai bagian pengadaan menerima', 34, 'KB'],
+    ['kiriman jam tangan seharga sekitar Rp800 ribu dari rekanan yang menang, dengan kartu', 34, 'KB'],
+    ['bertuliskan "ucapan terima kasih". Tindakan yang paling tepat adalah …', 34, 'KB']],
+  ['Menerimanya, karena lelang sudah selesai sehingga pemberian itu tidak lagi memengaruhi keputusan.',
+    'Menyerahkan jam itu kepada bagian umum agar dicatat sebagai barang milik kantor, bukan pribadi.',
+    'Melaporkan penerimaan jam itu kepada KPK paling lambat 30 hari kerja sejak jam itu diterima.',
+    'Menyimpan jam itu tanpa dipakai sambil menunggu arahan atasan tentang perlu tidaknya dilaporkan.',
+    'Menerimanya, karena nilainya di bawah Rp1 juta, batas pemberian yang tidak wajib dilaporkan.'], 8.6);
   titleTWK('INTEGRITAS');
 
   // ── KENALI: the form of question and how it is scored
@@ -605,7 +606,7 @@ function buildPage() {
   t = panelBox(1, '2  CIRI JAWABAN TERBAIK', t) + 0.1;
   Wr('Gratifikasi dan konflik kepentingan:', p.x + 60, p.y + 112, 30, { f: 'KB', read: 0.1 });
   Wr('pemberian yang berhubungan dengan jabatan', p.x + 60, p.y + 152, 28, { f: 'PH', col: INK2, read: 0.3 });
-  steps(p, [['Tolak dengan santun', 'walau "tidak meminta"'], ['Terlanjur diterima: laporkan', 'kepada KPK, paling lambat 30 hari kerja'], ['Pisahkan urusan pribadi', 'dari tugas']]);
+  steps(p, [['Tolak dengan santun', 'walau "hanya ucapan terima kasih"'], ['Terlanjur diterima: laporkan', 'kepada KPK, paling lambat 30 hari kerja'], ['KPK yang menetapkan statusnya', 'bukan kantor, bukan atasan']]);
   cue('note1', t);
   answerBox(p.x + 60, p.y + 530, 600, 72, 'tolak, atau laporkan ke KPK', 'laporkan ke KPK', 30, t);
   key(t, p.x + 520, p.y + 320, 1.56); t += 2.4;
@@ -615,12 +616,12 @@ function buildPage() {
   move(2, t, 0.95); t += 0.6;
   p = PAN[2];
   t = panelBox(2, '3  CONTOH: SOAL TADI', t) + 0.1;
-  Wr('Kuncinya: parsel dari peserta lelang jelas terkait jabatan', p.x + 60, p.y + 110, 28, { f: 'KB', read: 0.4 });
-  rows(p, 180, 68, [[false, 'hari raya: tetap gratifikasi bila terkait jabatan'], [true, 'menolak, atau melaporkan ke KPK'],
-    [false, 'dibagikan ke rekan: pelanggarannya tidak hilang'], [false, '"asal objektif": konflik kepentingan sudah terjadi'],
-    [false, 'minta bentuk lain: pemberiannya hanya dialihkan']]);
+  Wr('Kuncinya: jam dari rekanan pemenang lelang terkait jabatan', p.x + 60, p.y + 110, 28, { f: 'KB', read: 0.4 });
+  rows(p, 180, 68, [[false, 'lelang sudah selesai: tetap gratifikasi, bisa jadi imbalan'], [false, 'diserahkan ke kantor: statusnya ditetapkan KPK'],
+    [true, 'lapor ke KPK paling lambat 30 hari kerja'], [false, 'menunggu arahan atasan: tenggatnya bisa terlewat'],
+    [false, 'di bawah Rp1 juta: batas itu bila tidak terkait jabatan']]);
   cue('note2', t);
-  answerBox(p.x + 60, p.y + 540, 520, 70, 'jawaban: opsi B', 'opsi B', 32, t);
+  answerBox(p.x + 60, p.y + 540, 520, 70, 'jawaban: opsi C', 'opsi C', 32, t);
   key(t, p.x + 520, p.y + 320, 1.56); t += 2.4;
 
   // ── BENTUK LAIN: honest when no one is watching
@@ -629,7 +630,7 @@ function buildPage() {
   p = PAN[3]; chapter('Bentuk lain', t);
   t = panelBox(3, '4  BENTUK LAIN: JUJUR & KONSISTEN', t) + 0.1;
   Wr('Ciri jawaban terbaik:', p.x + 60, p.y + 112, 30, { f: 'KB', read: 0.1 });
-  [['jujur, meski merugikan diri sendiri', 162], ['mengakui dan memperbaiki kesalahan', 208], ['sama antara kata dan perbuatan, diawasi atau tidak', 254]]
+  [['jujur, meski merugikan diri atau tidak enak kepada rekan', 162], ['mengakui dan memperbaiki kesalahan', 208], ['sama antara kata dan perbuatan, diawasi atau tidak', 254]]
     .forEach(([s, y]) => { t = bullet(p.x + 80, p.y + y - 9, t) + 0.03; Wr(s, p.x + 104, p.y + y, 28, { f: 'PH', read: 0.35 }); });
   Wr('diawasi', p.x + 290, p.y + 350, 28, { f: 'KB', align: 'center', read: 0.1 });
   eye(p.x + 290, p.y + 420, 1.1, true);
@@ -646,19 +647,19 @@ function buildPage() {
   fatArrowDir(PAN[3].x - 12, PAN[3].y + 320, PAN[4].x + PW + 12, PAN[4].y + 320, t, { d: 0.35 });
   move(4, t, 0.95); t += 0.6;
   p = PAN[4];
-  t = panelBox(4, '5  CONTOH: LAPORAN PERJALANAN DINAS', t) + 0.1;
-  Wr('Tiket pulang lebih murah daripada pagu anggaran;', p.x + 60, p.y + 108, 28, { f: 'KB', read: 0.1 });
-  Wr('rekan menyarankan dicatat sesuai pagu "seperti biasanya"', p.x + 60, p.y + 148, 26, { f: 'PH', col: INK2, read: 0.4 });
-  rows(p, 214, 66, [[false, 'ikut kebiasaan: tetap memalsukan laporan'], [false, 'catat sesuai pagu, lalu sumbangkan: tetap memalsukan'],
-    [false, 'serahkan ke atasan: menghindari keputusan yang jelas'], [false, 'tidak mengajukan sama sekali: tidak tertib administrasi'],
-    [true, 'biaya sebenarnya, dengan bukti asli']], 27);
+  t = panelBox(4, '5  CONTOH: SISA UANG PERJALANAN DINAS', t) + 0.1;
+  Wr('Tiket pulang Rp400 ribu lebih murah daripada pagu;', p.x + 60, p.y + 108, 28, { f: 'KB', read: 0.1 });
+  Wr('rekan menyarankan dicatat sesuai pagu, selisihnya untuk konsumsi rapat', p.x + 60, p.y + 148, 26, { f: 'PH', col: INK2, read: 0.4 });
+  rows(p, 214, 66, [[false, 'sesuai pagu "untuk tim": tetap mencatat lebih'], [false, 'laporan jujur, sisa uang untuk konsumsi: disalahgunakan'],
+    [false, 'diserahkan ke bendahara: melempar tanggung jawab'], [false, 'sesuai pagu dengan keterangan: laporannya tetap tidak benar'],
+    [true, 'sesuai tiket, sisa uang muka dikembalikan ke kas']], 27);
   cue('note11', t);
   answerBox(p.x + 60, p.y + 540, 520, 70, 'jawaban: opsi E', 'opsi E', 32, t);
   key(t, p.x + 520, p.y + 320, 1.56); t += 2.4;
 
   // ── JEBAKAN + PENUTUP
-  jebakanPenutup([['"sudah biasa", "semua orang melakukannya"', 'kebiasaan salah tetap salah'], ['menerima lalu membagikannya ke rekan', 'pelanggarannya tidak terhapus'],
-    ['niat baik yang menutupi cara curang', 'misalnya menyumbangkan uang hasil mark-up']], 'Latihan 10 soal Integritas');
+  jebakanPenutup([['"lelangnya sudah selesai"', 'pemberian terkait jabatan tetap gratifikasi'], ['"sudah biasa", "untuk kepentingan tim"', 'kebiasaan salah tetap salah'],
+    ['laporan jujur, tetapi sisanya dipakai', 'uang negara untuk keperluan yang tidak dianggarkan']], 'Latihan 10 soal Integritas');
   return pullBack();
 }
 

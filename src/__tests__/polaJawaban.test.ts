@@ -48,6 +48,18 @@ describe('Pola Jawaban TWK & TKP', () => {
     for (const s of ['TWK', 'TKP'] as const) expect(new Set(POLA_JAWABAN.filter((e) => e.subtest === s).map((e) => e.example.answer)).size, s).toBeGreaterThanOrEqual(4);
   });
 
+  it('cannot be answered in TWK by picking the longest option: five options of about the same length, the answer never the longest', () => {
+    // #user feedback: "pengecoh jawabannya sangat mudah tertebak, pasti yang paling panjang".
+    for (const e of POLA_JAWABAN.filter((x) => x.subtest === 'TWK')) {
+      const len = e.example.options.map((o) => o.text.length);
+      const key = len[e.example.options.findIndex((o) => o.label === e.example.answer)];
+      expect(Math.max(...len) / Math.min(...len), `${e.id}: lengths ${len.join(', ')}`).toBeLessThanOrEqual(1.2);
+      expect(key, `${e.id}: the answer is the longest option`).toBeLessThan(Math.max(...len));
+      // Every wrong option is named, with its reason, in the explanation.
+      for (const o of e.example.options) expect(e.example.why, `${e.id}: option ${o.label}`).toMatch(new RegExp(`\\b${o.label}\\b`));
+    }
+  });
+
   it('is linked from every TWK and TKP sub-material of Kisi-kisi SKD, at one of its topics', () => {
     for (const m of MATERI_SKD.filter((x) => x.subtest !== 'TIU')) {
       expect(m.links?.pola, m.id).toBeTruthy();

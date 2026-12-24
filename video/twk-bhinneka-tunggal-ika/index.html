@@ -325,9 +325,9 @@ function warn(cx, cy, s, t0) {
 }
 
 // ================= THE PAGE =================
-// World = the finished page, 3440×2040 (question card on top) (seen whole at the end). Six panels in a snake: 1 2 3 / 6 5 4.
+// World = the finished page, 3440×2110 (question card on top) (seen whole at the end). Six panels in a snake: 1 2 3 / 6 5 4.
 // The page is written with a time cursor t; every text then leaves reading time before the next one starts.
-const PW = 1040, PHh = 640, PX = [80, 1200, 2320], PY = [660, 1380];   // the question card sits above the panels
+const PW = 1040, PHh = 640, PX = [80, 1200, 2320], PY = [730, 1450];   // the question card sits above the panels (four lines of text)
 const PAN = [[0, 0], [1, 0], [2, 0], [2, 1], [1, 1], [0, 1]].map(([c, r]) => ({ x: PX[c], y: PY[r] }));
 const CAM = [], CHAPTERS = [];
 const key = (tt, x, y, z, e) => CAM.push([+tt.toFixed(3), x, y, z, e]);
@@ -564,20 +564,23 @@ function bubble(x, y, w, h, s, ok) {   // a speech bubble: what gets heard, cros
   t = (ok ? check : cross)(x + w + 36, y + h / 2, t, 0.9) + 0.06;
 }
 
-// Bhinneka Tunggal Ika in Pola Jawaban TWK (src/data/polaJawaban.ts): bti-toleransi (the opening question, answer C) and
-// bti-kerja (answer E), with their ciri and jebakan, and POLA_SCORING.TWK. The time is the page's suggestion for
+// Bhinneka Tunggal Ika in Pola Jawaban TWK (src/data/polaJawaban.ts): bti-toleransi (the opening question, answer E) and
+// bti-kerja (answer B), with their ciri and jebakan, and POLA_SCORING.TWK. The time is the page's suggestion for
 // TWK with the default settings (Strategi umum in src/pages/Trik.tsx): 40 seconds a question.
 function buildPage() {
   SEED = 42;
   let p = PAN[0];
   // ── HOOK: the page's first example, word for word, then the title and the time
   chapter('Hook', 0);
-  t = soalTWK([['Panitia lomba 17 Agustus di lingkungan Anda menjadwalkan acara', 34, 'KB'],
-    ['pada Minggu pagi, saat sebagian warga beribadah.', 34, 'KB'],
-    ['Sikap yang paling tepat adalah …', 34, 'KB']],
-  ['Tetap menjalankan jadwal karena sudah disepakati mayoritas.', 'Meminta warga yang beribadah tidak usah ikut.',
-    'Mengusulkan agar jadwal digeser ke waktu yang memungkinkan semua warga ikut.', 'Membatalkan seluruh lomba.',
-    'Ikut beribadah bersama mereka agar kompak.'], 5.4);
+  t = soalTWK([['Panitia lomba 17 Agustus di lingkungan Anda menjadwalkan acara puncak pada Minggu', 34, 'KB'],
+    ['pukul 07.00 sampai 11.00, padahal sebagian warga beribadah di gereja hingga pukul 10.00.', 34, 'KB'],
+    ['Lapangan desa hanya bisa dipakai pada hari Minggu.', 34, 'KB'],
+    ['Sebagai anggota panitia, sikap yang paling tepat adalah …', 34, 'KB']],
+  ['Mengusulkan pemungutan suara agar jadwal acara puncak ditentukan oleh pilihan terbanyak warga.',
+    'Mengusulkan acara tetap pagi, lalu panitia merekam lomba untuk warga yang sedang beribadah.',
+    'Mengusulkan acara dipindah ke hari Sabtu di halaman sekolah walaupun izinnya belum diurus.',
+    'Mengusulkan warga yang beribadah mendapat giliran lomba paling akhir agar tetap bisa menyusul.',
+    'Mengusulkan acara puncak dimulai Minggu siang, setelah ibadah selesai, agar semua warga ikut.'], 8.4);
   titleTWK('BHINNEKA TUNGGAL IKA');
 
   // ── KENALI: the form of question and how it is scored
@@ -597,9 +600,9 @@ function buildPage() {
   t = panelBox(1, '2  CIRI JAWABAN TERBAIK', t) + 0.1;
   Wr('Toleransi antarumat beragama:', p.x + 60, p.y + 112, 30, { f: 'KB', read: 0.1 });
   Wr('jawaban terbaik memenuhi keduanya', p.x + 60, p.y + 152, 28, { f: 'PH', col: INK2, read: 0.3 });
-  steps(p, [['Hormati ibadah', 'beri kesempatan beribadah, tanpa mencampuri keyakinan'], ['Cari jalan tengah', 'yang melibatkan semua pihak']], 236, 128);
+  steps(p, [['Hormati ibadah', 'beri kesempatan beribadah, tanpa mencampuri keyakinan'], ['Cari jalan tengah', 'semua ikut sepenuhnya, bukan sebagian, dan tetap dalam aturan']], 236, 128);
   cue('note1', t);
-  answerBox(p.x + 60, p.y + 470, 660, 76, 'ibadah dihormati, semua tetap ikut', 'semua tetap ikut', 30, t);
+  answerBox(p.x + 60, p.y + 470, 700, 76, 'ibadah dihormati, semua ikut sejak awal', 'semua ikut sejak awal', 30, t);
   key(t, p.x + 520, p.y + 320, 1.56); t += 2.4;
 
   // ── CIRI JAWABAN: the opening question, option by option
@@ -607,12 +610,12 @@ function buildPage() {
   move(2, t, 0.95); t += 0.6;
   p = PAN[2];
   t = panelBox(2, '3  CONTOH: SOAL TADI', t) + 0.1;
-  Wr('Kuncinya: ibadah dihormati dan kebersamaan terjaga', p.x + 60, p.y + 110, 28, { f: 'KB', read: 0.4 });
-  rows(p, 180, 68, [[false, '"sudah disepakati mayoritas": menyingkirkan warga'], [false, 'yang beribadah tidak usah ikut: menyingkirkan'],
-    [true, 'jadwal digeser: ibadah dihormati, semua ikut'], [false, 'membatalkan seluruh lomba: berlebihan'],
-    [false, 'ikut beribadah agar kompak: mencampuri keyakinan']]);
+  Wr('Kuncinya: ibadah sampai pukul 10.00, lapangan hanya Minggu', p.x + 60, p.y + 110, 28, { f: 'KB', read: 0.4 });
+  rows(p, 180, 68, [[false, 'suara terbanyak: bisa menyingkirkan yang beribadah'], [false, 'tetap pagi, direkam: mereka hanya menonton'],
+    [false, 'Sabtu di sekolah tanpa izin: melanggar aturan'], [false, 'giliran paling akhir: hanya ikut sebagian'],
+    [true, 'Minggu siang, setelah ibadah: semua ikut sejak awal']]);
   cue('note2', t);
-  answerBox(p.x + 60, p.y + 540, 520, 70, 'jawaban: opsi C', 'opsi C', 32, t);
+  answerBox(p.x + 60, p.y + 540, 520, 70, 'jawaban: opsi E', 'opsi E', 32, t);
   key(t, p.x + 520, p.y + 320, 1.56); t += 2.4;
 
   // ── BENTUK LAIN: diversity at work
@@ -637,18 +640,18 @@ function buildPage() {
   move(4, t, 0.95); t += 0.6;
   p = PAN[4];
   t = panelBox(4, '5  CONTOH: LOGAT REKAN BARU', t) + 0.1;
-  Wr('Rekan baru dari daerah lain sering ditertawakan', p.x + 60, p.y + 108, 28, { f: 'KB', read: 0.1 });
-  Wr('karena logatnya, setiap kali berbicara dalam rapat', p.x + 60, p.y + 148, 26, { f: 'PH', col: INK2, read: 0.4 });
-  rows(p, 214, 66, [[false, 'ikut tertawa agar tidak tegang: merendahkan'], [false, 'menyarankan mengubah logat: merendahkan'],
-    [false, 'diam, bukan urusan Anda: membiarkan'], [false, 'melaporkan semua rekan: berlebihan sebelum ditegur langsung'],
-    [true, 'ingatkan dengan baik, tanggapi isi pendapatnya']], 27);
+  Wr('Rekan baru ditertawakan karena logatnya; ia ikut', p.x + 60, p.y + 108, 28, { f: 'KB', read: 0.1 });
+  Wr('tersenyum, tetapi belakangan jarang menyampaikan pendapat', p.x + 60, p.y + 148, 26, { f: 'PH', col: INK2, read: 0.4 });
+  rows(p, 214, 66, [[false, 'berlatih logat yang umum: logatnya dianggap salah'], [true, 'ingatkan rekan-rekan, tanggapi isi pendapatnya'],
+    [false, '"keakraban": padahal ia makin jarang berpendapat'], [false, 'lapor agar disanksi: berlebihan sebelum ditegur'],
+    [false, 'pendapat tertulis: logatnya dianggap masalah']], 27);
   cue('note11', t);
-  answerBox(p.x + 60, p.y + 540, 520, 70, 'jawaban: opsi E', 'opsi E', 32, t);
+  answerBox(p.x + 60, p.y + 540, 520, 70, 'jawaban: opsi B', 'opsi B', 32, t);
   key(t, p.x + 520, p.y + 320, 1.56); t += 2.4;
 
   // ── JEBAKAN + PENUTUP
-  jebakanPenutup([['"sudah disepakati mayoritas"', 'suara terbanyak tidak boleh menyingkirkan yang lain'], ['ikut beribadah agama lain', 'toleransi berlebihan: mencampuri keyakinan'],
-    ['ikut tertawa "agar suasana cair"', 'atau meminta yang berbeda menyesuaikan diri']], 'Latihan 10 soal Bhinneka Tunggal Ika');
+  jebakanPenutup([['"ditentukan suara terbanyak"', 'mayoritas tidak boleh menyingkirkan yang lain'], ['melibatkan sebagian saja', 'boleh menyusul, atau menonton rekamannya'],
+    ['"keakraban, ia ikut tersenyum"', 'perhatikan tandanya: ia makin jarang bicara']], 'Latihan 10 soal Bhinneka Tunggal Ika');
   return pullBack();
 }
 

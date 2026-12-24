@@ -51,6 +51,11 @@ export const POLA_SCORING: Record<PolaSubtest, string> = {
 
 export const POLA_JAWABAN: PolaEntry[] = [
   /* ----------------------------------------------------------------- TWK */
+  // Every example is written so it cannot be answered from the form of its options (#user feedback: "pengecoh
+  // jawabannya sangat mudah tertebak, pasti yang paling panjang"): five options of the same kind and about the same
+  // length, the answer never the longest, and each wrong option a mistake a learner really makes, one that sounds
+  // right (good intent, the right choice for the wrong reason, a true detail that is not the point, a rule for another
+  // case). src/__tests__/polaJawaban.test.ts checks the lengths.
   {
     id: 'nas-hoaks-sara',
     subtest: 'TWK',
@@ -58,26 +63,26 @@ export const POLA_JAWABAN: PolaEntry[] = [
     title: 'Hoaks dan isu SARA di media sosial',
     ciri: [
       'Memeriksa kebenaran informasi ke sumber resmi sebelum menanggapi.',
-      'Tidak ikut menyebarkan, lalu meluruskan dengan santun.',
+      'Tidak ikut menyebarkan, lalu meluruskan dengan santun di tempat isu itu beredar.',
       'Mengutamakan persatuan di atas kepentingan kelompok.',
     ],
     jebakan: [
       'Meneruskan pesan "supaya waspada": tetap ikut menyebarkan.',
-      'Keluar dari grup atau diam: aman, tetapi tidak menjaga persatuan.',
-      'Membalas dengan hinaan: memperkeruh suasana.',
+      'Menghapus pesan atau mengimbau persatuan tanpa meluruskan: yang sudah membaca tetap percaya.',
+      'Menunggu sumber dari pengirim: isu terus memanas, padahal bisa diperiksa sendiri ke pihak resmi.',
     ],
     example: {
       question:
-        'Di grup percakapan warga beredar pesan berantai bahwa pendatang dari suku tertentu akan menguasai pasar desa, disertai ajakan memboikot dagangan mereka. Sikap yang paling mencerminkan nasionalisme adalah…',
+        'Di grup warga yang Anda kelola beredar pesan bahwa pedagang pendatang dari suku tertentu akan diberi lapak gratis di pasar baru, disertai ajakan memboikot dagangan mereka. Beberapa anggota mulai membalas dengan marah. Sikap yang paling mencerminkan nasionalisme adalah…',
       options: [
-        { label: 'A', text: 'Meneruskan pesan itu ke grup lain agar warga waspada.' },
-        { label: 'B', text: 'Keluar dari grup supaya tidak ikut terlibat.' },
-        { label: 'C', text: 'Memeriksa kebenarannya ke sumber resmi, lalu mengingatkan anggota grup agar tidak menyebarkan isu SARA yang belum terbukti.' },
-        { label: 'D', text: 'Membalas dengan pesan yang menjelekkan pembuat pesan.' },
-        { label: 'E', text: 'Menunggu tokoh masyarakat menanggapi lebih dulu.' },
+        { label: 'A', text: 'Menghapus pesan itu dari grup, lalu menegur pengirimnya secara pribadi agar tidak mengulanginya.' },
+        { label: 'B', text: 'Meneruskan tangkapan layar pesan itu ke grup RT lain agar warga di sana tidak ikut terpancing.' },
+        { label: 'C', text: 'Mengunggah ajakan menjaga persatuan antarsuku tanpa menyinggung isi pesan agar tidak memanas.' },
+        { label: 'D', text: 'Memeriksa kebenarannya ke pengelola pasar dan perangkat desa, lalu meluruskannya di grup.' },
+        { label: 'E', text: 'Meminta pengirim menyebutkan sumber beritanya di grup sebelum anggota lain ikut menanggapi.' },
       ],
-      answer: 'C',
-      why: 'C memeriksa dulu dan menjaga persatuan. A ikut menyebarkan isu SARA, B dan E pasif, D memperkeruh suasana.',
+      answer: 'D',
+      why: 'D memeriksa ke sumber resmi, lalu meluruskan di tempat isu itu beredar, sehingga anggota yang sudah membaca tahu faktanya. A menghapus tanpa meluruskan: yang sudah membaca tetap percaya, dan pengirim ditegur sebelum faktanya jelas. B tetap ikut menyebarkan. C mengimbau tanpa meluruskan isinya. E menunggu sumber dari pengirim, padahal isu terus memanas dan bisa diperiksa sendiri ke pihak resmi.',
     },
   },
   {
@@ -87,22 +92,26 @@ export const POLA_JAWABAN: PolaEntry[] = [
     title: 'Produk dalam negeri, UMKM digital, dan kedaulatan data',
     ciri: [
       'Mengutamakan produk dan layanan dalam negeri yang memenuhi standar.',
-      'Menjaga data pribadi dan data negara tetap aman, sebaiknya tersimpan di Indonesia.',
+      'Menjaga data pribadi dan data negara tetap aman; data instansi pemerintah disimpan di Indonesia.',
       'Tetap terbuka pada kerja sama dengan bangsa lain.',
     ],
-    jebakan: ['Alasan ekonomi semata ("lebih murah") tanpa menimbang kepentingan nasional.', 'Menolak semua yang berasal dari luar negeri: itu chauvinisme, bukan nasionalisme.'],
+    jebakan: [
+      'Alasan hemat atau teknis semata ("lebih murah", "dienkripsi") tanpa menimbang kedaulatan data.',
+      'Pilihan benar dengan alasan keliru: menolak semua yang berasal dari luar negeri adalah chauvinisme, bukan nasionalisme.',
+      'Cadangan di luar negeri: datanya tetap keluar dari Indonesia.',
+    ],
     example: {
       question:
-        'Sebuah instansi akan memilih layanan penyimpanan dokumen. Ada layanan buatan dalam negeri yang memenuhi standar keamanan dan menyimpan data di Indonesia, serta layanan luar negeri yang sedikit lebih murah. Pilihan yang paling mencerminkan nasionalisme adalah…',
+        'Sebuah instansi akan memilih layanan penyimpanan arsip digital berisi data kependudukan. Penyedia dalam negeri memenuhi standar keamanan dan pusat datanya di Indonesia. Penyedia luar negeri 15% lebih murah dan fiturnya lebih lengkap, tetapi pusat datanya di luar negeri. Pilihan yang paling mencerminkan nasionalisme adalah…',
       options: [
-        { label: 'A', text: 'Layanan luar negeri, karena lebih hemat anggaran.' },
-        { label: 'B', text: 'Menolak semua layanan digital dan kembali ke arsip kertas.' },
-        { label: 'C', text: 'Memakai keduanya agar data tersebar di banyak tempat.' },
-        { label: 'D', text: 'Layanan dalam negeri, karena memenuhi standar dan menjaga data tetap di Indonesia.' },
-        { label: 'E', text: 'Menyerahkan pilihan kepada penyedia yang menawar paling cepat.' },
+        { label: 'A', text: 'Penyedia luar negeri, karena anggaran yang dihemat dapat dipakai untuk pelayanan publik lain.' },
+        { label: 'B', text: 'Penyedia dalam negeri, karena memenuhi standar keamanan dan menjaga data negara di Indonesia.' },
+        { label: 'C', text: 'Penyedia dalam negeri, karena layanan buatan luar negeri harus ditolak demi kemandirian bangsa.' },
+        { label: 'D', text: 'Kedua penyedia sekaligus, agar arsip punya cadangan di pusat data dalam dan luar negeri.' },
+        { label: 'E', text: 'Penyedia luar negeri, asalkan perjanjiannya mewajibkan seluruh data dienkripsi sebelum dikirim.' },
       ],
-      answer: 'D',
-      why: 'D mendukung produk dalam negeri sekaligus menjaga kedaulatan data. A hanya menimbang harga, B menolak kemajuan, C justru membuat data lebih rawan, E melepas tanggung jawab.',
+      answer: 'B',
+      why: 'B mendukung produk dalam negeri yang memenuhi standar sekaligus menjaga kedaulatan data; data instansi pemerintah memang wajib disimpan di Indonesia selama teknologinya tersedia di dalam negeri. A dan E menimbang hemat atau enkripsi, tetapi data kependudukan tetap keluar dari Indonesia. C benar pilihannya, keliru alasannya: menolak semua yang berasal dari luar negeri adalah chauvinisme. D tetap mengirim salinan data ke luar negeri.',
     },
   },
   {
@@ -112,25 +121,26 @@ export const POLA_JAWABAN: PolaEntry[] = [
     title: 'Gratifikasi dan konflik kepentingan',
     ciri: [
       'Menolak pemberian yang berhubungan dengan jabatan, dengan santun.',
-      'Bila terlanjur diterima, melaporkannya kepada KPK paling lambat 30 hari kerja.',
+      'Bila terlanjur diterima, melaporkannya kepada KPK paling lambat 30 hari kerja; KPK yang menetapkan statusnya.',
       'Memisahkan urusan pribadi dari tugas.',
     ],
     jebakan: [
-      '"Diberikan saat hari raya" atau "tidak meminta": tetap gratifikasi bila terkait jabatan.',
-      'Menerima lalu membagikannya kepada rekan: tidak menghapus pelanggarannya.',
-      '"Asal penilaian tetap objektif": konflik kepentingannya sudah terjadi.',
+      '"Lelangnya sudah selesai" atau "hanya ucapan terima kasih": tetap gratifikasi bila terkait jabatan.',
+      'Batas nilai pemberian yang tidak wajib dilaporkan hanya berlaku bila pemberian itu tidak terkait jabatan.',
+      'Menyerahkan ke kantor atau menunggu arahan atasan: kewajiban melapor ke KPK tetap ada.',
     ],
     example: {
-      question: 'Seorang pegawai bagian pengadaan menerima parsel bernilai tinggi dari rekanan yang sedang mengikuti lelang di kantornya. Tindakan yang paling tepat adalah…',
+      question:
+        'Dua hari setelah pemenang lelang diumumkan, seorang pegawai bagian pengadaan menerima kiriman jam tangan seharga sekitar Rp800 ribu dari rekanan yang menang, dengan kartu bertuliskan "ucapan terima kasih". Tindakan yang paling tepat adalah…',
       options: [
-        { label: 'A', text: 'Menerimanya karena diberikan saat hari raya.' },
-        { label: 'B', text: 'Menolak dengan santun, dan bila sudah terlanjur diterima, melaporkannya kepada KPK melalui unit pengendalian gratifikasi.' },
-        { label: 'C', text: 'Menerima lalu membagikannya kepada rekan kerja.' },
-        { label: 'D', text: 'Menerima asalkan penilaian lelang tetap objektif.' },
-        { label: 'E', text: 'Mengembalikannya dan meminta rekanan memberi dalam bentuk lain.' },
+        { label: 'A', text: 'Menerimanya, karena lelang sudah selesai sehingga pemberian itu tidak lagi memengaruhi keputusan.' },
+        { label: 'B', text: 'Menyerahkan jam itu kepada bagian umum agar dicatat sebagai barang milik kantor, bukan pribadi.' },
+        { label: 'C', text: 'Melaporkan penerimaan jam itu kepada KPK paling lambat 30 hari kerja sejak jam itu diterima.' },
+        { label: 'D', text: 'Menyimpan jam itu tanpa dipakai sambil menunggu arahan atasan tentang perlu tidaknya dilaporkan.' },
+        { label: 'E', text: 'Menerimanya, karena nilainya di bawah Rp1 juta, batas pemberian yang tidak wajib dilaporkan.' },
       ],
-      answer: 'B',
-      why: 'Pemberian dari peserta lelang jelas berhubungan dengan jabatan, jadi harus ditolak atau dilaporkan (UU 20/2001 Pasal 12B dan 12C). Pilihan lain tetap menerima atau mengalihkan pemberian.',
+      answer: 'C',
+      why: 'C: jam dari rekanan pemenang lelang berhubungan dengan jabatan, jadi wajib dilaporkan kepada KPK paling lambat 30 hari kerja, dan KPK yang menetapkan statusnya (UU 20/2001 Pasal 12B dan 12C). A: pemberian sesudah keputusan tetap gratifikasi, bahkan bisa menjadi imbalan atas keputusan itu. B: kantor tidak berwenang menetapkan statusnya, dan kewajiban melapor tetap ada. D: kewajiban melapor tidak bergantung pada arahan atasan, dan tenggatnya bisa terlewat. E: batas nilai itu untuk pemberian yang tidak terkait jabatan, seperti hadiah pernikahan.',
     },
   },
   {
@@ -138,24 +148,24 @@ export const POLA_JAWABAN: PolaEntry[] = [
     subtest: 'TWK',
     topic: 'Integritas',
     title: 'Jujur dan konsisten walau tidak diawasi',
-    ciri: ['Jujur meski merugikan diri sendiri.', 'Mengakui dan memperbaiki kesalahan.', 'Sama antara kata dan perbuatan, diawasi atau tidak.'],
+    ciri: ['Jujur meski merugikan diri sendiri atau tidak enak kepada rekan.', 'Mengakui dan memperbaiki kesalahan.', 'Sama antara kata dan perbuatan, diawasi atau tidak.'],
     jebakan: [
-      '"Sudah biasa" atau "semua orang melakukannya": kebiasaan salah tetap salah.',
-      'Menutupi kesalahan demi nama baik unit.',
-      'Niat baik yang menutupi cara curang, seperti menyumbangkan uang hasil mark-up.',
+      '"Sudah biasa" atau "untuk kepentingan tim": kebiasaan salah tetap salah.',
+      'Laporannya jujur, tetapi sisa uangnya dipakai untuk keperluan yang tidak dianggarkan.',
+      'Terbuka tentang kecurangan ("selisihnya untuk konsumsi") tidak membuat laporannya benar.',
     ],
     example: {
       question:
-        'Saat menyusun laporan perjalanan dinas, Anda menyadari harga tiket pulang lebih murah daripada pagu anggaran. Rekan menyarankan agar dicatat sesuai pagu seperti biasanya. Sikap Anda…',
+        'Anda menerima uang muka perjalanan dinas sesuai pagu. Ternyata harga tiket pulang Rp400 ribu lebih murah. Rekan satu tim menyarankan agar tiket dicatat sesuai pagu, karena selisihnya biasa dipakai untuk konsumsi rapat tim yang tidak dianggarkan. Sikap Anda…',
       options: [
-        { label: 'A', text: 'Mengikuti saran rekan karena sudah menjadi kebiasaan.' },
-        { label: 'B', text: 'Mencatat sesuai pagu lalu menyumbangkan selisihnya.' },
-        { label: 'C', text: 'Menyerahkan keputusan kepada atasan.' },
-        { label: 'D', text: 'Tidak mengajukan penggantian biaya sama sekali.' },
-        { label: 'E', text: 'Mencatat sesuai biaya sebenarnya dan melampirkan bukti aslinya.' },
+        { label: 'A', text: 'Mencatat sesuai pagu, karena selisihnya dipakai untuk kepentingan tim, bukan kepentingan pribadi.' },
+        { label: 'B', text: 'Mencatat harga sesuai tiket, lalu memakai sisa uang muka untuk konsumsi rapat tim berikutnya.' },
+        { label: 'C', text: 'Menyerahkan laporannya kepada bendahara agar dicatat menurut ketentuan yang ia pahami.' },
+        { label: 'D', text: 'Mencatat sesuai pagu, lalu menulis keterangan bahwa selisihnya dipakai untuk konsumsi rapat.' },
+        { label: 'E', text: 'Mencatat harga sesuai tiket, lalu mengembalikan sisa uang muka ke kas sesuai ketentuan.' },
       ],
       answer: 'E',
-      why: 'E jujur dan sesuai aturan. A dan B tetap memalsukan laporan, C menghindari keputusan yang sudah jelas, D tidak tertib administrasi.',
+      why: 'Tiket perjalanan dinas dibayar sesuai biaya yang benar-benar dikeluarkan, jadi E jujur dan tertib: laporannya sesuai bukti dan sisa uangnya dikembalikan. A dan D tetap mencatat lebih dari yang dibayar; keterangan di D tidak membuat laporannya benar. B jujur di laporan, tetapi memakai uang negara untuk keperluan yang tidak dianggarkan. C melempar tanggung jawab atas laporan Anda sendiri.',
     },
   },
   {
@@ -166,19 +176,25 @@ export const POLA_JAWABAN: PolaEntry[] = [
     ciri: [
       'Bela negara sesuai profesi: bekerja sebaik-baiknya, taat hukum, menjaga lingkungan.',
       'Lima nilai dasar: cinta tanah air; sadar berbangsa dan bernegara; setia pada Pancasila; rela berkorban; kemampuan awal bela negara (UU 23/2019 Pasal 7 ayat (3)).',
+      'Soal "nilai yang paling tercermin": cari detail penentunya. Melepas kepentingan pribadi demi tugas berarti rela berkorban.',
     ],
-    jebakan: ['Menyamakan bela negara dengan mengangkat senjata saja.', 'Tindakan yang tampak heroik tetapi di luar hukum.'],
+    jebakan: [
+      'Nilai yang juga tampak di soal, tetapi bukan yang paling tercermin dari detail penentunya.',
+      'Alasan yang keliru membaca soal, misalnya "menjalankan kewajiban" padahal masa wajibnya sudah selesai.',
+      'Menyamakan bela negara dengan mengangkat senjata saja.',
+    ],
     example: {
-      question: 'Contoh sikap "rela berkorban untuk bangsa dan negara" yang paling sesuai bagi seorang ASN adalah…',
+      question:
+        'Masa wajib seorang dokter ASN di puskesmas pulau terluar telah selesai. Ia mendapat tawaran bekerja di rumah sakit kota dengan penghasilan dua kali lipat, tetapi memilih tetap bertugas di pulau itu karena belum ada dokter pengganti. Nilai dasar bela negara yang paling tercermin dari sikapnya adalah…',
       options: [
-        { label: 'A', text: 'Bersedia ditempatkan di daerah terpencil untuk memberi layanan publik.' },
-        { label: 'B', text: 'Mengikuti latihan militer setiap akhir pekan.' },
-        { label: 'C', text: 'Menolak mutasi agar tetap dekat keluarga.' },
-        { label: 'D', text: 'Mengkritik kebijakan pemerintah di media sosial.' },
-        { label: 'E', text: 'Menyumbang kepada partai politik pilihannya.' },
+        { label: 'A', text: 'Cinta tanah air, karena ia memilih tetap bertugas di wilayah terluar negara.' },
+        { label: 'B', text: 'Kemampuan awal bela negara, karena ia sanggup bekerja di daerah yang serba terbatas.' },
+        { label: 'C', text: 'Sadar berbangsa dan bernegara, karena ia menjalankan kewajibannya sebagai ASN.' },
+        { label: 'D', text: 'Rela berkorban, karena ia mendahulukan tugas negara di atas kepentingan pribadinya.' },
+        { label: 'E', text: 'Setia pada Pancasila, karena ia mewujudkan keadilan sosial bagi warga pulau terluar.' },
       ],
-      answer: 'A',
-      why: 'A mendahulukan kepentingan negara sesuai profesi ASN. B bukan kewajiban ASN, C mendahulukan diri sendiri, D dan E tidak berkaitan dengan pengorbanan untuk negara (E bahkan melanggar netralitas).',
+      answer: 'D',
+      why: 'D. Detail penentunya: ia melepas penghasilan dua kali lipat karena tugasnya belum ada pengganti, yaitu mendahulukan kepentingan negara di atas kepentingan pribadi. A dan E tampak cocok, tetapi tempat tugas dan manfaatnya bukan inti sikapnya. B soal kesiapan diri, bukan pilihan yang ia ambil. C keliru membaca soal: masa wajibnya sudah selesai, jadi ia tidak sekadar menjalankan kewajiban.',
     },
   },
   {
@@ -187,18 +203,23 @@ export const POLA_JAWABAN: PolaEntry[] = [
     topic: 'Bela Negara',
     title: 'Ancaman nonmiliter: siber, narkoba, bencana',
     ciri: ['Bertindak sesuai kewenangan dan segera melapor ke pihak yang berwenang.', 'Mengamankan bukti dan mencegah kerusakan meluas.'],
-    jebakan: ['Bertindak sendiri di luar wewenang.', 'Mengumumkan masalah ke publik sebelum ditangani.', 'Membiarkan karena "bukan tugas saya".'],
+    jebakan: [
+      'Menghapus unggahan: buktinya hilang, peretasnya tetap bisa masuk.',
+      'Mengumumkan masalah ke publik sebelum ditangani.',
+      'Bertindak sendiri di luar wewenang, misalnya melaporkan akun resmi sebagai akun palsu.',
+    ],
     example: {
-      question: 'Anda mendapati akun media sosial kantor diretas dan mulai menyebarkan propaganda separatis. Tindakan pertama yang paling tepat adalah…',
+      question:
+        'Pukul 22.00 Anda, staf humas yang ikut memegang akun media sosial kantor, mendapati akun itu diretas dan mulai mengunggah propaganda separatis. Anda masih bisa masuk ke akun tersebut. Tindakan pertama yang paling tepat adalah…',
       options: [
-        { label: 'A', text: 'Menghapus akun itu agar unggahannya hilang.' },
-        { label: 'B', text: 'Membalas setiap unggahan dengan bantahan.' },
-        { label: 'C', text: 'Mengumumkan di akun pribadi bahwa akun kantor diretas.' },
-        { label: 'D', text: 'Segera melapor kepada pengelola TI dan atasan agar akun diamankan dan buktinya disimpan.' },
-        { label: 'E', text: 'Membiarkannya karena bukan tugas Anda.' },
+        { label: 'A', text: 'Menyimpan bukti unggahan, lalu segera melapor ke tim TI dan atasan agar akun diamankan.' },
+        { label: 'B', text: 'Menghapus semua unggahan propaganda itu secepatnya agar tidak sempat dibagikan warganet.' },
+        { label: 'C', text: 'Mengunggah klarifikasi dari akun pribadi bahwa akun kantor diretas agar warganet tidak tertipu.' },
+        { label: 'D', text: 'Melaporkan akun itu ke platform sebagai akun palsu agar segera diblokir beserta unggahannya.' },
+        { label: 'E', text: 'Membalas setiap unggahan propaganda dengan bantahan dari akun kantor selama akun masih bisa dibuka.' },
       ],
-      answer: 'D',
-      why: 'D menghentikan ancaman lewat jalur yang berwenang dan menjaga bukti. A menghapus bukti, B dan C tidak menghentikan peretasan, E pasif.',
+      answer: 'A',
+      why: 'A mengamankan bukti dan menyerahkan penanganan kepada yang berwenang, sehingga akun dapat dipulihkan dan pelakunya dilacak. B menghapus bukti, dan peretas masih bisa terus mengunggah. C mengumumkan masalah lewat akun pribadi sebelum ditangani. D keliru: akunnya resmi, bukan palsu; bila diblokir, kantor kehilangan akun beserta jejaknya. E membuat propaganda makin ramai dilihat, sementara akunnya tetap dikuasai peretas.',
     },
   },
   {
@@ -206,19 +227,27 @@ export const POLA_JAWABAN: PolaEntry[] = [
     subtest: 'TWK',
     topic: 'Bhinneka Tunggal Ika',
     title: 'Toleransi antarumat beragama',
-    ciri: ['Menghormati dan memberi kesempatan beribadah tanpa mencampuri keyakinan.', 'Mencari jalan tengah yang melibatkan semua pihak.'],
-    jebakan: ['"Sudah disepakati mayoritas": suara terbanyak tidak boleh menyingkirkan yang lain.', 'Ikut beribadah agama lain: toleransi berlebihan, mencampuri keyakinan.'],
+    ciri: [
+      'Menghormati dan memberi kesempatan beribadah tanpa mencampuri keyakinan.',
+      'Mencari jalan tengah yang membuat semua pihak ikut sepenuhnya, bukan sebagian, dan tetap dalam aturan.',
+    ],
+    jebakan: [
+      '"Ditentukan suara terbanyak": mayoritas tidak boleh menyingkirkan yang lain.',
+      'Melibatkan sebagian saja: boleh menyusul di akhir atau menonton rekamannya.',
+      'Ikut beribadah agama lain: toleransi berlebihan, mencampuri keyakinan.',
+    ],
     example: {
-      question: 'Panitia lomba 17 Agustus di lingkungan Anda menjadwalkan acara pada Minggu pagi, saat sebagian warga beribadah. Sikap yang paling tepat adalah…',
+      question:
+        'Panitia lomba 17 Agustus di lingkungan Anda menjadwalkan acara puncak pada Minggu pukul 07.00 sampai 11.00, padahal sebagian warga beribadah di gereja hingga pukul 10.00. Lapangan desa hanya bisa dipakai pada hari Minggu. Sebagai anggota panitia, sikap yang paling tepat adalah…',
       options: [
-        { label: 'A', text: 'Tetap menjalankan jadwal karena sudah disepakati mayoritas.' },
-        { label: 'B', text: 'Meminta warga yang beribadah tidak usah ikut.' },
-        { label: 'C', text: 'Mengusulkan agar jadwal digeser ke waktu yang memungkinkan semua warga ikut.' },
-        { label: 'D', text: 'Membatalkan seluruh lomba.' },
-        { label: 'E', text: 'Ikut beribadah bersama mereka agar kompak.' },
+        { label: 'A', text: 'Mengusulkan pemungutan suara agar jadwal acara puncak ditentukan oleh pilihan terbanyak warga.' },
+        { label: 'B', text: 'Mengusulkan acara tetap pagi, lalu panitia merekam lomba untuk warga yang sedang beribadah.' },
+        { label: 'C', text: 'Mengusulkan acara dipindah ke hari Sabtu di halaman sekolah walaupun izinnya belum diurus.' },
+        { label: 'D', text: 'Mengusulkan warga yang beribadah mendapat giliran lomba paling akhir agar tetap bisa menyusul.' },
+        { label: 'E', text: 'Mengusulkan acara puncak dimulai Minggu siang, setelah ibadah selesai, agar semua warga ikut.' },
       ],
-      answer: 'C',
-      why: 'C menghormati ibadah sekaligus menjaga kebersamaan. A dan B menyingkirkan sebagian warga, D berlebihan, E mencampuri keyakinan.',
+      answer: 'E',
+      why: 'E menghormati ibadah dan membuat semua warga ikut sejak awal, tetap di lapangan yang tersedia. A tampak demokratis, tetapi suara terbanyak bisa menyingkirkan warga yang beribadah. B dan D hanya melibatkan mereka sebagian: menonton rekaman atau menyusul di akhir. C melanggar aturan karena tempatnya belum berizin.',
     },
   },
   {
@@ -227,18 +256,23 @@ export const POLA_JAWABAN: PolaEntry[] = [
     topic: 'Bhinneka Tunggal Ika',
     title: 'Keberagaman di tempat kerja',
     ciri: ['Menilai orang dari kinerja, bukan asal daerah, suku, atau logatnya.', 'Menegur perilaku yang merendahkan dengan cara yang baik.'],
-    jebakan: ['Ikut tertawa "agar suasana cair".', 'Meminta yang berbeda menyesuaikan diri, padahal perbedaannya tidak salah.'],
+    jebakan: [
+      'Meminta yang berbeda menyesuaikan diri, padahal perbedaannya tidak salah.',
+      'Menganggap ejekan sebagai keakraban karena yang diejek ikut tersenyum.',
+      'Langsung melapor sebelum ditegur dengan baik.',
+    ],
     example: {
-      question: 'Rekan baru dari daerah lain sering ditertawakan karena logatnya setiap kali berbicara dalam rapat. Sikap Anda…',
+      question:
+        'Rekan baru dari daerah lain sering ditertawakan karena logatnya setiap kali berbicara dalam rapat. Ia biasanya ikut tersenyum, tetapi belakangan jarang menyampaikan pendapat. Sikap Anda…',
       options: [
-        { label: 'A', text: 'Ikut tertawa agar suasana rapat tidak tegang.' },
-        { label: 'B', text: 'Menyarankan rekan itu mengubah logatnya.' },
-        { label: 'C', text: 'Diam saja karena bukan urusan Anda.' },
-        { label: 'D', text: 'Melaporkan semua rekan kepada atasan.' },
-        { label: 'E', text: 'Mengingatkan rekan-rekan dengan baik bahwa logat bukan bahan ejekan, dan menanggapi isi pendapatnya.' },
+        { label: 'A', text: 'Menyarankannya berlatih memakai logat yang lebih umum agar pendapatnya lebih mudah diterima tim.' },
+        { label: 'B', text: 'Mengingatkan rekan-rekan bahwa logat bukan bahan tertawaan, lalu menanggapi isi pendapatnya.' },
+        { label: 'C', text: 'Menganggapnya keakraban karena ia ikut tersenyum, lalu mengajaknya lebih sering berkumpul.' },
+        { label: 'D', text: 'Melaporkan rekan-rekan yang menertawakannya kepada atasan agar diberi sanksi sesuai kode etik.' },
+        { label: 'E', text: 'Mengusulkan agar pendapat dalam rapat disampaikan tertulis supaya logat tidak lagi jadi masalah.' },
       ],
-      answer: 'E',
-      why: 'E menghargai perbedaan dan memusatkan perhatian pada isi. A dan B merendahkan, C membiarkan, D berlebihan sebelum ditegur langsung.',
+      answer: 'B',
+      why: 'B menghentikan perilaku yang merendahkan dengan cara yang baik dan memusatkan perhatian pada isi pendapatnya. A dan E menganggap logatnya yang bermasalah, padahal perbedaannya tidak salah. C keliru membaca soal: ia makin jarang berpendapat, tanda ia tidak nyaman. D berlebihan sebelum rekan-rekan ditegur langsung.',
     },
   },
   {
@@ -249,21 +283,25 @@ export const POLA_JAWABAN: PolaEntry[] = [
     ciri: [
       'Ada di kalimat utama: di awal (deduktif), di akhir (induktif), atau keduanya.',
       'Bersifat umum; kalimat lain menjelaskan atau memberi contoh.',
-      'Kata seperti "jadi", "karena itu", "dengan demikian" sering menandai kalimat utama di akhir.',
+      'Kata seperti "jadi", "karena itu", "dengan demikian" sering menandai kalimat utama di akhir. Di pilihan jawaban, ide pokok biasanya ditulis dengan kata lain.',
     ],
-    jebakan: ['Detail atau contoh yang benar menurut bacaan, tetapi bukan inti.', 'Kalimat pertama, padahal paragrafnya induktif.'],
+    jebakan: [
+      'Detail atau contoh yang benar menurut bacaan, tetapi bukan inti.',
+      'Kalimat pertama, padahal paragrafnya induktif.',
+      'Saran atau simpulan yang lebih luas dari isi paragraf.',
+    ],
     example: {
       question:
-        'Sampah plastik sulit terurai dan mencemari laut. Ikan dan penyu sering memakan serpihannya. Sebagian serpihan itu akhirnya masuk ke tubuh manusia melalui makanan laut. Karena itu, pemakaian plastik sekali pakai perlu segera dikurangi.\n\nIde pokok paragraf tersebut adalah…',
+        'Serpihan plastik di laut termakan oleh ikan dan kerang, lalu berpindah ke tubuh manusia melalui makanan laut. Penelitian bahkan menemukan partikel plastik dalam darah manusia. Dengan demikian, sampah plastik di laut pada akhirnya kembali mengancam kesehatan manusia.\n\nIde pokok paragraf tersebut adalah…',
       options: [
-        { label: 'A', text: 'Ikan dan penyu memakan serpihan plastik.' },
-        { label: 'B', text: 'Plastik sulit terurai di alam.' },
-        { label: 'C', text: 'Manusia mengonsumsi makanan laut.' },
-        { label: 'D', text: 'Pemakaian plastik sekali pakai perlu segera dikurangi.' },
-        { label: 'E', text: 'Laut tercemar oleh sampah.' },
+        { label: 'A', text: 'Ikan dan kerang di laut memakan serpihan plastik.' },
+        { label: 'B', text: 'Makanan laut tidak lagi aman untuk dikonsumsi manusia.' },
+        { label: 'C', text: 'Plastik di laut berbalik mengancam kesehatan manusia.' },
+        { label: 'D', text: 'Partikel plastik telah ditemukan dalam darah manusia.' },
+        { label: 'E', text: 'Pembuangan sampah plastik ke laut harus segera dihentikan.' },
       ],
-      answer: 'D',
-      why: 'Paragraf induktif: tiga kalimat pertama memberi alasan, kalimat terakhir yang diawali "Karena itu" menyimpulkan. A, B, C, dan E hanya rincian.',
+      answer: 'C',
+      why: 'Paragraf induktif: dua kalimat pertama memberi rincian, kalimat terakhir yang diawali "Dengan demikian" menyimpulkan, dan C menyatakannya dengan kata lain. A dan D rincian yang benar, tetapi bukan inti. B terlalu luas: paragraf tidak menyebut semua makanan laut tidak aman. E saran yang tidak ada di paragraf.',
     },
   },
   {
@@ -272,19 +310,23 @@ export const POLA_JAWABAN: PolaEntry[] = [
     topic: 'Bahasa Indonesia',
     title: 'Simpulan bacaan',
     ciri: ['Didukung seluruh isi bacaan, bukan hanya satu kalimat.', 'Tidak menambah informasi atau pendapat dari luar bacaan.'],
-    jebakan: ['Terlalu luas: "selalu", "semua", "menghapus sama sekali".', 'Saran atau opini yang tidak ada di bacaan.'],
+    jebakan: [
+      'Benar, tetapi hanya dari satu kalimat bacaan.',
+      'Terlalu luas: "menyelesaikan", "selalu", padahal bacaan hanya menyebut "berkurang".',
+      'Menambah sebab, saran, atau opini yang tidak ada di bacaan.',
+    ],
     example: {
       question:
         'Sejak layanan perpanjangan SIM daring dibuka, antrean di kantor layanan berkurang hampir separuh. Namun, warga di desa yang sinyalnya lemah masih harus datang langsung.\n\nSimpulan yang tepat adalah…',
       options: [
-        { label: 'A', text: 'Layanan daring sudah menghapus antrean.' },
-        { label: 'B', text: 'Warga desa tidak mau memakai layanan daring.' },
-        { label: 'C', text: 'Layanan daring mengurangi antrean, tetapi belum menjangkau semua warga.' },
-        { label: 'D', text: 'Kantor layanan sebaiknya ditutup.' },
-        { label: 'E', text: 'Sinyal di semua desa lemah.' },
+        { label: 'A', text: 'Layanan daring telah menyelesaikan masalah antrean di semua kantor layanan.' },
+        { label: 'B', text: 'Warga desa enggan memakai layanan daring karena lebih percaya kepada petugas.' },
+        { label: 'C', text: 'Sinyal yang lemah membuat sebagian warga desa tetap harus datang langsung.' },
+        { label: 'D', text: 'Antrean berkurang karena warga kota lebih memahami teknologi daring.' },
+        { label: 'E', text: 'Layanan daring mengurangi antrean, tetapi belum menjangkau semua warga.' },
       ],
-      answer: 'C',
-      why: 'C memuat kedua kalimat bacaan. A dan E terlalu luas, B salah membaca alasan (sinyal, bukan kemauan), D saran dari luar bacaan.',
+      answer: 'E',
+      why: 'E memuat kedua kalimat bacaan. C benar, tetapi hanya dari kalimat kedua. A terlalu luas: antrean berkurang, bukan selesai. B dan D menambah sebab yang tidak ada di bacaan.',
     },
   },
   {
@@ -293,22 +335,26 @@ export const POLA_JAWABAN: PolaEntry[] = [
     topic: 'Bahasa Indonesia',
     title: 'Kalimat efektif',
     ciri: [
-      'Subjek dan predikatnya jelas; kata depan tidak mendahului subjek ("Di dalam rapat itu membahas…" tidak bersubjek).',
-      'Hemat: tidak ada kata yang bermakna sama dua kali (pleonasme), seperti "naik ke atas", "sangat … sekali", "agar supaya", "para hadirin-hadirin".',
-      'Logis dan memakai bentuk baku.',
+      'Subjek dan predikatnya jelas; kata depan tidak mendahului subjek ("Dalam rapat itu membahas…" dan "Bagi peserta diharapkan…" tidak bersubjek).',
+      'Hemat: tidak ada kata yang bermakna sama dua kali (pleonasme), seperti "naik ke atas", "agar supaya", "saling … satu sama lain", "para hadirin-hadirin".',
+      'Kata kerja yang langsung diikuti objek tidak memakai kata depan: "membahas anggaran", bukan "membahas tentang anggaran".',
     ],
-    jebakan: ['Kalimat panjang yang terdengar resmi tetapi tidak bersubjek.', 'Kata ulang setelah "para" atau "banyak".'],
+    jebakan: [
+      'Kalimat yang terdengar resmi, tetapi tidak bersubjek karena diawali kata depan.',
+      '"Membahas tentang", "mendiskusikan mengenai": kata depan yang tidak perlu.',
+      'Pleonasme yang tersamar, seperti "saling … satu sama lain".',
+    ],
     example: {
       question: 'Kalimat yang efektif adalah…',
       options: [
-        { label: 'A', text: 'Para hadirin-hadirin dimohon berdiri.' },
-        { label: 'B', text: 'Di dalam rapat itu membahas anggaran tahun depan.' },
-        { label: 'C', text: 'Kami sangat senang sekali atas kehadiran Bapak.' },
-        { label: 'D', text: 'Rapat itu membahas anggaran tahun depan.' },
-        { label: 'E', text: 'Agar supaya tertib, peserta diminta antre.' },
+        { label: 'A', text: 'Rapat itu membahas rencana anggaran untuk tahun depan.' },
+        { label: 'B', text: 'Dalam rapat itu membahas rencana anggaran tahun depan.' },
+        { label: 'C', text: 'Rapat itu membahas tentang rencana anggaran tahun depan.' },
+        { label: 'D', text: 'Bagi seluruh peserta rapat diharapkan hadir tepat waktu.' },
+        { label: 'E', text: 'Para peserta rapat saling bertukar pendapat satu sama lain.' },
       ],
-      answer: 'D',
-      why: 'D bersubjek "rapat itu" dan hemat. A, C, dan E berlebihan (pleonasme), B tidak bersubjek karena diawali kata depan "di dalam".',
+      answer: 'A',
+      why: 'A bersubjek "rapat itu", berpredikat "membahas", dan langsung diikuti objeknya. B dan D tidak bersubjek karena diawali kata depan "dalam" dan "bagi". C memakai kata depan "tentang" setelah "membahas", padahal kata kerja itu langsung diikuti objek. E pleonasme: "saling" sudah bermakna "satu sama lain".',
     },
   },
 

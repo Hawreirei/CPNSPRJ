@@ -561,168 +561,168 @@
     "renderedAt": "2026-12-24"
   },
   "twk-nasionalisme": {
-    "file": "twk-nasionalisme.v1.mp4",
-    "durationSec": 105,
-    "bytes": 11006517,
+    "file": "twk-nasionalisme.v2.mp4",
+    "durationSec": 110.5,
+    "bytes": 11433100,
     "chapters": [
       {
         "at": 0,
         "label": "Hook"
       },
       {
-        "at": 26.8,
+        "at": 30.8,
         "label": "Kenali"
       },
       {
-        "at": 37.1,
+        "at": 41.2,
         "label": "Ciri jawaban"
       },
       {
-        "at": 60.3,
+        "at": 65.9,
         "label": "Bentuk lain"
       },
       {
-        "at": 85.1,
+        "at": 90.9,
         "label": "Jebakan"
       },
       {
-        "at": 93.9,
+        "at": 99.7,
         "label": "Penutup"
       }
     ],
-    "dataHash": "ae08c6bf",
+    "dataHash": "76abc1f4",
     "renderedAt": "2026-12-24"
   },
   "twk-integritas": {
-    "file": "twk-integritas.v1.mp4",
-    "durationSec": 103,
-    "bytes": 10932587,
+    "file": "twk-integritas.v2.mp4",
+    "durationSec": 110.5,
+    "bytes": 11719377,
     "chapters": [
       {
         "at": 0,
         "label": "Hook"
       },
       {
-        "at": 24.6,
+        "at": 30.3,
         "label": "Kenali"
       },
       {
-        "at": 34.8,
+        "at": 40.4,
         "label": "Ciri jawaban"
       },
       {
-        "at": 59.4,
+        "at": 65.9,
         "label": "Bentuk lain"
       },
       {
-        "at": 82.8,
+        "at": 90.1,
         "label": "Jebakan"
       },
       {
-        "at": 92,
+        "at": 99.3,
         "label": "Penutup"
       }
     ],
-    "dataHash": "ea1755dc",
+    "dataHash": "d195befd",
     "renderedAt": "2026-12-24"
   },
   "twk-bela-negara": {
-    "file": "twk-bela-negara.v1.mp4",
-    "durationSec": 101,
-    "bytes": 10650521,
+    "file": "twk-bela-negara.v2.mp4",
+    "durationSec": 110.5,
+    "bytes": 11653985,
     "chapters": [
       {
         "at": 0,
         "label": "Hook"
       },
       {
-        "at": 20.9,
+        "at": 29.8,
         "label": "Kenali"
       },
       {
-        "at": 31.4,
+        "at": 40.2,
         "label": "Ciri jawaban"
       },
       {
-        "at": 56.3,
+        "at": 65.6,
         "label": "Bentuk lain"
       },
       {
-        "at": 80.6,
+        "at": 90.5,
         "label": "Jebakan"
       },
       {
-        "at": 89.8,
+        "at": 99.6,
         "label": "Penutup"
       }
     ],
-    "dataHash": "f1f25483",
+    "dataHash": "acf41230",
     "renderedAt": "2026-12-24"
   },
   "twk-bhinneka-tunggal-ika": {
-    "file": "twk-bhinneka-tunggal-ika.v1.mp4",
-    "durationSec": 100,
-    "bytes": 10903142,
+    "file": "twk-bhinneka-tunggal-ika.v2.mp4",
+    "durationSec": 109,
+    "bytes": 11279118,
     "chapters": [
       {
         "at": 0,
         "label": "Hook"
       },
       {
-        "at": 22.6,
+        "at": 30.8,
         "label": "Kenali"
       },
       {
-        "at": 32.5,
+        "at": 40.7,
         "label": "Ciri jawaban"
       },
       {
-        "at": 55.6,
+        "at": 64.4,
         "label": "Bentuk lain"
-      },
-      {
-        "at": 79.5,
-        "label": "Jebakan"
       },
       {
         "at": 88.6,
+        "label": "Jebakan"
+      },
+      {
+        "at": 97.6,
         "label": "Penutup"
       }
     ],
-    "dataHash": "d65168fd",
+    "dataHash": "5632537f",
     "renderedAt": "2026-12-24"
   },
   "twk-bahasa-indonesia": {
-    "file": "twk-bahasa-indonesia.v1.mp4",
-    "durationSec": 108.5,
-    "bytes": 11519627,
+    "file": "twk-bahasa-indonesia.v2.mp4",
+    "durationSec": 113,
+    "bytes": 11831547,
     "chapters": [
       {
         "at": 0,
         "label": "Hook"
       },
       {
-        "at": 24,
+        "at": 27,
         "label": "Kenali"
       },
       {
-        "at": 34.5,
+        "at": 37.5,
         "label": "Ciri jawaban"
       },
       {
-        "at": 57.2,
+        "at": 60.8,
         "label": "Bentuk lain"
       },
       {
-        "at": 88,
+        "at": 92.7,
         "label": "Jebakan"
       },
       {
-        "at": 97.1,
+        "at": 101.9,
         "label": "Penutup"
       }
     ],
-    "dataHash": "79545775",
+    "dataHash": "75c2a486",
     "renderedAt": "2026-12-24"
   }
 }

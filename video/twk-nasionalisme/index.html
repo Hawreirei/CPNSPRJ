@@ -325,9 +325,9 @@ function warn(cx, cy, s, t0) {
 }
 
 // ================= THE PAGE =================
-// World = the finished page, 3440×2040 (question card on top) (seen whole at the end). Six panels in a snake: 1 2 3 / 6 5 4.
+// World = the finished page, 3440×2110 (question card on top) (seen whole at the end). Six panels in a snake: 1 2 3 / 6 5 4.
 // The page is written with a time cursor t; every text then leaves reading time before the next one starts.
-const PW = 1040, PHh = 640, PX = [80, 1200, 2320], PY = [660, 1380];   // the question card sits above the panels
+const PW = 1040, PHh = 640, PX = [80, 1200, 2320], PY = [730, 1450];   // the question card sits above the panels (four lines of text)
 const PAN = [[0, 0], [1, 0], [2, 0], [2, 1], [1, 1], [0, 1]].map(([c, r]) => ({ x: PX[c], y: PY[r] }));
 const CAM = [], CHAPTERS = [];
 const key = (tt, x, y, z, e) => CAM.push([+tt.toFixed(3), x, y, z, e]);
@@ -452,7 +452,7 @@ function figBox(x, y, w, h, o = {}) { INK_(rrect(x, y, w, h, 10), { closed: true
 function soalTWK(stem, opts, hold) {
   const SS = 40, OS = 35;   // stem and option sizes; the card is as wide as its longest line
   const SW = Math.max(...stem.map(([s, , f]) => tw(s, SS, f))), Wd = Math.max(SW, ...opts.map(o => 66 + tw(o, OS, 'PH'))) + 130;
-  const X = Math.max(1180, 3400 - Wd), Y = 34, sx = X + 60, oy = k => Y + 292 + k * 64, H2 = oy(4) + 44 - Y;
+  const X = Math.max(1180, 3400 - Wd), Y = 34, sx = X + 60, oy = k => Y + 172 + (stem.length - 1) * 60 + k * 64, H2 = oy(4) + 44 - Y;
   const zc = [X + Wd / 2, Y + H2 / 2, Math.min(1.0, 1840 / Wd)], z0 = Math.min(1.25, 1780 / (SW + 120));
   key(0, sx + SW / 2, Y + 160, z0);
   t = 0.15;
@@ -497,112 +497,42 @@ function scale(cx, y0, t0) {   // a balance, its left pan lower: the heavier rea
   return { L, R };
 }
 
-// Nasionalisme in Pola Jawaban TWK (src/data/polaJawaban.ts): nas-hoaks-sara (the opening question, answer C) and
-// nas-produk-data (answer D), with their ciri and jebakan, and POLA_SCORING.TWK. The time is the page's suggestion for
-// TWK with the default settings (Strategi umum in src/pages/Trik.tsx): 40 seconds a question.
-function buildPage() {
-  SEED = 42;
-  let p = PAN[0];
-  // ── HOOK: the page's first example, word for word, then the title and the time
-  chapter('Hook', 0);
-  t = soalTWK([['Di grup percakapan warga beredar pesan berantai bahwa pendatang dari suku tertentu', 34, 'KB'],
-    ['akan menguasai pasar desa, disertai ajakan memboikot dagangan mereka.', 34, 'KB'],
-    ['Sikap yang paling mencerminkan nasionalisme adalah …', 34, 'KB']],
-  ['Meneruskan pesan itu ke grup lain agar warga waspada.', 'Keluar dari grup supaya tidak ikut terlibat.',
-    'Memeriksa kebenarannya ke sumber resmi, lalu mengingatkan anggota grup agar tidak menyebarkan isu SARA yang belum terbukti.',
-    'Membalas dengan pesan yang menjelekkan pembuat pesan.', 'Menunggu tokoh masyarakat menanggapi lebih dulu.'], 7.4);
+// ---------- parts every Pola Jawaban TWK page shares
+function titleTWK(title) {   // after the question: the title ribbon, the subtitle and the suggested time; then to panel 1
   key(t + 0.55, 600, 300, 1.6, 'whip'); cue('move', t); t += 0.45;
-  t = ribbon(600, 150, 760, 104, 'NASIONALISME', 58, t, { d: 0.4, td: 0.5 }) + 0.1;
+  t = ribbon(600, 150, tw(title, 58, 'KB') + 170, 104, title, 58, t, { d: 0.4, td: 0.5 }) + 0.1;
   Wr('pola jawaban TWK · ciri jawaban terbaik', 600, 262, 32, { f: 'PH', align: 'center', col: INK2, read: 0.6 });
   t = clock(330, 440, 56, 40 / 120, t);
   Wr('saran ±40 detik per soal', 420, 458, 40, { f: 'KB', read: 2.2 });
   key(t, 600, 300, 1.6);
   move(0, t, 0.9, 1.5, 10); t += 0.5;
   chapter('Kenali', t);
-
-  // ── KENALI: the form of question and how it is scored
-  t = panelBox(0, '1  KENALI', t) + 0.1;
-  Wr('Soal sikap: "Sikap yang paling mencerminkan', p.x + 60, p.y + 120, 32, { f: 'KB', read: 0.1 });
-  Wr('nasionalisme adalah …"', p.x + 60, p.y + 166, 32, { f: 'KB', read: 0.4 });
-  Wr('Dua bentuk soal di kisi-kisi:', p.x + 60, p.y + 246, 30, { f: 'KB', read: 0.2 });
-  [['hoaks dan isu SARA di media sosial', 296], ['produk dalam negeri, UMKM digital, kedaulatan data', 342]].forEach(([s, y]) => { t = bullet(p.x + 80, p.y + y - 9, t) + 0.03; Wr(s, p.x + 104, p.y + y, 28, { f: 'PH', read: 0.3 }); });
-  cue('note0', t);
+}
+function scoring(p) {   // POLA_SCORING.TWK, at the foot of panel 1
   Wr('Nilai:', p.x + 60, p.y + 430, 30, { f: 'KB', read: 0.1 });
   t = check(p.x + 92, p.y + 480, t, 0.8) + 0.04;
   Wr('satu jawaban benar bernilai 5', p.x + 130, p.y + 490, 30, { f: 'KB', read: 0.3 });
   t = cross(p.x + 92, p.y + 552, t, 0.8) + 0.04;
   Wr('jawaban lain dan soal kosong bernilai 0', p.x + 130, p.y + 562, 30, { f: 'KB', read: 0.4 });
-  key(t, p.x + 520, p.y + 320, 1.55); t += 2.4;
-
-  // ── CIRI JAWABAN: what the best answer to the hoax question does
-  fatArrowDir(PAN[0].x + PW + 12, PAN[0].y + 320, PAN[1].x - 12, PAN[1].y + 320, t, { d: 0.35 });
-  move(1, t, 0.95); t += 0.6;
-  p = PAN[1]; chapter('Ciri jawaban', t);
-  t = panelBox(1, '2  CIRI JAWABAN TERBAIK', t) + 0.1;
-  Wr('Soal hoaks dan isu SARA di media sosial:', p.x + 60, p.y + 112, 30, { f: 'KB', read: 0.1 });
-  Wr('jawaban terbaik memenuhi ketiganya', p.x + 60, p.y + 152, 28, { f: 'PH', col: INK2, read: 0.3 });
-  const CI = [['Periksa ke sumber resmi', 'sebelum menanggapi'], ['Jangan ikut menyebarkan', 'lalu luruskan dengan santun'], ['Utamakan persatuan', 'di atas kepentingan kelompok']];
-  INK_(line(p.x + 92, p.y + 216, p.x + 92, p.y + 216 + 2 * 108), { w: 2, amp: 0.4, passes: 1, col: INK2, dash: [8, 7] }, t, 0.3);
-  CI.forEach(([a, b], k) => {
-    const y = p.y + 216 + k * 108;
+}
+function steps(p, S, y0 = 216, dy = 108) {   // numbered steps down the panel, joined by a dashed line
+  INK_(line(p.x + 92, p.y + y0, p.x + 92, p.y + y0 + (S.length - 1) * dy), { w: 2, amp: 0.4, passes: 1, col: INK2, dash: [8, 7] }, t, 0.3);
+  S.forEach(([a, b], k) => {
+    const y = p.y + y0 + k * dy;
     t = numCircle(p.x + 92, y, k + 1, t) + 0.04;
     Wr(a, p.x + 136, y + 12, 34, { f: 'KB', read: 0.15 });
     Wr(b, p.x + 136, y + 50, 28, { f: 'PH', col: INK2, read: 0.5 });
   });
-  cue('note1', t);
-  answerBox(p.x + 60, p.y + 530, 640, 72, 'periksa, jangan sebar, luruskan', 'periksa', 30, t);
-  key(t, p.x + 520, p.y + 320, 1.56); t += 2.4;
-
-  // ── CIRI JAWABAN: the opening question, option by option
-  fatArrowDir(PAN[1].x + PW + 12, PAN[1].y + 320, PAN[2].x - 12, PAN[2].y + 320, t, { d: 0.35 });
-  move(2, t, 0.95); t += 0.6;
-  p = PAN[2];
-  t = panelBox(2, '3  CONTOH: SOAL TADI', t) + 0.1;
-  [[false, 'meneruskan "agar waspada": tetap ikut menyebarkan'], [false, 'keluar dari grup: pasif, persatuan tidak dijaga'],
-    [true, 'memeriksa dulu dan menjaga persatuan'], [false, 'membalas dengan hinaan: memperkeruh suasana'],
-    [false, 'menunggu tokoh masyarakat: pasif']].forEach(([ok, s], k) => optRow(k, p.x + 92, p.y + 136 + k * 80, ok, s, { read: k === 4 ? 0.5 : 0.35 }));
-  cue('note2', t);
-  answerBox(p.x + 60, p.y + 528, 520, 72, 'jawaban: opsi C', 'opsi C', 32, t);
-  key(t, p.x + 520, p.y + 320, 1.56); t += 2.4;
-
-  // ── BENTUK LAIN: home products, digital SMEs and data sovereignty
-  fatArrowDir(PAN[2].x + PW / 2, PAN[2].y + PHh + 14, PAN[3].x + PW / 2, PAN[3].y - 34, t, { d: 0.35 });
-  move(3, t, 0.95); t += 0.6;
-  p = PAN[3]; chapter('Bentuk lain', t);
-  t = panelBox(3, '4  BENTUK LAIN: PRODUK & DATA', t) + 0.1;
-  Wr('Ciri jawaban terbaik:', p.x + 60, p.y + 112, 30, { f: 'KB', read: 0.1 });
-  [['utamakan produk dalam negeri yang memenuhi standar', 162], ['jaga data pribadi dan data negara, sebaiknya di Indonesia', 208], ['tetap terbuka bekerja sama dengan bangsa lain', 254]]
-    .forEach(([s, y]) => { t = bullet(p.x + 80, p.y + y - 9, t) + 0.03; Wr(s, p.x + 104, p.y + y, 28, { f: 'PH', read: 0.35 }); });
-  const cx = p.x + 520, { L, R } = scale(cx, p.y + 372, t);
-  Wr('dalam negeri', L[0], L[1] + 154, 28, { f: 'KB', align: 'center', read: 0.1 });
-  Wr('standar, data di Indonesia', L[0], L[1] + 190, 24, { f: 'PH', align: 'center', col: INK2, read: 0.3 });
-  Wr('luar negeri', R[0], R[1] + 154, 28, { f: 'KB', align: 'center', read: 0.1 });
-  Wr('sedikit lebih murah', R[0], R[1] + 190, 24, { f: 'PH', align: 'center', col: INK2, read: 0.5 });
-  cue('note10', t);
-  key(t, p.x + 520, p.y + 320, 1.56); t += 2.4;
-
-  // ── BENTUK LAIN: its example, option by option
-  fatArrowDir(PAN[3].x - 12, PAN[3].y + 320, PAN[4].x + PW + 12, PAN[4].y + 320, t, { d: 0.35 });
-  move(4, t, 0.95); t += 0.6;
-  p = PAN[4];
-  t = panelBox(4, '5  CONTOH: LAYANAN DOKUMEN', t) + 0.1;
-  Wr('Instansi memilih layanan penyimpanan dokumen:', p.x + 60, p.y + 108, 28, { f: 'KB', read: 0.1 });
-  Wr('dalam negeri (standar, data di Indonesia) atau luar negeri (lebih murah)', p.x + 60, p.y + 148, 26, { f: 'PH', col: INK2, read: 0.4 });
-  [[false, 'luar negeri karena hemat: hanya menimbang harga'], [false, 'kembali ke arsip kertas: menolak kemajuan'],
-    [false, 'memakai keduanya: data justru lebih rawan'], [true, 'dalam negeri: memenuhi standar, data di Indonesia'],
-    [false, 'penyedia yang menawar paling cepat: lepas tanggung jawab']].forEach(([ok, s], k) => optRow(k, p.x + 92, p.y + 214 + k * 66, ok, s, { size: 27, read: k === 4 ? 0.5 : 0.35 }));
-  cue('note11', t);
-  answerBox(p.x + 60, p.y + 540, 520, 70, 'jawaban: opsi D', 'opsi D', 32, t);
-  key(t, p.x + 520, p.y + 320, 1.56); t += 2.4;
-
-  // ── JEBAKAN + PENUTUP
+}
+function rows(p, y0, dy, R, size = 28) { R.forEach(([ok, s], k) => optRow(k, p.x + 92, p.y + y0 + k * dy, ok, s, { size, read: k === R.length - 1 ? 0.5 : 0.35 })); }
+function jebakanPenutup(J, latihan) {   // panel 6: three traps, then the time and the practice set; the camera stays
   fatArrowDir(PAN[4].x - 12, PAN[4].y + 320, PAN[5].x + PW + 12, PAN[5].y + 320, t, { d: 0.35 });
   move(5, t, 0.95); t += 0.6;
-  p = PAN[5]; chapter('Jebakan', t);
+  const p = PAN[5]; chapter('Jebakan', t);
   t = panelBox(5, '6  JEBAKAN', t) + 0.1;
   Wr('Tampak baik, tetapi bernilai 0:', p.x + 60, p.y + 110, 30, { f: 'KB', read: 0.2 });
-  [['meneruskan pesan "supaya waspada"', 'tetap ikut menyebarkan', 172], ['diam atau keluar dari grup', 'aman, tetapi tidak menjaga persatuan', 258],
-    ['menolak semua yang berasal dari luar negeri', 'itu chauvinisme, bukan nasionalisme', 344]].forEach(([a, b, y]) => {
+  J.forEach(([a, b], k) => {
+    const y = 172 + k * 86;
     t = warn(p.x + 90, p.y + y - 10, 0.7, t) + 0.1;
     Wr(a, p.x + 140, p.y + y, 30, { f: 'KB', read: 0.15 });
     Wr(b, p.x + 140, p.y + y + 36, 26, { f: 'PH', col: INK2, read: 0.4 });
@@ -614,15 +544,106 @@ function buildPage() {
   Wr('saran ±40 detik per soal', p.x + 150, p.y + 516, 32, { f: 'KB', read: 0.3 });
   const dx0 = p.x + 60;
   t = fatArrowDir(dx0, p.y + 580, dx0 + 60, p.y + 580, t, { d: 0.25, h: 22, hh: 26, hl: 26 });
-  const dl = 'Latihan 10 soal Nasionalisme';
-  Wr(dl, dx0 + 80, p.y + 590, 30, { f: 'PH', read: 0.6 });
-  swash(dx0 + 80, dx0 + 80 + tw(dl, 30, 'PH'), p.y + 581, 26, t); t += 0.3;
+  Wr(latihan, dx0 + 80, p.y + 590, 30, { f: 'PH', read: 0.6 });
+  swash(dx0 + 80, dx0 + 80 + tw(latihan, 30, 'PH'), p.y + 581, 26, t); t += 0.3;
   key(t, p.x + 520, p.y + 320, 1.58); t += 2.4;
-  // ── the whole page
+}
+function pullBack() {   // the whole page, from the question card to the foot of the panels
+  const p = PAN[5], cy = (PY[1] + PHh + 40) / 2;
   key(t, p.x + 520, p.y + 320, 1.58); cue('pull', t);
-  key(t + 1.8, 1720, 1040, 0.5); key(t + 5.2, 1720, 1040, 0.515);
+  key(t + 1.8, 1720, cy, 0.5); key(t + 5.2, 1720, cy, 0.515);
   cue('done', t + 1.8);
   return t + 5.2;
+}
+
+// Nasionalisme in Pola Jawaban TWK (src/data/polaJawaban.ts): nas-hoaks-sara (the opening question, answer D) and
+// nas-produk-data (answer B), with their ciri and jebakan, and POLA_SCORING.TWK. The time is the page's suggestion for
+// TWK with the default settings (Strategi umum in src/pages/Trik.tsx): 40 seconds a question.
+function buildPage() {
+  SEED = 42;
+  let p = PAN[0];
+  // ── HOOK: the page's first example, word for word, then the title and the time
+  chapter('Hook', 0);
+  t = soalTWK([['Di grup warga yang Anda kelola beredar pesan bahwa pedagang pendatang dari suku tertentu', 34, 'KB'],
+    ['akan diberi lapak gratis di pasar baru, disertai ajakan memboikot dagangan mereka.', 34, 'KB'],
+    ['Beberapa anggota mulai membalas dengan marah.', 34, 'KB'],
+    ['Sikap yang paling mencerminkan nasionalisme adalah …', 34, 'KB']],
+  ['Menghapus pesan itu dari grup, lalu menegur pengirimnya secara pribadi agar tidak mengulanginya.',
+    'Meneruskan tangkapan layar pesan itu ke grup RT lain agar warga di sana tidak ikut terpancing.',
+    'Mengunggah ajakan menjaga persatuan antarsuku tanpa menyinggung isi pesan agar tidak memanas.',
+    'Memeriksa kebenarannya ke pengelola pasar dan perangkat desa, lalu meluruskannya di grup.',
+    'Meminta pengirim menyebutkan sumber beritanya di grup sebelum anggota lain ikut menanggapi.'], 8.4);
+  titleTWK('NASIONALISME');
+
+  // ── KENALI: the form of question and how it is scored
+  t = panelBox(0, '1  KENALI', t) + 0.1;
+  Wr('Soal sikap: "Sikap yang paling mencerminkan', p.x + 60, p.y + 120, 32, { f: 'KB', read: 0.1 });
+  Wr('nasionalisme adalah …"', p.x + 60, p.y + 166, 32, { f: 'KB', read: 0.4 });
+  Wr('Dua bentuk soal di kisi-kisi:', p.x + 60, p.y + 246, 30, { f: 'KB', read: 0.2 });
+  [['hoaks dan isu SARA di media sosial', 296], ['produk dalam negeri, UMKM digital, kedaulatan data', 342]].forEach(([s, y]) => { t = bullet(p.x + 80, p.y + y - 9, t) + 0.03; Wr(s, p.x + 104, p.y + y, 28, { f: 'PH', read: 0.3 }); });
+  cue('note0', t);
+  scoring(p);
+  key(t, p.x + 520, p.y + 320, 1.55); t += 2.4;
+
+  // ── CIRI JAWABAN: what the best answer to the hoax question does
+  fatArrowDir(PAN[0].x + PW + 12, PAN[0].y + 320, PAN[1].x - 12, PAN[1].y + 320, t, { d: 0.35 });
+  move(1, t, 0.95); t += 0.6;
+  p = PAN[1]; chapter('Ciri jawaban', t);
+  t = panelBox(1, '2  CIRI JAWABAN TERBAIK', t) + 0.1;
+  Wr('Soal hoaks dan isu SARA di media sosial:', p.x + 60, p.y + 112, 30, { f: 'KB', read: 0.1 });
+  Wr('jawaban terbaik memenuhi ketiganya', p.x + 60, p.y + 152, 28, { f: 'PH', col: INK2, read: 0.3 });
+  steps(p, [['Periksa ke sumber resmi', 'sebelum menanggapi'], ['Jangan ikut menyebarkan', 'lalu luruskan di tempat isu itu beredar'], ['Utamakan persatuan', 'di atas kepentingan kelompok']]);
+  cue('note1', t);
+  answerBox(p.x + 60, p.y + 530, 640, 72, 'periksa, jangan sebar, luruskan', 'periksa', 30, t);
+  key(t, p.x + 520, p.y + 320, 1.56); t += 2.4;
+
+  // ── CIRI JAWABAN: the opening question, option by option
+  fatArrowDir(PAN[1].x + PW + 12, PAN[1].y + 320, PAN[2].x - 12, PAN[2].y + 320, t, { d: 0.35 });
+  move(2, t, 0.95); t += 0.6;
+  p = PAN[2];
+  t = panelBox(2, '3  CONTOH: SOAL TADI', t) + 0.1;
+  Wr('Kuncinya: periksa dulu ke sumber resmi, lalu luruskan', p.x + 60, p.y + 110, 28, { f: 'KB', read: 0.4 });
+  rows(p, 180, 68, [[false, 'hapus lalu tegur: yang sudah membaca tetap percaya'], [false, 'teruskan "agar tidak terpancing": tetap menyebarkan'],
+    [false, 'ajakan persatuan: isi pesannya tidak diluruskan'], [true, 'periksa ke pihak resmi, lalu luruskan di grup'],
+    [false, 'tunggu sumber dari pengirim: isu terus memanas']]);
+  cue('note2', t);
+  answerBox(p.x + 60, p.y + 540, 520, 70, 'jawaban: opsi D', 'opsi D', 32, t);
+  key(t, p.x + 520, p.y + 320, 1.56); t += 2.4;
+
+  // ── BENTUK LAIN: home products, digital SMEs and data sovereignty
+  fatArrowDir(PAN[2].x + PW / 2, PAN[2].y + PHh + 14, PAN[3].x + PW / 2, PAN[3].y - 34, t, { d: 0.35 });
+  move(3, t, 0.95); t += 0.6;
+  p = PAN[3]; chapter('Bentuk lain', t);
+  t = panelBox(3, '4  BENTUK LAIN: PRODUK & DATA', t) + 0.1;
+  Wr('Ciri jawaban terbaik:', p.x + 60, p.y + 112, 30, { f: 'KB', read: 0.1 });
+  [['utamakan produk dalam negeri yang memenuhi standar', 162], ['jaga data pribadi dan data negara; data instansi di Indonesia', 208], ['tetap terbuka bekerja sama dengan bangsa lain', 254]]
+    .forEach(([s, y]) => { t = bullet(p.x + 80, p.y + y - 9, t) + 0.03; Wr(s, p.x + 104, p.y + y, 28, { f: 'PH', read: 0.35 }); });
+  const cx = p.x + 520, { L, R } = scale(cx, p.y + 372, t);
+  Wr('dalam negeri', L[0], L[1] + 154, 28, { f: 'KB', align: 'center', read: 0.1 });
+  Wr('standar, data di Indonesia', L[0], L[1] + 190, 24, { f: 'PH', align: 'center', col: INK2, read: 0.3 });
+  Wr('luar negeri', R[0], R[1] + 154, 28, { f: 'KB', align: 'center', read: 0.1 });
+  Wr('lebih murah, data di luar negeri', R[0], R[1] + 190, 24, { f: 'PH', align: 'center', col: INK2, read: 0.5 });
+  cue('note10', t);
+  key(t, p.x + 520, p.y + 320, 1.56); t += 2.4;
+
+  // ── BENTUK LAIN: its example, option by option
+  fatArrowDir(PAN[3].x - 12, PAN[3].y + 320, PAN[4].x + PW + 12, PAN[4].y + 320, t, { d: 0.35 });
+  move(4, t, 0.95); t += 0.6;
+  p = PAN[4];
+  t = panelBox(4, '5  CONTOH: ARSIP DATA KEPENDUDUKAN', t) + 0.1;
+  Wr('Dalam negeri: memenuhi standar, data di Indonesia;', p.x + 60, p.y + 108, 28, { f: 'KB', read: 0.1 });
+  Wr('luar negeri: 15% lebih murah, fitur lengkap, data di luar negeri', p.x + 60, p.y + 148, 26, { f: 'PH', col: INK2, read: 0.4 });
+  rows(p, 214, 66, [[false, 'luar negeri, demi hemat: data tetap keluar negeri'], [true, 'dalam negeri: standar terpenuhi, data di Indonesia'],
+    [false, 'dalam negeri, "tolak yang asing": alasannya chauvinisme'], [false, 'keduanya sebagai cadangan: salinan data keluar negeri'],
+    [false, 'luar negeri asal dienkripsi: data tetap keluar negeri']], 27);
+  cue('note11', t);
+  answerBox(p.x + 60, p.y + 540, 520, 70, 'jawaban: opsi B', 'opsi B', 32, t);
+  key(t, p.x + 520, p.y + 320, 1.56); t += 2.4;
+
+  // ── JEBAKAN + PENUTUP
+  jebakanPenutup([['meneruskan pesan "supaya waspada"', 'tetap ikut menyebarkan'], ['menghapus, atau mengimbau saja', 'isi pesannya tidak diluruskan'],
+    ['benar pilihannya, keliru alasannya', 'menolak semua yang asing: chauvinisme']], 'Latihan 10 soal Nasionalisme');
+  return pullBack();
 }
 
 // ---------- camera ----------
