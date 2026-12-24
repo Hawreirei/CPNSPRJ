@@ -605,6 +605,85 @@ export const VIDEO_MATERI: VideoMateri[] = [
       Penutup: ['Target paling lama 70 detik. Latihan berikutnya: Drill Kilat Deret Figural.'],
     },
   },
+  {
+    id: 'tiu-matriks-figural',
+    subtest: 'TIU',
+    topic: 'Matriks Figural',
+    access: 'free',
+    poster: 'video/tiu-matriks-figural.jpg',
+    captions: 'video/tanpa-narasi.vtt',
+    ...R['tiu-matriks-figural'],
+    naskah: {
+      Hook: [
+        'Kotak yang kosong diisi gambar …',
+        'Baris 1: satu lingkaran hitam, dua persegi hitam, tiga segitiga hitam. Baris 2: satu persegi putih, dua segitiga putih, tiga lingkaran putih. Baris 3: satu segitiga hitam, dua lingkaran hitam, lalu kotak kosong.',
+        'Pilihan: (A) tiga lingkaran hitam, (B) tiga persegi hitam, (C) tiga persegi putih, (D) dua persegi hitam, (E) tiga segitiga hitam.',
+        'Target 70 detik.',
+      ],
+      Kenali: [
+        'Ciri soal: gambar dalam susunan 2 × 2, 2 × 3, atau 3 × 3 dengan satu kotak kosong.',
+        'Aturannya berlaku per baris, per kolom, atau keduanya.',
+        'Tipe SEDANG: target 70 detik per soal.',
+      ],
+      'Cara cepat': [
+        'Selalu kerjakan dengan urutan yang sama: (1) baca baris 1 dan 2; (2) cek kolom; (3) terapkan ke kotak kosong; (4) coret opsi per unsur: bentuk, warna, jumlah.',
+        'Baris dulu, lalu kolom.',
+        'Baris: tiap bentuk muncul sekali, seperti sudoku. Baris 3 sudah punya segitiga dan lingkaran, jadi belum punya persegi.',
+        'Baris: warnanya sama. Baris 3 hitam.',
+        'Kolom: jumlahnya 1, 2, 3. Kolom 3 berisi tiga.',
+        'Tiga persegi hitam: opsi B. Opsi C bentuknya benar, tetapi warnanya lupa.',
+      ],
+      'Trik lain': [
+        'Gabung atau kurang: tumpuk kotak 1 dan 2 di kepala, lalu bandingkan. Gabung: semua garis kotak 1 dan 2. Beda: garis yang sama hilang, hanya garis yang tidak sama yang tersisa.',
+        'Matriks 2 × 2: perubahan kiri ke kanan di baris atas sama dengan di baris bawah. Atas: lingkaran hitam menjadi putih. Bawah: persegi hitam, maka persegi putih.',
+        'Ini analogi gambar dalam bentuk kotak.',
+      ],
+      Jebakan: ['Aturan baris yang tidak berlaku di kolom: cek di baris 2, lalu di kolom.', 'Hanya memeriksa bentuk, lupa warna atau letak: di soal tadi, opsi C, persegi putih.'],
+      Penutup: ['Target paling lama 70 detik. Latihan berikutnya: Drill Kilat Matriks Figural.'],
+    },
+  },
+  {
+    id: 'tiu-strategi-umum',
+    subtest: 'TIU',
+    topic: 'Strategi umum',
+    access: 'free',
+    poster: 'video/tiu-strategi-umum.jpg',
+    captions: 'video/tanpa-narasi.vtt',
+    ...R['tiu-strategi-umum'],
+    naskah: {
+      Hook: [
+        'Ambang TIU 80. Soal benar bernilai 5, salah atau kosong bernilai 0. Berapa soal benar yang cukup untuk lolos ambang?',
+        'Pilihan: (A) 14 soal, (B) 16 soal, (C) 20 soal, (D) 28 soal, (E) 35 soal.',
+        'TIU sekitar 39 menit untuk 35 soal.',
+      ],
+      Kenali: [
+        'Tiga angka penting, dengan pengaturan bawaan (35 soal TIU, ambang 80, 100 menit).',
+        'Pertama, 16 soal benar dari 35 sudah lolos ambang: 80 ÷ 5 = 16. Jawaban soal tadi: opsi B, 16 soal.',
+        'Kedua, 0 untuk salah maupun kosong: jangan kosongkan jawaban.',
+        'Ketiga, sekitar 67 detik per soal TIU, rata-rata, menurut saran pembagian waktu.',
+      ],
+      'Cara cepat': [
+        'Pembagian waktu 100 menit: TWK sekitar 20 menit, TIU sekitar 39 menit, TKP sekitar 30 menit, dan sekitar 11 menit untuk cek ulang soal bertanda ragu.',
+        'TWK dan TKP sekitar 40 detik per soal; TIU mengikuti target tiap tipe soal. Ini saran, bukan aturan resmi: ubah jumlah soal dan durasi di Pengaturan.',
+        'Target waktu per tipe. KILAT, 35 detik: silogisme, aritmetika, pasangan bernilai sama, nilai paling mendekati, selisih kuadrat, deret angka. SEDANG, 70 detik: penalaran induktif, tabel angka, perbandingan kuantitatif, pekerjaan & kran, dan tiga tipe figural. BERAT, 120 detik: penalaran analitis, soal cerita, analisis data.',
+        'Tiga lintasan. (1) Lintasan kilat: jawab yang polanya langsung terlihat; sisanya tandai ragu-ragu dan lewati. (2) Lintasan sedang: kembali ke soal ragu bertipe sedang, yaitu perbandingan kuantitatif, gambar, dan tabel angka. (3) Lintasan berat: sisa waktu untuk penalaran analitis, soal cerita, dan analisis data.',
+        'Tidak ada yang dikosongkan.',
+      ],
+      'Trik lain': [
+        'Lima jurus untuk semua soal hitungan.',
+        '(1) Lihat opsi dulu: jarak opsi jauh, bulatkan; rapat, hitung tepat.',
+        '(2) Angka satuan: cukup kalikan digit terakhir untuk mencoret opsi. 47 × 53: cukup 7 × 3 = 21, satuan 1.',
+        '(3) Habis dibagi: genap, jumlah digit habis dibagi 3 atau 9, berakhiran 0 atau 5.',
+        '(4) Masukkan opsi: uji opsi ke soal, mulai dari opsi yang nilainya di tengah.',
+        '(5) Besaran: perkirakan puluhan, ratusan, atau ribuan sebelum menghitung.',
+      ],
+      Jebakan: [
+        'Batas trik: soal sulit sengaja dibuat tahan trik cepat, misalnya angka satuan pengecohnya sama, atau opsinya berjarak rapat.',
+        'Trik membantu mencoret opsi, tetapi jalankan urutan kerja sampai satu opsi tersisa.',
+      ],
+      Penutup: ['Lanjut ke tipe soal: tiap tipe punya videonya sendiri. Mulai dari tipe yang paling sering keliru.'],
+    },
+  },
 ];
 
 /** The video of a question type, if it has one. */

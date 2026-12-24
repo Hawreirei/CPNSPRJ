@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { TRIK_TIU } from '../data/trikTiu';
+import { STRATEGI_TIU, TRIK_TIU } from '../data/trikTiu';
 import { VIDEO_MATERI, videoFor } from '../data/videoMateri';
 import { approxEqual, evaluateExpression, loadMath } from '../domain/numeric';
 import { STRATEGI, TEMPO, TEMPO_DETIK, TRIK_GROUPS, TRIK_TOPICS } from '../domain/trik';
@@ -28,7 +28,9 @@ describe('Video Pembahasan', () => {
       expect(readFileSync(`public/${v.captions}`, 'utf8')).toMatch(/^WEBVTT\n/);
       expect(v.file).toMatch(new RegExp(`^${v.id}\\.v\\d+\\.mp4$`));
     }
-    expect(videoFor('TIU', 'Matriks Figural')).toBeUndefined();
+    // Every TIU type has its video, and Strategi umum too; TWK and TKP have none yet.
+    for (const t of [...TRIK_TOPICS, STRATEGI]) expect(videoFor('TIU', t), t).toBeDefined();
+    expect(videoFor('TWK', 'Nasionalisme')).toBeUndefined();
   });
 
   it('fits the template: at most 2 minutes, chapters in order inside the video, a script for each', () => {
@@ -83,8 +85,8 @@ describe('Video Pembahasan', () => {
   });
 
   it('was rendered from the data the page shows now', () => {
-    for (const v of VIDEO_MATERI.filter((x) => x.subtest === 'TIU' && x.topic !== STRATEGI)) {
-      const now = dataHash(TRIK_TIU.find((x) => x.topic === v.topic));
+    for (const v of VIDEO_MATERI.filter((x) => x.subtest === 'TIU')) {
+      const now = dataHash(v.topic === STRATEGI ? STRATEGI_TIU : TRIK_TIU.find((x) => x.topic === v.topic));
       expect(
         v.dataHash,
         `Trik ${v.topic} berubah setelah video dirender: render ulang video (video/<slug>/build.sh, lalu scripts/video/manifest.mjs), ` +

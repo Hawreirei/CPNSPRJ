@@ -16,10 +16,11 @@ if (!id || !slug || !topic) {
   console.error('Usage: node scripts/video/manifest.mjs <id> <slug> <topic>');
   process.exit(1);
 }
-const { TRIK_TIU } = await import('../../src/data/trikTiu.ts');
+const { STRATEGI_TIU, TRIK_TIU } = await import('../../src/data/trikTiu.ts');
 const { dataHash } = await import('../../src/domain/videoHash.ts');
 
-const data = TRIK_TIU.find((t) => t.topic === topic);
+// Strategi umum is not a question type: its video shows STRATEGI_TIU.
+const data = topic === 'Strategi umum' ? STRATEGI_TIU : TRIK_TIU.find((t) => t.topic === topic);
 if (!data) throw new Error(`No Tips & Trik TIU topic "${topic}".`);
 const mp4 = `video/${slug}/${slug}-app.mp4`;
 const durationSec = +(+execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', mp4], { encoding: 'utf8' }).trim()).toFixed(1);

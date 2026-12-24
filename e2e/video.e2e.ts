@@ -44,13 +44,13 @@ test('a question type with a video: poster first and nothing downloaded, then ch
   await expect(card.getByText('Selisih berikutnya 9 + 2 = 11, jadi 28 + 11 = 39. Sekitar 20 detik.')).toBeVisible();
   await expect(card.getByText(/Contoh pengecoh di soal tadi: 37 = 28 \+ 9 salah/)).toBeVisible();
 
-  // A type without a video has no card.
+  // Strategi umum, not a question type, has its own video at the top of the page.
   await page
-    .getByRole('link', { name: /^Matriks Figural/ })
+    .getByRole('link', { name: /^Strategi umum/ })
     .first()
     .click();
-  await expect(page.getByRole('heading', { name: /Matriks Figural$/, level: 2 })).toBeVisible();
-  await expect(page.getByRole('region', { name: 'Video pembahasan' })).toHaveCount(0);
+  await expect(page.getByRole('heading', { name: 'Strategi umum', level: 2 })).toBeVisible();
+  await expect(page.getByRole('region', { name: 'Video pembahasan' }).getByRole('button', { name: /^Putar video Strategi umum, / })).toBeVisible();
 });
 
 test('offline, the video says it needs a connection and the script stays; back online, it plays', async ({ page, context }) => {

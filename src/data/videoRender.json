@@ -493,5 +493,71 @@
     ],
     "dataHash": "cc5a6d55",
     "renderedAt": "2026-12-24"
+  },
+  "tiu-matriks-figural": {
+    "file": "tiu-matriks-figural.v1.mp4",
+    "durationSec": 94,
+    "bytes": 9389197,
+    "chapters": [
+      {
+        "at": 0,
+        "label": "Hook"
+      },
+      {
+        "at": 18,
+        "label": "Kenali"
+      },
+      {
+        "at": 29.4,
+        "label": "Cara cepat"
+      },
+      {
+        "at": 57.7,
+        "label": "Trik lain"
+      },
+      {
+        "at": 76.4,
+        "label": "Jebakan"
+      },
+      {
+        "at": 83.4,
+        "label": "Penutup"
+      }
+    ],
+    "dataHash": "171027e6",
+    "renderedAt": "2026-12-24"
+  },
+  "tiu-strategi-umum": {
+    "file": "tiu-strategi-umum.v1.mp4",
+    "durationSec": 98,
+    "bytes": 10299563,
+    "chapters": [
+      {
+        "at": 0,
+        "label": "Hook"
+      },
+      {
+        "at": 16.1,
+        "label": "Kenali"
+      },
+      {
+        "at": 25.8,
+        "label": "Cara cepat"
+      },
+      {
+        "at": 66.2,
+        "label": "Trik lain"
+      },
+      {
+        "at": 79.1,
+        "label": "Jebakan"
+      },
+      {
+        "at": 87.4,
+        "label": "Penutup"
+      }
+    ],
+    "dataHash": "d55bd613",
+    "renderedAt": "2026-12-24"
   }
 }
