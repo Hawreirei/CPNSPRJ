@@ -1,0 +1,434 @@
+[
+  {
+    "adegan": 1,
+    "nama": "Tiga ambang batas",
+    "mulai": 0,
+    "durasi": 5,
+    "label": null,
+    "narasi": "SKD punya tiga ambang batas. Satu saja tidak tercapai, kamu belum lulus.",
+    "frame": [
+      {
+        "jenis": "bars",
+        "layar": null,
+        "judul": "Gagal satu,\nbelum lulus.",
+        "zoom": null,
+        "fokus": null,
+        "sorot": null
+      }
+    ]
+  },
+  {
+    "adegan": 2,
+    "nama": "Kenalkan SKORIN",
+    "mulai": 5,
+    "durasi": 4,
+    "label": null,
+    "narasi": "Latih ketiganya di SKORIN. Satu web, semua latihan.",
+    "frame": [
+      {
+        "jenis": "layar",
+        "layar": "landing",
+        "judul": "Satu web,\nsemua latihan.",
+        "zoom": null,
+        "fokus": null,
+        "sorot": null
+      }
+    ]
+  },
+  {
+    "adegan": 3,
+    "nama": "Trial: masuk, langsung ada soal",
+    "mulai": 9,
+    "durasi": 8,
+    "label": "trial",
+    "narasi": "Mulai dari trial gratis dua hari. Begitu masuk, dua set tryout langsung siap, masing-masing seratus sepuluh soal.",
+    "frame": [
+      {
+        "jenis": "layar",
+        "layar": "landing",
+        "judul": "Masuk pakai\nGoogle",
+        "zoom": 2.3,
+        "fokus": [985, 350],
+        "sorot": [832, 243, 335, 52]
+      },
+      {
+        "jenis": "layar",
+        "layar": "sets-trial",
+        "judul": "2 set tryout\nlangsung siap",
+        "zoom": 2.05,
+        "fokus": [515, 262],
+        "sorot": [278, 153, 470, 164]
+      }
+    ]
+  },
+  {
+    "adegan": 4,
+    "nama": "Simulasi CAT",
+    "mulai": 17,
+    "durasi": 6,
+    "label": "trial",
+    "narasi": "Kerjakan seperti ujian CAT, lengkap dengan timer, grid nomor, dan tanda ragu-ragu.",
+    "frame": [
+      {
+        "jenis": "layar",
+        "layar": "cat",
+        "judul": "Simulasi CAT",
+        "zoom": null,
+        "fokus": null,
+        "sorot": null
+      },
+      {
+        "jenis": "layar",
+        "layar": "cat",
+        "judul": "Timer, grid,\nragu-ragu",
+        "zoom": 2.2,
+        "fokus": [1040, 215],
+        "sorot": [962, 150, 298, 292]
+      }
+    ]
+  },
+  {
+    "adegan": 5,
+    "nama": "Laporan Skor",
+    "mulai": 23,
+    "durasi": 8,
+    "label": "trial",
+    "narasi": "Begitu selesai, skormu dibandingkan dengan ambang batas tiap sub-tes. Topik lemah dan waktu per soal ikut terlihat.",
+    "frame": [
+      {
+        "jenis": "layar",
+        "layar": "report",
+        "judul": "Skor vs\nambang batas",
+        "zoom": 1.95,
+        "fokus": [985, 300],
+        "sorot": [775, 150, 455, 322]
+      },
+      {
+        "jenis": "layar",
+        "layar": "report-time",
+        "judul": "Waktu per\ntipe soal",
+        "zoom": 1.4,
+        "fokus": [655, 345],
+        "sorot": [284, 66, 742, 552]
+      }
+    ]
+  },
+  {
+    "adegan": 6,
+    "nama": "Pembahasan dan Tanya AI",
+    "mulai": 31,
+    "durasi": 7,
+    "label": "trial",
+    "narasi": "Ketuk nomor yang salah untuk membuka pembahasannya. Masih bingung? Tanya AI soal itu juga.",
+    "frame": [
+      {
+        "jenis": "layar",
+        "layar": "report-grid",
+        "judul": "Ketuk nomor\nyang salah",
+        "zoom": 1.95,
+        "fokus": [560, 300],
+        "sorot": [292, 92, 940, 166]
+      },
+      {
+        "jenis": "layar",
+        "layar": "practice",
+        "judul": "Pembahasan\ndan trik cepat",
+        "zoom": 1.6,
+        "fokus": [420, 520],
+        "sorot": [92, 484, 818, 194]
+      },
+      {
+        "jenis": "layar",
+        "layar": "tutor",
+        "judul": "Masih bingung?\nTanya AI",
+        "zoom": 1.7,
+        "fokus": [566, 345],
+        "sorot": [260, 318, 500, 66]
+      }
+    ]
+  },
+  {
+    "adegan": 7,
+    "nama": "Buku Kesalahan dan rencana",
+    "mulai": 38,
+    "durasi": 8.5,
+    "label": "trial",
+    "narasi": "Soal yang salah masuk Buku Kesalahan dan muncul lagi sesuai jadwal. Progres, target harian, dan streak-mu ikut tercatat.",
+    "frame": [
+      {
+        "jenis": "layar",
+        "layar": "review",
+        "judul": "Yang salah\ndiulang lagi",
+        "zoom": 1.6,
+        "fokus": [600, 440],
+        "sorot": [282, 252, 952, 430]
+      },
+      {
+        "jenis": "layar",
+        "layar": "progress",
+        "judul": "Progres tiap\nsub-tes",
+        "zoom": 1.75,
+        "fokus": [580, 330],
+        "sorot": [278, 206, 610, 292]
+      },
+      {
+        "jenis": "layar",
+        "layar": "beranda",
+        "judul": "Target harian\ndan streak",
+        "zoom": 2,
+        "fokus": [535, 560],
+        "sorot": [278, 418, 513, 296]
+      }
+    ]
+  },
+  {
+    "adegan": 8,
+    "nama": "Materi TWK dan TKP",
+    "mulai": 46.5,
+    "durasi": 6,
+    "label": "trial",
+    "narasi": "Untuk TWK dan TKP, ada kisi-kisi terbaru, kartu hafalan, dan pola jawaban.",
+    "frame": [
+      {
+        "jenis": "layar",
+        "layar": "kisi",
+        "judul": "Kisi-kisi\nterbaru",
+        "zoom": 1.6,
+        "fokus": [612, 300],
+        "sorot": [280, 114, 958, 172]
+      },
+      {
+        "jenis": "layar",
+        "layar": "kartu",
+        "judul": "Kartu hafalan\nTWK",
+        "zoom": 1.75,
+        "fokus": [575, 560],
+        "sorot": [278, 440, 720, 270]
+      },
+      {
+        "jenis": "layar",
+        "layar": "pola",
+        "judul": "Pola jawaban\nTWK dan TKP",
+        "zoom": 1.95,
+        "fokus": [790, 400],
+        "sorot": [520, 230, 320, 332]
+      }
+    ]
+  },
+  {
+    "adegan": 9,
+    "nama": "Materi TIU",
+    "mulai": 52.5,
+    "durasi": 7.5,
+    "label": "trial",
+    "narasi": "Untuk TIU, ada kamus rumus, enam puluh satu trik cepat, Drill Kilat, dan Lab Pola untuk soal gambar.",
+    "frame": [
+      {
+        "jenis": "layar",
+        "layar": "kamus",
+        "judul": "Kamus rumus\ndan 61 trik",
+        "zoom": 1.9,
+        "fokus": [745, 330],
+        "sorot": [506, 236, 480, 116]
+      },
+      {
+        "jenis": "layar",
+        "layar": "drill",
+        "judul": "Drill Kilat",
+        "zoom": 1.85,
+        "fokus": [375, 300],
+        "sorot": [92, 110, 830, 84]
+      },
+      {
+        "jenis": "layar",
+        "layar": "lab",
+        "judul": "Lab Pola",
+        "zoom": 1.9,
+        "fokus": [880, 460],
+        "sorot": [608, 402, 520, 240]
+      }
+    ]
+  },
+  {
+    "adegan": 10,
+    "nama": "Impor, unduh, bagikan",
+    "mulai": 60,
+    "durasi": 6.5,
+    "label": "trial",
+    "narasi": "Kamu juga bisa impor soal dari foto, unduh PDF atau Word, dan membagikan set ke teman.",
+    "frame": [
+      {
+        "jenis": "layar",
+        "layar": "import",
+        "judul": "Impor dari\nfoto atau PDF",
+        "zoom": 1.9,
+        "fokus": [570, 395],
+        "sorot": [296, 394, 345, 58]
+      },
+      {
+        "jenis": "layar",
+        "layar": "unduh",
+        "judul": "Unduh PDF\natau Word",
+        "zoom": 1.95,
+        "fokus": [638, 375],
+        "sorot": [402, 246, 476, 74]
+      },
+      {
+        "jenis": "layar",
+        "layar": "bagikan",
+        "judul": "Bagikan\nlewat QR",
+        "zoom": 1.95,
+        "fokus": [638, 460],
+        "sorot": [408, 410, 226, 230]
+      }
+    ]
+  },
+  {
+    "adegan": 11,
+    "nama": "Satu set AI di masa trial",
+    "mulai": 66.5,
+    "durasi": 5,
+    "label": "trial",
+    "narasi": "Selama trial, kamu bisa membuat satu set soal baru dengan AI.",
+    "frame": [
+      {
+        "jenis": "layar",
+        "layar": "new-trial",
+        "judul": "Trial: 1 set\nsoal AI",
+        "zoom": 1.6,
+        "fokus": [610, 235],
+        "sorot": [272, 26, 780, 78]
+      }
+    ]
+  },
+  {
+    "adegan": 12,
+    "nama": "Gembok terbuka",
+    "mulai": 71.5,
+    "durasi": 9,
+    "label": "sub",
+    "narasi": "Setelah dua hari, akses trial berakhir. Dengan berlangganan, semuanya terbuka lagi, ditambah sembilan belas Tryout Premium.",
+    "frame": [
+      {
+        "jenis": "layar",
+        "layar": "expired",
+        "judul": "Trial berakhir\nsetelah 2 hari",
+        "zoom": 1.35,
+        "fokus": [640, 290],
+        "sorot": [252, 68, 776, 140]
+      },
+      {
+        "jenis": "layar",
+        "layar": "locked",
+        "judul": "Premium masih\nterkunci",
+        "zoom": 2.05,
+        "fokus": [525, 240],
+        "sorot": [278, 85, 470, 130]
+      },
+      {
+        "jenis": "layar",
+        "layar": "sets-paid",
+        "judul": "19 Tryout\nPremium terbuka",
+        "zoom": 1.12,
+        "fokus": [745, 400],
+        "sorot": null
+      }
+    ]
+  },
+  {
+    "adegan": 13,
+    "nama": "Dua puluh satu set",
+    "mulai": 80.5,
+    "durasi": 5,
+    "label": "sub",
+    "narasi": "Totalnya dua puluh satu set, lebih dari dua ribu tiga ratus soal.",
+    "frame": [
+      {
+        "jenis": "layar",
+        "layar": "sets-paid",
+        "judul": "21 set,\n2.310 soal",
+        "zoom": null,
+        "fokus": null,
+        "sorot": null
+      }
+    ]
+  },
+  {
+    "adegan": 14,
+    "nama": "Buat soal sendiri",
+    "mulai": 85.5,
+    "durasi": 7.5,
+    "label": "sub",
+    "narasi": "Buat set baru dengan AI untuk CPNS, kedinasan, atau PPPK sesuai jabatan yang kamu lamar, tanpa API key.",
+    "frame": [
+      {
+        "jenis": "layar",
+        "layar": "new-pppk",
+        "judul": "Soal sesuai\njabatanmu",
+        "zoom": 1.7,
+        "fokus": [590, 330],
+        "sorot": [280, 300, 618, 64]
+      },
+      {
+        "jenis": "layar",
+        "layar": "new-pppk",
+        "judul": "Buat set baru\ndengan AI",
+        "zoom": 1.7,
+        "fokus": [960, 405],
+        "sorot": [946, 112, 272, 590]
+      }
+    ]
+  },
+  {
+    "adegan": 15,
+    "nama": "Harga dan perbandingan",
+    "mulai": 93,
+    "durasi": 10,
+    "label": "sub",
+    "narasi": "Enam puluh ribu rupiah untuk tiga puluh hari, tanpa perpanjangan otomatis. Atau sembilan puluh sembilan ribu, sekali bayar, selamanya.",
+    "frame": [
+      {
+        "jenis": "layar",
+        "layar": "harga",
+        "judul": "Rp60.000\nper 30 hari",
+        "zoom": 2.35,
+        "fokus": [645, 350],
+        "sorot": [461, 190, 358, 296]
+      },
+      {
+        "jenis": "layar",
+        "layar": "harga",
+        "judul": "Rp99.000\nsekali bayar",
+        "zoom": 2.35,
+        "fokus": [1005, 350],
+        "sorot": [833, 190, 358, 296]
+      },
+      {
+        "jenis": "table",
+        "layar": "harga",
+        "judul": "Pilih yang\ncocok",
+        "zoom": null,
+        "fokus": null,
+        "sorot": null
+      }
+    ]
+  },
+  {
+    "adegan": 16,
+    "nama": "Ajakan",
+    "mulai": 103,
+    "durasi": 5,
+    "label": null,
+    "narasi": "Coba dulu gratis di skorin titik pages titik dev.",
+    "frame": [
+      {
+        "jenis": "cta",
+        "layar": "landing",
+        "judul": "Coba gratis\n2 hari",
+        "zoom": null,
+        "fokus": null,
+        "sorot": null
+      }
+    ]
+  }
+]
