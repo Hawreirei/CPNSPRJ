@@ -328,5 +328,38 @@
     ],
     "dataHash": "0a206c73",
     "renderedAt": "2026-12-24"
+  },
+  "tiu-soal-cerita": {
+    "file": "tiu-soal-cerita.v1.mp4",
+    "durationSec": 103,
+    "bytes": 10809586,
+    "chapters": [
+      {
+        "at": 0,
+        "label": "Hook"
+      },
+      {
+        "at": 17.3,
+        "label": "Kenali"
+      },
+      {
+        "at": 31.2,
+        "label": "Cara cepat"
+      },
+      {
+        "at": 59,
+        "label": "Trik lain"
+      },
+      {
+        "at": 83.2,
+        "label": "Jebakan"
+      },
+      {
+        "at": 92.6,
+        "label": "Penutup"
+      }
+    ],
+    "dataHash": "cda3f21b",
+    "renderedAt": "2026-12-24"
   }
 }

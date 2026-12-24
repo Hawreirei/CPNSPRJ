@@ -401,6 +401,48 @@ export const VIDEO_MATERI: VideoMateri[] = [
       Penutup: ['Target paling lama 70 detik. Latihan berikutnya: Drill Kilat Perbandingan Kuantitatif.'],
     },
   },
+  {
+    id: 'tiu-soal-cerita',
+    subtest: 'TIU',
+    topic: 'Soal Cerita',
+    access: 'free',
+    poster: 'video/tiu-soal-cerita.jpg',
+    captions: 'video/tanpa-narasi.vtt',
+    ...R['tiu-soal-cerita'],
+    naskah: {
+      Hook: [
+        'Harga sebuah printer Rp2.500.000. Toko memberi diskon 20%, lalu diskon tambahan 10% dari harga setelah diskon pertama. Harga yang dibayar adalah …',
+        'Pilihan: (A) Rp1.750.000, (B) Rp2.000.000, (C) Rp1.825.000, (D) Rp1.700.000, (E) Rp1.800.000.',
+        'Target 120 detik.',
+      ],
+      Kenali: [
+        'Ciri soal: cerita dengan harga, diskon, untung rugi, pekerja dan hari.',
+        'Atau pilihan paket: mana yang paling hemat.',
+        'Ditanya satu angka atau satu pilihan.',
+        'Tipe BERAT: target 120 detik per soal.',
+      ],
+      'Cara cepat': [
+        'Selalu kerjakan dengan urutan yang sama: (1) tulis yang diketahui sebagai angka; (2) kenali jenisnya, di sini diskon bertingkat; (3) pakai rumus singkatnya; (4) cocokkan atau masukkan opsi.',
+        'Diskon bertingkat dikalikan, bukan dijumlahkan.',
+        'Diskon 20% berarti membayar 0,8 dari harga, lalu diskon 10% berarti membayar 0,9 dari sisanya. 0,8 kali 0,9 menjadi 0,72, jadi potongannya 28%, bukan 30%.',
+        'Harga yang dibayar: 2.500.000 kali 0,72 menjadi 1.800.000, opsi E: Rp1.800.000.',
+        'Opsi A, Rp1.750.000, menjumlahkan kedua diskon menjadi 30%: jebakan. Sekitar 15 detik, bukan 50.',
+      ],
+      'Trik lain': [
+        'Untung dan rugi: persennya selalu dihitung dari harga beli. Untung 25% berarti harga jual 1,25 kali harga beli.',
+        'Contoh: dijual 150.000 dengan untung 25%. Harga beli adalah 150.000 dibagi 1,25, yaitu 120.000. Mengurangi 25% dari harga jual memberi 112.500: keliru. Sekitar 15 detik.',
+        'Berbalik nilai: bila pekerja bertambah, waktu berkurang, dan orang × hari tetap. 12 orang 15 hari, lalu 18 orang: 12 × 15 / 18, yaitu 12 × 15 = 180, lalu 180 ÷ 18 = 10 hari. Sekitar 10 detik.',
+        'Paling hemat: hitung harga per unit tiap paket, per lembar, per kilogram, atau per bulan, lalu sesuaikan dengan kebutuhan. Sisa yang terbuang ikut dihitung.',
+        'Bila menyusun persamaan terasa lama, masukkan opsi ke cerita, mulai dari opsi yang di tengah. Dari hasilnya terlihat harus naik atau turun.',
+      ],
+      Jebakan: [
+        'Menjumlahkan persen diskon: 20% dan 10% dijumlah menjadi 30%, opsi A, padahal potongannya 28%.',
+        'Menghitung persen untung dari harga jual: 150.000 dikurangi 25% memberi 112.500, bukan 120.000.',
+        'Menganggap pekerja dan hari berbanding lurus: 18 orang butuh 10 hari, bukan 22,5 hari.',
+      ],
+      Penutup: ['Target paling lama 120 detik. Latihan berikutnya: Drill Kilat Soal Cerita.'],
+    },
+  },
 ];
 
 /** The video of a question type, if it has one. */

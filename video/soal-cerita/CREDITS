@@ -1,0 +1,10 @@
+Soal Cerita · Tips & Trik TIU · Sketchnote (1920×1080, no voice)
+
+Content    SKORIN: src/data/trikTiu.ts (Soal Cerita: kenali, urutan, trik cer-diskon, cer-untung, cer-balik, cer-unit, cer-opsi,
+           jebakan, coba) and src/domain/trik.ts (TEMPO kilat = 35 s)
+Fonts      Kalam Bold (Indian Type Foundry) and Patrick Hand (Patrick Wagesreiter), SIL Open Font License 1.1
+           (fonts/OFL-kalam.txt, fonts/OFL-patrickhand.txt), from github.com/google/fonts
+Sound      all synthesized in mix.py (pen and marker foley, pad, kalimba, marimba, glockenspiel, woodblock);
+           no samples, no voice
+Engine     paper, fineliner, marker and lettering code adapted from the Lemo-Opuscar Sketchnote style;
+           tools/skeleton.py adapted from the same style
