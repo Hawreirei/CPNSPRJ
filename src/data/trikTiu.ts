@@ -687,7 +687,7 @@ export const TRIK_TIU: TrikTopik[] = [
       'Opsi cermin yang tampak seperti hasil putaran.',
       'Putar 90° ke arah yang salah: opsi 270° hampir selalu ada.',
     ],
-    lab: ['glyph-analogy', 'scene-analogy', 'strokes-pairs'],
+    lab: ['glyph-analogy', 'scene-analogy', 'strokes-pairs', 'curve-analogy', 'cross-analogy'],
   },
   {
     topic: 'Deret Figural',
@@ -720,7 +720,7 @@ export const TRIK_TIU: TrikTopik[] = [
       },
     ],
     jebakan: ['Arah putar terbalik.', 'Langkah dihitung dari gambar yang salah.', 'Dua elemen berputar ke arah berbeda, tetapi hanya satu yang diperiksa.'],
-    lab: ['glyph-series', 'orbit', 'regions', 'relay', 'pie', 'strokes-series'],
+    lab: ['glyph-series', 'orbit', 'regions', 'relay', 'pie', 'strokes-series', 'hair-series', 'spiral-series', 'rings-series', 'grain-series', 'growth-series'],
   },
   {
     topic: 'Matriks Figural',
@@ -753,7 +753,7 @@ export const TRIK_TIU: TrikTopik[] = [
       },
     ],
     jebakan: ['Aturan baris yang tidak berlaku di kolom.', 'Hanya memeriksa bentuk, lupa warna atau letak.'],
-    lab: ['glyph-matrix', 'glyph-matrix-2x3', 'glyph-matrix-2x2', 'scene-matrix'],
+    lab: ['glyph-matrix', 'glyph-matrix-2x3', 'glyph-matrix-2x2', 'scene-matrix', 'curve-matrix', 'mixed-matrix', 'curls-matrix'],
   },
 ];
 

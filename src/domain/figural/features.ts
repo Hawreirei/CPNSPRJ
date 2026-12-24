@@ -1,3 +1,4 @@
+import { ART, artValue, artWord, CURL_PARTS } from '../art';
 import { canonPose, faceKey, FRAME_SLOTS, GLYPH_SYMMETRY, isLegacy, norm, ORIENTED, picKey, slotAngle } from '../pic';
 import type { Pic, SceneCell } from '../types';
 import type { Feat } from './solver';
@@ -82,6 +83,20 @@ export function picFeats(p: Pic): Feat[] {
       return Array.from({ length: 16 }, (_, i) => ({ key: `h${i}`, value: p.holes.includes(i) ? '1' : '0' }));
     case 'fold':
       return [{ key: 'fold', value: picKey(p) }];
+    case 'art':
+      // Keyed by property, not motif: the direction of a lock of hair and of a spiral are the same thing to a rule.
+      return [
+        { key: 'motif', value: p.motif },
+        ...ART[p.motif].props.map((x): Feat =>
+          x.kind === 'pick'
+            ? { key: x.id, value: artWord(x, p.v[x.id]) }
+            : x.kind === 'angle'
+              ? { key: x.id, value: artValue(x, p.v[x.id]), mod: x.mod, step: 45 }
+              : { key: x.id, value: p.v[x.id], step: 1 },
+        ),
+      ];
+    case 'curls':
+      return Array.from({ length: CURL_PARTS }, (_, i) => ({ key: `part${i}`, value: p.parts.includes(i) ? '1' : '0' }));
   }
 }
 
