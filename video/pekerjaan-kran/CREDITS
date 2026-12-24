@@ -1,7 +1,7 @@
 Pekerjaan & Kran · Tips & Trik TIU · Sketchnote (1920×1080, no voice)
 
 Content    SKORIN: src/data/trikTiu.ts (Pekerjaan & Kran: kenali, urutan, trik kran-kpk, kran-rumus, kran-buang, kran-gantian,
-           jebakan, coba) and src/domain/trik.ts (TEMPO kilat = 35 s)
+           jebakan, coba) and src/domain/trik.ts (TEMPO sedang = 70 s)
 Fonts      Kalam Bold (Indian Type Foundry) and Patrick Hand (Patrick Wagesreiter), SIL Open Font License 1.1
            (fonts/OFL-kalam.txt, fonts/OFL-patrickhand.txt), from github.com/google/fonts
 Sound      all synthesized in mix.py (pen and marker foley, pad, kalimba, marimba, glockenspiel, woodblock);
