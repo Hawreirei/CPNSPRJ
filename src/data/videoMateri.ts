@@ -885,6 +885,46 @@ export const VIDEO_MATERI: VideoMateri[] = [
       Penutup: ['Saran sekitar 40 detik per soal. Latihan berikutnya: Latihan 10 soal Bahasa Indonesia di halaman ini.'],
     },
   },
+  {
+    id: 'tkp-pelayanan-publik',
+    subtest: 'TKP',
+    topic: 'Pelayanan Publik',
+    access: 'free',
+    poster: 'video/tkp-pelayanan-publik.jpg',
+    captions: 'video/tanpa-narasi.vtt',
+    ...R['tkp-pelayanan-publik'],
+    naskah: {
+      Hook: [
+        'Seorang warga marah di loket karena izin usahanya belum terbit, padahal sudah lewat dua hari dari waktu yang dijanjikan. Berkasnya lengkap dan tinggal menunggu paraf kepala bidang yang sedang dinas luar. Anda petugas loket. Tindakan Anda…',
+        'Pilihan: (A) Meminta pejabat lain yang ada di kantor memaraf berkasnya agar izin warga itu bisa terbit hari ini. (B) Mengantar warga menemui atasan Anda agar ia mendengar langsung penjelasan tentang keterlambatannya. (C) Meminta maaf, menjelaskan bahwa berkasnya menunggu paraf, dan berjanji mengabarinya bila sudah selesai. (D) Meminta maaf, lalu menelepon kepala bidang saat itu juga untuk memastikan kapan berkasnya diparaf. (E) Menjelaskan bahwa sesuai prosedur berkasnya harus menunggu kepala bidang kembali dari dinas luar.',
+        'Saran sekitar 40 detik per soal TKP.',
+      ],
+      Kenali: [
+        'Soal situasi: "Tindakan Anda …" atau "Sikap Anda …"',
+        'Dua bentuk soal di kisi-kisi: warga mengeluh atau marah; permintaan untuk didahulukan.',
+        'Nilai: setiap opsi bernilai 1 sampai 5, tidak ada yang bernilai 0, jadi jangan ada soal yang dikosongkan.',
+      ],
+      'Ciri jawaban': [
+        'Warga mengeluh atau marah: nilai 5 adalah tindakan yang paling tuntas, dalam batas wewenang. (1) Minta maaf lebih dulu atas keterlambatannya, bukan membela diri. (2) Cari kepastian saat itu juga: waktu yang jelas, bukan "nanti dikabari". (3) Tetap dalam wewenang: hubungi yang berwenang, jangan dilangkahi.',
+        'Singkatnya: minta maaf, lalu beri kepastian.',
+        'Soal tadi. Detail penentunya: berkas tinggal menunggu paraf yang berwenang. A nilai 1: paraf pejabat lain, menolong tetapi melangkahi wewenang. B nilai 3: diantar ke atasan, padahal bisa dipastikan sendiri. C nilai 4: minta maaf dan menjelaskan, tetapi belum ada kepastian. D nilai 5: minta maaf, lalu memastikan waktunya saat itu juga. E nilai 2: benar menurut prosedur, tetapi kaku, tanpa maaf.',
+        'Nilai 5: opsi D.',
+      ],
+      'Bentuk lain': [
+        'Permintaan didahulukan. Ciri jawaban terbaik: antrean dan prosedur sama untuk semua orang; prioritas hanya bagi yang berhak, seperti lansia dan penyandang disabilitas; tetap menolong, misalnya dengan perkiraan waktu atau layanan lain.',
+        'Gambar: loket dan antreannya, lansia di depan karena berhak, kenalan yang menyalip dicoret. Adil untuk semua, dan tetap menolong.',
+        'Contoh: kenalan atasan minta dilayani lebih dulu; di antrean ada belasan warga dan seorang lansia; layanan yang sama ada secara daring. A nilai 2: lansia didahulukan, lalu kenalan tetap menyalip. B nilai 5: tetap antre, dibantu perkiraan waktu dan layanan daring. C nilai 1: kenalan didahulukan, warga diminta memaklumi. D nilai 4: adil, tetapi berhenti pada aturan tanpa membantu. E nilai 3: menanyakan ke atasan aturan yang sudah jelas.',
+        'Nilai 5: opsi B.',
+      ],
+      Jebakan: [
+        'Tampak baik, tetapi nilainya rendah.',
+        'Prosedurnya benar, tanpa kepastian: tampak profesional, warga pulang tanpa jawaban.',
+        'Jalan pintas yang menolong: meminta pejabat lain memaraf, melangkahi wewenang.',
+        'Taat sebagian: lansia didahulukan, kenalan tetap diselipkan.',
+      ],
+      Penutup: ['Saran sekitar 40 detik per soal. Latihan berikutnya: Latihan 10 soal Pelayanan Publik di halaman ini.'],
+    },
+  },
 ];
 
 /** The video of a question type, if it has one. */

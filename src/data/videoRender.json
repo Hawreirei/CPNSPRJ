@@ -724,5 +724,38 @@
     ],
     "dataHash": "75c2a486",
     "renderedAt": "2026-12-24"
+  },
+  "tkp-pelayanan-publik": {
+    "file": "tkp-pelayanan-publik.v1.mp4",
+    "durationSec": 115,
+    "bytes": 12120582,
+    "chapters": [
+      {
+        "at": 0,
+        "label": "Hook"
+      },
+      {
+        "at": 30.6,
+        "label": "Kenali"
+      },
+      {
+        "at": 42.2,
+        "label": "Ciri jawaban"
+      },
+      {
+        "at": 68.2,
+        "label": "Bentuk lain"
+      },
+      {
+        "at": 94.5,
+        "label": "Jebakan"
+      },
+      {
+        "at": 103.6,
+        "label": "Penutup"
+      }
+    ],
+    "dataHash": "760071fa",
+    "renderedAt": "2026-12-24"
   }
 }

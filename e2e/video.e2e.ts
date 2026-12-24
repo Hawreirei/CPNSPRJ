@@ -74,6 +74,17 @@ test('Pola Jawaban: a topic with a video shows it under the scoring, with its ow
     .first()
     .click();
   await expect(page.getByRole('heading', { name: /Pelayanan Publik$/, level: 2 })).toBeVisible();
+  // TKP: the script gives the score-5 option, not a single right answer.
+  await expect(card.locator('video')).toHaveAttribute('poster', /video\/tkp-pelayanan-publik\.jpg$/);
+  await card.getByText('Baca naskah').click();
+  await expect(card.getByText('Nilai 5: opsi D.')).toBeVisible();
+  expect(asked).toEqual([]);
+
+  await page
+    .getByRole('link', { name: /Profesionalisme$/ })
+    .first()
+    .click();
+  await expect(page.getByRole('heading', { name: /Profesionalisme$/, level: 2 })).toBeVisible();
   await expect(page.getByRole('region', { name: 'Video pembahasan' })).toHaveCount(0);
 });
 
