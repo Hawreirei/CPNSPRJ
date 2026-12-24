@@ -9,8 +9,9 @@ import { getSupabase } from '../lib/supabase';
  */
 
 export type VideoAccess = 'free' | 'premium';
-export type ChapterLabel = 'Hook' | 'Kenali' | 'Cara cepat' | 'Trik lain' | 'Jebakan' | 'Penutup';
-export const CHAPTER_LABELS: ChapterLabel[] = ['Hook', 'Kenali', 'Cara cepat', 'Trik lain', 'Jebakan', 'Penutup'];
+/** TIU videos run Hook, Kenali, Cara cepat, Trik lain, Jebakan, Penutup; Pola Jawaban (TWK, TKP) puts Ciri jawaban and Bentuk lain in place of the two trick chapters. */
+export type ChapterLabel = 'Hook' | 'Kenali' | 'Cara cepat' | 'Ciri jawaban' | 'Trik lain' | 'Bentuk lain' | 'Jebakan' | 'Penutup';
+export const CHAPTER_LABELS: ChapterLabel[] = ['Hook', 'Kenali', 'Cara cepat', 'Ciri jawaban', 'Trik lain', 'Bentuk lain', 'Jebakan', 'Penutup'];
 
 export interface VideoChapter {
   /** Seconds from the start. */
@@ -35,7 +36,7 @@ export interface VideoMateri extends VideoRender {
   /** 'tiu-deret-angka'; also the key in videoRender.json and the poster's name. */
   id: string;
   subtest: 'TIU' | 'TWK' | 'TKP';
-  /** A topic of TRIK_TOPICS (or Strategi umum), later of POLA_TOPICS. */
+  /** TIU: a topic of TRIK_TOPICS, or Strategi umum. TWK, TKP: a topic of POLA_TOPICS. */
   topic: string;
   /** free: public bucket, playable by everyone; premium: private bucket, subscribers only, signed URLs. */
   access: VideoAccess;

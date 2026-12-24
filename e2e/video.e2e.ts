@@ -1,7 +1,7 @@
 import { expect, seriousViolations, test } from './fixtures';
 import { fakeVideo } from './videoMock';
 
-/** Video Pembahasan in Tips & Trik TIU (#177). */
+/** Video Pembahasan in Tips & Trik TIU (#177) and Pola Jawaban TWK & TKP. */
 
 test('a question type with a video: poster first and nothing downloaded, then chapters, speed, the script', async ({ page }) => {
   const asked = await fakeVideo(page);
@@ -51,6 +51,30 @@ test('a question type with a video: poster first and nothing downloaded, then ch
     .click();
   await expect(page.getByRole('heading', { name: 'Strategi umum', level: 2 })).toBeVisible();
   await expect(page.getByRole('region', { name: 'Video pembahasan' }).getByRole('button', { name: /^Putar video Strategi umum, / })).toBeVisible();
+});
+
+test('Pola Jawaban: a topic with a video shows it under the scoring, with its own chapters; one without has no card', async ({ page }) => {
+  const asked = await fakeVideo(page);
+  await page.goto('#/pola?topik=Nasionalisme');
+  const card = page.getByRole('region', { name: 'Video pembahasan' });
+  await expect(card.locator('video')).toHaveAttribute('poster', /video\/twk-nasionalisme\.jpg$/);
+  await expect(card.getByRole('button', { name: /^Putar video Nasionalisme, / })).toBeVisible();
+  await expect(card.getByRole('list', { name: 'Bab video' }).getByRole('button')).toHaveText([/ Hook$/, / Kenali$/, / Ciri jawaban$/, / Bentuk lain$/, / Jebakan$/, / Penutup$/]);
+  await card.getByText('Baca naskah').click();
+  await expect(card.getByText('Jawaban: opsi C.')).toBeVisible();
+  expect(asked).toEqual([]);
+  for (const scheme of ['light', 'dark'] as const) {
+    await page.emulateMedia({ colorScheme: scheme });
+    expect(await seriousViolations(page), scheme).toEqual([]);
+  }
+  await page.emulateMedia({ colorScheme: 'light' });
+
+  await page
+    .getByRole('link', { name: /Integritas$/ })
+    .first()
+    .click();
+  await expect(page.getByRole('heading', { name: /Integritas$/, level: 2 })).toBeVisible();
+  await expect(page.getByRole('region', { name: 'Video pembahasan' })).toHaveCount(0);
 });
 
 test('offline, the video says it needs a connection and the script stays; back online, it plays', async ({ page, context }) => {

@@ -49,8 +49,6 @@ export const POLA_SCORING: Record<PolaSubtest, string> = {
   TKP: 'Setiap pilihan bernilai 1 sampai 5 dan tidak ada yang bernilai 0. Nilai 5 biasanya pilihan yang paling proaktif dan tuntas menyelesaikan masalah, dalam batas kewenangan dan aturan.',
 };
 
-export { polaPath } from '../domain/pola';
-
 export const POLA_JAWABAN: PolaEntry[] = [
   /* ----------------------------------------------------------------- TWK */
   {

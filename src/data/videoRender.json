@@ -559,5 +559,38 @@
     ],
     "dataHash": "d55bd613",
     "renderedAt": "2026-12-24"
+  },
+  "twk-nasionalisme": {
+    "file": "twk-nasionalisme.v1.mp4",
+    "durationSec": 105,
+    "bytes": 11006517,
+    "chapters": [
+      {
+        "at": 0,
+        "label": "Hook"
+      },
+      {
+        "at": 26.8,
+        "label": "Kenali"
+      },
+      {
+        "at": 37.1,
+        "label": "Ciri jawaban"
+      },
+      {
+        "at": 60.3,
+        "label": "Bentuk lain"
+      },
+      {
+        "at": 85.1,
+        "label": "Jebakan"
+      },
+      {
+        "at": 93.9,
+        "label": "Penutup"
+      }
+    ],
+    "dataHash": "ae08c6bf",
+    "renderedAt": "2026-12-24"
   }
 }

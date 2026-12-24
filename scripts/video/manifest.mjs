@@ -17,11 +17,18 @@ if (!id || !slug || !topic) {
   process.exit(1);
 }
 const { STRATEGI_TIU, TRIK_TIU } = await import('../../src/data/trikTiu.ts');
+const { POLA_JAWABAN } = await import('../../src/data/polaJawaban.ts');
 const { dataHash } = await import('../../src/domain/videoHash.ts');
 
-// Strategi umum is not a question type: its video shows STRATEGI_TIU.
-const data = topic === 'Strategi umum' ? STRATEGI_TIU : TRIK_TIU.find((t) => t.topic === topic);
-if (!data) throw new Error(`No Tips & Trik TIU topic "${topic}".`);
+// The data a video shows, as src/__tests__/video.test.ts fingerprints it: a Pola Jawaban topic (id twk-… or tkp-…)
+// shows its entries, Strategi umum shows STRATEGI_TIU, a TIU type its Tips & Trik.
+const pola = /^(twk|tkp)-/.exec(id)?.[1].toUpperCase();
+const data = pola
+  ? POLA_JAWABAN.filter((e) => e.subtest === pola && e.topic === topic)
+  : topic === 'Strategi umum'
+    ? STRATEGI_TIU
+    : TRIK_TIU.find((t) => t.topic === topic);
+if (!data || (pola && !data.length)) throw new Error(`No ${pola ? `Pola Jawaban ${pola}` : 'Tips & Trik TIU'} topic "${topic}".`);
 const mp4 = `video/${slug}/${slug}-app.mp4`;
 const durationSec = +(+execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', mp4], { encoding: 'utf8' }).trim()).toFixed(1);
 const bytes = statSync(mp4).size;

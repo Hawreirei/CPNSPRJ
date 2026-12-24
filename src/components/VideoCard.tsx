@@ -2,6 +2,9 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../auth/context';
 import { CHAPTER_LABELS, fmtClock, fmtLength, fmtMB, fmtSpeed, videoSource, videoState, type VideoMateri } from '../domain/video';
+
+/** The heading takes the colour of the video's sub-test, as the pages around it do. */
+const ACCENT: Record<VideoMateri['subtest'], string> = { TIU: 'text-tiu', TWK: 'text-twk', TKP: 'text-tkp' };
 import { SAAS } from '../lib/supabase';
 
 const SPEEDS = [1, 1.25, 1.5];
@@ -171,7 +174,7 @@ export function VideoCard({ v }: { v: VideoMateri }) {
 
       <div className="space-y-3 px-4 py-3 sm:px-5">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-          <h3 id={titleId} className="text-xs font-extrabold tracking-wide text-tiu uppercase">
+          <h3 id={titleId} className={`text-xs font-extrabold tracking-wide uppercase ${ACCENT[v.subtest]}`}>
             Video pembahasan
           </h3>
           <span className="muted text-[13px] tabular-nums">

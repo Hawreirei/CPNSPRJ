@@ -684,6 +684,47 @@ export const VIDEO_MATERI: VideoMateri[] = [
       Penutup: ['Lanjut ke tipe soal: tiap tipe punya videonya sendiri. Mulai dari tipe yang paling sering keliru.'],
     },
   },
+  /* ------------------------------------------------- Pola Jawaban TWK, TKP */
+  {
+    id: 'twk-nasionalisme',
+    subtest: 'TWK',
+    topic: 'Nasionalisme',
+    access: 'free',
+    poster: 'video/twk-nasionalisme.jpg',
+    captions: 'video/tanpa-narasi.vtt',
+    ...R['twk-nasionalisme'],
+    naskah: {
+      Hook: [
+        'Di grup percakapan warga beredar pesan berantai bahwa pendatang dari suku tertentu akan menguasai pasar desa, disertai ajakan memboikot dagangan mereka. Sikap yang paling mencerminkan nasionalisme adalah …',
+        'Pilihan: (A) Meneruskan pesan itu ke grup lain agar warga waspada. (B) Keluar dari grup supaya tidak ikut terlibat. (C) Memeriksa kebenarannya ke sumber resmi, lalu mengingatkan anggota grup agar tidak menyebarkan isu SARA yang belum terbukti. (D) Membalas dengan pesan yang menjelekkan pembuat pesan. (E) Menunggu tokoh masyarakat menanggapi lebih dulu.',
+        'Saran sekitar 40 detik per soal TWK.',
+      ],
+      Kenali: [
+        'Soal sikap: "Sikap yang paling mencerminkan nasionalisme adalah …"',
+        'Dua bentuk soal di kisi-kisi: hoaks dan isu SARA di media sosial; produk dalam negeri, UMKM digital, dan kedaulatan data.',
+        'Nilai: satu jawaban benar bernilai 5; jawaban lain dan soal yang dikosongkan bernilai 0.',
+      ],
+      'Ciri jawaban': [
+        'Hoaks dan isu SARA di media sosial: jawaban terbaik memenuhi ketiganya. (1) Periksa ke sumber resmi sebelum menanggapi. (2) Jangan ikut menyebarkan, lalu luruskan dengan santun. (3) Utamakan persatuan di atas kepentingan kelompok.',
+        'Singkatnya: periksa, jangan sebar, luruskan.',
+        'Soal tadi, opsi demi opsi. A meneruskan "agar waspada": tetap ikut menyebarkan. B keluar dari grup: pasif, persatuan tidak dijaga. C memeriksa dulu dan menjaga persatuan. D membalas dengan hinaan: memperkeruh suasana. E menunggu tokoh masyarakat: pasif.',
+        'Jawaban: opsi C.',
+      ],
+      'Bentuk lain': [
+        'Produk dalam negeri, UMKM digital, dan kedaulatan data. Ciri jawaban terbaik: utamakan produk dalam negeri yang memenuhi standar; jaga data pribadi dan data negara, sebaiknya tersimpan di Indonesia; tetap terbuka bekerja sama dengan bangsa lain.',
+        'Timbangan: dalam negeri, memenuhi standar, data di Indonesia, lebih berat daripada luar negeri yang sedikit lebih murah.',
+        'Contoh: instansi memilih layanan penyimpanan dokumen. A luar negeri karena hemat: hanya menimbang harga. B kembali ke arsip kertas: menolak kemajuan. C memakai keduanya: data justru lebih rawan. D dalam negeri: memenuhi standar, data di Indonesia. E penyedia yang menawar paling cepat: lepas tanggung jawab.',
+        'Jawaban: opsi D.',
+      ],
+      Jebakan: [
+        'Tampak baik, tetapi bernilai 0.',
+        'Meneruskan pesan "supaya waspada": tetap ikut menyebarkan.',
+        'Diam atau keluar dari grup: aman, tetapi tidak menjaga persatuan.',
+        'Menolak semua yang berasal dari luar negeri: itu chauvinisme, bukan nasionalisme.',
+      ],
+      Penutup: ['Saran sekitar 40 detik per soal. Latihan berikutnya: Latihan 10 soal Nasionalisme di halaman ini.'],
+    },
+  },
 ];
 
 /** The video of a question type, if it has one. */

@@ -1,5 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { beforeAll, describe, expect, it } from 'vitest';
+import { POLA_JAWABAN, POLA_TOPICS } from '../data/polaJawaban';
 import { STRATEGI_TIU, TRIK_TIU } from '../data/trikTiu';
 import { VIDEO_MATERI, videoFor } from '../data/videoMateri';
 import { approxEqual, evaluateExpression, loadMath } from '../domain/numeric';
@@ -10,6 +11,14 @@ import { dataHash, stableJson } from '../domain/videoHash';
 beforeAll(loadMath);
 
 const TOPIC_GROUP_NUMERIC = new Set(TRIK_GROUPS.find(([g]) => g === 'Numerik')?.[1]);
+
+/** The data a video shows: a TIU type's Tips & Trik, Strategi umum, or a Pola Jawaban topic's entries (as scripts/video/manifest.mjs reads it). */
+const videoData = (v: (typeof VIDEO_MATERI)[number]) =>
+  v.subtest === 'TIU'
+    ? v.topic === STRATEGI
+      ? STRATEGI_TIU
+      : TRIK_TIU.find((x) => x.topic === v.topic)
+    : POLA_JAWABAN.filter((e) => e.subtest === v.subtest && e.topic === v.topic);
 
 /** Sums written in a script line, e.g. "28 + 11 = 39", "6² + 1 = 37": both sides numbers and operators. */
 const TERM = String.raw`\d+(?:²|\s*[+×÷−-]\s*\d+)*(?:²)?`;
@@ -23,14 +32,16 @@ describe('Video Pembahasan', () => {
       expect(ids.has(v.id), v.id).toBe(false);
       ids.add(v.id);
       if (v.subtest === 'TIU') expect([...TRIK_TOPICS, STRATEGI], v.id).toContain(v.topic);
+      else expect(POLA_TOPICS[v.subtest], v.id).toContain(v.topic);
+      expect(v.id.startsWith(`${v.subtest.toLowerCase()}-`), v.id).toBe(true);
       expect(videoFor(v.subtest, v.topic)).toBe(v);
       expect(existsSync(`public/${v.poster}`), v.poster).toBe(true);
       expect(readFileSync(`public/${v.captions}`, 'utf8')).toMatch(/^WEBVTT\n/);
       expect(v.file).toMatch(new RegExp(`^${v.id}\\.v\\d+\\.mp4$`));
     }
-    // Every TIU type has its video, and Strategi umum too; TWK and TKP have none yet.
+    // Every TIU type has its video, and Strategi umum too; Pola Jawaban topics are getting theirs.
     for (const t of [...TRIK_TOPICS, STRATEGI]) expect(videoFor('TIU', t), t).toBeDefined();
-    expect(videoFor('TWK', 'Nasionalisme')).toBeUndefined();
+    expect(videoFor('TWK', 'Integritas')).toBeUndefined();
   });
 
   it('fits the template: at most 2 minutes, chapters in order inside the video, a script for each', () => {
@@ -53,6 +64,7 @@ describe('Video Pembahasan', () => {
   });
 
   it('adds up every sum in the script, gives the answers the tricks check, and names the time target', () => {
+    // TIU only: a Pola Jawaban video has no sums or tricks; its test is the next one.
     for (const v of VIDEO_MATERI.filter((x) => x.subtest === 'TIU' && x.topic !== STRATEGI)) {
       const text = Object.values(v.naskah).flat().join('\n');
       // The line that lists the options is not worked through: a decoy such as "28 × 45 = 35 × 34" is meant to be false.
@@ -84,12 +96,27 @@ describe('Video Pembahasan', () => {
     }
   });
 
+  it('works a Pola Jawaban topic through its own examples: the options as the page lists them, the answer it gives', () => {
+    for (const v of VIDEO_MATERI.filter((x) => x.subtest !== 'TIU')) {
+      const entries = POLA_JAWABAN.filter((e) => e.subtest === v.subtest && e.topic === v.topic);
+      const text = Object.values(v.naskah).flat().join('\n');
+      // The opening question is the topic's first example, with every option.
+      const hook = (v.naskah.Hook ?? []).join('\n');
+      const [first] = entries;
+      for (const o of first.example.options) expect(hook, `${v.id}: option ${o.label}`).toContain(`(${o.label}) ${o.text.replace(/\.$/, '')}`);
+      // Each form of question the script names ends on the page's answer.
+      const shown = entries.filter((e) => text.includes(e.title));
+      expect(shown[0], v.id).toBe(first);
+      for (const e of shown) expect(text, `${v.id}: ${e.id}`).toContain(`opsi ${e.example.answer}`);
+    }
+  });
+
   it('was rendered from the data the page shows now', () => {
-    for (const v of VIDEO_MATERI.filter((x) => x.subtest === 'TIU')) {
-      const now = dataHash(v.topic === STRATEGI ? STRATEGI_TIU : TRIK_TIU.find((x) => x.topic === v.topic));
+    for (const v of VIDEO_MATERI) {
+      const now = dataHash(videoData(v));
       expect(
         v.dataHash,
-        `Trik ${v.topic} berubah setelah video dirender: render ulang video (video/<slug>/build.sh, lalu scripts/video/manifest.mjs), ` +
+        `${v.subtest === 'TIU' ? 'Trik' : 'Pola Jawaban'} ${v.topic} berubah setelah video dirender: render ulang video (video/<slug>/build.sh, lalu scripts/video/manifest.mjs), ` +
           `atau ubah dataHash di src/data/videoRender.json menjadi "${now}" bila perubahannya tidak menyentuh isi video.`,
       ).toBe(now);
     }
