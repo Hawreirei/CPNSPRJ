@@ -295,5 +295,38 @@
     ],
     "dataHash": "1036d0d2",
     "renderedAt": "2026-12-24"
+  },
+  "tiu-perbandingan-kuantitatif": {
+    "file": "tiu-perbandingan-kuantitatif.v1.mp4",
+    "durationSec": 99.5,
+    "bytes": 10177769,
+    "chapters": [
+      {
+        "at": 0,
+        "label": "Hook"
+      },
+      {
+        "at": 14.9,
+        "label": "Kenali"
+      },
+      {
+        "at": 27.9,
+        "label": "Cara cepat"
+      },
+      {
+        "at": 56.6,
+        "label": "Trik lain"
+      },
+      {
+        "at": 79.3,
+        "label": "Jebakan"
+      },
+      {
+        "at": 88.7,
+        "label": "Penutup"
+      }
+    ],
+    "dataHash": "0a206c73",
+    "renderedAt": "2026-12-24"
   }
 }

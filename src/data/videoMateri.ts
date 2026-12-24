@@ -360,6 +360,47 @@ export const VIDEO_MATERI: VideoMateri[] = [
       Penutup: ['Target paling lama 70 detik. Latihan berikutnya: Drill Kilat Tabel Angka.'],
     },
   },
+  {
+    id: 'tiu-perbandingan-kuantitatif',
+    subtest: 'TIU',
+    topic: 'Perbandingan Kuantitatif',
+    access: 'free',
+    poster: 'video/tiu-perbandingan-kuantitatif.jpg',
+    captions: 'video/tanpa-narasi.vtt',
+    ...R['tiu-perbandingan-kuantitatif'],
+    naskah: {
+      Hook: [
+        'Diketahui P = 3/7 dan Q = 4/9. Hubungan P dan Q yang tepat adalah …',
+        'Pilihan: (A) P > Q, (B) P < Q, (C) P = Q, (D) hubungan P dan Q tidak dapat ditentukan, (E) P = 2Q.',
+        'Target 70 detik.',
+      ],
+      Kenali: [
+        'Ciri soal: dua besaran P dan Q dengan opsi baku: P > Q, P < Q, P = Q, atau tidak dapat ditentukan.',
+        'Atau soal kecukupan data dengan pernyataan (1) dan (2).',
+        'Tipe SEDANG: target 70 detik per soal.',
+      ],
+      'Cara cepat': [
+        'Selalu kerjakan dengan urutan yang sama: (1) tentukan yang dibandingkan; (2) hitung P - Q atau P/Q saja, bukan nilai lengkapnya; (3) bila ada variabel, uji tiga nilai; (4) pilih relasinya.',
+        'Yang ditanya hanya mana yang lebih besar.',
+        'Contoh, banding silang 3/7 dengan 4/9: 3 × 9 = 27 untuk P, dan 4 × 7 = 28 untuk Q.',
+        'Karena 27 < 28, P < Q: opsi B. Penyebutnya harus positif.',
+        'Tidak perlu menyamakan penyebut menjadi 27/63 dan 28/63. Sekitar 10 detik, bukan 40.',
+      ],
+      'Trik lain': [
+        'Hitung selisihnya saja: coret bagian yang sama di P dan Q, lalu bandingkan sisanya.',
+        'Contoh: P adalah 25% dari 80, Q adalah 80% dari 25. Persennya ditukar, sebab 25 × 80 sama dengan 80 × 25, jadi keduanya 20 dan P = Q. Sekitar 10 detik.',
+        'Ada variabel: uji tiga nilai, yaitu x besar, x nol atau negatif, dan x pecahan. Contoh P = x² dan Q = x.',
+        'Untuk x = 2: P adalah 4 dan Q adalah 2, jadi P > Q. Untuk x nol: keduanya 0. Untuk x = 1/2: P adalah 1/4, Q adalah 1/2, jadi P < Q. Hubungannya berubah, jadi tidak dapat ditentukan.',
+        'Kecukupan data: jangan hitung jawabannya. Nilai pernyataan (1) sendiri, lalu (2) sendiri, baru keduanya bersama; cukup tahu apakah jawabannya bisa dihitung.',
+      ],
+      Jebakan: [
+        'Menyimpulkan dari satu nilai uji: x = 2 saja memberi P > Q, padahal x = 1/2 memberi P < Q.',
+        'Membandingkan pembilang saja atau penyebut saja: 3 < 4 dan 7 < 9 belum menjawab apa pun.',
+        'Di soal kecukupan data, menghitung sampai tuntas padahal cukup tahu apakah bisa dihitung.',
+      ],
+      Penutup: ['Target paling lama 70 detik. Latihan berikutnya: Drill Kilat Perbandingan Kuantitatif.'],
+    },
+  },
 ];
 
 /** The video of a question type, if it has one. */
