@@ -2,6 +2,12 @@
 
 Perubahan yang terasa bagi pengguna, per versi. Berkas ini dibuat dari `src/data/changelog.ts` dengan `npm run changelog`; jangan diedit langsung.
 
+## 1.38.0 (2026-12-24)
+
+- Sepuluh jenis soal gambar baru yang lebih eksploratif untuk analogi, deret, dan matriks: helai rambut melengkung yang diputar, bulu, spiral, pusaran, cincin bercelah seperti labirin, gelombang, gumpalan berserat, ranting, dan mata.
+- Bentuk baru juga dicampur: aturan dari rambut dipindahkan ke spiral (Analogi lintas bentuk), tiga bentuk dalam satu matriks, dan matriks yang kotak ketiganya hasil menumpuk dua kotak pertama.
+- Semuanya bisa dicoba di Lab Pola pada tiga tingkat kesulitan dan otomatis ikut di set baru, gratis tanpa AI. Setiap soal diperiksa agar jawabannya tepat satu.
+
 ## 1.37.0 (2026-12-21)
 
 - Tiga Tryout Premium baru (Tryout Premium 19 sampai 21) untuk pelanggan, sehingga kini ada 21 set Tryout SKD: 2 Tryout Perdana dan 19 Tryout Premium. Setiap set berisi 110 soal tingkat sulit sesuai kisi-kisi terbaru, lengkap dengan kunci dan pembahasan.

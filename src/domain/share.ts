@@ -1,9 +1,10 @@
 import { z } from 'zod';
+import { ART_MOTIFS, CURL_PARTS, validArt } from './art';
 import { isBuiltIn, packageOf, packages, type ExamPackage } from './examPackage';
 import { packageFile, parsePackageFile } from './packageFile';
 import { isImageSrc } from './questionImage';
 import { SKD_SUBTESTS } from './types';
-import type { Blueprint, FlagKind, Question, Subtest } from './types';
+import type { ArtMotif, Blueprint, FlagKind, Question, Subtest } from './types';
 
 /*
  * A set shared as a file or a link: the set's name and blueprint and its questions, without
@@ -29,8 +30,10 @@ export const SHARE_VERSION_FIGURAL = 3;
  * would show these in the wrong rows; this makes them ask for an update.
  */
 export const SHARE_VERSION_MATRIX = 4;
+/** Sets with curved pictures (hair, spirals, rings …), which older versions have no drawing for. */
+export const SHARE_VERSION_CURVES = 5;
 /** The newest file version this app reads. */
-const SHARE_VERSION_MAX = SHARE_VERSION_MATRIX;
+export const SHARE_VERSION_MAX = SHARE_VERSION_CURVES;
 /** Imported packages a set may carry (a set is normally one package). */
 const MAX_PACKAGES = 3;
 
@@ -104,6 +107,20 @@ const cell = z.union([
   }),
   z.strictObject({ kind: z.literal('holes'), holes: z.array(hole).max(16) }),
   z.strictObject({ kind: z.literal('fold'), folds: z.array(foldKind).max(4), holes: z.array(hole).max(16).optional() }),
+  // Each property must be one of the motif's own, with a value that can be drawn.
+  z.strictObject({ kind: z.literal('art'), motif: z.enum(ART_MOTIFS as [ArtMotif, ...ArtMotif[]]), v: z.record(text(20), z.number().int()) }).refine(validArt),
+  z.strictObject({
+    kind: z.literal('curls'),
+    parts: z
+      .array(
+        z
+          .number()
+          .int()
+          .min(0)
+          .max(CURL_PARTS - 1),
+      )
+      .max(CURL_PARTS),
+  }),
 ]);
 // Any package's sub-test id; whether it is known is checked after parsing (parseShared).
 const subtest = z.string().regex(/^[A-Z][A-Z0-9-]{1,23}$/, 'id sub-tes tidak valid');
@@ -226,7 +243,15 @@ export function toShared(name: string, blueprint: Blueprint, questions: Question
   return {
     app: 'cpns-skd-builder',
     kind: 'set',
-    version: shared.some(smallMatrix) ? SHARE_VERSION_MATRIX : shared.some(newFigural) ? SHARE_VERSION_FIGURAL : skd ? SHARE_VERSION : SHARE_VERSION_PACKAGES,
+    version: shared.some(curvedFigural)
+      ? SHARE_VERSION_CURVES
+      : shared.some(smallMatrix)
+        ? SHARE_VERSION_MATRIX
+        : shared.some(newFigural)
+          ? SHARE_VERSION_FIGURAL
+          : skd
+            ? SHARE_VERSION
+            : SHARE_VERSION_PACKAGES,
     exportedAt: new Date().toISOString(),
     set: { name, blueprint },
     ...(carried.length ? { packages: carried } : {}),
@@ -291,9 +316,14 @@ const isSkdSubtest = (s: Subtest) => (SKD_SUBTESTS as string[]).includes(s);
 /** Whether a question has a 2×2 or 2×3 matrix, which versions before SHARE_VERSION_MATRIX draw wrong. */
 export const smallMatrix = (q: Question) => q.figure?.layout === 'matrix' && q.figure.cells.length < 9;
 
+const picsOf = (q: Question) => [...(q.figure?.cells ?? []), ...q.options.map((o) => o.figure)].filter((c) => !!c);
+
+/** Whether a question has curved pictures, which versions before SHARE_VERSION_CURVES cannot read. */
+export const curvedFigural = (q: Question) => picsOf(q).some((c) => 'kind' in c && (c.kind === 'art' || c.kind === 'curls'));
+
 /** Whether a question has figural pictures that versions before SHARE_VERSION_FIGURAL cannot read. */
 export function newFigural(q: Question): boolean {
-  const pics = [...(q.figure?.cells ?? []), ...q.options.map((o) => o.figure)].filter((c) => !!c);
+  const pics = picsOf(q);
   if (q.figure && !(OLD_LAYOUTS as readonly string[]).includes(q.figure.layout)) return true;
   if ((q.figure?.cells.length ?? 0) > 9) return true;
   return pics.some((c) => !oldCell.safeParse(c).success);

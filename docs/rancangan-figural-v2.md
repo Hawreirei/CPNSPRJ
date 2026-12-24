@@ -16,6 +16,8 @@ Status: **dikerjakan di versi 1.11.0**; lihat [§11](#11-yang-dibangun). Model "
 8. [Struktur kode dan data](#8-struktur-kode-dan-data)
 9. [Urutan pengerjaan](#9-urutan-pengerjaan)
 10. [Pertanyaan terbuka](#10-pertanyaan-terbuka)
+11. [Yang dibangun](#11-yang-dibangun)
+12. [Garis lengkung](#12-garis-lengkung-1380)
 
 ---
 
@@ -372,7 +374,7 @@ Langkah 2 dan 5 bisa dikerjakan paralel karena kubus tidak memakai pemecah adega
 | Gambar SVG dan kata untuk pembaca layar | `src/lib/figureSvg.ts`, `src/lib/picSvg.ts`, `src/domain/describe.ts` |
 | Pemecah (K1–K3) untuk deret, analogi, matriks, dan "berbeda" | `src/domain/figural/solver.ts`, `features.ts` |
 | Pemilih pengecoh anti-medoid | `src/domain/figural/options.ts`, `build.ts` |
-| Resep | `legacy.ts` (5), `scene.ts` (8), `cube.ts` (3), `more.ts` (7), `numgrid.ts` (1) |
+| Resep | `legacy.ts` (7), `scene.ts` (8), `cube.ts` (3), `more.ts` (7), `curves.ts` (10, lihat §12), `numgrid.ts` (1) |
 | Tabel Angka (topik TIU baru): 40 rumus, dibaca per baris dan per kolom, jawaban tepat satu, pengecoh dari rumus jebakan | `src/domain/figural/numgrid.ts`, sel `num` di `pic.ts` dan `picSvg.ts`, tes `numberTable` |
 | Telusuri pola, Lab Pola, latihan per jenis pola | `src/components/PatternTrace.tsx`, `src/pages/Lab.tsx`, `src/pages/ScoreReport.tsx`, `createFiguralSet` di `src/engine/sets.ts` |
 | Tes | `figuralRecipes`, `figuralVariety`, `figuralExamples`, `figuralPractice`, `figural`, e2e `lab` dan `figural` |
@@ -388,3 +390,27 @@ Yang berbeda dari rancangan:
 - **Di dalam persegi** pada bingkai `plain`, objek hanya menempati sudut. Sisi dalam disediakan untuk segitiga tempel, agar gambar tidak bertumpuk.
 - **Estafet** dinilai dengan pembaca fitur khusus berdasarkan peran (simbol yang dibawa dan simbol baru). Simbol baru ditandai "bebas" (K3), sehingga harus sama di semua opsi; inilah yang menolak Contoh 2.
 - **Contoh 1** tidak dijadikan tes. Dengan resolusi gambar yang ada, beda A dan C tidak bisa dipastikan, jadi soal itu memang tidak lolos K3. Resep "pasangan garis dan titik" membuat soal sejenis yang beda opsinya jelas.
+
+---
+
+## 12. Garis lengkung (1.38.0)
+
+Bentuk organik yang tidak mirip bangun sekolah, untuk tiga topik gambar di kisi-kisi: deret, analogi, dan matriks. Tampilannya asing, tetapi setiap bentuk hanya punya empat sifat yang bisa dihitung atau ditunjuk, dan pemecah yang sama (K1–K3) menilainya.
+
+| Bentuk (`motif`) | Sifat yang bisa berubah |
+|---|---|
+| `rambut`, `spiral`, `bulu` | arah (45°), lengkungan (searah atau berlawanan jarum jam), jumlah helai atau lilitan, ujung (polos, titik, cincin) |
+| `pusaran` | jumlah lengan, lengkungan, letak titik, inti |
+| `cincin` | celah cincin luar, tengah, dan dalam; inti |
+| `gelombang` | jumlah garis, kemiringan, jumlah puncak, bentuk garis (lengkung, zigzag, kotak-kotak) |
+| `serat` | arah ujung runcing, kemiringan serat, jumlah rambut, mata kayu |
+| `ranting` | arah, lengkungan, daun di luar dan di dalam lengkungan |
+| `mata` | arah lirikan, jumlah bulu mata, bola mata, garis di bawah mata |
+
+Resep: lima deret (`hair-series`, `spiral-series`, `rings-series`, `grain-series`, `growth-series`), dua analogi (`curve-analogy`; `cross-analogy` memindahkan aturan dari satu bentuk ke bentuk lain), dan tiga matriks (`curve-matrix`; `mixed-matrix` dengan bentuk sebagai salah satu sifatnya; `curls-matrix` yang kotak ketiganya hasil menumpuk dua kotak pertama).
+
+- **Satu tabel** (`src/domain/art.ts`) menyatakan sifat setiap bentuk. Gambar (`src/lib/artSvg.ts`), kata untuk pembaca layar, fitur pemecah, generator (`src/domain/figural/curves.ts`), dan validasi berkas bersama membacanya. Bentuk baru cukup ditambah satu baris di tabel, satu fungsi gambar, lalu dimasukkan ke resep deret; analogi dan matriks garis lengkung memakainya otomatis.
+- **Rambut, spiral, dan bulu** punya empat sifat yang sama, sehingga aturannya bisa berpindah antarbentuk.
+- **Bacaan cermin**: "arah berputar dan lengkungan berbalik" kadang sama dengan "dicerminkan". Bila kedua bacaan memberi jawaban berbeda untuk gambar ketiga, soal analogi itu dibuang.
+- **Gambar** hanya memakai garis dan bidang hitam, tanpa pola isian, agar sama di layar, PDF, dan Word.
+- **Berbagi**: set yang memuat bentuk ini memakai `SHARE_VERSION_CURVES`, sehingga aplikasi versi lama meminta pembaruan.

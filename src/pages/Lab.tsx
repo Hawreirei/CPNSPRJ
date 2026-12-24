@@ -311,7 +311,8 @@ export default function Lab() {
           )}
         </div>
 
-        <div className="min-w-0 space-y-3">
+        {/* Beside a long list of kinds the question stays in view while the level and rules are picked. */}
+        <div className="min-w-0 space-y-3 lg:sticky lg:top-4">
           {FIGURAL_EXTRA.includes(topic) && (
             <p className="rounded-lg bg-kuning-pucat px-3 py-2 text-sm text-navy dark:bg-tanah dark:text-tanah-teks">
               {topic} tidak disebut di kisi-kisi SKD terbaru, yang meminta analogi, deret, dan matriks gambar. Tetap berguna sebagai latihan pola, tetapi dahulukan tiga topik itu.

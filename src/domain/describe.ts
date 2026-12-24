@@ -1,3 +1,4 @@
+import { describeArt, describeCurls } from './art';
 import { canonPose, dirName, faceWords, FOLD_NAMES, GLYPH_NAMES, isLegacy, LATTICE_SEGMENTS, matrixShape, ORIENTED, slotName } from './pic';
 import type { DataFigure, Figure, FigureCell, Fill, Pic, SceneCell, SceneObject, ShapeKind } from './types';
 
@@ -94,6 +95,10 @@ export function describePic(p: Pic): string {
         : 'Kertas tanpa lubang';
     case 'fold':
       return `${p.folds.map((f) => FOLD_NAMES[f]).join(', lalu ')}${p.holes?.length ? `; dilubangi di ${p.holes.map((h) => `baris ${Math.floor(h / 4) + 1} kolom ${(h % 4) + 1}`).join(', ')}` : ''}`;
+    case 'art':
+      return describeArt(p);
+    case 'curls':
+      return describeCurls(p.parts);
   }
 }
 

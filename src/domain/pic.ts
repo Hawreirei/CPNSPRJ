@@ -1,3 +1,4 @@
+import { artKey } from './art';
 import type { FaceSymbol, FigureCell, FoldKind, FrameKind, GlyphKind, Pic, SceneObject } from './types';
 
 /*
@@ -224,5 +225,9 @@ export function picKey(p: Pic): string {
       return `holes|${[...new Set(p.holes)].sort((a, b) => a - b).join(',')}`;
     case 'fold':
       return `fold|${p.folds.join(',')}|${(p.holes ?? []).join(',')}`;
+    case 'art':
+      return artKey(p);
+    case 'curls':
+      return `curls|${[...new Set(p.parts)].sort((a, b) => a - b).join(',')}`;
   }
 }

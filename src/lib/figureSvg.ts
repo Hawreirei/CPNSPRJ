@@ -1,6 +1,6 @@
 import { isLegacy, matrixShape } from '../domain/pic';
 import type { Figure, FigureCell, Pic, ShapeKind } from '../domain/types';
-import { cubeSvg, faceSvg, foldSvg, holesSvg, linesSvg, netSvg, numSvg, sceneSvg, strokesSvg } from './picSvg';
+import { artSvg, cubeSvg, curlsSvg, faceSvg, foldSvg, holesSvg, linesSvg, netSvg, numSvg, sceneSvg, strokesSvg } from './picSvg';
 
 const pts = (arr: [number, number][]) => arr.map(([x, y]) => `${x.toFixed(3)},${y.toFixed(3)}`).join(' ');
 
@@ -102,6 +102,10 @@ export function cellSvg(cell: Pic | null, size = 96, color = 'currentColor'): st
         return holesSvg(cell, size, color);
       case 'fold':
         return foldSvg(cell, size, color);
+      case 'art':
+        return artSvg(cell, size, color);
+      case 'curls':
+        return curlsSvg(cell, size, color);
     }
   }
   return legacySvg(cell, size, color);
