@@ -483,6 +483,47 @@ export const VIDEO_MATERI: VideoMateri[] = [
       Penutup: ['Target paling lama 70 detik. Latihan berikutnya: Drill Kilat Pekerjaan & Kran.'],
     },
   },
+  {
+    id: 'tiu-analisis-data',
+    subtest: 'TIU',
+    topic: 'Analisis Data',
+    access: 'free',
+    poster: 'video/tiu-analisis-data.jpg',
+    captions: 'video/tanpa-narasi.vtt',
+    ...R['tiu-analisis-data'],
+    naskah: {
+      Hook: [
+        'Produksi padi tiga desa, dalam ton. Sukamaju: 80 pada 2022 dan 100 pada 2023. Sukasari: 200 dan 230. Mekarjaya: 150 dan 180.',
+        'Kenaikan produksi Desa Sukamaju dari 2022 ke 2023 adalah …',
+        'Pilihan: (A) 15%, (B) 20%, (C) 25%, (D) 80%, (E) 125%.',
+        'Target 120 detik.',
+      ],
+      Kenali: [
+        'Ciri soal: tabel atau grafik batang, garis, atau lingkaran.',
+        'Satu pertanyaan tentang selisih, persentase, rata-rata, atau perubahan.',
+        'Tipe BERAT: target 120 detik per soal.',
+      ],
+      'Cara cepat': [
+        'Selalu kerjakan dengan urutan yang sama: (1) baca judul, satuan, dan sumbu; (2) temukan baris atau batang yang ditanya; (3) perkirakan dulu; (4) hitung tepat hanya bila opsinya rapat.',
+        'Satuan dulu, baru angka.',
+        'Perubahan persen dihitung dari nilai lama: naik persen sama dengan (baru - lama) dibagi lama, dikali 100%.',
+        'Sukamaju: lama 80, baru 100. Baru - lama: 100 - 80 = 20. Lalu 20 dibagi 80, yaitu 25%. Rumusnya (100 - 80) / 80 × 100, hasilnya = 25 persen: opsi C.',
+        'Membagi dengan nilai baru, 20 dibagi 100, memberi 20%: opsi B yang keliru. Sekitar 15 detik.',
+      ],
+      'Trik lain': [
+        'Sepuluh detik untuk membaca judul, satuan, dan sumbu: "dalam ribuan" berarti 80 adalah 80.000; cek juga persen atau jumlah, dan tahun mana di sumbu. Jawaban benar dengan satuan salah adalah salah yang paling mahal.',
+        'Perkirakan dulu: bulatkan angka, hitung kasar, lalu lihat opsi. Mekarjaya dari 150 menjadi 180, naik 30. 30 dari 150 adalah seperlima, jadi 20%. Bila hanya satu opsi yang dekat, selesai.',
+        'Grafik lingkaran: 360° sama dengan 100%, jadi 90° adalah 25%, 72° adalah 20%, dan 36° adalah 10%. Bagian sama dengan persen dikali total.',
+        'Contoh: juring 72° dari 450 pegawai. 20% dari 450 adalah 90 pegawai. Sekitar 15 detik.',
+      ],
+      Jebakan: [
+        'Persen dan poin persen tertukar: dari 20% ke 25% naik 5 poin persen, atau naik 25%.',
+        'Membaca kolom tahun di sebelahnya: cek judul kolom, 2022 atau 2023.',
+        'Lupa satuan "dalam ribuan": 80 dalam ribuan berarti 80.000.',
+      ],
+      Penutup: ['Target paling lama 120 detik. Latihan berikutnya: Drill Kilat Analisis Data.'],
+    },
+  },
 ];
 
 /** The video of a question type, if it has one. */

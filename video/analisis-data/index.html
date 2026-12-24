@@ -1,0 +1,676 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:KB;src:url(fonts/Kalam-Bold.ttf);font-display:block}
+@font-face{font-family:PH;src:url(fonts/PatrickHand-Regular.ttf);font-display:block}
+@font-face{font-family:PJS;src:url(brand/PlusJakartaSans.woff2);font-weight:200 800;font-display:block}
+html,body{margin:0;background:#fbfaf6;overflow:hidden}
+canvas{display:block}
+</style></head>
+<body><canvas id="c" width="1920" height="1080"></canvas>
+<script>
+// Analisis Data · Tips & Trik TIU · Sketchnote · 1920×1080, no voice. See TREATMENT.md.
+// Content: src/data/trikTiu.ts (Analisis Data) and src/domain/trik.ts (TEMPO berat = 120 s), SKORIN.
+// Engine (paper, fineliner, marker, lettering along glyph skeletons) adapted from the Lemo-Opuscar Sketchnote style.
+const W = 1920, H = 1080, FPS = 24;
+const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+const OC = document.createElement('canvas'); OC.width = W; OC.height = H; const octx = OC.getContext('2d');
+
+// ---------- palette: paper, one fineliner, grey marker in three strengths, one yellow ----------
+// The accent (yellow) is a multiply marker; the volume colour (grey) is the same marker laid in three strengths.
+// LOOK (?look=…): 'asli' is the first cut; the others follow the SKORIN brand guide (docs/brand):
+// navy #0B1B45 text, blue #2259BD as the face, yellow #FFC93C as the accent, the logo as a watermark.
+const NAVY = [11, 27, 69], BLUE = [34, 89, 189];
+const LOOKS = {
+  asli: { paper: '#fbfaf6', ink: [30, 30, 34], ink2: '#5b5852',
+    acc: [255, 205, 40], accA: 0.80, accD: [245, 170, 0], accS: [232, 140, 0],
+    shd: [100, 100, 110], shd2: [80, 80, 92], shd3: [52, 52, 64], dot: [150, 144, 132], grain: [90, 80, 60], mark: null },
+  // Sketchnote SKORIN: white paper with a blue dot grid, navy pen, yellow marker, blue ribbons with white letters.
+  brand: { paper: '#fcfdff', ink: NAVY, ink2: '#5b6b8c',
+    acc: [255, 201, 60], accA: 0.85, accD: [240, 165, 0], accS: [232, 140, 0],
+    shd: BLUE, shd2: [34, 89, 189], shd3: [29, 74, 153], dot: [147, 187, 246], grain: [40, 60, 120],
+    rib: 'rgba(34,89,189,0.92)', ribText: '#ffffff', mark: 'blue' },
+  // Kartu SKORIN: light-blue page, white rounded cards, a cut yellow circle and a light-blue ring in the corners.
+  kartu: { paper: '#eef3fd', card: '#ffffff', ink: NAVY, ink2: '#5b6b8c',
+    acc: [255, 201, 60], accA: 0.85, accD: [240, 165, 0], accS: [232, 140, 0],
+    shd: BLUE, shd2: [34, 89, 189], shd3: [29, 74, 153], dot: null, grain: [40, 60, 120],
+    ornament: true, cardFill: true, mark: 'blue' },
+  // Bingkai biru: Sketchnote SKORIN with a blue bar at the bottom (white logo, topic).
+  bingkai: { paper: '#fcfdff', ink: NAVY, ink2: '#5b6b8c',
+    acc: [255, 201, 60], accA: 0.85, accD: [240, 165, 0], accS: [232, 140, 0],
+    shd: BLUE, shd2: [34, 89, 189], shd3: [29, 74, 153], dot: [147, 187, 246], grain: [40, 60, 120],
+    rib: 'rgba(34,89,189,0.92)', ribText: '#ffffff', mark: 'bar' },
+  // Tinta biru: the whole drawing in SKORIN blue on squared paper, yellow ribbons with navy letters.
+  tinta: { paper: '#ffffff', ink: BLUE, ink2: '#5b6b8c',
+    acc: [255, 201, 60], accA: 0.85, accD: [240, 165, 0], accS: [232, 140, 0],
+    shd: [255, 201, 60], shd2: [230, 170, 30], shd3: [200, 140, 20], dot: null, grid: '#dce6fa', grain: [40, 60, 120],
+    ribText: '#0b1b45', mark: 'blue' },
+};
+const TOPIC = 'Analisis Data';
+const LOOK_ID = new URLSearchParams(location.search).get('look') || 'bingkai';   // chosen look (22 Dec 2026); ?look=asli for the first cut
+const PL = LOOKS[LOOK_ID] || LOOKS.asli;
+const rgba = (c, a) => `rgba(${c.map(v => Math.round(v)).join(',')},${a})`;
+const hex = c => '#' + c.map(v => Math.round(v).toString(16).padStart(2, '0')).join('');
+const PAPER = PL.paper, CARD = PL.card || PL.paper, DOT = PL.dot ? rgba(PL.dot, 0.55) : null;
+const INK = hex(PL.ink), INK2 = PL.ink2;                       // pen, secondary pen (small notes)
+const YEL = rgba(PL.acc, PL.accA), YELD = rgba(PL.accD, 0.95), YELS = rgba(PL.accS, 0.22);   // the one accent colour
+const GRY = rgba(PL.shd, 0.16), GRY2 = rgba(PL.shd2 || PL.shd.map(v => v * 0.8), 0.28), GRYD = rgba(PL.shd3 || PL.shd.map(v => v * 0.52), 0.45);
+const INKM = a => rgba(PL.ink, a);                             // solid marker in pen colour (bee stripes, eye)
+const TAU = Math.PI * 2;
+
+// ---------- seeded randomness ----------
+let SEED = 1, BOIL = 0;
+function rnd() { SEED |= 0; SEED = SEED + 0x6D2B79F5 | 0; let t = Math.imul(SEED ^ SEED >>> 15, 1 | SEED); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }
+const rr = (a, b) => a + (b - a) * rnd();
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const lerp = (a, b, t) => a + (b - a) * t;
+const eio = t => { t = clamp(t); return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
+const eo = t => 1 - Math.pow(1 - clamp(t), 3);
+const BO = [0, 1, -0.8];   // boil offsets: three drawings, cycled on twos
+
+// ---------- geometry ----------
+function resample(pts, step = 3) {
+  const out = [pts[0].slice()];
+  for (let i = 1; i < pts.length; i++) {
+    const [x0, y0] = pts[i - 1], [x1, y1] = pts[i];
+    const n = Math.max(1, Math.ceil(Math.hypot(x1 - x0, y1 - y0) / step));
+    for (let k = 1; k <= n; k++) out.push([x0 + (x1 - x0) * k / n, y0 + (y1 - y0) * k / n]);
+  }
+  return out;
+}
+function plen(pts) { let s = 0; for (let i = 1; i < pts.length; i++) s += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); return s; }
+function noiseFn(amp) {   // static shape + a small boil phase shift
+  const ks = [[amp, rr(0.003, 0.008), rr(0, TAU), rr(0.35, 0.7)], [amp * 0.5, rr(0.012, 0.022), rr(0, TAU), rr(0.35, 0.7)], [amp * 0.22, rr(0.035, 0.06), rr(0, TAU), rr(0.35, 0.7)]];
+  const b = BO[BOIL];
+  return s => ks.reduce((a, [A, f, p, d]) => a + A * Math.sin(f * s + p + d * b), 0);
+}
+function jitter(pts, amp) {
+  const P = resample(pts, 3), n = noiseFn(amp), out = []; let s = 0;
+  for (let i = 0; i < P.length; i++) {
+    if (i) s += Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]);
+    const a = P[Math.max(0, i - 1)], b = P[Math.min(P.length - 1, i + 1)];
+    let tx = b[0] - a[0], ty = b[1] - a[1]; const L = Math.hypot(tx, ty) || 1; tx /= L; ty /= L;
+    const d = n(s); out.push([P[i][0] - ty * d, P[i][1] + tx * d]);
+  }
+  return out;
+}
+const line = (x1, y1, x2, y2) => [[x1, y1], [x2, y2]];
+function ell(cx, cy, rx, ry, a0 = 0, a1 = TAU, n = 90, rot = 0) { const p = [], c = Math.cos(rot), s = Math.sin(rot); for (let i = 0; i <= n; i++) { const a = a0 + (a1 - a0) * i / n, x = rx * Math.cos(a), y = ry * Math.sin(a); p.push([cx + x * c - y * s, cy + x * s + y * c]); } return p; }
+function rrect(x, y, w, h, r) {
+  const p = [];
+  const arc = (cx, cy, a0) => { for (let i = 0; i <= 8; i++) { const a = a0 + Math.PI / 2 * i / 8; p.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]); } };
+  arc(x + w - r, y + r, -Math.PI / 2); arc(x + w - r, y + h - r, 0); arc(x + r, y + h - r, Math.PI / 2); arc(x + r, y + r, Math.PI);
+  return p;
+}
+function bez(p0, p1, p2, p3, n = 40) { const o = []; for (let i = 0; i <= n; i++) { const t = i / n, u = 1 - t; o.push([u * u * u * p0[0] + 3 * u * u * t * p1[0] + 3 * u * t * t * p2[0] + t * t * t * p3[0], u * u * u * p0[1] + 3 * u * u * t * p1[1] + 3 * u * t * t * p2[1] + t * t * t * p3[1]]); } return o; }
+const shift = (pts, dx, dy) => pts.map(([x, y]) => [x + dx, y + dy]);
+function hexPts(cx, cy, r, rot = 0) { const p = []; for (let i = 0; i < 6; i++) { const a = rot + i / 6 * TAU; p.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]); } return p; }
+function pathOf(pts, close = true) { const p = new Path2D(); p.moveTo(pts[0][0], pts[0][1]); for (let i = 1; i < pts.length; i++) p.lineTo(pts[i][0], pts[i][1]); if (close) p.closePath(); return p; }
+function bbox(pts) { let a = 1e9, b = 1e9, c = -1e9, d = -1e9; for (const [x, y] of pts) { a = Math.min(a, x); b = Math.min(b, y); c = Math.max(c, x); d = Math.max(d, y); } return [a, b, c, d]; }
+
+// ---------- pen (fineliner) ----------
+function inkDraw(pts, o, prog) {
+  let { w = 3, amp = 1.5, passes = 2, col = INK, closed = false, alpha = 1, dash = null } = o;
+  w *= 1.2; let base;
+  if (closed) {   // overshoot the join a little, start at a random point
+    base = resample(pts.concat([pts[0]]), 3);
+    const st = Math.floor(rr(0, base.length)); base = base.slice(st).concat(base.slice(1, st + 1));
+    base = base.concat(base.slice(1, 2 + Math.floor(base.length * rr(0.02, 0.05))));
+  } else base = resample(pts, 3);
+  ctx.save(); ctx.strokeStyle = col; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  for (let p = 0; p < passes; p++) {
+    const P = jitter(base, amp * (p ? 1.4 : 1)); const n = Math.max(2, Math.floor(P.length * prog));
+    const wn = noiseFn(0.22); ctx.globalAlpha = alpha * (p ? 0.5 : 0.94);
+    let s = 0;
+    for (let i = 0; i < n - 1; i += 6) {
+      let on = true;
+      if (dash) on = (s % (dash[0] + dash[1])) < dash[0];
+      const end = Math.min(n - 1, i + 6);
+      for (let j = i + 1; j <= end; j++) s += Math.hypot(P[j][0] - P[j - 1][0], P[j][1] - P[j - 1][1]);
+      if (!on) continue;
+      ctx.beginPath(); ctx.moveTo(P[i][0], P[i][1]); for (let j = i + 1; j <= end; j++) ctx.lineTo(P[j][0], P[j][1]);
+      ctx.lineWidth = w * (p ? 0.62 : 1) * (1 + wn(i * 3)); ctx.stroke();
+    }
+  }
+  ctx.restore();
+}
+// ---------- marker (semi-transparent, multiply, streaky) ----------
+function markerDraw(clips, o, prog) {
+  const { col = GRY, w = 18, ang = -0.55, gap = 0.62, amp = 2.2, edge = true, op = 'multiply' } = o;
+  const region = jitter(clips[0].concat([clips[0][0]]), amp);
+  const [x0, y0, x1, y1] = bbox(region), cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, R = Math.hypot(x1 - x0, y1 - y0) / 2 + w;
+  const strokes = []; for (let o2 = -R; o2 < R; o2 += w * gap * rr(0.85, 1.15)) strokes.push([o2, w * rr(0.9, 1.08), rr(-4, 4), rr(-6, 6), rr(-6, 6), rr(-2, 2)]);
+  ctx.save();
+  ctx.clip(pathOf(region));
+  if (clips.length > 1) { const p = pathOf(region); for (let i = 1; i < clips.length; i++) p.addPath(pathOf(clips[i])); ctx.clip(p, 'evenodd'); }
+  ctx.globalCompositeOperation = op; ctx.strokeStyle = col; ctx.lineCap = 'round';
+  ctx.translate(cx, cy); ctx.rotate(ang);
+  const stop = -R + 2 * R * prog;
+  for (const [o2, lw, bow, a, b, c] of strokes) {
+    if (o2 >= stop) break;
+    ctx.lineWidth = lw; ctx.beginPath(); ctx.moveTo(-R + a, o2); ctx.quadraticCurveTo(0, o2 + bow, R + b, o2 + c); ctx.stroke();
+  }
+  ctx.restore();
+  if (edge && prog >= 1) { ctx.save(); ctx.clip(pathOf(region)); ctx.globalCompositeOperation = 'multiply'; ctx.strokeStyle = col; ctx.globalAlpha = 0.45; ctx.lineWidth = 4; ctx.stroke(pathOf(region)); ctx.restore(); }
+}
+function mstrokeDraw(pts, o, prog) {   // a single marker stroke (rays, swashes)
+  const { col = YEL, w = 8, amp = 1 } = o; const P = jitter(pts, amp); const n = Math.max(2, Math.ceil(P.length * prog));
+  ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.strokeStyle = col; ctx.lineWidth = w; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  ctx.stroke(pathOf(P.slice(0, n), false)); ctx.restore();
+}
+
+// ---------- hand lettering, written stroke by stroke along glyph skeletons ----------
+let GLY = null;
+const FONTN = { KB: 'KB', PH: 'PH', ZH: 'ZH' };
+function textLayout(s, x, y, size, o = {}) {
+  const { f = 'PH', align = 'left', jit = 1, sp = 0.98, rot = 0 } = o;
+  ctx.save(); ctx.font = `${size}px ${f}`;
+  const ch = [...s], ws = ch.map(c => ctx.measureText(c).width * sp); ctx.restore();
+  const tot = ws.reduce((a, b) => a + b, 0);
+  let cx = align === 'center' ? -tot / 2 : align === 'right' ? -tot : 0;
+  const G = GLY[f], chars = []; let L = 0;
+  ch.forEach((c, i) => {
+    const dy = rr(-1, 1) * jit * size * 0.03, r = rr(-1, 1) * jit * 0.045, k = rr(-1, 1);
+    const sk = (G.g[c] || []).map(a => { const P = []; for (let j = 0; j < a.length; j += 2) P.push([a[j] * size, a[j + 1] * size]); return P; });
+    const lens = sk.map(plen); const len = lens.reduce((a, b) => a + b, 0) + sk.length * size * 0.12;
+    chars.push({ c, ox: cx, dy, r, sk, lens, len, L0: L }); L += len;
+    cx += ws[i] * (1 + k * 0.02);
+  });
+  return { s, x, y, size, f, rot, chars, L, hw: G.hw * size, tot, col: o.col || INK };
+}
+function textDraw(T, prog) {
+  const target = prog * T.L;
+  ctx.save(); ctx.translate(T.x, T.y); ctx.rotate(T.rot);
+  ctx.font = `${T.size}px ${T.f}`; ctx.fillStyle = T.col; ctx.textBaseline = 'alphabetic';
+  for (const C of T.chars) {
+    if (C.L0 >= target) break;
+    const part = target - C.L0;
+    ctx.save(); ctx.translate(C.ox, C.dy); ctx.rotate(C.r);
+    if (part >= C.len || !C.sk.length) { ctx.fillText(C.c, 0, 0); ctx.restore(); continue; }
+    // partial glyph: draw it on the side canvas, keep only what the pen has covered
+    const m = ctx.getTransform();
+    octx.setTransform(1, 0, 0, 1, 0, 0); octx.clearRect(0, 0, W, H);
+    octx.setTransform(m); octx.font = ctx.font; octx.fillStyle = T.col; octx.textBaseline = 'alphabetic';
+    octx.fillText(C.c, 0, 0);
+    octx.globalCompositeOperation = 'destination-in'; octx.lineCap = 'round'; octx.lineJoin = 'round'; octx.lineWidth = T.hw * 2.9 + 1.5; octx.strokeStyle = '#000';
+    let left = part;
+    octx.beginPath();
+    for (let k = 0; k < C.sk.length && left > 0; k++) {
+      const P = C.sk[k]; octx.moveTo(P[0][0], P[0][1]); if (P.length === 1) octx.lineTo(P[0][0] + 0.1, P[0][1]);
+      for (let j = 1; j < P.length && left > 0; j++) {
+        const d = Math.hypot(P[j][0] - P[j - 1][0], P[j][1] - P[j - 1][1]);
+        if (d <= left) { octx.lineTo(P[j][0], P[j][1]); left -= d; }
+        else { const u = left / d; octx.lineTo(P[j - 1][0] + (P[j][0] - P[j - 1][0]) * u, P[j - 1][1] + (P[j][1] - P[j - 1][1]) * u); left = 0; }
+      }
+      left -= T.size * 0.12;
+    }
+    octx.stroke(); octx.globalCompositeOperation = 'source-over';
+    ctx.restore(); ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(OC, 0, 0); ctx.restore();
+  }
+  ctx.restore();
+}
+
+// ---------- timeline of strokes ----------
+// Each element = one pen/marker action with a start time and a duration; drawn in registration order (z).
+const EL = [];
+let BSEED = 1000;
+function addEl(t0, d, kind, draw, wx) { EL.push({ t0, d: Math.max(d, 1 / FPS), kind, draw, seed: (BSEED += 7919), wx }); return t0 + d; }
+const cen = pts => { const b = bbox(pts); return (b[0] + b[2]) / 2; };
+const INK_ = (pts, o, t0, d) => addEl(t0, d, 'pen', p => inkDraw(pts, o, p), cen(pts));
+const MRK = (clips, o, t0, d) => addEl(t0, d, 'marker', p => markerDraw(clips, o, p), cen(clips[0]));
+const MST = (pts, o, t0, d) => addEl(t0, d, 'marker', p => mstrokeDraw(pts, o, p), cen(pts));
+const FILL = (pts, t0) => addEl(t0, 0, 'fill', () => { ctx.save(); ctx.fillStyle = CARD; ctx.fill(pathOf(pts)); ctx.restore(); }, cen(pts));
+const PAGE_TEXTS = [];   // every written text, for window.TEXTS (reading-time check)
+function TXT(s, x, y, size, o, t0, d) {
+  const T = textLayout(s, x, y, size, o);
+  const end = addEl(t0, d == null ? T.L / (o.cps || 2200) : d, 'write', p => textDraw(T, p), x + (o.align === 'center' ? 0 : T.tot / 2));
+  PAGE_TEXTS.push({ T, t0: EL[EL.length - 1].t0 });
+  return end;
+}
+
+// ---------- composite parts ----------
+function dropShadow(pts, dx, dy, t0, d = 0.12, o = {}) { MRK([shift(pts, dx, dy), pts], { col: GRY2, w: 12, ...o }, t0, d); }
+function box(x, y, w, h, t0, d = 0.32) {
+  const p = rrect(x, y, w, h, 28);
+  if (PL.cardFill) { FILL(p, t0); EL.unshift(EL.pop()); }   // the white card goes under everything, also under text written before its frame
+  dropShadow(p, 9, 10, t0 + d * 0.9);
+  return INK_(p, { closed: true, w: 3.2, amp: 1.6 }, t0, d) + 0.12;
+}
+function ribbon(cx, cy, w, h, label, size, t0, o = {}) {
+  const { fill = PL.rib || YEL, arc = 3, f = 'KB', d = 0.3 } = o;
+  const dy = h * 0.34, tl = h * 0.95;
+  for (const sd of [-1, 1]) {
+    const xe = cx + sd * w / 2;
+    const tp = [[xe - sd * h * 0.4, cy - h / 2 + dy], [xe + sd * tl, cy - h / 2 + dy], [xe + sd * (tl - h * 0.36), cy + dy], [xe + sd * tl, cy + h / 2 + dy], [xe - sd * h * 0.4, cy + h / 2 + dy]];
+    FILL(tp, t0 + d * 0.5); MRK([tp], { col: GRY2, w: 14, ang: 0.9 }, t0 + d * 0.7, d * 0.3);
+    INK_(tp, { closed: true, w: 2.8, amp: 0.9 }, t0 + d * 0.5, d * 0.35);
+    const fold = [[xe, cy + h / 2 - 2], [xe, cy + h / 2 + dy], [xe - sd * h * 0.4, cy + h / 2 + dy]];
+    MRK([fold], { col: GRYD, w: 8, edge: false }, t0 + d * 0.8, d * 0.2);
+  }
+  const body = []; const N = 40;
+  for (let i = 0; i <= N; i++) { const u = i / N; body.push([cx - w / 2 + w * u, cy - h / 2 - arc * Math.sin(Math.PI * u)]); }
+  for (let i = N; i >= 0; i--) { const u = i / N; body.push([cx - w / 2 + w * u, cy + h / 2 - arc * Math.sin(Math.PI * u)]); }
+  FILL(body, t0);
+  if (fill) MRK([body], { col: fill, w: 20 }, t0 + d * 0.55, d * 0.45);
+  INK_(body, { closed: true, w: 3.2, amp: 1 }, t0, d * 0.6);
+  let end = t0 + d;
+  if (label) end = TXT(label, cx, cy + size * 0.36 - arc, size, { f, align: 'center', jit: 0.7, col: PL.ribText || INK }, t0 + d * 0.8, o.td);
+  return end;
+}
+function fatArrow(x1, y, x2, t0, o = {}) {
+  const h = o.h || 30, hh = o.hh || 36, hl = o.hl || 36, d = o.d || 0.22;
+  const p = [[x1, y - h / 2], [x2 - hl, y - h / 2 - 2], [x2 - hl + 2, y - hh], [x2, y], [x2 - hl + 2, y + hh], [x2 - hl, y + h / 2 + 2], [x1, y + h / 2]];
+  dropShadow(p, 5, 6, t0 + d, 0.08, { w: 10 });
+  FILL(p, t0); MRK([p], { col: YEL, w: 14 }, t0 + d * 0.6, d * 0.5);
+  return INK_(p, { closed: true, w: 3, amp: 0.9 }, t0, d * 0.7) + d * 0.4;
+}
+function arrowHead(x, y, ang, s, o, t0, d = 0.05) {
+  return INK_([[x + Math.cos(ang + 2.6) * s, y + Math.sin(ang + 2.6) * s], [x, y], [x + Math.cos(ang - 2.6) * s, y + Math.sin(ang - 2.6) * s]], { w: 3, amp: 0.5, passes: 1, ...o }, t0, d);
+}
+function inkArrow(pts, o, t0, d) {
+  const P = resample(pts, 3); const e = INK_(P, o, t0, d);
+  const a = P[P.length - 1], b = P[Math.max(0, P.length - 6)];
+  return arrowHead(a[0], a[1], Math.atan2(a[1] - b[1], a[0] - b[0]), o.head || 14, { w: o.w || 3 }, e);
+}
+function sparks(cx, cy, r1, r2, angs, t0, d = 0.12) {
+  angs.forEach((a, i) => MST(line(cx + Math.cos(a) * r1, cy + Math.sin(a) * r1, cx + Math.cos(a) * r2, cy + Math.sin(a) * r2), { w: 6, col: YELD }, t0 + i * d * 0.25, d * 0.5));
+  return t0 + d;
+}
+function bullet(x, y, t0) { const c = ell(x, y, 8, 8, 0, TAU, 20); MRK([c], { col: YEL, w: 8 }, t0 + 0.04, 0.05); return INK_(c, { closed: true, w: 2.2, amp: 0.3, passes: 1 }, t0, 0.06); }
+
+// ---------- parts for this page ----------
+function fatArrowDir(x1, y1, x2, y2, t0, o = {}) {
+  const L = Math.hypot(x2 - x1, y2 - y1), a = Math.atan2(y2 - y1, x2 - x1), c = Math.cos(a), s = Math.sin(a);
+  const h = o.h || 28, hh = o.hh || 34, hl = o.hl || 34, d = o.d || 0.3;
+  const p = [[0, -h / 2], [L - hl, -h / 2 - 2], [L - hl + 2, -hh], [L, 0], [L - hl + 2, hh], [L - hl, h / 2 + 2], [0, h / 2]].map(([x, y]) => [x1 + x * c - y * s, y1 + x * s + y * c]);
+  dropShadow(p, 5, 6, t0 + d, 0.08, { w: 10 });
+  FILL(p, t0); MRK([p], { col: YEL, w: 14 }, t0 + d * 0.6, d * 0.5);
+  return INK_(p, { closed: true, w: 3, amp: 0.9 }, t0, d * 0.7) + d * 0.4;
+}
+const arc = (xa, xb, y, dep, n = 24) => bez([xa, y], [xa + (xb - xa) * 0.25, y + dep], [xb - (xb - xa) * 0.25, y + dep], [xb, y], n);
+function tw(s, size, f) { ctx.save(); ctx.font = `${size}px ${f}`; const w = [...s].reduce((a, c) => a + ctx.measureText(c).width * 0.98, 0); ctx.restore(); return w; }
+function swash(x0, x1, y, w, t0, d = 0.2) { MST(bez([x0 - 10, y + 2], [x0 + (x1 - x0) * 0.3, y - 4], [x0 + (x1 - x0) * 0.7, y - 5], [x1 + 10, y]), { w, col: YEL, amp: 1.4 }, t0, d); return t0 + d; }
+function numCircle(x, y, k, t0, r = 22) {
+  const c = ell(x, y, r, r, 0, TAU, 40); FILL(c, t0); MRK([c], { col: YEL, w: 12 }, t0 + 0.06, 0.08);
+  INK_(c, { closed: true, w: 2.6, amp: 0.5 }, t0, 0.1);
+  return TXT(String(k), x, y + r * 0.5, r * 1.35, { f: 'KB', align: 'center', jit: 0.3 }, t0 + 0.1, 0.12);
+}
+const CUES = []; const cue = (name, at) => { CUES.push({ t: +at.toFixed(3), name }); return at; };
+function check(x, y, t0, s = 1) {
+  const c = ell(x + 2 * s, y - 2 * s, 20 * s, 20 * s, 0, TAU, 30); MRK([c], { col: YEL, w: 10 }, t0, 0.08); cue('check', t0 + 0.08);
+  return INK_([[x - 14 * s, y - 2 * s], [x - 4 * s, y + 12 * s], [x + 20 * s, y - 20 * s]], { w: 4, amp: 0.4, passes: 1 }, t0 + 0.04, 0.16);
+}
+function cross(x, y, t0, s = 1) {
+  cue('cross', t0);
+  INK_(line(x - 14 * s, y - 14 * s, x + 14 * s, y + 14 * s), { w: 3.6, amp: 0.4, passes: 1 }, t0, 0.08);
+  return INK_(line(x + 14 * s, y - 14 * s, x - 14 * s, y + 14 * s), { w: 3.6, amp: 0.4, passes: 1 }, t0 + 0.1, 0.08);
+}
+function clock(cx, cy, r, frac, t0) {
+  const c = ell(cx, cy, r, r, 0, TAU, 60);
+  FILL(c, t0); dropShadow(c, 6, 7, t0 + 0.2, 0.08);
+  INK_(c, { closed: true, w: 3, amp: 0.7 }, t0, 0.18);
+  const sec = [[cx, cy]].concat(ell(cx, cy, r * 0.84, r * 0.84, -Math.PI / 2, -Math.PI / 2 + TAU * frac, 40));
+  MRK([sec], { col: YEL, w: 12 }, t0 + 0.2, 0.22);
+  for (let i = 0; i < 12; i++) { const a = i / 12 * TAU; INK_(line(cx + Math.cos(a) * r * 0.82, cy + Math.sin(a) * r * 0.82, cx + Math.cos(a) * r * 0.94, cy + Math.sin(a) * r * 0.94), { w: 2, amp: 0.1, passes: 1 }, t0 + 0.18 + i * 0.008, 0.02); }
+  const ah = -Math.PI / 2 + TAU * frac;
+  INK_(line(cx, cy, cx + Math.cos(ah) * r * 0.72, cy + Math.sin(ah) * r * 0.72), { w: 3, amp: 0.2, passes: 1 }, t0 + 0.44, 0.06);
+  INK_(line(cx, cy, cx, cy - r * 0.78), { w: 2.4, amp: 0.2, passes: 1 }, t0 + 0.5, 0.05);
+  INK_(line(cx - r * 0.2, cy - r * 1.18, cx + r * 0.2, cy - r * 1.18), { w: 3, amp: 0.3, passes: 1 }, t0 + 0.55, 0.04);   // the stopwatch button
+  return INK_(line(cx, cy - r * 1.18, cx, cy - r), { w: 3, amp: 0.2, passes: 1 }, t0 + 0.58, 0.04) + 0.05;
+}
+function warn(cx, cy, s, t0) {
+  const tri = [[cx, cy - 30 * s], [cx + 32 * s, cy + 24 * s], [cx - 32 * s, cy + 24 * s]];
+  FILL(tri, t0); MRK([tri], { col: YEL, w: 12 }, t0 + 0.12, 0.1); INK_(tri, { closed: true, w: 3, amp: 0.5 }, t0, 0.14);
+  return TXT('!', cx - 5 * s, cy + 17 * s, 40 * s, { f: 'KB', jit: 0.2 }, t0 + 0.16, 0.1);
+}
+
+// ================= THE PAGE =================
+// World = the finished page, 3440×2020 (question card on top) (seen whole at the end). Six panels in a snake: 1 2 3 / 6 5 4.
+// The page is written with a time cursor t; every text then leaves reading time before the next one starts.
+const PW = 1040, PHh = 640, PX = [80, 1200, 2320], PY = [620, 1350];   // the question card sits above the panels
+const PAN = [[0, 0], [1, 0], [2, 0], [2, 1], [1, 1], [0, 1]].map(([c, r]) => ({ x: PX[c], y: PY[r] }));
+const CAM = [], CHAPTERS = [];
+const key = (tt, x, y, z, e) => CAM.push([+tt.toFixed(3), x, y, z, e]);
+const frame = (i, tt, z = 1.5, dy = 0, e) => key(tt, PAN[i].x + PW / 2, PAN[i].y + 300 + dy, z, e);
+const chapter = (label, at) => CHAPTERS.push({ at: +at.toFixed(2), label });
+let t = 0;
+// write at the cursor; then wait while it is read (o.read overrides; reading pace ≈ 15 chars/s after writing)
+function Wr(s, x, y, size, o = {}) {
+  const end = TXT(s, x, y, size, o, t, o.d);
+  t = end + (o.read != null ? o.read : 0.2 + [...s].length * 0.045); return end;
+}
+function panelBox(i, label, t0) {
+  const p = PAN[i];
+  const e1 = box(p.x, p.y, PW, PHh, t0, 0.34);
+  const w = tw(label, 34, 'KB') + 70;
+  return Math.max(e1, ribbon(p.x + 40 + w / 2, p.y, w, 56, label, 34, t0 + 0.14, { d: 0.28, td: 0.3 }));
+}
+function move(i, t0, d = 0.9, z = 1.5, dy = 0) { key(t0, ...CAM[CAM.length - 1].slice(1, 4)); frame(i, t0 + d, z, dy); cue('move', t0); }
+
+function answerBox(bx, by, bw, bh, s, hi, size, t0) {   // a boxed conclusion; `hi` = the words that get the yellow swash
+  INK_(rrect(bx, by, bw, bh, 20), { closed: true, w: 3, amp: 1 }, t0, 0.22); dropShadow(rrect(bx, by, bw, bh, 20), 7, 8, t0 + 0.22, 0.08);
+  t = t0 + 0.26;
+  const x0 = bx + bw / 2 - tw(s, size, 'KB') / 2, i = s.indexOf(hi), hx = x0 + tw(s.slice(0, i), size, 'KB');
+  swash(hx + size * 0.28, hx + tw(hi, size, 'KB'), by + bh / 2 + size * 0.1, size * 0.9, t); cue('answer', t);
+  Wr(s, x0, by + bh / 2 + size * 0.36, size, { f: 'KB', jit: 0.4, read: 0.4 });
+}
+function strike(x, y, s, size, f, t0) { MST(line(x - 6, y - size * 0.32, x + tw(s, size, f) + 6, y - size * 0.32), { w: 3.4, col: INK, amp: 0.5 }, t0, 0.14); return t0 + 0.16; }
+const TARGET = 120, DIAL = TARGET / 120;   // a two-minute dial: the whole dial for 120 s
+
+// ---------- the question card at the top of the page: the full question, then its options A–E ----------
+const QCARD = { x: 1180, y: 60, w: 2180 };
+function grid(x, y, cw, ch, rows, size, o = {}) {   // a hand-drawn 3 × 3 number table; '?' is marked
+  const W3 = 3 * cw, H3 = rows.length * ch;
+  INK_(rrect(x, y, W3, H3, 8), { closed: true, w: 2.6, amp: 0.8 }, t, 0.25); t += 0.25;
+  for (let i = 1; i < 3; i++) INK_(line(x + i * cw, y + 4, x + i * cw, y + H3 - 4), { w: 2, amp: 0.4 }, t, 0.06), t += 0.06;
+  for (let j = 1; j < rows.length; j++) INK_(line(x + 4, y + j * ch, x + W3 - 4, y + j * ch), { w: 2, amp: 0.4 }, t, 0.06), t += 0.06;
+  rows.forEach((r, j) => r.forEach((v, i) => {
+    const cx = x + i * cw + cw / 2, by = y + j * ch + ch / 2 + size * 0.36;
+    if (v === '?') { MRK([rrect(cx - cw / 2 + 8, y + j * ch + 7, cw - 16, ch - 14, 8)], { col: YEL, w: 12 }, t, 0.12); t += 0.12; }
+    const last = j === rows.length - 1 && i === 2;
+    Wr(String(v), cx, by, size, { f: 'KB', align: 'center', jit: 0.3, read: last ? (o.read ?? 0.3) : 0.02 });
+  }));
+}
+function soalCard(S) {
+  const X = QCARD.x, Y = QCARD.y, sx = X + 60, ox = X + (S.ox || 1150), oy = k => Y + 112 + k * 74;
+  // a stem row with a fifth item is a stacked fraction: the row is the numerator, the item the denominator
+  const ys = []; S.stem.reduce((y, r) => (ys.push(y), y + (r[4] ? 2.1 : 1) * S.lh), Y + 112);
+  const TY = ys[ys.length - 1] + 30, TCH = 66;   // a number table under the stem, when the question has one
+  const TH = S.tableFn ? 4 * 54 : S.table ? 3 * TCH : 0, AY = TY + TH + 56;   // S.after: lines under the table
+  const H2 = Math.max(ys[ys.length - 1] + 50, TH ? TY + TH + 44 + (S.after ? S.after.length * S.lh : 0) : 0, oy(4) + 50) - Y;
+  const v1 = X + Math.min(560, (S.ox || 1150) / 2 + 60), W = S.w || QCARD.w, v2 = X + W / 2, z2 = Math.min(1.62, 1760 / W);   // options: the whole card, stem and options together
+  key(0, v1, Y + 230, 1.62);
+  t = 0.15;
+  INK_(rrect(X, Y, S.w || QCARD.w, H2, 24), { closed: true, w: 2.8, amp: 1.3 }, t, 0.35); t += 0.4;
+  S.stem.forEach(([s, size, f, col, den], k) => {
+    if (!den) { Wr(s, sx, ys[k], size, { f, col: col || INK, jit: 0.5, read: k === S.stem.length - 1 ? 0.9 : 0.15 }); return; }
+    const fw = tw(s, size, f), cx = sx + 40 + fw / 2;
+    Wr(s, cx, ys[k], size, { f, align: 'center', jit: 0.5, read: 0.05 });
+    INK_(line(cx - fw / 2 - 14, ys[k] + size * 0.32, cx + fw / 2 + 14, ys[k] + size * 0.32), { w: 3, amp: 0.5 }, t, 0.15); t += 0.18;
+    Wr(den, cx, ys[k] + S.lh * 1.15, size, { f, align: 'center', jit: 0.5, read: 0.3 });
+  });
+  if (S.table) grid(sx + 20, TY, 110, TCH, S.table, 36, { read: 0.9 });
+  if (S.tableFn) S.tableFn(sx, TY);
+  (S.after || []).forEach(([s, size, f, col], k) => Wr(s, sx, AY + k * S.lh, size, { f, col: col || INK, jit: 0.5, read: k === S.after.length - 1 ? 0.9 : 0.15 }));
+  cue('music', t);
+  key(t, v1, Y + 230, 1.62); key(t + 0.8, v2, Y + 230, z2); cue('move', t); t += 0.6;
+  S.opts.forEach((o, k) => {
+    const y = oy(k);
+    INK_(ell(ox + 22, y - 11, 20, 20, 0, TAU, 30), { closed: true, w: 2.4, amp: 0.4 }, t, 0.08);
+    TXT('ABCDE'[k], ox + 22, y - 1, 26, { f: 'KB', align: 'center', jit: 0.3 }, t + 0.06, 0.08); t += 0.16;
+    Wr(o, ox + 62, y, 32, { f: 'PH', cps: 3600, read: 0.15 });
+  });
+  t += S.hold;
+  key(t, v2, Y + 230, z2);
+  return t;
+}
+function hookAndTitle(S, title, titleW, titleSize, target, dial) {
+  chapter('Hook', 0);
+  t = soalCard(S);
+  key(t + 0.55, 600, 300, 1.6, 'whip'); cue('move', t); t += 0.45;
+  t = ribbon(600, 150, titleW, 104, title, titleSize, t, { d: 0.4, td: 0.5 }) + 0.1;
+  Wr('tips & trik TIU · cara cepat menjawab', 600, 262, 32, { f: 'PH', align: 'center', col: INK2, read: 0.6 });
+  t = clock(330, 440, 56, dial, t);
+  Wr(`target ${target} detik per soal`, 420, 458, 40, { f: 'KB', read: 2.2 });
+  key(t, 600, 300, 1.6);
+  move(0, t, 0.9, 1.5, 10); t += 0.5;
+  chapter('Kenali', t);
+}
+
+function frac(cx, y, num, den, size, f = 'KB') {   // a stacked fraction written at the cursor; y = numerator baseline
+  const w = Math.max(tw(num, size, f), tw(den, size, f));
+  Wr(num, cx, y, size, { f, align: 'center', jit: 0.4, read: 0.05 });
+  INK_(line(cx - w / 2 - 10, y + size * 0.32, cx + w / 2 + 10, y + size * 0.32), { w: 2.8, amp: 0.5 }, t, 0.12); t += 0.14;
+  Wr(den, cx, y + size * 1.38, size, { f, align: 'center', jit: 0.4, read: 0.15 });
+}
+function dtable(x, y, cols, ch, rows, size, o = {}) {   // a data table with a header row; o.hi = row index to mark
+  const W = cols.reduce((a, b) => a + b, 0), H = rows.length * ch, xs = cols.reduce((a, w) => (a.push(a[a.length - 1] + w), a), [x]);
+  INK_(rrect(x, y, W, H, 8), { closed: true, w: 2.6, amp: 0.8 }, t, 0.25); t += 0.25;
+  for (let i = 1; i < cols.length; i++) INK_(line(xs[i], y + 4, xs[i], y + H - 4), { w: 2, amp: 0.4 }, t, 0.06), t += 0.06;
+  INK_(line(x + 4, y + ch, x + W - 4, y + ch), { w: 2.6, amp: 0.4 }, t, 0.08); t += 0.08;
+  rows.forEach((r, j) => {
+    if (o.hi === j) { MRK([rrect(x + 6, y + j * ch + 6, W - 12, ch - 12, 8)], { col: YEL, w: 12 }, t, 0.15); t += 0.15; }
+    r.forEach((v, i) => Wr(String(v), i === 0 ? xs[i] + 18 : xs[i] + cols[i] / 2, y + j * ch + ch / 2 + size * 0.36, size,
+      { f: j === 0 ? 'KB' : 'PH', align: i === 0 ? 'left' : 'center', jit: 0.3, read: j === rows.length - 1 && i === r.length - 1 ? (o.read ?? 0.3) : 0.02 }));
+  });
+}
+const DATA = [['Desa', '2022', '2023'], ['Sukamaju', '80', '100'], ['Sukasari', '200', '230'], ['Mekarjaya', '150', '180']];
+function buildPage() {
+  SEED = 42;
+  let p = PAN[0];
+  // ── HOOK: the question with its table and options, then the title and the time target
+  hookAndTitle({ ox: 1100, w: 1600, lh: 52, hold: 3.0, table: null, stem: [['Produksi padi tiga desa (dalam ton):', 36, 'KB']], opts: ['15%', '20%', '25%', '80%', '125%'], tableFn: (sx, ty) => dtable(sx, ty, [250, 150, 150], 54, DATA, 30, { read: 0.6 }), after: [['Kenaikan produksi Desa Sukamaju dari', 32, 'KB'], ['2022 ke 2023 adalah …', 32, 'KB']] }, 'ANALISIS DATA', 820, 58, 120, DIAL);
+  t = panelBox(0, '1  KENALI', t) + 0.1;
+  p = { x: PAN[0].x, y: PAN[0].y - 130 };   // the panel holds only the Ciri soal: centre it
+  Wr('Ciri soal:', p.x + 60, p.y + 376, 40, { f: 'KB', read: 0.15 });
+  const B1 = [['tabel atau grafik: batang, garis, lingkaran', 430], ['satu pertanyaan: selisih, persentase,', 478], ['rata-rata, atau perubahan', 526]];
+  for (const [s, y] of B1) { bullet(p.x + 78, p.y + y - 10, t); t += 0.1; Wr(s, p.x + 104, p.y + y, 32, { f: 'PH' }); }
+  bullet(p.x + 78, p.y + 568, t); t += 0.1;
+  const kx = p.x + 104 + tw('tipe ', 34, 'KB');
+  Wr('tipe BERAT: target 120 detik per soal', p.x + 104, p.y + 580, 34, { f: 'KB', read: 0.2 });
+  swash(kx + 8, kx + tw('BERAT', 34, 'KB'), p.y + 570, 30, t); t += 0.3;
+  p = PAN[0];
+  key(t, p.x + 520, p.y + 320, 1.55); t += 2.2;
+
+  // ── CARA CEPAT 1: the fixed order
+  fatArrowDir(PAN[0].x + PW + 12, PAN[0].y + 320, PAN[1].x - 12, PAN[1].y + 320, t, { d: 0.35 });
+  move(1, t, 0.95); t += 0.6;
+  p = PAN[1]; chapter('Cara cepat', t);
+  t = panelBox(1, '2  URUTAN KERJA', t) + 0.1;
+  Wr('Selalu kerjakan dengan urutan yang sama:', p.x + 60, p.y + 108, 32, { f: 'PH', col: INK2 });
+  const STEPS = [['Baca judul, satuan, sumbu', 'produksi padi, ton'], ['Temukan baris yang ditanya', 'Sukamaju'],
+    ['Perkirakan dulu', 'naik 20 dari 80'], ['Hitung tepat bila opsi rapat', '20 ÷ 80']];
+  INK_(line(p.x + 92, p.y + 180, p.x + 92, p.y + 180 + 3 * 92), { w: 2, amp: 0.4, passes: 1, col: INK2, dash: [8, 7] }, t, 0.3);
+  STEPS.forEach(([a, b], k) => {
+    const y = p.y + 180 + k * 92;
+    t = numCircle(p.x + 92, y, k + 1, t) + 0.04;
+    Wr(a, p.x + 136, y + 13, 36, { f: 'KB', read: 0.1 });
+    Wr(b, p.x + 690, y + 12, 30, { f: 'PH', col: INK2 });
+  });
+  const ux = p.x + 60, uw = tw('satuan dulu', 34, 'KB');
+  Wr('satuan dulu, baru angka', p.x + 60, p.y + 592, 34, { f: 'KB', read: 0.2 });
+  swash(ux + 8, ux + uw, p.y + 582, 30, t); t += 0.3;
+  key(t, p.x + 520, p.y + 320, 1.56); t += 2.7;
+
+  // ── CARA CEPAT 2: percentage change, from the old value
+  fatArrowDir(PAN[1].x + PW + 12, PAN[1].y + 320, PAN[2].x - 12, PAN[2].y + 320, t, { d: 0.35 });
+  move(2, t, 0.95); t += 0.6;
+  p = PAN[2];
+  t = panelBox(2, '3  CONTOH: PERUBAHAN PERSEN', t) + 0.1;
+  { const s = 'naik % = (baru - lama) ÷ lama × 100%', y = p.y + 116;
+    Wr(s, p.x + 60, y, 34, { f: 'KB', read: 0.4 });
+    MRK([rrect(p.x + 52, y - 34, tw(s, 34, 'KB') + 16, 48, 10)], { col: YEL, w: 12 }, t, 0.2); t += 0.3; }
+  dtable(p.x + 60, p.y + 150, [190, 100, 100], 44, DATA.slice(0, 2), 26, { hi: 1, read: 0.3 });
+  Wr('lama 80, baru 100', p.x + 520, p.y + 210, 30, { f: 'KB', read: 0.3 });
+  t = numCircle(p.x + 92, p.y + 280, 1, t, 18) + 0.03;
+  Wr('baru - lama = 100 - 80 = 20', p.x + 124, p.y + 292, 32, { f: 'KB', read: 0.2 });
+  t = numCircle(p.x + 92, p.y + 340, 2, t, 18) + 0.03;
+  { const s1 = '20 ÷ 80 = ', s2 = '25%', y = p.y + 352;
+    Wr(s1 + s2, p.x + 124, y, 34, { f: 'KB', read: 0.2 });
+    const x2 = p.x + 124 + tw(s1, 34, 'KB'); MRK([rrect(x2 - 8, y - 34, tw(s2, 34, 'KB') + 16, 46, 10)], { col: YEL, w: 12 }, t, 0.15); t += 0.3;
+    Wr('penyebutnya nilai lama', p.x + 420, y, 26, { f: 'PH', col: INK2, read: 0.4 }); cue('note0', t); }
+  answerBox(p.x + 60, p.y + 400, 420, 76, 'opsi C: 25%', '25%', 36, t);
+  t = check(p.x + 520, p.y + 438, t, 0.8) + 0.2;
+  { const s = '20 ÷ 100 = 20%', y = p.y + 436;
+    Wr(s, p.x + 600, y, 28, { f: 'KB', read: 0.1 }); t = strike(p.x + 600, y, s, 28, 'KB', t);
+    Wr('dibagi nilai baru: opsi B, keliru', p.x + 600, y + 36, 24, { f: 'PH', col: INK2, read: 0.5 }); cue('note1', t); }
+  Wr('± 15 detik', p.x + 60, p.y + 600, 28, { f: 'PH', col: INK2 });
+  key(t, p.x + 520, p.y + 320, 1.56); t += 2.6;
+
+  // ── TRIK LAIN 1: title, unit and axes first; estimate first
+  fatArrowDir(PAN[2].x + PW / 2, PAN[2].y + PHh + 14, PAN[3].x + PW / 2, PAN[3].y - 34, t, { d: 0.35 });
+  move(3, t, 0.95); t += 0.6;
+  p = PAN[3]; chapter('Trik lain', t);
+  t = panelBox(3, '4  SATUAN DAN PERKIRAAN', t) + 0.1;
+  Wr('10 detik untuk judul, satuan, dan sumbu', p.x + 60, p.y + 112, 34, { f: 'KB', read: 0.2 });
+  const U = [['"dalam ribuan": 80 berarti 80.000'], ['persen atau jumlah? tahun mana di sumbu?']];
+  U.forEach(([s], k) => { bullet(p.x + 78, p.y + 162 + k * 46 - 10, t); t += 0.1; Wr(s, p.x + 104, p.y + 162 + k * 46, 28, { f: 'PH', read: 0.3 }); });
+  Wr('jawaban benar, satuan salah: salah yang paling mahal', p.x + 60, p.y + 262, 26, { f: 'PH', col: INK2, read: 0.5 });
+  INK_(line(p.x + 60, p.y + 300, p.x + PW - 60, p.y + 300), { w: 1.6, amp: 0.6, passes: 1, col: INK2, dash: [12, 9] }, t, 0.2); t += 0.2;
+  Wr('perkirakan dulu: bulatkan, hitung kasar', p.x + 60, p.y + 356, 34, { f: 'KB', read: 0.2 });
+  Wr('Mekarjaya 150 → 180: naik 30', p.x + 80, p.y + 414, 30, { f: 'PH', read: 0.2 });
+  { const s1 = '30 dari 150, seperlima: ', s2 = '20%', y = p.y + 466;
+    Wr(s1 + s2, p.x + 80, y, 32, { f: 'KB', read: 0.2 });
+    const x2 = p.x + 80 + tw(s1, 32, 'KB'); MRK([rrect(x2 - 8, y - 32, tw(s2, 32, 'KB') + 16, 44, 10)], { col: YEL, w: 12 }, t, 0.15); t += 0.3; cue('note10', t); }
+  answerBox(p.x + 60, p.y + 500, 680, 76, 'hanya satu opsi dekat? selesai', 'selesai', 32, t);
+  key(t, p.x + 520, p.y + 320, 1.56); t += 2.4;
+
+  // ── TRIK LAIN 2: pie charts, angle to percent
+  fatArrowDir(PAN[3].x - 12, PAN[3].y + 320, PAN[4].x + PW + 12, PAN[4].y + 320, t, { d: 0.35 });
+  move(4, t, 0.95); t += 0.6;
+  p = PAN[4];
+  t = panelBox(4, '5  GRAFIK LINGKARAN', t) + 0.1;
+  { const cx = p.x + 210, cy = p.y + 300, R = 150, a0 = -TAU / 4, a1 = a0 + TAU * 72 / 360;
+    MRK([[[cx, cy], ...ell(cx, cy, R - 4, R - 4, a0, a1, 30)]], { col: YEL, w: 12 }, t, 0.2); t += 0.2;
+    INK_(ell(cx, cy, R, R, 0, TAU, 90), { closed: true, w: 2.8, amp: 0.6 }, t, 0.35); t += 0.35;
+    INK_(line(cx, cy, cx + R * Math.cos(a0), cy + R * Math.sin(a0)), { w: 2.4, amp: 0.3 }, t, 0.1); t += 0.1;
+    INK_(line(cx, cy, cx + R * Math.cos(a1), cy + R * Math.sin(a1)), { w: 2.4, amp: 0.3 }, t, 0.1); t += 0.1;
+    const am = (a0 + a1) / 2;
+    Wr('72°', cx + 92 * Math.cos(am), cy + 92 * Math.sin(am) + 10, 28, { f: 'KB', align: 'center', read: 0.3 });
+    Wr('450 pegawai', cx, cy + R + 50, 26, { f: 'PH', align: 'center', col: INK2, read: 0.3 }); }
+  Wr('360° = 100%', p.x + 440, p.y + 130, 36, { f: 'KB', read: 0.2 });
+  [['90° = 25%', 0], ['72° = 20%', 1], ['36° = 10%', 2]].forEach(([s, k]) => Wr(s, p.x + 460, p.y + 184 + k * 44, 30, { f: 'PH', read: k === 2 ? 0.4 : 0.1 }));
+  Wr('bagian = persen × total', p.x + 440, p.y + 340, 32, { f: 'KB', read: 0.3 });
+  Wr('juring 72° dari 450 pegawai:', p.x + 440, p.y + 400, 28, { f: 'PH', read: 0.2 }); cue('note11', t);
+  answerBox(p.x + 430, p.y + 430, 500, 80, '20% × 450 = 90 pegawai', '90 pegawai', 30, t);
+  Wr('± 15 detik', p.x + 450, p.y + 600, 28, { f: 'PH', col: INK2 });
+  key(t, p.x + 520, p.y + 320, 1.56); t += 2.4;
+
+  // ── JEBAKAN + PENUTUP
+  fatArrowDir(PAN[4].x - 12, PAN[4].y + 320, PAN[5].x + PW + 12, PAN[5].y + 320, t, { d: 0.35 });
+  move(5, t, 0.95); t += 0.6;
+  p = PAN[5]; chapter('Jebakan', t);
+  t = panelBox(5, '6  JEBAKAN', t) + 0.1;
+  const J = [['Persen dan poin persen tertukar', 'dari 20% ke 25%: naik 5 poin persen, atau naik 25%'],
+    ['Membaca kolom tahun di sebelahnya', 'cek judul kolom: 2022 atau 2023'],
+    ['Lupa satuan "dalam ribuan"', '80 dalam ribuan berarti 80.000']];
+  J.forEach(([a, b], k) => {
+    const y = p.y + 124 + k * 118;
+    t = warn(p.x + 90, y - 4, 0.8, t) + 0.1;
+    Wr(a, p.x + 150, y, 34, { f: 'KB', read: 0.2 });
+    Wr(b, p.x + 150, y + 44, 28, { f: 'PH', col: INK2, read: 0.6 });
+  });
+  key(t, p.x + 520, p.y + 320, 1.56); t += 1.6;
+  chapter('Penutup', t); cue('close', t);
+  INK_(line(p.x + 60, p.y + 500, p.x + PW - 60, p.y + 500), { w: 1.8, amp: 0.8, passes: 1, col: INK2, dash: [12, 9] }, t, 0.3); t += 0.3;
+  t = clock(p.x + 120, p.y + 572, 36, DIAL, t);
+  Wr('target ≤ 120 detik', p.x + 180, p.y + 588, 36, { f: 'KB', read: 0.4 });
+  const dx0 = p.x + 498;
+  t = fatArrowDir(dx0, p.y + 576, dx0 + 60, p.y + 576, t, { d: 0.25, h: 22, hh: 26, hl: 26 });
+  const dl = 'Latihan: Drill Kilat Analisis Data';
+  Wr(dl, dx0 + 80, p.y + 586, 28, { f: 'PH', read: 0.2 });
+  swash(dx0 + 80 + tw('Latihan: ', 28, 'PH'), dx0 + 80 + tw(dl, 28, 'PH'), p.y + 577, 24, t); t += 0.3;
+  key(t, p.x + 520, p.y + 320, 1.58); t += 2.2;
+  // ── the whole page
+  key(t, p.x + 520, p.y + 320, 1.58); cue('pull', t);
+  key(t + 1.8, 1720, 1030, 0.505); key(t + 5.2, 1720, 1030, 0.52);
+  cue('done', t + 1.8);
+  return t + 5.2;
+}
+
+// ---------- camera ----------
+const toScreen = (c, x, y) => { const k = (PL.mark === 'bar' ? H - BAR : H) / H; return [(x - c.x) * c.z * k + W / 2, (y - c.y) * c.z * k + (H / 2) * k]; };
+function cam(t) {
+  const K = CAM;
+  if (t <= K[0][0]) return { x: K[0][1], y: K[0][2], z: K[0][3] };
+  let i = 0; while (i < K.length - 2 && t >= K[i + 1][0]) i++;
+  const a = K[i], b = K[i + 1];
+  if (b[0] <= a[0]) return { x: b[1], y: b[2], z: b[3] };
+  let u = clamp((t - a[0]) / (b[0] - a[0]));
+  u = b[4] === 'whip' ? (u < 0.5 ? 16 * u ** 5 : 1 - Math.pow(-2 * u + 2, 5) / 2) : eio(u);
+  const z = Math.exp(lerp(Math.log(a[3]), Math.log(b[3]), u));
+  const wa = 1 / a[3], wb = 1 / b[3], k = Math.abs(wa - wb) < 1e-6 ? u : (1 / z - wa) / (wb - wa);
+  const kk = Math.abs(Math.log(a[3] / b[3])) > 0.3 ? k : u;
+  return { x: lerp(a[1], b[1], kk), y: lerp(a[2], b[2], kk), z };
+}
+
+// ---------- paper ----------
+let GRAIN = null; const GX0 = -300, GY0 = -300, GS = 1.0;
+function makeGrain() {
+  GRAIN = document.createElement('canvas'); GRAIN.width = 4100; GRAIN.height = 2400;
+  const g = GRAIN.getContext('2d'); SEED = 9;
+  for (let i = 0; i < 110000; i++) { g.fillStyle = rgba(PL.grain, rr(0.015, 0.05)); g.fillRect(rr(0, GRAIN.width), rr(0, GRAIN.height), rr(0.8, 2.6), rr(0.8, 2.6)); }
+}
+function paper(c) {
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = PAPER; ctx.fillRect(0, 0, W, H);
+  if (PL.ornament) {   // brand ornament, fixed to the screen: a cut yellow circle and a light-blue ring in the opposite corner
+    ctx.fillStyle = '#ffc93c'; ctx.beginPath(); ctx.arc(W + 40, -70, 300, 0, TAU); ctx.fill();
+    ctx.strokeStyle = '#dce6fa'; ctx.lineWidth = 70; ctx.beginPath(); ctx.arc(-30, H + 30, 230, 0, TAU); ctx.stroke();
+  }
+  const VH = PL.mark === 'bar' ? H - BAR : H;   // the bar look draws the page above its bar
+  ctx.setTransform(c.z * VH / H, 0, 0, c.z * VH / H, W / 2 - c.x * c.z * VH / H, VH / 2 - c.y * c.z * VH / H);
+  ctx.drawImage(GRAIN, GX0, GY0);
+  const x0 = c.x - W / 2 / c.z, x1 = c.x + W / 2 / c.z, y0 = c.y - H / 2 / c.z, y1 = c.y + H / 2 / c.z;
+  if (PL.grid) {   // squared paper
+    ctx.strokeStyle = PL.grid; ctx.lineWidth = 1.4 / c.z; const g = 52; ctx.beginPath();
+    for (let x = Math.floor(x0 / g) * g; x < x1 + g; x += g) { ctx.moveTo(x, y0); ctx.lineTo(x, y1); }
+    for (let y = Math.floor(y0 / g) * g; y < y1 + g; y += g) { ctx.moveTo(x0, y); ctx.lineTo(x1, y); }
+    ctx.stroke();
+  }
+  if (!DOT) return;
+  ctx.fillStyle = DOT; const st = 26;
+  for (let y = Math.floor((y0 - 13) / st) * st + 13; y < y1 + st; y += st) for (let x = Math.floor((x0 - 13) / st) * st + 13; x < x1 + st; x += st) { ctx.beginPath(); ctx.arc(x, y, 1.3, 0, TAU); ctx.fill(); }
+}
+
+// window.TEXTS: every text the viewer has to read, with its screen box (single digits and step labels are read as part of a pattern)
+window.TEXTS = t => {
+  const c = cam(t), out = [];
+  PAGE_TEXTS.forEach(({ T, t0 }, i) => {
+    if (t < t0 || [...T.s].length < 4) return;
+    const x0 = T.x + T.chars[0].ox, x1 = x0 + T.tot, y0 = T.y - T.size * 0.85, y1 = T.y + T.size * 0.3;
+    const [a0, b0] = toScreen(c, x0, y0), [a1, b1] = toScreen(c, x1, y1);
+    out.push({ id: 'p' + i, text: T.s, x0: a0, y0: b0, x1: a1, y1: b1 });
+  });
+  return out;
+};
+
+// ---------- render ----------
+window.render = function (t) {
+  const f = Math.round(t * FPS); BOIL = Math.floor(f / 2) % 3;
+  const c = cam(t);
+  paper(c);
+  for (const e of EL) {
+    if (t < e.t0) continue;
+    SEED = e.seed;
+    e.draw(clamp((t - e.t0) / e.d));
+  }
+  watermark();
+};
+// ---------- SKORIN watermark, fixed to the screen (logo as it is: no effects, ≥ 110 px wide, clear space) ----------
+const LOGO = {}, BAR = 60;
+function watermark() {
+  if (!PL.mark) return;
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+  if (PL.mark === 'bar') {
+    const bh = BAR;
+    ctx.fillStyle = '#2259bd'; ctx.fillRect(0, H - bh, W, bh);
+    const lw = 150, lh = lw * 56 / 257;
+    ctx.drawImage(LOGO.white, 40, H - bh / 2 - lh / 2, lw, lh);
+    ctx.font = '600 24px PJS'; ctx.fillStyle = '#ffffff'; ctx.textBaseline = 'middle'; ctx.textAlign = 'right';
+    ctx.fillText('Tips & Trik TIU  ·  ' + TOPIC, W - 40, H - bh / 2 + 1);
+    ctx.fillStyle = '#ffc93c'; ctx.beginPath(); ctx.arc(W - 40 - ctx.measureText('Tips & Trik TIU  ·  ' + TOPIC).width - 22, H - bh / 2, 6, 0, TAU); ctx.fill();
+    ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+    return;
+  }
+  // on a small white plate, so a zoomed-in drawing never runs into the logo (the guide's clear space)
+  const lw = 150, lh = lw * 56 / 257, px = 22, py = 16, bw = lw + 2 * px, bhh = lh + 2 * py, bx = W - 28 - bw, by = H - 26 - bhh;
+  ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.roundRect(bx, by, bw, bhh, 18); ctx.fill();
+  ctx.drawImage(LOGO.blue, bx + px, by + py, lw, lh);
+}
+const loadImg = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
+async function boot() {
+  GLY = await (await fetch('glyphs.json')).json();
+  await Promise.all(['KB', 'PH'].map(f => document.fonts.load(`40px ${f}`, 'Ag')));
+  makeGrain();
+  if (PL.mark) { [LOGO.blue, LOGO.white] = await Promise.all([loadImg('brand/logo-skorin.svg'), loadImg('brand/logo-skorin-putih.svg')]); await document.fonts.load('600 24px PJS'); }
+  window.DUR = Math.ceil(buildPage() * 2) / 2;
+  window.CHAPTERS = CHAPTERS;
+  window.EV = EL.filter(e => e.kind !== 'fill').map(e => { const c = cam(e.t0 + e.d / 2), x = toScreen(c, e.wx, 0)[0]; return { t: +e.t0.toFixed(4), type: e.kind, d: +e.d.toFixed(4), pan: +clamp((x / W) * 2 - 1, -1, 1).toFixed(3) }; });
+  for (const c of CUES) window.EV.push({ t: c.t, type: 'cue', name: c.name });
+  for (const c of CHAPTERS) window.EV.push({ t: c.at, type: 'chapter', name: c.label });
+  window.render(0);
+  window.READY = true;
+}
+boot();
+</script>
+</body></html>

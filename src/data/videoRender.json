@@ -394,5 +394,38 @@
     ],
     "dataHash": "72d7c5a2",
     "renderedAt": "2026-12-24"
+  },
+  "tiu-analisis-data": {
+    "file": "tiu-analisis-data.v1.mp4",
+    "durationSec": 99,
+    "bytes": 10345427,
+    "chapters": [
+      {
+        "at": 0,
+        "label": "Hook"
+      },
+      {
+        "at": 18.3,
+        "label": "Kenali"
+      },
+      {
+        "at": 30.6,
+        "label": "Cara cepat"
+      },
+      {
+        "at": 58.3,
+        "label": "Trik lain"
+      },
+      {
+        "at": 79.4,
+        "label": "Jebakan"
+      },
+      {
+        "at": 88.4,
+        "label": "Penutup"
+      }
+    ],
+    "dataHash": "d1c9f724",
+    "renderedAt": "2026-12-24"
   }
 }
