@@ -627,6 +627,15 @@ export const TRIK_TIU: TrikTopik[] = [
         id: 'kran-gantian',
         title: 'Bergantian: hitung per siklus',
         inti: 'Satu siklus = giliran semua pihak sekali. Hitung bagian per siklus, kurangi sampai sisa kurang dari satu siklus, lalu selesaikan sisanya.',
+        cepat: {
+          langkah:
+            'A 4 jam dan B 6 jam, bergantian per jam mulai A. KPK 12: A 3 dan B 2 bagian per jam, satu siklus 2 jam berisi 5 bagian. Dua siklus: 10 bagian dalam 4 jam, sisa 2 bagian dikerjakan A dalam 2/3 jam. Total **4 jam 40 menit**.',
+          detik: 25,
+        },
+        check: [
+          { expression: '2 * (3 + 2)', answer: 10 },
+          { expression: '(2 * 2 + (12 - 2 * (3 + 2)) / 3) * 60', answer: 280 },
+        ],
       },
     ],
     jebakan: ['Merata-ratakan waktu (6 dan 3 jam menjadi 4,5 jam).', 'Menjumlahkan laju saluran buang, bukan mengurangkannya.'],

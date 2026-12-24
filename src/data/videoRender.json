@@ -361,5 +361,38 @@
     ],
     "dataHash": "cda3f21b",
     "renderedAt": "2026-12-24"
+  },
+  "tiu-pekerjaan-kran": {
+    "file": "tiu-pekerjaan-kran.v1.mp4",
+    "durationSec": 96.5,
+    "bytes": 10027277,
+    "chapters": [
+      {
+        "at": 0,
+        "label": "Hook"
+      },
+      {
+        "at": 17.9,
+        "label": "Kenali"
+      },
+      {
+        "at": 29.7,
+        "label": "Cara cepat"
+      },
+      {
+        "at": 56.3,
+        "label": "Trik lain"
+      },
+      {
+        "at": 79.2,
+        "label": "Jebakan"
+      },
+      {
+        "at": 86,
+        "label": "Penutup"
+      }
+    ],
+    "dataHash": "72d7c5a2",
+    "renderedAt": "2026-12-24"
   }
 }

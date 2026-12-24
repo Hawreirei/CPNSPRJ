@@ -443,6 +443,46 @@ export const VIDEO_MATERI: VideoMateri[] = [
       Penutup: ['Target paling lama 120 detik. Latihan berikutnya: Drill Kilat Soal Cerita.'],
     },
   },
+  {
+    id: 'tiu-pekerjaan-kran',
+    subtest: 'TIU',
+    topic: 'Pekerjaan & Kran',
+    access: 'free',
+    poster: 'video/tiu-pekerjaan-kran.jpg',
+    captions: 'video/tanpa-narasi.vtt',
+    ...R['tiu-pekerjaan-kran'],
+    naskah: {
+      Hook: [
+        'Kran A dapat mengisi penuh sebuah bak dalam 4 jam, sedangkan saluran B dapat mengosongkan bak penuh dalam 6 jam. Bak mula-mula kosong, lalu A dan B dibuka bersamaan. Bak akan penuh setelah … jam.',
+        'Pilihan: (A) 2,4, (B) 5, (C) 10, (D) 12, (E) 24.',
+        'Target 70 detik.',
+      ],
+      Kenali: [
+        'Ciri soal: dua orang atau dua kran mengerjakan satu pekerjaan.',
+        'Bersama, bergantian, atau satu mengisi dan satu membuang.',
+        'Tipe SEDANG: target 70 detik per soal.',
+      ],
+      'Cara cepat': [
+        'Selalu kerjakan dengan urutan yang sama: (1) misalkan total pekerjaan sama dengan KPK waktunya; (2) hitung bagian per jam tiap pihak; (3) jumlahkan, dan saluran buang dikurangkan; (4) bagi total dengan laju gabungan.',
+        'KPK membuat semua laju menjadi bilangan bulat.',
+        'Contoh: misalkan bak 12 bagian, KPK 4 dan 6. A mengisi 12 ÷ 4 = 3 bagian per jam, B membuang 12 ÷ 6 = 2 bagian per jam.',
+        'Bersih 3 - 2 = 1 bagian per jam, jadi 12 ÷ 1 = 12 jam: opsi D.',
+        'Opsi A, 2,4, menjumlahkan laju buang: 3 + 2 = 5, lalu 12 ÷ 5 menjadi 2,4. Sekitar 15 detik.',
+      ],
+      'Trik lain': [
+        'Total pekerjaan sama dengan KPK waktu: A 6 jam, B 3 jam, bersama. Daripada menjumlahkan pecahan seperenam dan sepertiga, misalkan pekerjaannya 6 bagian.',
+        'A 1 bagian dan B 2 bagian per jam, bersama 3 bagian per jam, jadi 6 ÷ 3 = 2 jam. Sekitar 15 detik, bukan 40.',
+        'Rumus dua pihak bersama: a × b ÷ (a + b). Contoh 6 × 3 / (6 + 3), yaitu 18 ÷ 9 = 2 jam. Sekitar 10 detik.',
+        'Bergantian: hitung per siklus. A 4 jam dan B 6 jam, bergantian per jam mulai A. KPK 12: A 3 dan B 2 bagian per jam; satu siklus 2 jam berisi 5 bagian.',
+        'Dua siklus: 2 × (3 + 2) = 10 bagian dalam 4 jam. Sisa 2 bagian dikerjakan A dalam 2/3 jam. Total 4 jam 40 menit; dalam menit, 4 × 60 + 40 = 280.',
+      ],
+      Jebakan: [
+        'Merata-ratakan waktu: 6 dan 3 jam menjadi 4,5 jam, padahal bersama 2 jam.',
+        'Menjumlahkan laju saluran buang, bukan mengurangkannya: hasilnya 2,4 jam, opsi A yang keliru.',
+      ],
+      Penutup: ['Target paling lama 70 detik. Latihan berikutnya: Drill Kilat Pekerjaan & Kran.'],
+    },
+  },
 ];
 
 /** The video of a question type, if it has one. */
