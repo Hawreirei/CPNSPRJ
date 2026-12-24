@@ -725,6 +725,86 @@ export const VIDEO_MATERI: VideoMateri[] = [
       Penutup: ['Saran sekitar 40 detik per soal. Latihan berikutnya: Latihan 10 soal Nasionalisme di halaman ini.'],
     },
   },
+  {
+    id: 'twk-integritas',
+    subtest: 'TWK',
+    topic: 'Integritas',
+    access: 'free',
+    poster: 'video/twk-integritas.jpg',
+    captions: 'video/tanpa-narasi.vtt',
+    ...R['twk-integritas'],
+    naskah: {
+      Hook: [
+        'Seorang pegawai bagian pengadaan menerima parsel bernilai tinggi dari rekanan yang sedang mengikuti lelang di kantornya. Tindakan yang paling tepat adalah …',
+        'Pilihan: (A) Menerimanya karena diberikan saat hari raya. (B) Menolak dengan santun, dan bila sudah terlanjur diterima, melaporkannya kepada KPK melalui unit pengendalian gratifikasi. (C) Menerima lalu membagikannya kepada rekan kerja. (D) Menerima asalkan penilaian lelang tetap objektif. (E) Mengembalikannya dan meminta rekanan memberi dalam bentuk lain.',
+        'Saran sekitar 40 detik per soal TWK.',
+      ],
+      Kenali: [
+        'Soal sikap: "Tindakan yang paling tepat adalah …" atau "Sikap Anda …"',
+        'Dua bentuk soal di kisi-kisi: gratifikasi dan konflik kepentingan; jujur dan konsisten walau tidak diawasi.',
+        'Nilai: satu jawaban benar bernilai 5; jawaban lain dan soal yang dikosongkan bernilai 0.',
+      ],
+      'Ciri jawaban': [
+        'Gratifikasi dan konflik kepentingan, yaitu pemberian yang berhubungan dengan jabatan. (1) Tolak dengan santun, walau tidak meminta. (2) Bila terlanjur diterima, laporkan kepada KPK paling lambat 30 hari kerja. (3) Pisahkan urusan pribadi dari tugas.',
+        'Singkatnya: tolak, atau laporkan ke KPK.',
+        'Soal tadi. Kuncinya: parsel dari peserta lelang jelas terkait jabatan. A hari raya: tetap gratifikasi bila terkait jabatan. B menolak, atau melaporkan ke KPK. C dibagikan ke rekan: pelanggarannya tidak hilang. D "asal objektif": konflik kepentingan sudah terjadi. E minta bentuk lain: pemberiannya hanya dialihkan.',
+        'Jawaban: opsi B.',
+      ],
+      'Bentuk lain': [
+        'Jujur dan konsisten walau tidak diawasi. Ciri jawaban terbaik: jujur, meski merugikan diri sendiri; mengakui dan memperbaiki kesalahan; sama antara kata dan perbuatan, diawasi atau tidak.',
+        'Diawasi atau tidak diawasi, perbuatannya sama.',
+        'Contoh: tiket pulang lebih murah daripada pagu anggaran, dan rekan menyarankan dicatat sesuai pagu "seperti biasanya". A ikut kebiasaan: tetap memalsukan laporan. B catat sesuai pagu, lalu sumbangkan: tetap memalsukan. C serahkan ke atasan: menghindari keputusan yang jelas. D tidak mengajukan sama sekali: tidak tertib administrasi. E biaya sebenarnya, dengan bukti asli.',
+        'Jawaban: opsi E.',
+      ],
+      Jebakan: [
+        'Tampak baik, tetapi bernilai 0.',
+        '"Sudah biasa" atau "semua orang melakukannya": kebiasaan salah tetap salah.',
+        'Menerima lalu membagikannya kepada rekan: pelanggarannya tidak terhapus.',
+        'Niat baik yang menutupi cara curang, misalnya menyumbangkan uang hasil mark-up.',
+      ],
+      Penutup: ['Saran sekitar 40 detik per soal. Latihan berikutnya: Latihan 10 soal Integritas di halaman ini.'],
+    },
+  },
+  {
+    id: 'twk-bela-negara',
+    subtest: 'TWK',
+    topic: 'Bela Negara',
+    access: 'free',
+    poster: 'video/twk-bela-negara.jpg',
+    captions: 'video/tanpa-narasi.vtt',
+    ...R['twk-bela-negara'],
+    naskah: {
+      Hook: [
+        'Contoh sikap "rela berkorban untuk bangsa dan negara" yang paling sesuai bagi seorang ASN adalah …',
+        'Pilihan: (A) Bersedia ditempatkan di daerah terpencil untuk memberi layanan publik. (B) Mengikuti latihan militer setiap akhir pekan. (C) Menolak mutasi agar tetap dekat keluarga. (D) Mengkritik kebijakan pemerintah di media sosial. (E) Menyumbang kepada partai politik pilihannya.',
+        'Saran sekitar 40 detik per soal TWK.',
+      ],
+      Kenali: [
+        'Soal sikap: contoh bela negara yang paling sesuai bagi ASN, atau tindakan pertamanya.',
+        'Dua bentuk soal di kisi-kisi: nilai dasar bela negara sehari-hari; ancaman nonmiliter: siber, narkoba, bencana.',
+        'Nilai: satu jawaban benar bernilai 5; jawaban lain dan soal yang dikosongkan bernilai 0.',
+      ],
+      'Ciri jawaban': [
+        'Nilai dasar bela negara sehari-hari. Bela negara sesuai profesi: bekerja sebaik-baiknya, taat hukum, menjaga lingkungan.',
+        'Lima nilai dasar bela negara: (1) cinta tanah air, (2) sadar berbangsa dan bernegara, (3) setia pada Pancasila, (4) rela berkorban, (5) kemampuan awal bela negara. Soal tadi menanyakan nilai rela berkorban.',
+        'Soal tadi. Kuncinya: berkorban untuk negara lewat profesi ASN. A daerah terpencil: kepentingan negara didahulukan. B latihan militer tiap akhir pekan: bukan kewajiban ASN. C menolak mutasi: mendahulukan diri sendiri. D mengkritik di media sosial: bukan pengorbanan. E menyumbang ke partai: bahkan melanggar netralitas.',
+        'Jawaban: opsi A.',
+      ],
+      'Bentuk lain': [
+        'Ancaman nonmiliter: siber, narkoba, bencana. Ciri jawaban terbaik: bertindak sesuai kewenangan, jangan bertindak sendiri di luar wewenang.',
+        'Urutannya: lapor ke pihak berwenang, amankan buktinya, cegah kerusakan meluas. Segera, lewat jalur resmi.',
+        'Contoh: akun media sosial kantor diretas dan menyebarkan propaganda separatis; tindakan pertama yang paling tepat? A menghapus akun: buktinya ikut hilang. B membalas tiap unggahan: peretasan tidak berhenti. C mengumumkan di akun pribadi: peretasan tidak berhenti. D lapor ke pengelola TI dan atasan, bukti disimpan. E membiarkan, "bukan tugas saya": pasif.',
+        'Jawaban: opsi D.',
+      ],
+      Jebakan: [
+        'Tampak baik, tetapi bernilai 0.',
+        'Menyamakan bela negara dengan mengangkat senjata saja: bela negara juga lewat profesi.',
+        'Tampak heroik, tetapi di luar hukum, misalnya bertindak sendiri di luar wewenang.',
+        'Mengumumkan masalah ke publik sebelum ditangani: masalahnya belum berhenti.',
+      ],
+      Penutup: ['Saran sekitar 40 detik per soal. Latihan berikutnya: Latihan 10 soal Bela Negara di halaman ini.'],
+    },
+  },
 ];
 
 /** The video of a question type, if it has one. */

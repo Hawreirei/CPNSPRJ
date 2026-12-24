@@ -6,7 +6,7 @@ Perubahan yang terasa bagi pengguna, per versi. Berkas ini dibuat dari `src/data
 
 - Video pembahasan di Tips & Trik TIU untuk ke-16 tipe soal TIU dan Strategi umum (masing-masing paling lama 2 menit). Videonya tanpa suara narasi: cara mengenali soal, urutan kerja, contoh soal, trik lain, dan jebakannya ditulis langsung di layar, jadi bisa ditonton tanpa suara.
 - Tips & Trik Pasangan Bernilai Sama punya trik baru, akar digit: cara mencoret opsi saat angka satuannya sama semua, misalnya berakhiran 0 semua.
-- Pola Jawaban TWK & TKP mulai punya video pembahasan, dimulai dari Nasionalisme: ciri jawaban terbaik, contoh soal dibahas opsi demi opsi, dan jebakannya.
+- Pola Jawaban TWK & TKP mulai punya video pembahasan, untuk Nasionalisme, Integritas, dan Bela Negara: ciri jawaban terbaik, contoh soal dibahas opsi demi opsi, dan jebakannya.
 - Video baru diunduh saat Anda menekan putar, dan ukurannya tertulis di kartu. Klik bab untuk melompat ke bagian yang dibutuhkan, ubah kecepatan, atau buka "Baca naskah" bila video tidak bisa diputar.
 - Di HP, tekan "Layar penuh" lalu miringkan HP supaya video memenuhi layar.
 

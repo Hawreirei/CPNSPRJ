@@ -1,5 +1,5 @@
 #!/bin/sh
-# Nasionalisme · Tips & Trik TIU · Sketchnote · 1920×1080, no voice. One command: sh build.sh
+# Nasionalisme · Pola Jawaban TWK · Sketchnote · 1920×1080, no voice. One command: sh build.sh
 set -e
 LIB=${LIB:-/root/lemo-opuscar}
 HERE=$(cd "$(dirname "$0")" && pwd)

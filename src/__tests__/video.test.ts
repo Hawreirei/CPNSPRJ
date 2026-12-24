@@ -41,7 +41,7 @@ describe('Video Pembahasan', () => {
     }
     // Every TIU type has its video, and Strategi umum too; Pola Jawaban topics are getting theirs.
     for (const t of [...TRIK_TOPICS, STRATEGI]) expect(videoFor('TIU', t), t).toBeDefined();
-    expect(videoFor('TWK', 'Integritas')).toBeUndefined();
+    expect(videoFor('TWK', 'Bhinneka Tunggal Ika')).toBeUndefined();
   });
 
   it('fits the template: at most 2 minutes, chapters in order inside the video, a script for each', () => {

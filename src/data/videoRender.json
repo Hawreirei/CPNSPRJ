@@ -592,5 +592,71 @@
     ],
     "dataHash": "ae08c6bf",
     "renderedAt": "2026-12-24"
+  },
+  "twk-integritas": {
+    "file": "twk-integritas.v1.mp4",
+    "durationSec": 103,
+    "bytes": 10932587,
+    "chapters": [
+      {
+        "at": 0,
+        "label": "Hook"
+      },
+      {
+        "at": 24.6,
+        "label": "Kenali"
+      },
+      {
+        "at": 34.8,
+        "label": "Ciri jawaban"
+      },
+      {
+        "at": 59.4,
+        "label": "Bentuk lain"
+      },
+      {
+        "at": 82.8,
+        "label": "Jebakan"
+      },
+      {
+        "at": 92,
+        "label": "Penutup"
+      }
+    ],
+    "dataHash": "ea1755dc",
+    "renderedAt": "2026-12-24"
+  },
+  "twk-bela-negara": {
+    "file": "twk-bela-negara.v1.mp4",
+    "durationSec": 101,
+    "bytes": 10650521,
+    "chapters": [
+      {
+        "at": 0,
+        "label": "Hook"
+      },
+      {
+        "at": 20.9,
+        "label": "Kenali"
+      },
+      {
+        "at": 31.4,
+        "label": "Ciri jawaban"
+      },
+      {
+        "at": 56.3,
+        "label": "Bentuk lain"
+      },
+      {
+        "at": 80.6,
+        "label": "Jebakan"
+      },
+      {
+        "at": 89.8,
+        "label": "Penutup"
+      }
+    ],
+    "dataHash": "f1f25483",
+    "renderedAt": "2026-12-24"
   }
 }
