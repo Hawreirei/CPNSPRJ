@@ -1,6 +1,23 @@
 import { foldGeometry, foldShapes, holePoint, type Poly } from '../domain/fold';
 import { LATTICE_SEGMENTS, norm, slotAngle } from '../domain/pic';
-import type { CubeCell, Face, FaceCell, Fill, FoldCell, GlyphKind, HolesCell, LinesCell, NetCell, NumCell, SceneCell, SceneObject, StrokeCell } from '../domain/types';
+import { artMarkup, curlsMarkup } from './artSvg';
+import type {
+  ArtCell,
+  CubeCell,
+  CurlsCell,
+  Face,
+  FaceCell,
+  Fill,
+  FoldCell,
+  GlyphKind,
+  HolesCell,
+  LinesCell,
+  NetCell,
+  NumCell,
+  SceneCell,
+  SceneObject,
+  StrokeCell,
+} from '../domain/types';
 
 /*
  * Drawings for the figural pictures beyond the first kind (scenes, line figures, lattices, cubes,
@@ -237,6 +254,11 @@ export function linesSvg(c: LinesCell, size: number, color: string): string {
   }
   return wrap(parts.join(''), size, color);
 }
+
+/* ----------------------------------------------------------------- curved */
+
+export const artSvg = (c: ArtCell, size: number, color: string) => wrap(artMarkup(c, color), size, color);
+export const curlsSvg = (c: CurlsCell, size: number, color: string) => wrap(curlsMarkup(c, color), size, color);
 
 /* ------------------------------------------------------------------ cubes */
 

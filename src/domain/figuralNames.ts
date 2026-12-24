@@ -31,6 +31,16 @@ export const FIGURAL_RECIPES: Record<string, { name: string; topic: string }> = 
   'lines-transform': { name: 'Cermin gambar garis', topic: 'Transformasi Figural' },
   'lines-odd': { name: 'Yang tidak simetris', topic: 'Figural Berbeda' },
   fold: { name: 'Kertas dilipat dan dilubangi', topic: 'Transformasi Figural' },
+  'hair-series': { name: 'Deret rambut dan bulu', topic: 'Deret Figural' },
+  'spiral-series': { name: 'Deret spiral dan pusaran', topic: 'Deret Figural' },
+  'rings-series': { name: 'Deret cincin bercelah', topic: 'Deret Figural' },
+  'grain-series': { name: 'Deret gelombang dan serat', topic: 'Deret Figural' },
+  'growth-series': { name: 'Deret ranting dan mata', topic: 'Deret Figural' },
+  'curve-analogy': { name: 'Analogi garis lengkung', topic: 'Analogi Figural' },
+  'cross-analogy': { name: 'Analogi lintas bentuk', topic: 'Analogi Figural' },
+  'curve-matrix': { name: 'Matriks garis lengkung', topic: 'Matriks Figural' },
+  'mixed-matrix': { name: 'Matriks campuran bentuk', topic: 'Matriks Figural' },
+  'curls-matrix': { name: 'Matriks gabungan helai', topic: 'Matriks Figural' },
   'number-table': { name: 'Tabel angka 3 × 3', topic: 'Tabel Angka' },
 };
 

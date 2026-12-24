@@ -130,8 +130,21 @@ export interface FoldCell {
   holes?: number[];
 }
 export type FoldKind = 'R>L' | 'L>R' | 'T>B' | 'B>T' | 'TR>BL' | 'TL>BR';
+/** Curved, organic pictures; what each motif has is in domain/art.ts. */
+export type ArtMotif = 'rambut' | 'spiral' | 'bulu' | 'pusaran' | 'cincin' | 'gelombang' | 'serat' | 'ranting' | 'mata';
+export interface ArtCell {
+  kind: 'art';
+  motif: ArtMotif;
+  /** The value of each of the motif's properties, by id. */
+  v: Record<string, number>;
+}
+/** Curved strokes laid over each other: 0–7 hairs from the centre, 8–15 arcs around it, clockwise from the top. */
+export interface CurlsCell {
+  kind: 'curls';
+  parts: number[];
+}
 /** Any figural picture: a stem cell or an option. The first kind has no `kind`. */
-export type Pic = FigureCell | SceneCell | StrokeCell | LinesCell | CubeCell | FaceCell | NetCell | HolesCell | FoldCell | NumCell;
+export type Pic = FigureCell | SceneCell | StrokeCell | LinesCell | CubeCell | FaceCell | NetCell | HolesCell | FoldCell | NumCell | ArtCell | CurlsCell;
 
 export interface Figure {
   /**

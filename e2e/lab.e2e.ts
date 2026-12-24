@@ -22,6 +22,16 @@ test('Lab Pola makes a question of the chosen kind, traces its rules, and turns 
     expect(await seriousViolations(page), scheme).toEqual([]);
   }
 
+  // Curved pictures: a lock of hair or a feather turning, then rules carried over from one shape to another.
+  await page.getByRole('button', { name: /^Deret rambut dan bulu/ }).click();
+  await expect(page.getByRole('img', { name: /^1: (Rambut|Bulu): arah tumbuh .*tanda tanya/ })).toBeVisible();
+  await page.getByRole('button', { name: /^E / }).click();
+  await expect(page.getByText(/^Pembahasan/)).toBeVisible();
+  await page.getByRole('button', { name: /^Analogi Figural/ }).click();
+  await page.getByRole('button', { name: /^Analogi lintas bentuk/ }).click();
+  await expect(page.getByRole('img', { name: /^(Rambut|Spiral|Bulu): .* berbanding .*tanda tanya$/ })).toBeVisible();
+  expect(await seriousViolations(page)).toEqual([]);
+
   // Matrices of four and six boxes, as the newest grid allows: two rows, the "?" last.
   await page.getByRole('button', { name: /^Matriks Figural/ }).click();
   await page.getByRole('button', { name: /^Matriks 2 × 2/ }).click();
