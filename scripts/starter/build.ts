@@ -27,13 +27,13 @@ import type { Blueprint, Difficulty, OptionLabel, Question, Subtest } from '../.
 const LABELS: OptionLabel[] = ['A', 'B', 'C', 'D', 'E'];
 const DIR = 'scripts/starter';
 /**
- * Raise it whenever the questions of the trial sets change. Accounts that already have the sets get
- * the new edition's questions in the same set, renamed (src/auth/starter.ts), so the name shows which
- * edition a learner has and which one past attempts were taken on.
+ * The edition of each set (1 when absent). Raise a set's number whenever its questions change.
+ * Accounts that already have the set get the new edition's questions in the same set, renamed
+ * (src/auth/starter.ts), so the name shows which edition a learner has and which one past attempts
+ * were taken on. Sets 3–6 were rewritten as harder sets in edition 2; in the latest editions of 2, 5,
+ * 9, 13 and 14 the TKP options were rewritten to be about as long as each other.
  */
-const EDITION = 7;
-/** The same for the subscriber-only sets 3–21, per set (1 when absent): 3–6 were rewritten as harder sets in edition 2. */
-const PREMIUM_EDITION: Partial<Record<SetNo, number>> = { 3: 3, 4: 3, 5: 3, 6: 3, 7: 2, 8: 2, 9: 2, 10: 2 };
+const EDITION: Partial<Record<SetNo, number>> = { 1: 7, 2: 8, 3: 3, 4: 3, 5: 4, 6: 3, 7: 2, 8: 2, 9: 3, 10: 2, 13: 2, 14: 2 };
 const SETS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21] as const;
 const TRIAL = 2;
 type SetNo = (typeof SETS)[number];
@@ -157,7 +157,7 @@ function buildSet(k: SetNo): { name: string; blueprint: Blueprint; questions: Qu
   const blueprint = buildPreset('full', DEFAULT_SETTINGS);
   // Topics as they appear in the set (TKP includes Anti Radikalisme, part of the current SKD grid).
   blueprint.sections = blueprint.sections.map((s) => ({ ...s, topics: [...new Set(questions.filter((q) => q.subtest === s.subtest).map((q) => q.topic))] }));
-  const [kind, edition] = k <= TRIAL ? ['Tryout Perdana', EDITION] : ['Tryout Premium', PREMIUM_EDITION[k] ?? 1];
+  const [kind, edition] = [k <= TRIAL ? 'Tryout Perdana' : 'Tryout Premium', EDITION[k] ?? 1];
   return { name: `SKD Lengkap ${k}: ${kind}${edition > 1 ? ` (Edisi ${edition})` : ''}`, blueprint, questions };
 }
 
