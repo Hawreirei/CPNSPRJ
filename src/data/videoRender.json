@@ -262,5 +262,38 @@
     ],
     "dataHash": "d69b6bd6",
     "renderedAt": "2026-12-23"
+  },
+  "tiu-tabel-angka": {
+    "file": "tiu-tabel-angka.v1.mp4",
+    "durationSec": 96.5,
+    "bytes": 9820412,
+    "chapters": [
+      {
+        "at": 0,
+        "label": "Hook"
+      },
+      {
+        "at": 15.2,
+        "label": "Kenali"
+      },
+      {
+        "at": 28.4,
+        "label": "Cara cepat"
+      },
+      {
+        "at": 56.8,
+        "label": "Trik lain"
+      },
+      {
+        "at": 79.1,
+        "label": "Jebakan"
+      },
+      {
+        "at": 86.2,
+        "label": "Penutup"
+      }
+    ],
+    "dataHash": "1036d0d2",
+    "renderedAt": "2026-12-24"
   }
 }

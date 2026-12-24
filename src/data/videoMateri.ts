@@ -320,6 +320,46 @@ export const VIDEO_MATERI: VideoMateri[] = [
       Penutup: ['Target paling lama 35 detik. Latihan berikutnya: Drill Kilat Selisih Kuadrat & Aljabar.'],
     },
   },
+  {
+    id: 'tiu-tabel-angka',
+    subtest: 'TIU',
+    topic: 'Tabel Angka',
+    access: 'free',
+    poster: 'video/tiu-tabel-angka.jpg',
+    captions: 'video/tanpa-narasi.vtt',
+    ...R['tiu-tabel-angka'],
+    naskah: {
+      Hook: [
+        'Tabel 3 × 3: baris 1 berisi 2, 3, 7; baris 2 berisi 4, 5, 21; baris 3 berisi 6, 7, dan tanda tanya. Bilangan yang tepat untuk mengisi tanda tanya adalah …',
+        'Pilihan: (A) 15, (B) 19, (C) 43, (D) 44, (E) 49.',
+        'Target 70 detik.',
+      ],
+      Kenali: [
+        'Ciri soal: tabel 3 × 3 dengan satu sel kosong.',
+        'Setiap baris (atau kolom) mengubah dua angka menjadi angka ketiga dengan rumus yang sama.',
+        'Tipe SEDANG: target 70 detik per soal.',
+      ],
+      'Cara cepat': [
+        'Selalu kerjakan dengan urutan yang sama: (1) uji rumus di baris 1; (2) pastikan di baris 2; (3) baru pakai di baris 3; (4) bila tidak ada rumus yang cocok di dua baris, coba kolom.',
+        'Cocok di satu baris belum berarti rumusnya benar.',
+        'Baris 1, dari 2 dan 3 menjadi 7: tiga rumus cocok, yaitu 2 × 3 + 1 = 7, 2 + 3 + 2 = 7, dan 2 × 2 + 3 = 7.',
+        'Baris 2, dari 4 dan 5 menjadi 21: tinggal satu, 4 × 5 + 1 = 21. Dua rumus lain gagal: 4 + 5 + 2 = 11 dan 4 × 2 + 5 = 13.',
+        'Rumusnya a × b + 1. Baris 3: 6 × 7 + 1 = 43, opsi C. Pengecoh 15 dan 19 adalah hasil rumus yang hanya cocok di baris 1. Sekitar 25 detik.',
+      ],
+      'Trik lain': [
+        'Urutan rumus yang dicoba: a + b, a × b, a × b ± k, a² ± b, lalu (a + b) × k.',
+        'Di baris 1: 2 + 3 = 5 dan 2 × 3 = 6 tidak cocok; 2 × 3 + 1 = 7 dan 2² + 3 = 7 cocok; (a + b) × k memberi kelipatan 5, bukan 7.',
+        'Bila angka ketiga jauh lebih besar dari kedua angka, seperti 6 dan 7 menjadi 43, mulai dari perkalian atau kuadrat.',
+        'Baris gagal: coba kolom. Tabel 2, 4, 6; 3, 5, 7; 7, 21, tanda tanya: dari 2 dan 4 menjadi 6, lalu dari 3 dan 5 menjadi 7, tidak ada satu rumus yang cocok di kedua baris.',
+        'Per kolom: dari 2 dan 3 menjadi 7, dari 4 dan 5 menjadi 21, rumusnya a × b + 1. Kolom 3: 6 × 7 + 1 = 43. Langkahnya sama, hanya per kolom.',
+      ],
+      Jebakan: [
+        'Rumus yang hanya cocok di baris pertama: a × 2 + b cocok di baris 1, 2 × 2 + 3 = 7, tetapi di baris 2 hasilnya 4 × 2 + 5 = 13, bukan 21.',
+        'Mengira tabel dibaca per baris, padahal per kolom: bila tidak ada rumus yang cocok di dua baris, coba kolom.',
+      ],
+      Penutup: ['Target paling lama 70 detik. Latihan berikutnya: Drill Kilat Tabel Angka.'],
+    },
+  },
 ];
 
 /** The video of a question type, if it has one. */
