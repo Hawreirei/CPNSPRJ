@@ -1,6 +1,6 @@
 /*
  * What changed for the learner, per version, newest first (#71). The one source for the "Apa yang
- * baru" card on the dashboard, the history in Bantuan, and CHANGELOG.md (`npm run changelog`
+ * baru" button on the dashboard, the history in Bantuan, and CHANGELOG.md (`npm run changelog`
  * writes it; a unit test fails when it is out of date). Only changes a learner notices, briefly.
  *
  * Releasing: raise `version` in package.json and add its entry here, in the same PR as the change.
@@ -16,6 +16,13 @@ export interface Release {
 }
 
 export const CHANGELOG: Release[] = [
+  {
+    version: '1.39.1',
+    date: '2026-12-25',
+    items: [
+      'Kabar pembaruan di Beranda kini berupa tombol kecil "Apa yang baru" dengan tanda merah, tidak lagi kartu besar. Klik untuk membaca perubahannya; setelah ditutup, tombolnya hilang sampai ada versi baru.',
+    ],
+  },
   {
     version: '1.39.0',
     date: '2026-12-24',

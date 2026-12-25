@@ -13,7 +13,7 @@ import { BackupReminderCard } from '../components/BackupReminder';
 import { StorageWarningCard } from '../components/StorageCard';
 import { StreakCard } from '../components/StreakCard';
 import { ReadinessCard, StudyPlanCard } from '../components/StudyPlanCard';
-import { WhatsNewCard } from '../components/WhatsNewCard';
+import { WhatsNewButton } from '../components/WhatsNewButton';
 import { Badge } from '../components/ui';
 import { BigScore, ScoreBoard } from '../components/ScoreBoard';
 import { resultRows, subtestClass } from '../components/subtest';
@@ -69,20 +69,22 @@ export default function Dashboard() {
           <p className="mb-1 text-sm text-slate-600 max-md:hidden dark:text-slate-400">{today}</p>
           <h1 className="max-md:sr-only">{last?.result ? 'Posisi Anda terhadap ambang batas' : 'Seberapa jauh Anda dari ambang batas?'}</h1>
         </div>
-        {/* A newcomer has one thing to do, the button on the board; the rest waits until there is something to practise. */}
-        {!newcomer && (
-          <div className="flex flex-wrap gap-2 max-md:hidden">
-            <Link className="btn" to="/simulation">
-              Latihan ujian
-            </Link>
-            <Link className="btn btn-primary" to="/new">
-              Buat soal
-            </Link>
-          </div>
-        )}
+        <div className="flex flex-wrap gap-2">
+          <WhatsNewButton />
+          {/* A newcomer has one thing to do, the button on the board; the rest waits until there is something to practise. */}
+          {!newcomer && (
+            <>
+              <Link className="btn max-md:hidden" to="/simulation">
+                Latihan ujian
+              </Link>
+              <Link className="btn btn-primary max-md:hidden" to="/new">
+                Buat soal
+              </Link>
+            </>
+          )}
+        </div>
       </div>
 
-      <WhatsNewCard />
       <StorageWarningCard />
 
       {last?.result ? (
