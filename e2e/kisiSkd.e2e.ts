@@ -28,6 +28,11 @@ test('Kisi-kisi SKD: each sub-material with its aim, count, form, practice and s
   await expect(page.getByRole('heading', { name: 'Penalaran induktif', level: 3 })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Penalaran matriks', level: 3 })).toBeVisible();
   for (const gone of ['Analogi Verbal', 'Pemahaman Bacaan']) await expect(page.getByText(gone, { exact: true })).toHaveCount(0);
+  // Topics with a video are marked; the mark opens it (#180).
+  const berhitung = page.getByRole('article').filter({ has: page.getByRole('heading', { name: 'Berhitung', level: 3 }) });
+  await expect(berhitung.getByRole('link', { name: /^Video / })).toHaveCount(4);
+  await expect(berhitung.getByRole('link', { name: 'Video Aritmetika' })).toHaveAttribute('href', '#/trik?topik=Aritmetika&bab=Hook');
+  expect(await seriousViolations(page)).toEqual([]);
   await page.getByRole('link', { name: 'Kamus: Penalaran Analitis' }).click();
   await expect(page).toHaveURL(/#\/kamus\?topik=Penalaran/);
   await expect(page.getByRole('heading', { name: 'Penalaran Analitis', level: 2 })).toBeVisible();

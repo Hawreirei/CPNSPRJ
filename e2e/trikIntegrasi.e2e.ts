@@ -1,4 +1,5 @@
 import { expect, keyAndSet, KEY, seriousViolations, test } from './fixtures';
+import { fakeVideo, playsFromCaraCepat } from './videoMock';
 
 test('Tips & Trik TIU where learning happens: explanations, Tanya AI, Laporan Skor, Buku Kesalahan, Kamus', async ({ page, gemini }) => {
   await keyAndSet(page);
@@ -21,6 +22,13 @@ test('Tips & Trik TIU where learning happens: explanations, Tanya AI, Laporan Sk
   await expect(card).toContainText(/(Anda memakai|Jawaban tepat, tetapi memakai) 2 menit 3\d detik; target tipe ini \d+ detik\./);
   await expect(card.getByRole('link', { name: /^Lihat \d+ trik .+ \(tab baru\)$/ })).toHaveAttribute('href', /#\/trik\?topik=/);
   expect(await seriousViolations(page)).toEqual([]);
+  // The type's video, in a new tab, ready at the quick way (#180).
+  await fakeVideo(page.context());
+  const popup = page.waitForEvent('popup');
+  await card.getByRole('link', { name: /^Tonton video \(1:\d\d\) \(tab baru\)$/ }).click();
+  const tab = await popup;
+  await playsFromCaraCepat(tab);
+  await tab.close();
 
   // "Beri trik cepat" sends the type's written tricks along, so the tutor explains the same ones.
   await page.getByRole('button', { name: 'Tanya AI' }).click();
@@ -58,6 +66,12 @@ test('Tips & Trik TIU where learning happens: explanations, Tanya AI, Laporan Sk
     expect(await seriousViolations(page), scheme).toEqual([]);
   }
   await page.emulateMedia({ colorScheme: 'light' });
+  await tempo
+    .getByRole('row')
+    .nth(1)
+    .getByRole('link', { name: /^Video / })
+    .click();
+  await playsFromCaraCepat(page);
 
   // Buku Kesalahan: the trick is suggested once "Kehabisan waktu" or "Salah hitung" is picked.
   await page.goto('#/review');
@@ -67,6 +81,7 @@ test('Tips & Trik TIU where learning happens: explanations, Tanya AI, Laporan Sk
   await expect(page.getByRole('note', { name: 'Saran trik' })).toHaveCount(0);
   await page.getByRole('button', { name: 'Kehabisan waktu' }).click();
   const saran = page.getByRole('note', { name: 'Saran trik' });
+  await expect(saran.getByRole('link', { name: /^Tonton video/ })).toHaveAttribute('href', /#\/trik\?topik=.+&bab=Cara%20cepat$/);
   await expect(saran).toContainText(/^Ada cara lebih cepat\. Tipe .+ punya \d+ trik\. Mulai dari ".+"\./);
   await page.getByRole('button', { name: 'Kehabisan waktu' }).click();
   await expect(saran).toHaveCount(0);

@@ -56,6 +56,9 @@ const cspPlugin: Plugin = {
   transformIndexHtml: (html) => html.replace('<meta charset="UTF-8" />', `<meta charset="UTF-8" />\n    <meta http-equiv="Content-Security-Policy" content="${csp}" />`),
 };
 
+/** The player and the data only it reads; see codeSplitting below. */
+const VIDEO_ONLY = /[\\/]src[\\/](data[\\/]video(Materi\.ts|Render\.json)|components[\\/]VideoCard\.tsx)$/;
+
 export default defineConfig({
   define: {
     // The release (package.json, raised with each CHANGELOG entry, #71) and the commit it was built from.
@@ -119,10 +122,11 @@ export default defineConfig({
         codeSplitting: {
           groups: [
             { name: 'shared', tags: ['$initial'] },
-            // The video card and its data (the script of every video, ±90 KB) are shared by Tips & Trik and Pola
-            // Jawaban only: in 'pages' they would be downloaded by the exam and practice pages too.
-            { name: 'video', test: /[\\/]src[\\/](data[\\/]video(Materi\.ts|Render\.json)|domain[\\/]video\.ts|components[\\/]VideoCard\.tsx)$/ },
-            { name: 'pages', test: /[\\/]src[\\/]/, minShareCount: 2 },
+            // Not in 'pages': the video card and its data (the script of every video, ±90 KB), shared by Tips & Trik
+            // and Pola Jawaban only; the exam and practice pages would download them too. Those link to videos
+            // through domain/video.ts (#180), so 'pages' comes first and takes it before 'video' can.
+            { name: 'pages', test: (id) => /[\\/]src[\\/]/.test(id) && !VIDEO_ONLY.test(id), minShareCount: 2 },
+            { name: 'video', test: VIDEO_ONLY },
           ],
         },
       },

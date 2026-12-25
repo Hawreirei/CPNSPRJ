@@ -485,6 +485,16 @@ export interface CardState {
   lastGrade?: Grade;
 }
 
+/** How far a Video Pembahasan was watched (#180). */
+export interface VideoView {
+  /** As in domain/video.ts, e.g. "tiu-deret-angka". */
+  videoId: string;
+  /** Farthest second played. */
+  farSec: number;
+  /** First time it was played to the end. */
+  finishedAt?: number;
+}
+
 /** `cloud`: the app's own server (SaaS mode), which holds the AI key and checks the subscription. */
 export type ProviderId = 'gemini' | 'openai' | 'anthropic' | 'compat' | 'cloud';
 

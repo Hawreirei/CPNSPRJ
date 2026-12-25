@@ -1,4 +1,6 @@
 import { getSupabase } from '../lib/supabase';
+import { polaPath } from './pola';
+import { STRATEGI, trikPath } from './trik';
 
 /*
  * Video Pembahasan (#175): one short video per question type in the Materi pages, starting with
@@ -32,12 +34,17 @@ export interface VideoRender {
   renderedAt: string;
 }
 
-export interface VideoMateri extends VideoRender {
+/** What a link to a video needs to know. */
+export interface VideoRef {
   /** 'tiu-deret-angka'; also the key in videoRender.json and the poster's name. */
   id: string;
   subtest: 'TIU' | 'TWK' | 'TKP';
   /** TIU: a topic of TRIK_TOPICS, or Strategi umum. TWK, TKP: a topic of POLA_TOPICS. */
   topic: string;
+  durationSec: number;
+}
+
+export interface VideoMateri extends VideoRender, VideoRef {
   /** free: public bucket, playable by everyone; premium: private bucket, subscribers only, signed URLs. */
   access: VideoAccess;
   /** Under public/, served from the app's own origin. */
@@ -46,6 +53,54 @@ export interface VideoMateri extends VideoRender {
   captions: string;
   /** What each chapter writes on the page, for those who cannot play the video. */
   naskah: Partial<Record<ChapterLabel, string[]>>;
+}
+
+/**
+ * Every video, in the order of the pages that show them. Kept here, apart from the scripts and chapters
+ * in data/videoMateri.ts (±90 KB), so pages that only link to a video (#180) stay light; a unit test
+ * keeps the two equal.
+ */
+export const VIDEOS: VideoRef[] = [
+  { id: 'tiu-strategi-umum', subtest: 'TIU', topic: 'Strategi umum', durationSec: 98 },
+  { id: 'tiu-silogisme', subtest: 'TIU', topic: 'Silogisme', durationSec: 115 },
+  { id: 'tiu-penalaran-induktif', subtest: 'TIU', topic: 'Penalaran Induktif', durationSec: 119 },
+  { id: 'tiu-penalaran-analitis', subtest: 'TIU', topic: 'Penalaran Analitis', durationSec: 112 },
+  { id: 'tiu-aritmetika', subtest: 'TIU', topic: 'Aritmetika', durationSec: 96.5 },
+  { id: 'tiu-pasangan-bernilai-sama', subtest: 'TIU', topic: 'Pasangan Bernilai Sama', durationSec: 109 },
+  { id: 'tiu-nilai-paling-mendekati', subtest: 'TIU', topic: 'Nilai Paling Mendekati', durationSec: 98 },
+  { id: 'tiu-selisih-kuadrat', subtest: 'TIU', topic: 'Selisih Kuadrat & Aljabar', durationSec: 93.5 },
+  { id: 'tiu-deret-angka', subtest: 'TIU', topic: 'Deret Angka', durationSec: 110 },
+  { id: 'tiu-tabel-angka', subtest: 'TIU', topic: 'Tabel Angka', durationSec: 96.5 },
+  { id: 'tiu-perbandingan-kuantitatif', subtest: 'TIU', topic: 'Perbandingan Kuantitatif', durationSec: 99.5 },
+  { id: 'tiu-soal-cerita', subtest: 'TIU', topic: 'Soal Cerita', durationSec: 103 },
+  { id: 'tiu-pekerjaan-kran', subtest: 'TIU', topic: 'Pekerjaan & Kran', durationSec: 96.5 },
+  { id: 'tiu-analisis-data', subtest: 'TIU', topic: 'Analisis Data', durationSec: 99 },
+  { id: 'tiu-analogi-figural', subtest: 'TIU', topic: 'Analogi Figural', durationSec: 97.5 },
+  { id: 'tiu-deret-figural', subtest: 'TIU', topic: 'Deret Figural', durationSec: 102.5 },
+  { id: 'tiu-matriks-figural', subtest: 'TIU', topic: 'Matriks Figural', durationSec: 94 },
+  { id: 'twk-nasionalisme', subtest: 'TWK', topic: 'Nasionalisme', durationSec: 110.5 },
+  { id: 'twk-integritas', subtest: 'TWK', topic: 'Integritas', durationSec: 110.5 },
+  { id: 'twk-bela-negara', subtest: 'TWK', topic: 'Bela Negara', durationSec: 110.5 },
+  { id: 'twk-bhinneka-tunggal-ika', subtest: 'TWK', topic: 'Bhinneka Tunggal Ika', durationSec: 109 },
+  { id: 'twk-bahasa-indonesia', subtest: 'TWK', topic: 'Bahasa Indonesia', durationSec: 113 },
+  { id: 'tkp-pelayanan-publik', subtest: 'TKP', topic: 'Pelayanan Publik', durationSec: 115 },
+  { id: 'tkp-profesionalisme', subtest: 'TKP', topic: 'Profesionalisme', durationSec: 114 },
+  { id: 'tkp-jejaring-kerja', subtest: 'TKP', topic: 'Jejaring Kerja', durationSec: 116 },
+  { id: 'tkp-sosial-budaya', subtest: 'TKP', topic: 'Sosial Budaya', durationSec: 114.5 },
+  { id: 'tkp-tik', subtest: 'TKP', topic: 'Teknologi Informasi & Komunikasi', durationSec: 115 },
+  { id: 'tkp-anti-radikalisme', subtest: 'TKP', topic: 'Anti Radikalisme', durationSec: 113 },
+];
+
+/** The video of a question type, if it has one: enough to link to it. */
+export const videoRef = (subtest: string, topic: string): VideoRef | undefined => VIDEOS.find((v) => v.subtest === subtest && v.topic === topic);
+
+/**
+ * The page that plays a video, opened at its player and ready at a chapter (from the start without one).
+ * Nothing is downloaded until Play is pressed there.
+ */
+export function videoPath(v: Pick<VideoRef, 'subtest' | 'topic'>, bab: ChapterLabel = 'Hook'): string {
+  const page = v.subtest !== 'TIU' ? polaPath(v.topic) : trikPath(v.topic === STRATEGI ? undefined : v.topic);
+  return `${page}${page.includes('?') ? '&' : '?'}bab=${encodeURIComponent(bab)}`;
 }
 
 /** The Supabase project that stores the videos; the build's own when it has accounts. Also in the CSP (vite.config.ts). */

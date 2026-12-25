@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { DRILL_SIZE, drillPath, headline, loadTrikTiu, nudgeLine, trikPath, type TrikNudge, type TrikTopik } from '../domain/trik';
 import { RichText } from './RichText';
+import { VideoLink } from './VideoLink';
 
 /** A TIU type's written tricks, loaded on first use. Undefined while loading or when the page does not cover it. */
 function useTrikTopik(topic: string): TrikTopik | undefined {
@@ -19,7 +20,7 @@ const link = 'text-brand-600 underline dark:text-brand-300';
 
 /**
  * "Trik cepat" under a TIU explanation: the type's first trick, the time taken against the target,
- * and a link to all its tricks. `saran` is the Buku Kesalahan form, after "Kehabisan waktu" or
+ * and links to all its tricks and to its video at the quick way. `saran` is the Buku Kesalahan form, after "Kehabisan waktu" or
  * "Salah hitung": a pointer to the trick to start from.
  */
 export function TrikCallout({ nudge, variant = 'pembahasan' }: { nudge: TrikNudge; variant?: 'pembahasan' | 'saran' }) {
@@ -32,10 +33,11 @@ export function TrikCallout({ nudge, variant = 'pembahasan' }: { nudge: TrikNudg
       Lihat {t.trik.length} trik {t.topic} (tab baru)
     </a>
   );
+  const video = <VideoLink subtest="TIU" topic={t.topic} bab="Cara cepat" newTab />;
   if (variant === 'saran')
     return (
       <div className="mt-2 rounded-lg border-l-[3px] border-tiu bg-slate-50 px-3 py-2 text-sm dark:bg-slate-800/60" role="note" aria-label="Saran trik">
-        <b>Ada cara lebih cepat.</b> Tipe {t.topic} punya {t.trik.length} trik. Mulai dari "{x.title}". {all}
+        <b>Ada cara lebih cepat.</b> Tipe {t.topic} punya {t.trik.length} trik. Mulai dari "{x.title}". {all} {video}
       </div>
     );
   return (
@@ -50,6 +52,7 @@ export function TrikCallout({ nudge, variant = 'pembahasan' }: { nudge: TrikNudg
       <p className="mt-1 text-slate-700 dark:text-slate-300">{nudgeLine(nudge)}</p>
       <p className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-xs">
         {all}
+        {video}
         <a className={link} href={`#${drillPath(t.topic)}`} target="_blank" rel="noreferrer">
           Drill Kilat {DRILL_SIZE} soal (tab baru)
         </a>

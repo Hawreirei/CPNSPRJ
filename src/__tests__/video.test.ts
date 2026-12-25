@@ -5,7 +5,7 @@ import { STRATEGI_TIU, TRIK_TIU } from '../data/trikTiu';
 import { VIDEO_MATERI, videoFor } from '../data/videoMateri';
 import { approxEqual, evaluateExpression, loadMath } from '../domain/numeric';
 import { STRATEGI, TEMPO, TEMPO_DETIK, TRIK_GROUPS, TRIK_TOPICS } from '../domain/trik';
-import { CHAPTER_LABELS, fmtClock, fmtLength, fmtMB, fmtSpeed, publicVideoUrl, videoState } from '../domain/video';
+import { CHAPTER_LABELS, fmtClock, fmtLength, fmtMB, fmtSpeed, publicVideoUrl, videoPath, videoRef, VIDEOS, videoState } from '../domain/video';
 import { dataHash, stableJson } from '../domain/videoHash';
 
 beforeAll(loadMath);
@@ -43,6 +43,22 @@ describe('Video Pembahasan', () => {
     for (const t of [...TRIK_TOPICS, STRATEGI]) expect(videoFor('TIU', t), t).toBeDefined();
     for (const t of [...POLA_TOPICS.TWK, ...POLA_TOPICS.TKP]) expect(videoFor(POLA_TOPICS.TWK.includes(t) ? 'TWK' : 'TKP', t), t).toBeDefined();
     expect(videoFor('TKP', 'Bukan topik')).toBeUndefined();
+  });
+
+  it('is listed for links as the page plays it, and each link opens the page at a chapter', () => {
+    const byId = (a: { id: string }, b: { id: string }) => a.id.localeCompare(b.id);
+    expect([...VIDEOS].sort(byId)).toEqual(VIDEO_MATERI.map(({ id, subtest, topic, durationSec }) => ({ id, subtest, topic, durationSec })).sort(byId));
+    expect(videoRef('TIU', 'Deret Angka')?.id).toBe('tiu-deret-angka');
+    expect(videoRef('TWK', 'Pancasila')).toBeUndefined();
+    expect(videoPath(videoRef('TIU', 'Pekerjaan & Kran')!, 'Cara cepat')).toBe('/trik?topik=Pekerjaan%20%26%20Kran&bab=Cara%20cepat');
+    expect(videoPath(videoRef('TIU', STRATEGI)!)).toBe('/trik?bab=Hook');
+    expect(videoPath(videoRef('TKP', 'Jejaring Kerja')!)).toBe('/pola?topik=Jejaring%20Kerja&bab=Hook');
+    // The links from explanations, Laporan Skor and Drill Kilat go to this chapter.
+    for (const v of VIDEO_MATERI.filter((x) => x.subtest === 'TIU'))
+      expect(
+        v.chapters.some((c) => c.label === 'Cara cepat'),
+        v.id,
+      ).toBe(true);
   });
 
   it('fits the template: at most 2 minutes, chapters in order inside the video, a script for each', () => {

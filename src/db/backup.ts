@@ -1,10 +1,12 @@
 import { useLiveQuery } from 'dexie-react-hooks';
 import { SNOOZE_DAYS } from '../domain/backupReminder';
 import { db } from './index';
-import type { Attempt, CardState, QSet, Question, ReviewItem, Settings } from '../domain/types';
+import type { Attempt, CardState, QSet, Question, ReviewItem, Settings, VideoView } from '../domain/types';
+import { asView } from '../domain/videoViews';
 import { newerVersion } from '../domain/whatsNew';
 import { REVIEW_DAYS_KEY } from '../engine/review';
 import { logDay } from '../engine/streak';
+import { saveViews } from '../engine/videoViews';
 
 interface BackupFile {
   app: 'cpns-skd-builder';
@@ -20,6 +22,8 @@ interface BackupFile {
   reviewDays?: string[];
   /** Flashcards being learned (#47). Missing in older backups. */
   cards?: CardState[];
+  /** How far each video was watched (#180). Missing in older backups. */
+  videoViews?: VideoView[];
 }
 
 export async function exportBackup(): Promise<Blob> {
@@ -34,6 +38,7 @@ export async function exportBackup(): Promise<Blob> {
     reviews: await db.reviews.toArray(),
     reviewDays: ((await db.meta.get(REVIEW_DAYS_KEY))?.value as string[] | undefined) ?? [],
     cards: await db.cards.toArray(),
+    videoViews: await db.videoViews.toArray(),
   };
   return new Blob([JSON.stringify(data)], { type: 'application/json' });
 }
@@ -42,12 +47,13 @@ export async function exportBackup(): Promise<Blob> {
 export async function importBackup(file: File): Promise<{ sets: number; questions: number; attempts: number; reviews: number }> {
   const data = JSON.parse(await file.text()) as Partial<BackupFile>;
   if (data.app !== 'cpns-skd-builder') throw new Error('Berkas bukan cadangan SKORIN.');
-  await db.transaction('rw', [db.sets, db.questions, db.attempts, db.reviews, db.cards, db.meta], async () => {
+  await db.transaction('rw', [db.sets, db.questions, db.attempts, db.reviews, db.cards, db.videoViews, db.meta], async () => {
     if (data.questions?.length) await db.questions.bulkPut(data.questions);
     if (data.sets?.length) await db.sets.bulkPut(data.sets.map((s) => ({ ...s, status: s.status === 'generating' ? 'paused' : s.status })));
     if (data.attempts?.length) await db.attempts.bulkPut(data.attempts);
     if (data.reviews?.length) await db.reviews.bulkPut(data.reviews);
     if (data.cards?.length) await db.cards.bulkPut(data.cards);
+    if (Array.isArray(data.videoViews)) await saveViews(data.videoViews.map(asView).filter((v): v is VideoView => !!v));
     if (data.settings) {
       // The newer "Apa yang baru" version seen wins: a backup from before version numbers (#71) has none,
       // and an older backup should not show this device's news again.

@@ -30,6 +30,7 @@ const Kartu = lazy(() => import('./pages/Kartu'));
 const Lab = lazy(() => import('./pages/Lab'));
 const Pola = lazy(() => import('./pages/Pola'));
 const Trik = lazy(() => import('./pages/Trik'));
+const Videos = lazy(() => import('./pages/Videos'));
 const Drill = lazy(() => import('./pages/Drill'));
 const Login = lazy(() => import('./pages/Login'));
 const Account = lazy(() => import('./pages/Account'));
@@ -85,6 +86,7 @@ function AppRoutes() {
           <Route path="lab" element={<Lab />} />
           <Route path="pola" element={<Pola />} />
           <Route path="trik" element={<Trik />} />
+          <Route path="video" element={<Videos />} />
           <Route path="drill" element={<Drill />} />
           <Route path="help" element={<Help />} />
           <Route path="import" element={<ImportSet />} />

@@ -17,6 +17,15 @@ export interface Release {
 
 export const CHANGELOG: Release[] = [
   {
+    version: '1.40.0',
+    date: '2026-12-25',
+    items: [
+      'Video pembahasan kini muncul di tempat Anda membutuhkannya. Kartu "Trik cepat" di pembahasan soal TIU, Laporan Skor (tipe soal yang lewat target), hasil Drill Kilat, dan saran di Buku Kesalahan menautkan video tipe soal itu, siap diputar dari bab "Cara cepat".',
+      'Kisi-kisi SKD menandai topik yang punya video.',
+      'Halaman baru Materi → Video Pembahasan: semua video TWK, TIU, dan TKP dalam satu daftar, dengan tanda "Sudah ditonton" atau sampai menit berapa Anda menontonnya. Tandanya ikut tersimpan di akun dan di berkas cadangan.',
+    ],
+  },
+  {
     version: '1.39.1',
     date: '2026-12-25',
     items: [
