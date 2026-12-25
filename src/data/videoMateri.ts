@@ -925,6 +925,86 @@ export const VIDEO_MATERI: VideoMateri[] = [
       Penutup: ['Saran sekitar 40 detik per soal. Latihan berikutnya: Latihan 10 soal Pelayanan Publik di halaman ini.'],
     },
   },
+  {
+    id: 'tkp-profesionalisme',
+    subtest: 'TKP',
+    topic: 'Profesionalisme',
+    access: 'free',
+    poster: 'video/tkp-profesionalisme.jpg',
+    captions: 'video/tanpa-narasi.vtt',
+    ...R['tkp-profesionalisme'],
+    naskah: {
+      Hook: [
+        'Pukul 15.00 atasan meminta bahan rapat yang harus siap besok pukul 08.00. Anda sedang mengerjakan laporan bulanan yang tenggatnya lusa dan tinggal sepertiga lagi. Jam kerja berakhir pukul 16.00. Tindakan Anda…',
+        'Pilihan: (A) Mengerjakan bahan rapat sampai jam kerja usai, lalu menyelesaikan sisanya besok pagi sebelum rapat. (B) Meminta rekan yang sedang longgar mengerjakan bahan rapat agar laporan bulanan Anda selesai lebih awal. (C) Menuntaskan bahan rapat hari ini juga, lalu melanjutkan laporan bulanan besok karena tenggatnya lusa. (D) Menyampaikan kepada atasan bahwa bahan rapat baru bisa dikirim lusa, setelah laporan bulanan selesai. (E) Mengerjakan bahan rapat dan laporan bulanan bergantian agar keduanya maju, lalu lembur bila perlu.',
+        'Saran sekitar 40 detik per soal TKP.',
+      ],
+      Kenali: [
+        'Soal situasi: "Tindakan Anda …" atau "Sikap Anda …"',
+        'Dua bentuk soal di kisi-kisi: tugas mendesak dan tenggat; kesalahan sendiri dan aturan kerja (SOP).',
+        'Nilai: setiap opsi bernilai 1 sampai 5, tidak ada yang bernilai 0, jadi jangan ada soal yang dikosongkan.',
+      ],
+      'Ciri jawaban': [
+        'Tugas mendesak dan tenggat: nilai 5 adalah prioritas yang tepat, dituntaskan sendiri. (1) Urutkan menurut tenggat: yang paling dekat dikerjakan lebih dulu. (2) Tuntaskan hari itu juga: jangan disisakan untuk menjelang tenggat. (3) Kerjakan sendiri: tugas yang diberikan tidak dilempar ke rekan.',
+        'Singkatnya: tenggat terdekat, tuntaskan dulu.',
+        'Soal tadi. Detail penentunya: rapat besok pukul 08.00, laporan bulanan baru lusa. A nilai 3: dikerjakan sampai jam kerja usai, sisanya besok pagi, berisiko. B nilai 2: dilempar ke rekan yang sedang longgar. C nilai 5: bahan rapat dituntaskan hari ini, laporan besok. D nilai 1: bahan rapat ditunda demi laporan yang belum mendesak. E nilai 4: bergantian lalu lembur, siap bekerja tetapi tanpa prioritas.',
+        'Nilai 5: opsi C.',
+      ],
+      'Bentuk lain': [
+        'Kesalahan sendiri dan aturan kerja (SOP). Ciri jawaban terbaik: akui secepatnya kepada yang terdampak; perbaiki sebelum hasilnya dipakai; ambil tanggung jawab, jangan menunggu disuruh.',
+        'Gambar: garis waktu. Kemarin laporan dikirim, pagi ini angka keliru ketahuan, pukul 13.00 rapat pimpinan; di antara pagi ini dan rapat: segera lapor, kirim perbaikan. Dikoreksi bulan depan dicoret. Akui segera, perbaiki sebelum dipakai.',
+        'Contoh: angka keliru di laporan yang kemarin dikirim ke atasan; laporan itu dipakai dalam rapat pimpinan pukul 13.00. A nilai 3: melapor, lalu keputusan memperbaiki diserahkan ke atasan. B nilai 2: diganti diam-diam di folder bersama. C nilai 1: dikoreksi bulan depan, angka yang salah tetap dipakai. D nilai 4: teliti, tetapi atasan baru tahu menjelang rapat. E nilai 5: segera memberi tahu, perbaikan dikirim sebelum rapat.',
+        'Nilai 5: opsi E.',
+      ],
+      Jebakan: [
+        'Tampak baik, tetapi nilainya rendah.',
+        'Bergantian, tanpa prioritas: tampak rajin, yang mendesak bisa selesai larut malam.',
+        'Teliti, tetapi terlambat: memeriksa semuanya dulu, atasan baru tahu menjelang rapat.',
+        'Memperbaiki diam-diam: yang terdampak tidak tahu ada kesalahan.',
+      ],
+      Penutup: ['Saran sekitar 40 detik per soal. Latihan berikutnya: Latihan 10 soal Profesionalisme di halaman ini.'],
+    },
+  },
+  {
+    id: 'tkp-jejaring-kerja',
+    subtest: 'TKP',
+    topic: 'Jejaring Kerja',
+    access: 'free',
+    poster: 'video/tkp-jejaring-kerja.jpg',
+    captions: 'video/tanpa-narasi.vtt',
+    ...R['tkp-jejaring-kerja'],
+    naskah: {
+      Hook: [
+        'Seorang anggota tim belum menyelesaikan bagiannya karena beberapa minggu ini merawat orang tuanya yang sakit, sehingga proyek terancam terlambat. Ia tidak pernah mengeluh. Sebagai ketua tim, Anda…',
+        'Pilihan: (A) Mengingatkannya tentang tenggat proyek dan menawarkan bantuan bila ia mengalami kesulitan. (B) Membagi bagiannya kepada anggota lain agar proyek tepat waktu dan ia bisa fokus pada keluarganya. (C) Mengajaknya bicara tentang kendalanya, lalu menyusun ulang pembagian tugas bersama anggota tim. (D) Melaporkan keadaannya kepada atasan agar atasan yang memutuskan penyesuaian tugas untuknya. (E) Mengerjakan sendiri bagiannya pada malam hari agar anggota lain tidak terbebani dan proyek tetap aman.',
+        'Saran sekitar 40 detik per soal TKP.',
+      ],
+      Kenali: [
+        'Soal situasi: "Tindakan Anda …" atau "Sebagai ketua tim, Anda …"',
+        'Dua bentuk soal di kisi-kisi: anggota tim yang tertinggal; membangun jejaring dengan instansi lain.',
+        'Nilai: setiap opsi bernilai 1 sampai 5, tidak ada yang bernilai 0, jadi jangan ada soal yang dikosongkan.',
+      ],
+      'Ciri jawaban': [
+        'Anggota tim yang tertinggal: nilai 5 adalah mendengar langsung, lalu memutuskan bersama. (1) Ajak bicara langsung: cari tahu kendalanya, jangan menebak. (2) Susun solusi bersama tim: pembagian tugas baru yang disepakati. (3) Tetap dalam wewenang ketua tim: tidak dilempar ke atasan, tidak ditanggung sendiri.',
+        'Singkatnya: dengar dulu, putuskan bersama.',
+        'Soal tadi. Detail penentunya: ia tidak pernah mengeluh atau meminta bantuan. A nilai 4: menawarkan bantuan, tetapi menunggu ia meminta. B nilai 3: dibagi ke anggota lain tanpa bertanya kepadanya. C nilai 5: diajak bicara, lalu tugas disusun ulang bersama tim. D nilai 2: diserahkan ke atasan, padahal wewenang ketua tim. E nilai 1: dikerjakan sendiri, tampak berkorban tetapi tanpa kerja sama.',
+        'Nilai 5: opsi C.',
+      ],
+      'Bentuk lain': [
+        'Membangun jejaring dengan instansi lain. Ciri jawaban terbaik: proaktif lewat jalur resmi; jalin hubungan kerja yang berlanjut, bukan sekali jalan; kenalan pribadi membuka jalan, bukan pengganti izin resmi.',
+        'Gambar: kantor Anda dan dinas lain. (1) Surat resmi, dicentang. (2) Dikenalkan ke petugas data, dicentang. Data lewat teman dulu, surat menyusul, dicoret. Jalur resmi, lalu jalin hubungan kerja.',
+        'Contoh: unit Anda perlu data dari dinas di kabupaten lain; belum pernah bekerja sama, tetapi teman kuliah Anda bekerja di sana. A nilai 2: data lewat teman dulu, surat resmi menyusul. B nilai 5: surat resmi, lalu dikenalkan ke petugas datanya. C nilai 4: resmi, tetapi pasif, hanya menunggu balasan. D nilai 3: atasan diminta menghubungi, padahal bisa dimulai sendiri. E nilai 1: memakai data lama, kebutuhannya tidak terpenuhi.',
+        'Nilai 5: opsi B.',
+      ],
+      Jebakan: [
+        'Tampak baik, tetapi nilainya rendah.',
+        'Menawarkan bantuan, lalu menunggu: padahal ia tidak pernah mengeluh atau meminta.',
+        'Memutuskan "demi kebaikannya": tugasnya dibagi tanpa bertanya kepadanya.',
+        'Resmi, tetapi pasif: mengirim surat, lalu hanya menunggu balasan.',
+      ],
+      Penutup: ['Saran sekitar 40 detik per soal. Latihan berikutnya: Latihan 10 soal Jejaring Kerja di halaman ini.'],
+    },
+  },
 ];
 
 /** The video of a question type, if it has one. */

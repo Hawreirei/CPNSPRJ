@@ -757,5 +757,71 @@
     ],
     "dataHash": "760071fa",
     "renderedAt": "2026-12-24"
+  },
+  "tkp-profesionalisme": {
+    "file": "tkp-profesionalisme.v1.mp4",
+    "durationSec": 114,
+    "bytes": 11805985,
+    "chapters": [
+      {
+        "at": 0,
+        "label": "Hook"
+      },
+      {
+        "at": 29.5,
+        "label": "Kenali"
+      },
+      {
+        "at": 41.2,
+        "label": "Ciri jawaban"
+      },
+      {
+        "at": 67,
+        "label": "Bentuk lain"
+      },
+      {
+        "at": 93.6,
+        "label": "Jebakan"
+      },
+      {
+        "at": 102.8,
+        "label": "Penutup"
+      }
+    ],
+    "dataHash": "96bf6108",
+    "renderedAt": "2026-12-25"
+  },
+  "tkp-jejaring-kerja": {
+    "file": "tkp-jejaring-kerja.v1.mp4",
+    "durationSec": 116,
+    "bytes": 12396170,
+    "chapters": [
+      {
+        "at": 0,
+        "label": "Hook"
+      },
+      {
+        "at": 29.8,
+        "label": "Kenali"
+      },
+      {
+        "at": 41.7,
+        "label": "Ciri jawaban"
+      },
+      {
+        "at": 67.9,
+        "label": "Bentuk lain"
+      },
+      {
+        "at": 95.7,
+        "label": "Jebakan"
+      },
+      {
+        "at": 104.9,
+        "label": "Penutup"
+      }
+    ],
+    "dataHash": "d1fc8377",
+    "renderedAt": "2026-12-25"
   }
 }
