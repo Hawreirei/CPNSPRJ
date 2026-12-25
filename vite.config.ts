@@ -119,6 +119,9 @@ export default defineConfig({
         codeSplitting: {
           groups: [
             { name: 'shared', tags: ['$initial'] },
+            // The video card and its data (the script of every video, ±90 KB) are shared by Tips & Trik and Pola
+            // Jawaban only: in 'pages' they would be downloaded by the exam and practice pages too.
+            { name: 'video', test: /[\\/]src[\\/](data[\\/]video(Materi\.ts|Render\.json)|domain[\\/]video\.ts|components[\\/]VideoCard\.tsx)$/ },
             { name: 'pages', test: /[\\/]src[\\/]/, minShareCount: 2 },
           ],
         },
