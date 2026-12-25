@@ -117,3 +117,46 @@ test('offline, the video says it needs a connection and the script stays; back o
   await card.getByRole('button', { name: /^Putar video/ }).click();
   await expect.poll(() => asked.length).toBeGreaterThan(0);
 });
+
+test('Materi → Video Pembahasan: every video per sub-test, what was watched, and no player code or posters', async ({ page }) => {
+  await fakeVideo(page);
+  const loaded: string[] = [];
+  page.on('request', (r) => loaded.push(r.url()));
+  await page.goto('#/');
+  await page.getByRole('link', { name: 'Video Pembahasan' }).click();
+  await expect(page.getByRole('heading', { name: 'Video Pembahasan', level: 1 })).toBeVisible();
+  await expect(page.getByText('0 dari 28 video sudah ditonton')).toBeVisible();
+  const tiu = page.getByRole('region', { name: /^TIU/ });
+  await expect(tiu.getByRole('listitem')).toHaveCount(17);
+  await expect(page.getByRole('region', { name: /^TWK/ }).getByRole('listitem')).toHaveCount(5);
+  await expect(page.getByRole('region', { name: /^TKP/ }).getByRole('listitem')).toHaveCount(6);
+  await page.waitForLoadState('networkidle');
+  expect(loaded.filter((u) => /\/video-[\w-]+\.js|\.jpg$/.test(u))).toEqual([]);
+
+  // Watched for a while, then left: the list says how far.
+  const row = tiu.getByRole('link', { name: /Deret Angka/ });
+  await row.click();
+  await expect(page).toHaveURL(/#\/trik\?topik=Deret%20Angka&bab=Hook$/);
+  const card = page.getByRole('region', { name: 'Video pembahasan' });
+  const video = card.locator('video');
+  await expect(video).toBeInViewport({ ratio: 0.9 });
+  await card.getByRole('button', { name: /Trik lain/ }).click();
+  await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.currentTime)).toBeGreaterThan(58.5);
+  await page.goBack();
+  await expect(row).toContainText(/Ditonton sampai (0:5[89]|1:0\d)/);
+
+  // To the end: marked as watched, also after a reload.
+  await row.click();
+  await card.getByRole('button', { name: /Penutup/ }).click();
+  await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.currentTime)).toBeGreaterThan(99);
+  await video.evaluate((v: HTMLVideoElement) => void (v.currentTime = v.duration - 1));
+  await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.ended)).toBe(true);
+  await page.goto('#/video');
+  await page.reload();
+  await expect(row).toContainText('Sudah ditonton');
+  await expect(page.getByText('1 dari 28 video sudah ditonton')).toBeVisible();
+  for (const scheme of ['light', 'dark'] as const) {
+    await page.emulateMedia({ colorScheme: scheme });
+    expect(await seriousViolations(page), scheme).toEqual([]);
+  }
+});

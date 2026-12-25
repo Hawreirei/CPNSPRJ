@@ -73,6 +73,8 @@ test('every main page fits a 360 px phone screen and has no serious WCAG violati
     '#/trik',
     '#/trik?topik=Pasangan%20Bernilai%20Sama',
     '#/trik?topik=Matriks%20Figural',
+    '#/trik?topik=Soal%20Cerita&bab=Cara%20cepat',
+    '#/video',
     '#/drill?topik=Soal%20Cerita',
     '#/lab?resep=relay',
     '#/lab?resep=cube-to-net',

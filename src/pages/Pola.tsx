@@ -100,10 +100,12 @@ export default function Pola() {
   const [busy, setBusy] = useState(false);
   const top = useRef<HTMLDivElement>(null);
 
-  // A topic picked further down the page starts at its top.
+  const bab = params.get('bab');
+  // A topic picked further down the page starts at its top; a link to its video (`&bab=`) goes to the player instead.
   useEffect(() => {
+    if (bab) return;
     if (top.current && top.current.getBoundingClientRect().top < 0) top.current.scrollIntoView({ block: 'start' });
-  }, [topic]);
+  }, [topic, bab]);
 
   const entries = POLA_JAWABAN.filter((e) => e.topic === topic && e.subtest === subtest);
   const video = videoFor(subtest, topic);
@@ -178,7 +180,7 @@ export default function Pola() {
           <p className="mt-3 text-sm text-slate-600 dark:text-slate-400">{POLA_SCORING[subtest]}</p>
           {video && (
             <div className="mt-4">
-              <VideoCard v={video} />
+              <VideoCard v={video} bab={bab} />
             </div>
           )}
           {entries.map((e) => (

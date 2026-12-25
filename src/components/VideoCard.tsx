@@ -1,13 +1,16 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../auth/context';
+import { recordView } from '../engine/videoViews';
+import { SAAS } from '../lib/supabase';
 import { CHAPTER_LABELS, fmtClock, fmtLength, fmtMB, fmtSpeed, videoSource, videoState, type VideoMateri } from '../domain/video';
 
 /** The heading takes the colour of the video's sub-test, as the pages around it do. */
 const ACCENT: Record<VideoMateri['subtest'], string> = { TIU: 'text-tiu', TWK: 'text-twk', TKP: 'text-tkp' };
-import { SAAS } from '../lib/supabase';
 
 const SPEEDS = [1, 1.25, 1.5];
+/** While playing, progress is saved once per this many seconds watched (and on pause, end and leaving), not on every tick. */
+const SAVE_EVERY_S = 15;
 
 /** iOS Safari plays full screen only through the video's own player. */
 type IosVideo = HTMLVideoElement & { webkitEnterFullscreen?: () => void };
@@ -39,8 +42,9 @@ const MESSAGE: Record<'premium' | 'account' | 'offline', string> = {
  * A Video Pembahasan (#177): the poster until Play is pressed, so nothing is downloaded before (the size
  * is on the card); chapters to jump to; speed; full screen, which on a phone also turns the screen to
  * landscape so the 16:9 video fills it; and the script, for those who cannot play it.
+ * Opened from a link elsewhere (#180), `bab` names the chapter: the card comes into view and Play starts there.
  */
-export function VideoCard({ v }: { v: VideoMateri }) {
+export function VideoCard({ v, bab }: { v: VideoMateri; bab?: string | null }) {
   const { paid } = useAuth();
   const online = useOnline();
   const state = videoState(v, { saas: SAAS, paid, online });
@@ -51,10 +55,15 @@ export function VideoCard({ v }: { v: VideoMateri }) {
   const [now, setNow] = useState(0);
   const seekTo = useRef<number | undefined>(undefined);
   const resigned = useRef(false);
+  const card = useRef<HTMLElement>(null);
+  const start = v.chapters.find((c) => c.label === bab);
+  /** Farthest second played here, and up to where it was saved. */
+  const far = useRef(0);
+  const saved = useRef(0);
   const base = import.meta.env.BASE_URL;
   const titleId = `video-${v.id}`;
 
-  /** Load (once) and play, from `at` seconds if given. */
+  /** Load (once) and play, from `at` seconds if given; the first time, from the linked chapter otherwise. */
   async function play(at?: number) {
     const el = ref.current;
     if (!el || state !== 'ready') return;
@@ -64,7 +73,7 @@ export function VideoCard({ v }: { v: VideoMateri }) {
       void el.play().catch(() => undefined);
       return;
     }
-    seekTo.current = at;
+    seekTo.current = at ?? start?.at;
     try {
       el.src = await videoSource(v);
       setStarted(true);
@@ -97,6 +106,35 @@ export function VideoCard({ v }: { v: VideoMateri }) {
     if (ref.current) ref.current.playbackRate = speed;
   }, [speed]);
 
+  useEffect(() => {
+    if (start) card.current?.scrollIntoView({ block: 'start' });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [start?.label]);
+
+  /** Keep how far the video was watched: every SAVE_EVERY_S, or right away when `now`. */
+  function save(now = false) {
+    if (far.current - saved.current < (now ? 1 : SAVE_EVERY_S)) return;
+    saved.current = far.current;
+    void recordView(v.id, far.current, v.durationSec);
+  }
+
+  // Leaving the page or the tab while it plays.
+  useEffect(() => {
+    const hidden = () => document.visibilityState === 'hidden' && save(true);
+    document.addEventListener('visibilitychange', hidden);
+    return () => {
+      document.removeEventListener('visibilitychange', hidden);
+      save(true);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  function ticked(sec: number) {
+    setNow(sec);
+    far.current = Math.max(far.current, sec);
+    save();
+  }
+
   function loaded() {
     const el = ref.current;
     if (!el) return;
@@ -124,10 +162,10 @@ export function VideoCard({ v }: { v: VideoMateri }) {
     setError('Video belum bisa diputar. Periksa koneksi, lalu coba lagi.');
   }
 
-  const current = started ? v.chapters.findLast((c) => now >= c.at) : undefined;
+  const current = started ? v.chapters.findLast((c) => now >= c.at) : start;
 
   return (
-    <section className="card overflow-hidden p-0 sm:p-0" aria-labelledby={titleId}>
+    <section ref={card} className="card scroll-mt-20 overflow-hidden p-0 sm:p-0 md:scroll-mt-4" aria-labelledby={titleId}>
       <div className="relative aspect-video bg-slate-900">
         <video
           ref={ref}
@@ -138,7 +176,9 @@ export function VideoCard({ v }: { v: VideoMateri }) {
           controls={started}
           aria-label={`Video pembahasan ${v.topic}`}
           onLoadedMetadata={loaded}
-          onTimeUpdate={(e) => setNow(e.currentTarget.currentTime)}
+          onTimeUpdate={(e) => ticked(e.currentTarget.currentTime)}
+          onPause={() => save(true)}
+          onEnded={() => save(true)}
           onError={() => void failed()}
         >
           <track kind="captions" srcLang="id" label="Keterangan suara" src={`${base}${v.captions}`} />
@@ -148,7 +188,7 @@ export function VideoCard({ v }: { v: VideoMateri }) {
             <button
               type="button"
               className="group absolute inset-0 grid place-items-center"
-              aria-label={`Putar video ${v.topic}, ${fmtLength(v.durationSec)}`}
+              aria-label={`Putar video ${v.topic}${start?.at ? ` dari bab ${start.label}` : ''}, ${fmtLength(v.durationSec)}`}
               onClick={() => void play()}
             >
               <span aria-hidden className="grid h-16 w-16 place-items-center rounded-full bg-navy/85 text-white shadow-lg transition-colors group-hover:bg-navy sm:h-20 sm:w-20">
@@ -156,6 +196,11 @@ export function VideoCard({ v }: { v: VideoMateri }) {
                   <path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z" />
                 </svg>
               </span>
+              {!!start?.at && (
+                <span className="absolute bottom-3 rounded-lg bg-navy px-3 py-1.5 text-[13.5px] font-semibold text-white shadow">
+                  Mulai dari {start.label} ({fmtClock(start.at)})
+                </span>
+              )}
             </button>
           ) : (
             <p className="absolute inset-x-3 bottom-3 rounded-lg bg-white/95 px-3 py-2 text-[13.5px] leading-snug text-navy shadow sm:inset-x-auto sm:left-4 sm:max-w-md dark:bg-slate-900/95 dark:text-slate-100">

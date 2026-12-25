@@ -2,6 +2,12 @@
 
 Perubahan yang terasa bagi pengguna, per versi. Berkas ini dibuat dari `src/data/changelog.ts` dengan `npm run changelog`; jangan diedit langsung.
 
+## 1.40.0 (2026-12-25)
+
+- Video pembahasan kini muncul di tempat Anda membutuhkannya. Kartu "Trik cepat" di pembahasan soal TIU, Laporan Skor (tipe soal yang lewat target), hasil Drill Kilat, dan saran di Buku Kesalahan menautkan video tipe soal itu, siap diputar dari bab "Cara cepat".
+- Kisi-kisi SKD menandai topik yang punya video.
+- Halaman baru Materi → Video Pembahasan: semua video TWK, TIU, dan TKP dalam satu daftar, dengan tanda "Sudah ditonton" atau sampai menit berapa Anda menontonnya. Tandanya ikut tersimpan di akun dan di berkas cadangan.
+
 ## 1.39.1 (2026-12-25)
 
 - Kabar pembaruan di Beranda kini berupa tombol kecil "Apa yang baru" dengan tanda merah, tidak lagi kartu besar. Klik untuk membaca perubahannya; setelah ditutup, tombolnya hilang sampai ada versi baru.

@@ -118,7 +118,7 @@ function TopicNav({ current, mastery }: { current: string; mastery: Map<string, 
 
 /* ------------------------------------------------------------------ Strategi umum */
 
-function Strategi({ s }: { s: Settings }) {
+function Strategi({ s, bab }: { s: Settings; bab: string | null }) {
   const total = s.durationMinutes * 60;
   const parts = [
     { label: 'TWK', sec: s.counts.TWK * NON_TIU_DETIK, cls: 'bg-twk' },
@@ -140,7 +140,7 @@ function Strategi({ s }: { s: Settings }) {
         <p className="muted mt-1 text-sm">Pembagian waktu, urutan mengerjakan, dan lima jurus yang berlaku di semua tipe soal TIU.</p>
       </div>
 
-      {strategiVideo && <VideoCard v={strategiVideo} />}
+      {strategiVideo && <VideoCard v={strategiVideo} bab={bab} />}
 
       <div>
         <h3 className="text-base font-bold">Pembagian waktu {s.durationMinutes} menit</h3>
@@ -369,7 +369,7 @@ function Coba({ t }: { t: TrikTopik }) {
   );
 }
 
-function Topik({ t }: { t: TrikTopik }) {
+function Topik({ t, bab }: { t: TrikTopik; bab: string | null }) {
   const nav = useNavigate();
   const [busy, setBusy] = useState(false);
   const tempo = TEMPO[t.topic];
@@ -425,7 +425,7 @@ function Topik({ t }: { t: TrikTopik }) {
 
       {video && (
         <div className="mt-4">
-          <VideoCard v={video} />
+          <VideoCard v={video} bab={bab} />
         </div>
       )}
 
@@ -507,10 +507,12 @@ export default function TrikPage() {
       .map((m) => [m.topic, m]),
   );
 
-  // A type picked further down the page starts at its top.
+  const bab = params.get('bab');
+  // A type picked further down the page starts at its top; a link to its video (`&bab=`) goes to the player instead.
   useEffect(() => {
+    if (bab) return;
     if (top.current && top.current.getBoundingClientRect().top < 0) top.current.scrollIntoView({ block: 'start' });
-  }, [current]);
+  }, [current, bab]);
 
   return (
     <div className="space-y-5">
@@ -521,7 +523,7 @@ export default function TrikPage() {
       <Facts s={settings} />
       <div ref={top} className="scroll-mt-4 lg:grid lg:grid-cols-[14rem_minmax(0,1fr)] lg:items-start lg:gap-9">
         <TopicNav current={current} mastery={mastery} />
-        {t ? <Topik key={t.topic} t={t} /> : <Strategi s={settings} />}
+        {t ? <Topik key={t.topic} t={t} bab={bab} /> : <Strategi s={settings} bab={bab} />}
       </div>
     </div>
   );

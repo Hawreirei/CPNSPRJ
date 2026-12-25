@@ -1,6 +1,7 @@
 import Dexie, { type Table, type Transaction } from 'dexie';
 import { db } from '../db';
 import type { Settings } from '../domain/types';
+import { asView, mergeViews, sameView } from '../domain/videoViews';
 import { newerVersion } from '../domain/whatsNew';
 import { REVIEW_DAYS_KEY } from '../engine/review';
 import { logDay } from '../engine/streak';
@@ -16,13 +17,14 @@ import { logDay } from '../engine/streak';
  *   which is sent as a tombstone so other devices delete it too.
  * - Receiving asks for rows with a sequence number above the last one seen. A record changed here and
  *   not sent yet is left alone (it is sent next and wins); otherwise the account's copy wins.
+ *   How far a video was watched (videoViews) is merged instead, so no device undoes another's progress.
  * - The first time an account syncs in a browser, the account's data wins for every record it has,
  *   and records only this browser has are sent.
  *
  * API keys, the request log, the error log and backup bookkeeping are not synced.
  */
 
-export type Kind = 'sets' | 'questions' | 'attempts' | 'reviews' | 'cards' | 'meta';
+export type Kind = 'sets' | 'questions' | 'attempts' | 'reviews' | 'cards' | 'videoViews' | 'meta';
 
 export interface RemoteRow {
   kind: Kind;
@@ -72,8 +74,9 @@ const tables = (): Record<Exclude<Kind, 'meta'>, Table<unknown, string>> => ({
   attempts: db.attempts as unknown as Table<unknown, string>,
   reviews: db.reviews as unknown as Table<unknown, string>,
   cards: db.cards as unknown as Table<unknown, string>,
+  videoViews: db.videoViews as unknown as Table<unknown, string>,
 });
-const KINDS: Kind[] = ['sets', 'questions', 'attempts', 'reviews', 'cards', 'meta'];
+const KINDS: Kind[] = ['sets', 'questions', 'attempts', 'reviews', 'cards', 'videoViews', 'meta'];
 
 const SEP = '\u0001';
 const keyOf = (kind: Kind, id: string) => `${kind}${SEP}${id}`;
@@ -212,14 +215,25 @@ const asDays = (v: unknown): string[] => (Array.isArray(v) ? v.filter((d): d is 
 const asIds = (v: unknown): string[] => (Array.isArray(v) ? v.filter((d): d is string => typeof d === 'string') : []);
 const sameList = (a: string[], b: string[]) => a.length === b.length && a.every((x, i) => x === b[i]);
 
-/** Write rows from the account into this browser. Returns keys to send back (merged lists that gained entries here). */
+/** Write rows from the account into this browser. Returns keys to send back (merged records that gained something here). */
 async function applyRows(rows: RemoteRow[], initial: boolean, cursor: number): Promise<string[]> {
   const t = tables();
   const sendBack: string[] = [];
   await db.transaction('rw', [...Object.values(t), db.meta], async () => {
     const trans = Dexie.currentTransaction;
     if (trans) rootOf(trans)[FROM_CLOUD] = true;
+    // Before the rest: merged even where a change here waits to be sent, which then sends the merged record.
+    for (const r of rows) {
+      if (r.kind !== 'videoViews' || r.deleted || sentSeq.get(keyOf(r.kind, r.id)) === r.seq) continue;
+      const theirs = asView(r.data);
+      if (!theirs) continue;
+      const local = await db.videoViews.get(theirs.videoId);
+      const merged = local ? mergeViews(local, theirs) : theirs;
+      if (!local || !sameView(local, merged)) await db.videoViews.put(merged);
+      if (!sameView(theirs, merged)) sendBack.push(keyOf(r.kind, r.id));
+    }
     for (const kind of KINDS) {
+      if (kind === 'videoViews') continue;
       const mine = rows.filter((r) => r.kind === kind && (initial || !dirty.has(keyOf(kind, r.id))) && sentSeq.get(keyOf(kind, r.id)) !== r.seq);
       if (!mine.length) continue;
       if (kind !== 'meta') {

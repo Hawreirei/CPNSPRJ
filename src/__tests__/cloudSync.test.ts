@@ -208,6 +208,41 @@ describe('cloud sync', () => {
     expect(account.get('meta', 'reviewDays')?.data).toEqual(['2026-12-01', '2026-12-03', '2026-12-05']);
   });
 
+  it('merges how far a video was watched, even while a change here waits to be sent', async () => {
+    const account = new FakeAccount();
+    account.put('videoViews', 'v', { videoId: 'v', farSec: 40 });
+    account.put('videoViews', 'done', { videoId: 'done', farSec: 100, finishedAt: 7 });
+    await db.videoViews.put({ videoId: 'done', farSec: 20 });
+    startSync(account);
+    await settle();
+    expect(await db.videoViews.get('v')).toEqual({ videoId: 'v', farSec: 40 });
+    // First sync: the account knows more about this one, so nothing goes back.
+    expect(await db.videoViews.get('done')).toEqual({ videoId: 'done', farSec: 100, finishedAt: 7 });
+    expect(account.pushes).toHaveLength(0);
+
+    // Offline here to 0:60 while the phone finishes it: both facts survive on both sides.
+    account.fail = true;
+    await db.videoViews.put({ videoId: 'v', farSec: 60 });
+    await vi.advanceTimersByTimeAsync(5_000);
+    // The attempt to send it has failed (IndexedDB runs on real time, so it may still be on its way).
+    while (getSyncStatus().state !== 'error') await new Promise((r) => setImmediate(r));
+    account.fail = false;
+    account.put('videoViews', 'v', { videoId: 'v', farSec: 55, finishedAt: 9 });
+    await syncNow();
+    await settle();
+    const both = { videoId: 'v', farSec: 60, finishedAt: 9 };
+    expect(await db.videoViews.get('v')).toEqual(both);
+    expect(account.get('videoViews', 'v')?.data).toEqual(both);
+    expect(getSyncStatus()).toMatchObject({ state: 'synced', pending: 0 });
+
+    // Another device sent its own copy without having read ours: ours is merged in and sent back.
+    account.put('videoViews', 'v', { videoId: 'v', farSec: 10 });
+    await syncNow();
+    await settle();
+    expect(await db.videoViews.get('v')).toEqual(both);
+    expect(account.get('videoViews', 'v')?.data).toEqual(both);
+  });
+
   it('never sends API keys or this browser’s own bookkeeping', async () => {
     const account = new FakeAccount();
     startSync(account);

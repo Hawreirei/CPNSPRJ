@@ -49,6 +49,7 @@ const NAV: { group?: string; items: NavItem[] }[] = [
       { to: '/trik', label: 'Tips & Trik TIU', icon: 'bolt' },
       { to: '/lab', label: 'Lab Pola', icon: 'shapes' },
       { to: '/pola', label: 'Pola Jawaban TWK & TKP', icon: 'target' },
+      { to: '/video', label: 'Video Pembahasan', icon: 'video' },
     ],
   },
   {

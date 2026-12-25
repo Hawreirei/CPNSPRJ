@@ -15,6 +15,8 @@ import { startGeneration } from '../engine/generator';
 import { createRemedialSet } from '../engine/sets';
 import { PageHeader, Tabs } from '../components/ui';
 import { subtestClass } from '../components/subtest';
+import { VideoLink } from '../components/VideoLink';
+import { videoRef } from '../domain/video';
 
 /** Questions in a "Latihan" set made from one sub-material. */
 const PRACTICE_SIZE = 10;
@@ -221,6 +223,14 @@ function MateriCard({ m, mastery, busy, disabled, onPractise }: { m: SubMateri; 
                   {t}
                 </span>
                 {pct !== undefined && <span className={`sr-only`}> ({pct}%)</span>}
+                {videoRef(m.subtest, t) && (
+                  <>
+                    {' '}
+                    <VideoLink subtest={m.subtest} topic={t}>
+                      Video<span className="sr-only"> {t}</span>
+                    </VideoLink>
+                  </>
+                )}
               </span>
             );
           })}

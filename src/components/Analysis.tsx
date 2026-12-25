@@ -6,6 +6,7 @@ import { drillPath, drillSummary, fmtDurasi, tempoRows, trikPath } from '../doma
 import { isCorrect } from '../domain/scoring';
 import { ProgressBar, SubtestBadge } from './ui';
 import { isGraded } from '../domain/examPackage';
+import { VideoLink } from './VideoLink';
 
 /** Up to three concrete next steps for one attempt, each linking to where to act on it. */
 export function Recommendations({ a, questions }: { a: Attempt; questions: Question[] }) {
@@ -98,7 +99,7 @@ const TEMPO_SCALE_S = 180;
 
 /**
  * TIU: average time per question type against the type's target (Tips & Trik TIU), from the time
- * recorded per question. Types over their target link to their tricks. Shown when TIU was timed.
+ * recorded per question. Types over their target link to their tricks and video. Shown when TIU was timed.
  */
 export function TempoCard({ a, questions }: { a: Attempt; questions: Question[] }) {
   const rows = tempoRows(topicStats(a, questions));
@@ -145,6 +146,9 @@ export function TempoCard({ a, questions }: { a: Attempt; questions: Question[] 
                     <a className="text-brand-600 underline dark:text-brand-300" href={`#${trikPath(r.topic)}`}>
                       Pelajari trik<span className="sr-only"> {r.topic}</span>
                     </a>
+                    <VideoLink subtest="TIU" topic={r.topic} bab="Cara cepat">
+                      Video<span className="sr-only"> {r.topic}</span>
+                    </VideoLink>
                     <a className="text-brand-600 underline dark:text-brand-300" href={`#${drillPath(r.topic)}`}>
                       Drill Kilat<span className="sr-only"> {r.topic}</span>
                     </a>
@@ -190,6 +194,11 @@ export function DrillCard({ a, questions }: { a: Attempt; questions: Question[] 
           </div>
         ))}
       </dl>
+      {d.avgMs > d.target * 1000 && (
+        <p className="rounded-lg bg-kuning-pucat px-3 py-2 text-sm text-navy dark:bg-tanah dark:text-tanah-teks" role="note" aria-label="Saran video">
+          Rata-rata Anda lewat dari target. Lihat cara cepatnya, lalu ulangi drill ini. <VideoLink subtest="TIU" topic={d.topic} bab="Cara cepat" />
+        </p>
+      )}
       <div>
         <h3 className="text-sm font-bold">Waktu per soal</h3>
         <p className="muted text-xs">Garis tegak: target {d.target} detik.</p>
