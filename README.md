@@ -55,7 +55,7 @@ Setiap set terdiri dari tiga keluaran yang saling terhubung:
 | Keamanan API key | Halaman API Key memperingatkan bahwa ekstensi browser yang bisa membaca halaman dapat melihat key, disertai panduan membatasi key per penyedia. Lihat juga [Penyedia AI](#penyedia-ai) |
 | Aksesibilitas | Bisa dipakai penuh dengan keyboard (fokus pindah ke judul soal, status tiap nomor dibacakan), cincin fokus jelas, kontras teks memenuhi WCAG AA di tema terang dan gelap, tombol nomor soal dan pilihan jawaban setinggi minimal 44px di ponsel, menghormati "kurangi gerakan" sistem, dan pilihan ukuran teks (Normal/Besar/Sangat besar). Diperiksa otomatis dengan axe di uji e2e |
 | PWA | Bisa dipasang; set tersimpan dan simulasi berjalan offline |
-| Apa yang baru | Nomor versi di Pengaturan dan log galat; setelah pembaruan, Beranda menampilkan perubahan sejak versi terakhir yang dilihat. Riwayat lengkap di Bantuan dan [CHANGELOG.md](CHANGELOG.md) |
+| Apa yang baru | Nomor versi di Pengaturan dan log galat; setelah pembaruan, Beranda menampilkan tombol kecil bertanda merah yang membuka perubahan sejak versi terakhir yang dilihat. Riwayat lengkap di Bantuan dan [CHANGELOG.md](CHANGELOG.md) |
 
 ## Akun dan langganan
 
@@ -164,7 +164,7 @@ Fitur yang terasa bagi pengguna dirilis di PR yang sama dengan fiturnya:
 2. Tambahkan entri versi itu di awal `src/data/changelog.ts`: tanggal dan butir singkat yang dirasakan pengguna, tanpa detail teknis.
 3. Jalankan `npm run changelog`. Unit test gagal bila `CHANGELOG.md` tidak sama dengan datanya atau bila entri terbaru tidak sama dengan versi di `package.json`.
 
-Setelah pembaruan, Beranda menampilkan kartu "Apa yang baru" sekali untuk versi yang belum dilihat, sampai ditutup. Pengguna baru tidak melihatnya, dan kartu ini tidak muncul saat ujian atau latihan karena hanya ada di Beranda. Riwayat lengkapnya ada di Bantuan.
+Setelah pembaruan, Beranda menampilkan tombol kecil "Apa yang baru" dengan tanda merah selama ada versi yang belum dilihat. Catatannya baru terbuka saat diklik, dan tombolnya hilang setelah catatan ditutup. Pengguna baru tidak melihatnya, dan tombol ini tidak muncul saat ujian atau latihan karena hanya ada di Beranda. Riwayat lengkapnya ada di Bantuan.
 
 ### Uji end-to-end
 
