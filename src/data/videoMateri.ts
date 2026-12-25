@@ -1005,6 +1005,126 @@ export const VIDEO_MATERI: VideoMateri[] = [
       Penutup: ['Saran sekitar 40 detik per soal. Latihan berikutnya: Latihan 10 soal Jejaring Kerja di halaman ini.'],
     },
   },
+  {
+    id: 'tkp-sosial-budaya',
+    subtest: 'TKP',
+    topic: 'Sosial Budaya',
+    access: 'free',
+    poster: 'video/tkp-sosial-budaya.jpg',
+    captions: 'video/tanpa-narasi.vtt',
+    ...R['tkp-sosial-budaya'],
+    naskah: {
+      Hook: [
+        'Anda baru ditempatkan di sebuah desa adat dan ditugasi menyosialisasikan program kantor. Di desa itu, keputusan bersama biasanya diambil lewat musyawarah adat yang dipimpin tokoh setempat. Tindakan Anda…',
+        'Pilihan: (A) Mempelajari adat setempat dari rekan kantor yang berasal dari daerah itu sebelum program dimulai. (B) Mengundang warga ke kantor kecamatan untuk sosialisasi program agar penyampaiannya cepat dan tertib. (C) Menjalankan program sesuai jadwal kantor, lalu menjelaskannya kepada warga di musyawarah berikutnya. (D) Mengajukan penundaan program kepada atasan sampai Anda selesai mempelajari adat setempat. (E) Ikut musyawarah adat bersama tokoh setempat, lalu menyampaikan program kantor di forum itu.',
+        'Saran sekitar 40 detik per soal TKP.',
+      ],
+      Kenali: [
+        'Soal situasi: "Tindakan Anda …" atau "Sikap Anda …"',
+        'Dua bentuk soal di kisi-kisi: beradaptasi di lingkungan baru; menghargai perbedaan dalam kelompok.',
+        'Nilai: setiap opsi bernilai 1 sampai 5, tidak ada yang bernilai 0, jadi jangan ada soal yang dikosongkan.',
+      ],
+      'Ciri jawaban': [
+        'Beradaptasi di lingkungan baru: nilai 5 adalah masuk lewat cara warga, bersama tokohnya. (1) Pakai cara setempat: forum adat dan tokoh yang dihormati warga. (2) Membaur langsung: bukan hanya mempelajari adat dari jauh. (3) Tugas tetap berjalan: tidak ditunda sampai merasa siap.',
+        'Singkatnya: ikut cara warga, tugas tetap jalan.',
+        'Soal tadi. Detail penentunya: keputusan diambil lewat musyawarah adat. A nilai 4: belajar adat dari rekan, baik tetapi belum membaur. B nilai 2: warga diundang ke kecamatan, menurut cara kantor. C nilai 1: program jalan dulu, baru dijelaskan sesudahnya. D nilai 3: ditunda sampai selesai belajar adat. E nilai 5: ikut musyawarah adat, program disampaikan di sana.',
+        'Nilai 5: opsi E.',
+      ],
+      'Bentuk lain': [
+        'Menghargai perbedaan dalam kelompok. Ciri jawaban terbaik: peka terhadap keyakinan rekan; cari waktu atau cara agar semua ikut sepenuhnya; tidak ada yang dikucilkan atau dibuat tidak nyaman.',
+        'Gambar: tim yang sama, empat orang. Makan siang: hanya dua yang punya piring, dua rekan hanya menonton, dicoret. Buka puasa bersama: keempatnya makan, semua ikut sepenuhnya, dicentang. Cari waktu yang bisa dinikmati semua.',
+        'Contoh: tim merayakan proyek dengan makan siang bersama; dua anggota tim sedang berpuasa, dan Anda panitianya. A nilai 3: tetap makan siang, yang berpuasa hadir sebentar. B nilai 1: diajak duduk di depan makanan, paling membebani. C nilai 4: dimajukan ke pagi tanpa makan, makan bersama hilang. D nilai 5: diganti buka puasa bersama, semua ikut sepenuhnya. E nilai 2: "urusan pribadi", perayaan berjalan tanpa peka.',
+        'Nilai 5: opsi D.',
+      ],
+      Jebakan: [
+        'Tampak baik, tetapi nilainya rendah.',
+        'Belajar adat dari jauh: baik, tetapi belum membaur dengan warga.',
+        '"Itu urusan pribadi": tampak menghormati, tetapi tidak peduli.',
+        'Ramah, tetapi membebani: yang berpuasa diajak duduk di depan makanan.',
+      ],
+      Penutup: ['Saran sekitar 40 detik per soal. Latihan berikutnya: Latihan 10 soal Sosial Budaya di halaman ini.'],
+    },
+  },
+  {
+    id: 'tkp-tik',
+    subtest: 'TKP',
+    topic: 'Teknologi Informasi & Komunikasi',
+    access: 'free',
+    poster: 'video/tkp-tik.jpg',
+    captions: 'video/tanpa-narasi.vtt',
+    ...R['tkp-tik'],
+    naskah: {
+      Hook: [
+        'Kantor Anda beralih ke aplikasi persuratan elektronik. Pelatihannya sudah diadakan, tetapi dua rekan senior masih sering salah memakainya sehingga surat mereka tertunda. Anda sudah lancar memakainya. Tindakan Anda…',
+        'Pilihan: (A) Menawarkan diri mendampingi kedua rekan senior memakai aplikasinya saat mengirim surat berikutnya. (B) Mengusulkan kepada atasan agar diadakan pelatihan ulang aplikasi persuratan bagi seluruh pegawai. (C) Membantu memindai dan mengunggah surat kedua rekan senior setiap hari agar suratnya tidak terlambat. (D) Mengusulkan agar surat manual tetap diterima selama masa peralihan supaya rekan senior tidak tertekan. (E) Membuat panduan bergambar langkah demi langkah, lalu membagikannya kepada semua rekan di grup kantor.',
+        'Saran sekitar 40 detik per soal TKP.',
+      ],
+      Kenali: [
+        'Soal situasi: "Tindakan Anda …" atau "Sikap Anda …"',
+        'Dua bentuk soal di kisi-kisi: memakai teknologi baru di kantor; keamanan data dan tautan mencurigakan.',
+        'Nilai: setiap opsi bernilai 1 sampai 5, tidak ada yang bernilai 0, jadi jangan ada soal yang dikosongkan.',
+      ],
+      'Ciri jawaban': [
+        'Memakai teknologi baru di kantor: nilai 5 adalah mendampingi sampai rekan bisa sendiri. (1) Bantu tepat di kesulitannya: praktik langsung saat mereka memakainya. (2) Sampai bisa sendiri: bukan dikerjakan untuk mereka. (3) Dukung peralihannya: cara lama tidak dipertahankan.',
+        'Singkatnya: dampingi sampai bisa sendiri.',
+        'Soal tadi. Detail penentunya: pelatihan sudah ada, tetapi masih sering salah. A nilai 5: didampingi saat mengirim surat berikutnya. B nilai 3: pelatihan ulang, cara yang terbukti belum cukup. C nilai 2: suratnya diunggahkan setiap hari, jadi bergantung. D nilai 1: surat manual tetap diterima, peralihan ditahan. E nilai 4: panduan untuk semua, berguna tetapi belum tepat sasaran.',
+        'Nilai 5: opsi A.',
+      ],
+      'Bentuk lain': [
+        'Keamanan data dan tautan mencurigakan. Ciri jawaban terbaik: jangan buka tautannya; periksa keaslian, lapor lewat saluran resmi; lindungi rekan lain, bukan hanya akun sendiri.',
+        'Gambar: alamat resmi ti@kantor.go.id dan alamat surel ini ti@kantar.go.id, beda satu huruf. Buka tautan, dicoret. Lapor ke aduan resmi TI, dicentang: surel diblokir, rekan lain aman. Jangan dibuka, laporkan ke saluran resmi.',
+        'Contoh: surel "bagian TI" meminta kata sandi diperbarui lewat tautan; alamat pengirimnya berbeda satu huruf dari alamat resmi. A nilai 3: tangkapan layar ke grup, memperingatkan, bukan melapor. B nilai 5: tautan tidak dibuka, dilaporkan ke aduan resmi TI. C nilai 1: tautan dibuka "hanya untuk memeriksa", paling berbahaya. D nilai 4: kata sandi diganti lewat portal resmi, tanpa melapor. E nilai 2: membalas surel, alamat Anda terkonfirmasi aktif.',
+        'Nilai 5: opsi B.',
+      ],
+      Jebakan: [
+        'Tampak baik, tetapi nilainya rendah.',
+        'Mengerjakan bagian rekan: cepat, tetapi membuatnya bergantung.',
+        'Aman sendiri, tanpa melapor: bagian TI tidak tahu ada serangan.',
+        'Membuka "hanya untuk memeriksa": membuka tautan saja bisa memasang program jahat.',
+      ],
+      Penutup: ['Saran sekitar 40 detik per soal. Latihan berikutnya: Latihan 10 soal Teknologi Informasi & Komunikasi di halaman ini.'],
+    },
+  },
+  {
+    id: 'tkp-anti-radikalisme',
+    subtest: 'TKP',
+    topic: 'Anti Radikalisme',
+    access: 'free',
+    poster: 'video/tkp-anti-radikalisme.jpg',
+    captions: 'video/tanpa-narasi.vtt',
+    ...R['tkp-anti-radikalisme'],
+    naskah: {
+      Hook: [
+        'Seorang rekan membagikan materi di grup kantor yang mengajak menolak Pancasila dan memusuhi kelompok lain. Beberapa anggota grup mulai menanggapinya dengan setuju. Tindakan Anda…',
+        'Pilihan: (A) Membagikan tangkapan layar materinya ke media sosial agar masyarakat waspada terhadap paham radikal. (B) Menegurnya secara pribadi, lalu memintanya berhenti membagikan materi itu dan menghapus unggahannya. (C) Melaporkannya kepada atasan dengan menyertakan tangkapan layar, tanpa membicarakannya lebih dulu. (D) Membalas di grup dengan dalil dan data yang membantah materinya agar anggota lain tidak terpengaruh. (E) Menegurnya secara pribadi, lalu menyimpan bukti unggahannya dan melaporkannya kepada atasan Anda.',
+        'Saran sekitar 40 detik per soal TKP.',
+      ],
+      Kenali: [
+        'Soal situasi: "Tindakan Anda …" atau "Sikap Anda …"',
+        'Dua bentuk soal di kisi-kisi: paham radikal di lingkungan kerja; konten provokatif dan ajakan kekerasan.',
+        'Nilai: setiap opsi bernilai 1 sampai 5, tidak ada yang bernilai 0, jadi jangan ada soal yang dikosongkan.',
+      ],
+      'Ciri jawaban': [
+        'Paham radikal di lingkungan kerja: nilai 5 adalah tegas tetapi santun, lalu jalur resmi. (1) Tegur dengan santun: tolak tegas, tanpa debat di depan umum. (2) Simpan bukti: jangan ikut menyebarkan materinya. (3) Laporkan sesuai prosedur: apalagi bila sudah ada yang terpengaruh.',
+        'Singkatnya: tegur, simpan bukti, laporkan.',
+        'Soal tadi. Detail penentunya: beberapa anggota grup mulai setuju. A nilai 1: disebar ke media sosial, ikut menyebarkan materinya. B nilai 4: ditegur pribadi saja, berhenti di antara dua orang. C nilai 3: langsung dilaporkan, tanpa kesempatan dialog. D nilai 2: dibantah di grup, materinya makin dibaca. E nilai 5: ditegur, bukti disimpan, dilaporkan ke atasan.',
+        'Nilai 5: opsi E.',
+      ],
+      'Bentuk lain': [
+        'Konten provokatif dan ajakan kekerasan. Ciri jawaban terbaik: jangan sebarkan, simpan buktinya; baca detailnya, ada waktu dan tempat berarti rencana; laporkan ke pihak yang tepat.',
+        'Gambar: sebuah video ajakan, lalu dua cabang. Ada tanggal dan lokasi: rencana kekerasan, lapor ke polisi, dicentang. Konten saja: lapor ke kanal aduan konten, dicentang. Baca detailnya, lalu lapor ke pihak yang tepat.',
+        'Contoh: video ajakan mengangkat senjata melawan pemerintah, lengkap dengan tanggal dan lokasi pertemuan pendukungnya. A nilai 5: video, tanggal, dan lokasi disimpan, lapor ke polisi. B nilai 3: mengingatkan grup, rencananya tetap berjalan. C nilai 2: dihapus admin, bukti untuk aparat hilang. D nilai 1: diteruskan ke grup keluarga, ikut menyebarkan. E nilai 4: kanal aduan konten, videonya turun, rencananya tidak.',
+        'Nilai 5: opsi A.',
+      ],
+      Jebakan: [
+        'Tampak baik, tetapi nilainya rendah.',
+        'Membantah di grup: niat baik, tetapi materinya makin tersebar.',
+        'Menegur pribadi saja: padahal sudah ada yang ikut setuju.',
+        'Menghapus video dan pengirimnya: tampak tegas, tetapi buktinya hilang.',
+      ],
+      Penutup: ['Saran sekitar 40 detik per soal. Latihan berikutnya: Latihan 10 soal Anti Radikalisme di halaman ini.'],
+    },
+  },
 ];
 
 /** The video of a question type, if it has one. */

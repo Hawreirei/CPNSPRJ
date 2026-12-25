@@ -53,7 +53,7 @@ test('a question type with a video: poster first and nothing downloaded, then ch
   await expect(page.getByRole('region', { name: 'Video pembahasan' }).getByRole('button', { name: /^Putar video Strategi umum, / })).toBeVisible();
 });
 
-test('Pola Jawaban: a topic with a video shows it under the scoring, with its own chapters; one without has no card', async ({ page }) => {
+test('Pola Jawaban: each topic shows its own video under the scoring, with its own chapters and script', async ({ page }) => {
   const asked = await fakeVideo(page);
   await page.goto('#/pola?topik=Nasionalisme');
   const card = page.getByRole('region', { name: 'Video pembahasan' });
@@ -90,12 +90,16 @@ test('Pola Jawaban: a topic with a video shows it under the scoring, with its ow
   await expect(card.getByText('Nilai 5: opsi C.')).toBeVisible();
   expect(asked).toEqual([]);
 
+  // The last topic of the grid has its own video too: every Pola Jawaban topic now does.
   await page
-    .getByRole('link', { name: /Sosial Budaya$/ })
+    .getByRole('link', { name: /Anti Radikalisme$/ })
     .first()
     .click();
-  await expect(page.getByRole('heading', { name: /Sosial Budaya$/, level: 2 })).toBeVisible();
-  await expect(page.getByRole('region', { name: 'Video pembahasan' })).toHaveCount(0);
+  await expect(page.getByRole('heading', { name: /Anti Radikalisme$/, level: 2 })).toBeVisible();
+  await expect(card.locator('video')).toHaveAttribute('poster', /video\/tkp-anti-radikalisme\.jpg$/);
+  await card.getByText('Baca naskah').click();
+  await expect(card.getByText('Nilai 5: opsi E.')).toBeVisible();
+  expect(asked).toEqual([]);
 });
 
 test('offline, the video says it needs a connection and the script stays; back online, it plays', async ({ page, context }) => {

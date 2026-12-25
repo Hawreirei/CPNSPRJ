@@ -96,10 +96,9 @@ export default function Help() {
           </li>
           <li>
             <b>Video pembahasan</b>: setiap tipe soal TIU di Tips &amp; Trik TIU punya video di atas "Kenali", dan Strategi umum punya videonya sendiri. Di Pola Jawaban TWK &amp;
-            TKP, kelima topik TWK dan tiga topik TKP (Pelayanan Publik, Profesionalisme, Jejaring Kerja) sudah punya video, dan topik TKP lainnya menyusul. Videonya tanpa suara
-            narasi: semua penjelasan ditulis di layar, jadi bisa ditonton tanpa suara. Video baru diunduh saat Anda menekan putar, dan ukurannya tertulis di kartu. Klik bab untuk
-            melompat, ubah kecepatan, atau buka "Baca naskah" bila video tidak bisa diputar. Di HP, tekan <b>Layar penuh</b> lalu miringkan HP supaya video memenuhi layar. Video
-            butuh koneksi internet.
+            TKP, setiap topik juga punya video. Videonya tanpa suara narasi: semua penjelasan ditulis di layar, jadi bisa ditonton tanpa suara. Video baru diunduh saat Anda menekan
+            putar, dan ukurannya tertulis di kartu. Klik bab untuk melompat, ubah kecepatan, atau buka "Baca naskah" bila video tidak bisa diputar. Di HP, tekan <b>Layar penuh</b>{' '}
+            lalu miringkan HP supaya video memenuhi layar. Video butuh koneksi internet.
           </li>
           <li>
             <b>Pola Jawaban TWK &amp; TKP</b>: untuk setiap bentuk soal di kisi-kisi, ciri jawaban terbaik, jebakan yang sering muncul, dan satu contoh. Jawaban contoh TWK dan
