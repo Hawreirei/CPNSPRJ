@@ -2,6 +2,17 @@
 
 Perubahan yang terasa bagi pengguna, per versi. Berkas ini dibuat dari `src/data/changelog.ts` dengan `npm run changelog`; jangan diedit langsung.
 
+## 1.39.0 (2026-12-24)
+
+- Video pembahasan di Tips & Trik TIU untuk ke-16 tipe soal TIU dan Strategi umum (masing-masing paling lama 2 menit). Videonya tanpa suara narasi: cara mengenali soal, urutan kerja, contoh soal, trik lain, dan jebakannya ditulis langsung di layar, jadi bisa ditonton tanpa suara.
+- Tips & Trik Pasangan Bernilai Sama punya trik baru, akar digit: cara mencoret opsi saat angka satuannya sama semua, misalnya berakhiran 0 semua.
+- Pola Jawaban TWK punya video pembahasan untuk kelima topiknya: ciri jawaban terbaik, contoh soal dibahas opsi demi opsi, dan jebakannya.
+- Pola Jawaban TKP punya video pembahasan untuk keenam topiknya, dari Pelayanan Publik sampai Anti Radikalisme: setiap pilihan contoh soal diberi nilai 1 sampai 5 beserta alasannya, termasuk mengapa pilihan yang tampak baik bernilai lebih rendah.
+- Contoh soal Pola Jawaban TWK dan TKP ditulis ulang agar lebih HOTS: soalnya memuat detail yang menentukan jawaban, dan kelima pilihan sama panjang serta sama-sama masuk akal, jadi jawaban tidak bisa ditebak dari pilihan yang paling panjang. Kelima videonya ikut diperbarui.
+- Video baru diunduh saat Anda menekan putar, dan ukurannya tertulis di kartu. Klik bab untuk melompat ke bagian yang dibutuhkan, ubah kecepatan, atau buka "Baca naskah" bila video tidak bisa diputar.
+- Di HP, tekan "Layar penuh" lalu miringkan HP supaya video memenuhi layar.
+- Tryout Perdana 2 (Edisi 8) dan Tryout Premium 5, 9, 13, serta 14 diperbarui: pilihan jawaban TKP ditulis ulang agar sama panjang, jadi memilih yang paling panjang tidak lagi menaikkan nilai. Akun yang sudah punya set itu mendapat soal edisi baru di set yang sama, dan riwayat ujiannya tetap ada.
+
 ## 1.38.0 (2026-12-24)
 
 - Sepuluh jenis soal gambar baru yang lebih eksploratif untuk analogi, deret, dan matriks: helai rambut melengkung yang diputar, bulu, spiral, pusaran, cincin bercelah seperti labirin, gelombang, gumpalan berserat, ranting, dan mata.

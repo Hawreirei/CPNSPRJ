@@ -10,9 +10,9 @@ test('Pola Jawaban TWK & TKP: one topic at a time, the answer and the TKP scores
   const hoaks = page.getByRole('article', { name: 'Hoaks dan isu SARA di media sosial' });
   await expect(hoaks).toContainText('Ciri jawaban terbaik');
   await expect(hoaks).toContainText('Jebakan');
-  await expect(hoaks).not.toContainText('Jawaban: C.');
+  await expect(hoaks).not.toContainText('Jawaban: D.');
   await hoaks.getByRole('button', { name: /^Lihat jawaban/ }).click();
-  await expect(hoaks).toContainText('Jawaban: C.');
+  await expect(hoaks).toContainText('Jawaban: D.');
 
   // TKP: every option scored 1 to 5, hidden at first.
   await page
@@ -20,7 +20,8 @@ test('Pola Jawaban TWK & TKP: one topic at a time, the answer and the TKP scores
     .first()
     .click();
   await expect(page).toHaveURL(/#\/pola\?topik=Anti%20Radikalisme$/);
-  await expect(page.getByText(/tidak ada yang bernilai 0/)).toBeVisible();
+  // The scoring under the topic's heading (the video's script says it too, in its own words).
+  await expect(page.getByText(/^Setiap pilihan bernilai 1 sampai 5 dan tidak ada yang bernilai 0/)).toBeVisible();
   const paham = page.getByRole('article', { name: 'Paham radikal di lingkungan kerja' });
   await expect(paham).not.toContainText('nilai 5');
   await paham.getByRole('button', { name: /^Lihat jawaban/ }).click();

@@ -7,7 +7,9 @@ import { FigureOptions } from '../components/FigureOptions';
 import { Explanation } from '../components/QuestionCard';
 import { RichText } from '../components/RichText';
 import { PageHeader } from '../components/ui';
+import { VideoCard } from '../components/VideoCard';
 import { STRATEGI_TIU, TRIK_TIU } from '../data/trikTiu';
+import { videoFor } from '../data/videoMateri';
 import { db, useSettings } from '../db';
 import { TOPIC_WEIGHTS } from '../domain/blueprint';
 import { maxPerQuestion } from '../domain/examPackage';
@@ -128,6 +130,7 @@ function Strategi({ s }: { s: Settings }) {
   const scale = Math.max(total, used);
   const min = (sec: number) => Math.round(sec / 60);
   const tempos: Tempo[] = ['kilat', 'sedang', 'berat'];
+  const strategiVideo = videoFor('TIU', STRATEGI);
   return (
     <section aria-labelledby="trik-topik" className="min-w-0 space-y-7">
       <div className="border-b-2 border-navy pb-3 dark:border-slate-300">
@@ -136,6 +139,8 @@ function Strategi({ s }: { s: Settings }) {
         </h2>
         <p className="muted mt-1 text-sm">Pembagian waktu, urutan mengerjakan, dan lima jurus yang berlaku di semua tipe soal TIU.</p>
       </div>
+
+      {strategiVideo && <VideoCard v={strategiVideo} />}
 
       <div>
         <h3 className="text-base font-bold">Pembagian waktu {s.durationMinutes} menit</h3>
@@ -368,6 +373,7 @@ function Topik({ t }: { t: TrikTopik }) {
   const nav = useNavigate();
   const [busy, setBusy] = useState(false);
   const tempo = TEMPO[t.topic];
+  const video = videoFor('TIU', t.topic);
 
   async function practise() {
     setBusy(true);
@@ -416,6 +422,12 @@ function Topik({ t }: { t: TrikTopik }) {
           </button>
         </div>
       </div>
+
+      {video && (
+        <div className="mt-4">
+          <VideoCard v={video} />
+        </div>
+      )}
 
       <div className="mt-4 grid gap-3 md:grid-cols-2">
         <div className="rounded-xl bg-slate-50 px-4 py-3 dark:bg-slate-800/60">

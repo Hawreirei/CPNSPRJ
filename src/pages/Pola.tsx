@@ -1,9 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
-import { POLA_JAWABAN, POLA_SCORING, POLA_TOPICS, polaPath, type PolaEntry, type PolaSubtest } from '../data/polaJawaban';
+import { POLA_JAWABAN, POLA_SCORING, POLA_TOPICS, type PolaEntry, type PolaSubtest } from '../data/polaJawaban';
+import { polaPath } from '../domain/pola';
 import { startGeneration } from '../engine/generator';
 import { createRemedialSet } from '../engine/sets';
 import { PageHeader } from '../components/ui';
+import { VideoCard } from '../components/VideoCard';
+import { videoFor } from '../data/videoMateri';
 
 /** Questions in the practice set a topic offers. */
 const PRACTICE_SIZE = 10;
@@ -103,6 +106,7 @@ export default function Pola() {
   }, [topic]);
 
   const entries = POLA_JAWABAN.filter((e) => e.topic === topic && e.subtest === subtest);
+  const video = videoFor(subtest, topic);
 
   async function practise() {
     setBusy(true);
@@ -172,6 +176,11 @@ export default function Pola() {
             </div>
           </div>
           <p className="mt-3 text-sm text-slate-600 dark:text-slate-400">{POLA_SCORING[subtest]}</p>
+          {video && (
+            <div className="mt-4">
+              <VideoCard v={video} />
+            </div>
+          )}
           {entries.map((e) => (
             <Entry key={e.id} e={e} />
           ))}

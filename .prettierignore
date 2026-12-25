@@ -4,5 +4,8 @@ package-lock.json
 src/data/uud1945.json
 # The starter SKD sets, built by scripts/starter/build.ts and loaded into Supabase.
 scripts/starter/out/
+# Video Pembahasan film sources: the Sketchnote engine is copied from the film library as it is, and
+# glyphs.json / fonts are generated (tools/skeleton.py).
+video/
 # Prose is wrapped by hand.
 *.md

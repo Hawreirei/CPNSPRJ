@@ -96,7 +96,23 @@ Uji coba: beli produk termurah dengan akun Google lain (atau beri kupon 100% di 
 - **Memberi akses manual** (misalnya untuk penguji): SQL Editor →
   `update profiles set plan = 'lifetime' where email = '…';`
 - **Paket soal trial**: sumbernya `scripts/starter/set{1,2}-{twk,tiu,tkp}.json`. Setelah diubah, bangun ulang dan periksa dengan
-  `npx vitest run --config scripts/starter/vitest.config.ts`, yang menulis `scripts/starter/out/skd-starter-{1,2}.cpnsbundle.json`, lalu perbarui baris `skd-trial-1` dan `skd-trial-2` di tabel `bundles` (kolom `data`). Pembangunan gagal bila ada soal "perlu dicek", termasuk jawaban yang jauh lebih panjang dari pilihan lain, atau bila opsi TKP terbaik menjadi yang terpanjang di lebih dari seperempat soal. Paket dengan `access = 'paid'` hanya terlihat oleh pelanggan. Setiap edisi paket dimuat sekali per akun. Edisinya dikenali dari `exportedAt` set pertama, jadi baris yang diperbarui dengan hasil build baru menjadi edisi baru: akun yang sudah punya edisi lama mendapat soal edisi baru di set yang sama, dan nama setnya ikut berganti. Salinan edisi lama di akun itu digabung ke set tersebut, dan riwayat ujiannya ikut pindah. Set dikenali dari namanya tanpa "(Edisi N)", jadi set yang diganti namanya oleh pengguna tidak disentuh. Naikkan `EDITION` (atau `PREMIUM_EDITION`) di `scripts/starter/build.ts` setiap kali soalnya diubah, agar nama set menunjukkan edisinya.
+  `npx vitest run --config scripts/starter/vitest.config.ts`, yang menulis `scripts/starter/out/skd-starter-{1,2}.cpnsbundle.json`, lalu perbarui baris `skd-trial-1` dan `skd-trial-2` di tabel `bundles` (kolom `data`). Pembangunan gagal bila ada soal "perlu dicek", termasuk jawaban yang jauh lebih panjang dari pilihan lain, atau bila opsi TKP terbaik menjadi yang terpanjang di lebih dari seperempat soal. Paket dengan `access = 'paid'` hanya terlihat oleh pelanggan. Setiap edisi paket dimuat sekali per akun. Edisinya dikenali dari `exportedAt` set pertama, jadi baris yang diperbarui dengan hasil build baru menjadi edisi baru: akun yang sudah punya edisi lama mendapat soal edisi baru di set yang sama, dan nama setnya ikut berganti. Salinan edisi lama di akun itu digabung ke set tersebut, dan riwayat ujiannya ikut pindah. Set dikenali dari namanya tanpa "(Edisi N)", jadi set yang diganti namanya oleh pengguna tidak disentuh. Naikkan nomor edisi set itu di `EDITION` (`scripts/starter/build.ts`) setiap kali soalnya diubah, agar nama set menunjukkan edisinya.
+
+## Mengunggah video pembahasan
+
+Setelah video baru dirender dan dicatat (`node scripts/video/manifest.mjs …`), unggah semua berkas yang belum ada di bucket dengan satu perintah:
+
+```sh
+SUPABASE_SECRET_KEY=sb_secret_… node scripts/video/upload.mjs              # semua yang belum ada
+SUPABASE_SECRET_KEY=sb_secret_… node scripts/video/upload.mjs tkp-tik      # hanya video ini
+node scripts/video/upload.mjs --dry-run                                    # lihat daftarnya saja
+```
+
+- **Kuncinya:** Dashboard Supabase → proyek ini → **Project Settings → API Keys → Secret keys** (diawali `sb_secret_`; bila belum ada, buat dengan **Add new secret key**). Kunci lama `service_role` juga bisa. Jangan simpan kunci ini di repo atau di build aplikasi.
+- **Bucketnya** mengikuti `access` di `src/data/videoMateri.ts`: video gratis ke `video`, video premium ke `video-premium`. Berkasnya `video/<slug>/<slug>-app.mp4`, dan namanya di bucket diambil dari `src/data/videoRender.json` (misalnya `tkp-tik.v1.mp4`).
+- **Berkas lama tidak ditimpa.** Video yang diubah mendapat nomor versi baru dari `manifest.mjs` (`….v2.mp4`). Skrip lalu mengunggah nama baru itu. Karena namanya berbeda, pengguna langsung mendapat video baru walaupun berkas lama masih tersimpan di cache browser. Versi lama boleh dihapus dari bucket setelah build baru terpasang.
+- **Pemeriksaan:** di akhir, skrip mencocokkan isi bucket dengan semua video di `videoRender.json`, termasuk ukurannya, dan gagal bila ada yang hilang.
+- **Tanpa terminal:** Dashboard → **Storage** → bucket `video` → **Upload file**, lalu beri nama persis seperti kolom `file` di `videoRender.json`.
 
 ## Yang belum ada
 

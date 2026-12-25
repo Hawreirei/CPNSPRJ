@@ -231,7 +231,7 @@ export const TRIK_TIU: TrikTopik[] = [
       teks: 'Opsi berupa dua bentuk yang dihubungkan "=" atau "dan"; ditanya pasangan mana yang bernilai sama. Jangan hitung hasil kali penuh dulu.',
       frasa: ['pasangan yang bernilai sama', 'a × b = c × d', 'a ÷ b = c ÷ d', '0,475 + 1/8 dan …'],
     },
-    urutan: ['Cek angka satuan, coret yang beda', 'Faktor prima yang hanya ada di satu sisi', 'Banding silang', 'Hitung penuh bila sisa dua'],
+    urutan: ['Cek angka satuan, lalu akar digit; coret yang beda', 'Faktor prima yang hanya ada di satu sisi', 'Banding silang', 'Hitung penuh bila sisa dua'],
     trik: [
       {
         id: 'pbs-satuan',
@@ -244,6 +244,19 @@ export const TRIK_TIU: TrikTopik[] = [
           { expression: 'mod(36 * 25, 10)', answer: 0 },
           { expression: 'mod(42 * 15, 10)', answer: 0 },
           { expression: 'mod(18 * 36, 10)', answer: 8 },
+        ],
+      },
+      {
+        id: 'pbs-akar-digit',
+        title: 'Akar digit bila angka satuannya sama',
+        inti: 'Jumlahkan angka-angka sebuah bilangan sampai tinggal satu angka: itu akar digitnya, sama dengan sisa bagi 9 (sisa 0 ditulis 9). Akar digit hasil kali sama dengan akar digit dari perkalian akar digit faktor-faktornya. Bila akar digit kedua ruas berbeda, pasangan itu pasti tidak sama. Akar digit yang sama belum membuktikan sama, dan semua kelipatan 9 berakar digit 9.',
+        biasa: { langkah: 'Semua opsi berakhiran 0, jadi angka satuan tidak mencoret apa pun, lalu kelima pasangan dihitung penuh.', detik: 60 },
+        cepat: { langkah: '36 × 15 = 24 × 25: akar digit **9** dan **6**, coret. 48 × 25 = 40 × 30: akar digit **3** dan **3**, sisa.', detik: 15 },
+        check: [
+          { expression: 'mod(36 * 15, 9)', answer: 0 },
+          { expression: 'mod(24 * 25, 9)', answer: 6 },
+          { expression: 'mod(48 * 25, 9)', answer: 3 },
+          { expression: 'mod(40 * 30, 9)', answer: 3 },
         ],
       },
       {
@@ -278,14 +291,18 @@ export const TRIK_TIU: TrikTopik[] = [
         ],
       },
     ],
-    jebakan: ['Pengecoh yang hanya beda satu faktor prima: angka satuannya bisa sama.', 'Menyamakan 30% + 7/25 dengan 0,6: ubah ke desimal dulu, hasilnya 0,58.'],
+    jebakan: [
+      'Pengecoh yang hanya beda satu faktor prima: angka satuannya bisa sama.',
+      'Akar digit yang sama belum membuktikan sama: akar digit hanya bisa mencoret, dan semua kelipatan 9 berakar digit 9.',
+      'Menyamakan 30% + 7/25 dengan 0,6: ubah ke desimal dulu, hasilnya 0,58.',
+    ],
     coba: {
       difficulty: 'sedang',
       stem: 'Sebuah aula menyusun 26 baris kursi, masing-masing 36 kursi.\n\nPasangan yang bernilai sama adalah …',
       options: ['28 × 45 = 35 × 34', '32 × 27 = 36 × 25', '26 × 36 = 24 × 39', '42 × 15 = 18 × 36', '22 × 35 = 14 × 56'],
       answer: 'C',
       explanation:
-        'Jawaban: C. Angka satuan dulu (Trik 1): B (4 dan 0), D (0 dan 8), dan E (0 dan 4) gugur. Faktor prima (Trik 2): di A, 34 = 2 × 17 dan 17 tidak ada di ruas kiri, jadi gugur. Di C, kedua ruas sama-sama 2³ · 3² · 13 = 936.',
+        'Jawaban: C. Angka satuan dulu (Trik 1): B (4 dan 0), D (0 dan 8), dan E (0 dan 4) gugur. A berakhiran 0 dan 0, tetapi akar digitnya 9 dan 2 (Trik 2), jadi gugur. Faktor prima juga mencoretnya (Trik 3): 34 = 2 × 17 dan 17 tidak ada di ruas kiri. Di C, kedua ruas sama-sama 2³ · 3² · 13 = 936.',
     },
   },
   {
@@ -324,6 +341,12 @@ export const TRIK_TIU: TrikTopik[] = [
         id: 'npm-arah',
         title: 'Bulatkan berlawanan arah',
         inti: 'Bila dua bilangan perlu dibulatkan, bulatkan satu ke atas dan satu ke bawah supaya galatnya saling menutup. Membulatkan keduanya ke atas bisa meleset satu opsi.',
+        cepat: { langkah: '47 × 53 ≈ 50 × 50 = **2.500**, tepatnya 2.491. Keduanya ke atas, 50 × 60 = 3.000: meleset jauh.', detik: 5 },
+        check: [
+          { expression: '47 * 53', answer: 2491 },
+          { expression: '50 * 50', answer: 2500 },
+          { expression: '50 * 60', answer: 3000 },
+        ],
       },
     ],
     jebakan: ['Membulatkan semua bilangan ke atas sehingga meleset satu opsi.', 'Menghitung tepat sampai desimal: tidak perlu, opsinya kelipatan 100.'],
@@ -604,6 +627,15 @@ export const TRIK_TIU: TrikTopik[] = [
         id: 'kran-gantian',
         title: 'Bergantian: hitung per siklus',
         inti: 'Satu siklus = giliran semua pihak sekali. Hitung bagian per siklus, kurangi sampai sisa kurang dari satu siklus, lalu selesaikan sisanya.',
+        cepat: {
+          langkah:
+            'A 4 jam dan B 6 jam, bergantian per jam mulai A. KPK 12: A 3 dan B 2 bagian per jam, satu siklus 2 jam berisi 5 bagian. Dua siklus: 10 bagian dalam 4 jam, sisa 2 bagian dikerjakan A dalam 2/3 jam. Total **4 jam 40 menit**.',
+          detik: 25,
+        },
+        check: [
+          { expression: '2 * (3 + 2)', answer: 10 },
+          { expression: '(2 * 2 + (12 - 2 * (3 + 2)) / 3) * 60', answer: 280 },
+        ],
       },
     ],
     jebakan: ['Merata-ratakan waktu (6 dan 3 jam menjadi 4,5 jam).', 'Menjumlahkan laju saluran buang, bukan mengurangkannya.'],

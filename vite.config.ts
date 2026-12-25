@@ -8,6 +8,7 @@ import pkg from './package.json' with { type: 'json' };
 // Cloudflare Web Analytics on skorin.pages.dev: Cloudflare Pages adds this beacon script to the page itself
 // (Pages project → Metrics → Web Analytics). It reports with fetch, which connect-src https: covers.
 const CF_BEACON_ORIGIN = 'https://static.cloudflareinsights.com';
+const VIDEO_ORIGIN = 'https://aehnismvyxgihmsftane.supabase.co';
 
 // Strict CSP only for the production build (dev server needs inline scripts for HMR).
 const csp = [
@@ -15,6 +16,8 @@ const csp = [
   `script-src 'self' 'wasm-unsafe-eval' ${CF_BEACON_ORIGIN}`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:",
+  // Video Pembahasan (#177): the MP4s are in Supabase Storage (src/domain/video.ts, VIDEO_ORIGIN).
+  `media-src 'self' ${VIDEO_ORIGIN}`,
   "font-src 'self' data:",
   // https: is needed for user-supplied OpenAI-compatible endpoints.
   "connect-src 'self' https:",
@@ -116,6 +119,9 @@ export default defineConfig({
         codeSplitting: {
           groups: [
             { name: 'shared', tags: ['$initial'] },
+            // The video card and its data (the script of every video, ±90 KB) are shared by Tips & Trik and Pola
+            // Jawaban only: in 'pages' they would be downloaded by the exam and practice pages too.
+            { name: 'video', test: /[\\/]src[\\/](data[\\/]video(Materi\.ts|Render\.json)|domain[\\/]video\.ts|components[\\/]VideoCard\.tsx)$/ },
             { name: 'pages', test: /[\\/]src[\\/]/, minShareCount: 2 },
           ],
         },
