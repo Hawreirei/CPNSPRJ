@@ -823,5 +823,104 @@
     ],
     "dataHash": "d1fc8377",
     "renderedAt": "2026-12-25"
+  },
+  "tkp-sosial-budaya": {
+    "file": "tkp-sosial-budaya.v1.mp4",
+    "durationSec": 114.5,
+    "bytes": 12025307,
+    "chapters": [
+      {
+        "at": 0,
+        "label": "Hook"
+      },
+      {
+        "at": 29.8,
+        "label": "Kenali"
+      },
+      {
+        "at": 41.6,
+        "label": "Ciri jawaban"
+      },
+      {
+        "at": 67,
+        "label": "Bentuk lain"
+      },
+      {
+        "at": 94.8,
+        "label": "Jebakan"
+      },
+      {
+        "at": 103.5,
+        "label": "Penutup"
+      }
+    ],
+    "dataHash": "66b48066",
+    "renderedAt": "2026-12-25"
+  },
+  "tkp-tik": {
+    "file": "tkp-tik.v1.mp4",
+    "durationSec": 115,
+    "bytes": 12094277,
+    "chapters": [
+      {
+        "at": 0,
+        "label": "Hook"
+      },
+      {
+        "at": 30.2,
+        "label": "Kenali"
+      },
+      {
+        "at": 42,
+        "label": "Ciri jawaban"
+      },
+      {
+        "at": 67.5,
+        "label": "Bentuk lain"
+      },
+      {
+        "at": 94.4,
+        "label": "Jebakan"
+      },
+      {
+        "at": 103.5,
+        "label": "Penutup"
+      }
+    ],
+    "dataHash": "7e613403",
+    "renderedAt": "2026-12-25"
+  },
+  "tkp-anti-radikalisme": {
+    "file": "tkp-anti-radikalisme.v1.mp4",
+    "durationSec": 113,
+    "bytes": 11769942,
+    "chapters": [
+      {
+        "at": 0,
+        "label": "Hook"
+      },
+      {
+        "at": 29.7,
+        "label": "Kenali"
+      },
+      {
+        "at": 41.5,
+        "label": "Ciri jawaban"
+      },
+      {
+        "at": 66.7,
+        "label": "Bentuk lain"
+      },
+      {
+        "at": 93,
+        "label": "Jebakan"
+      },
+      {
+        "at": 101.7,
+        "label": "Penutup"
+      }
+    ],
+    "dataHash": "2eefb70f",
+    "renderedAt": "2026-12-25"
   }
 }

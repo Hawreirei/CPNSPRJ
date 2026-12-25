@@ -1112,7 +1112,7 @@ export const VIDEO_MATERI: VideoMateri[] = [
       ],
       'Bentuk lain': [
         'Konten provokatif dan ajakan kekerasan. Ciri jawaban terbaik: jangan sebarkan, simpan buktinya; baca detailnya, ada waktu dan tempat berarti rencana; laporkan ke pihak yang tepat.',
-        'Gambar: sebuah video ajakan, lalu dua cabang. Ada tanggal dan lokasi: rencana kekerasan, lapor ke polisi, dicentang. Konten saja: lapor ke kanal aduan konten, dicentang. Baca detailnya, lalu lapor ke pihak yang tepat.',
+        'Gambar: sebuah video ajakan, lalu dua cabang. Ada tanggal dan lokasi: rencana kekerasan, lapor ke polisi, dicentang. Konten saja: lapor ke kanal aduan konten, dicentang. Baca detailnya, lapor ke pihak yang tepat.',
         'Contoh: video ajakan mengangkat senjata melawan pemerintah, lengkap dengan tanggal dan lokasi pertemuan pendukungnya. A nilai 5: video, tanggal, dan lokasi disimpan, lapor ke polisi. B nilai 3: mengingatkan grup, rencananya tetap berjalan. C nilai 2: dihapus admin, bukti untuk aparat hilang. D nilai 1: diteruskan ke grup keluarga, ikut menyebarkan. E nilai 4: kanal aduan konten, videonya turun, rencananya tidak.',
         'Nilai 5: opsi A.',
       ],

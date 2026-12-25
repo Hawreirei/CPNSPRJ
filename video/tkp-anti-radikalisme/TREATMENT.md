@@ -19,7 +19,7 @@ Content comes from `src/data/polaJawaban.ts`, topic Anti Radikalisme: `ar-paham`
 | Kenali | 1 KENALI | the question's phrases ("Tindakan Anda …", "Sikap Anda …"), the two forms of question in the grid, the five scores in squares |
 | Ciri jawaban | 2 CIRI JAWABAN TERBAIK | score 5 = firm but polite, then the official channel; the three steps (a polite rebuke, keep the evidence, report by procedure); "tegur, simpan bukti, laporkan" (boxed) |
 | Ciri jawaban | 3 CONTOH: SOAL TADI | the deciding detail (some members have started to agree), A–E each with its score and reason; "nilai 5: opsi E" (boxed) |
-| Bentuk lain | 4 BENTUK LAIN: AJAKAN KEKERASAN | the three `ciri`; a video with a play mark, forking on its details: with a date and a place it is a plan, report to the police (ticked); content alone goes to the content complaints channel (ticked); "baca detailnya, lalu lapor ke pihak yang tepat" |
+| Bentuk lain | 4 BENTUK LAIN: AJAKAN KEKERASAN | the three `ciri`; a video with a play mark, forking on its details: with a date and a place it is a plan, report to the police (ticked); content alone goes to the content complaints channel (ticked); "baca detailnya, lapor ke pihak yang tepat" |
 | Bentuk lain | 5 CONTOH: VIDEO DI GRUP ALUMNI | the example in two lines, A–E with scores and reasons; "nilai 5: opsi A" (boxed) |
 | Jebakan | 6 JEBAKAN | arguing back in the group, a private rebuke only, deleting the video and its sender |
 | Penutup | 6 | ±40 detik per soal · Latihan 10 soal Anti Radikalisme; pull back to the whole page |

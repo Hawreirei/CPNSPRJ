@@ -658,8 +658,8 @@ function buildPage() {
   Wr('konten saja', bx, yb, 28, { f: 'KB', read: 0.1 });
   Wr('lapor ke kanal aduan konten', bx, yb + 38, 26, { f: 'PH', read: 0.3 });
   t = check(bx + tw('lapor ke kanal aduan konten', 26, 'PH') + 30, yb + 28, t, 0.8) + 0.06;
-  const sm = 'baca detailnya, lalu lapor ke pihak yang tepat', smx = p.x + 520 - tw(sm, 30, 'KB') / 2;
-  swash(smx + tw('baca detailnya, lalu lapor ke ', 30, 'KB') + 16, smx + tw(sm, 30, 'KB'), p.y + 594, 26, t); t += 0.2;
+  const sm = 'baca detailnya, lapor ke pihak yang tepat', smx = p.x + 520 - tw(sm, 30, 'KB') / 2;
+  swash(smx + tw('baca detailnya, lapor ke ', 30, 'KB') + 16, smx + tw(sm, 30, 'KB'), p.y + 594, 26, t); t += 0.2;
   Wr(sm, p.x + 520, p.y + 604, 30, { f: 'KB', align: 'center', read: 0.5 });
   cue('note10', t);
   key(t, p.x + 520, p.y + 320, 1.56); t += 2.4;
