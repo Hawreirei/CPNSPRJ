@@ -2,6 +2,8 @@
 
 Teks produk Lynk.id untuk aplikasi versi 1.29.0: akun, trial 2 hari, AI sudah termasuk, 21 set Tryout SKD untuk pelanggan, dan pembayaran lewat Lynk.id.
 
+Promo Tahun Baru 50% (28 Desember 2026 sampai 3 Januari 2027): lihat [promo-tahun-baru/README.md](promo-tahun-baru/README.md).
+
 Paket aktif otomatis lewat webhook `lynk-webhook` untuk akun dengan email yang diisi saat checkout (lihat [docs/saas-setup.md](saas-setup.md#4-produk-dan-webhook-lynkid)). Judul produk bulanan harus memuat `Langganan 1 Bulan` (kolom `plans.lynk_title`); akses selamanya dikenali dari harganya. Bila akses tidak aktif, lihat [Bila akses tidak aktif otomatis](#bila-akses-tidak-aktif-otomatis).
 
 ---
