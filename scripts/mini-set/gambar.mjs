@@ -1,4 +1,4 @@
-// Draws the two 1080 x 1080 product pictures for Lynk.id (docs/jual-di-lynk.md) from the printed PDF.
+// Draws the two 1024 x 1024 (the largest Lynk.id takes) product pictures for Lynk.id (docs/jual-di-lynk.md) from the printed PDF.
 // Needs pdftoppm (poppler) for the page previews. Run after cetak.mjs: node scripts/mini-set/gambar.mjs
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, readFileSync } from 'node:fs';
@@ -56,7 +56,7 @@ img{position:absolute;width:560px;border-radius:14px;border:2px solid #DCE6FA;ba
 
 const browser = await chromium.launch(process.env.CHROMIUM ? { executablePath: process.env.CHROMIUM } : {});
 try {
-  const page = await browser.newPage({ viewport: { width: 1080, height: 1080 } });
+  const page = await browser.newPage({ viewport: { width: 1080, height: 1080 }, deviceScaleFactor: 1024 / 1080 });
   for (const [nama, html] of [
     ['lynk-1-sampul', sampul],
     ['lynk-2-isi', isi()],
