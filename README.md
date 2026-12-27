@@ -219,5 +219,6 @@ src/
 scripts/
   extract-uud.mjs    teks PDF UUD 1945 (pdftotext) → src/data/uud1945.json
   check-bundle.mjs   pemeriksaan ukuran bundle awal
+  mini-set/          Mini SKD cetak 30 soal: soal.ts → build.ts (periksa) → cetak.mjs → docs/mini-set-skd/Mini-SKD-SKORIN.pdf
 docs/                paket ujian, impor foto/PDF, Kartu Hafalan & Kamus, proposal pengembangan
 ```
