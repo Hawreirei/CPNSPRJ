@@ -251,41 +251,47 @@
   {
     "t": "UUD 1945",
     "d": "sulit",
-    "q": "Menurut UUD NRI Tahun 1945, hubungan Presiden dengan DPR yang tepat adalah ….",
+    "q": "Tiga rancangan undang-undang yang diajukan Presiden berturut-turut tidak disetujui DPR. Seorang pengamat menyarankan Presiden membubarkan DPR dan mempercepat pemilu, seperti yang lazim di negara parlementer. Saran itu tidak dapat dijalankan di Indonesia karena ….",
     "o": [
-      "Presiden dapat membubarkan DPR bila terjadi kebuntuan politik",
-      "Presiden tidak dapat membekukan dan/atau membubarkan DPR",
-      "Presiden dapat membekukan DPR dengan persetujuan MPR",
-      "Presiden bertanggung jawab kepada DPR atas jalannya pemerintahan",
-      "Presiden dapat membubarkan DPR atas usul Mahkamah Konstitusi"
+      "pembubaran DPR harus lebih dahulu disetujui oleh MPR",
+      "kedudukan DPR tidak bergantung pada Presiden dan tidak dapat dibubarkannya",
+      "pembubaran DPR hanya dapat diputus oleh Mahkamah Konstitusi",
+      "Presiden bertanggung jawab kepada DPR atas setiap kebijakan yang diambilnya",
+      "percepatan pemilu hanya dapat diusulkan oleh DPD bersama partai politik"
     ],
     "a": "B",
-    "e": "Pasal 7C menyatakan Presiden tidak dapat membekukan dan/atau membubarkan DPR. Dalam sistem presidensial, Presiden juga tidak bertanggung jawab kepada DPR.",
+    "e": "UUD NRI Tahun 1945 menganut sistem presidensial: Presiden dan DPR sama-sama dipilih rakyat, dan Presiden tidak dapat membekukan dan/atau membubarkan DPR. Tidak ada jalur persetujuan MPR atau putusan Mahkamah Konstitusi yang membuka kemungkinan itu. Pertanggungjawaban pemerintah kepada parlemen adalah ciri sistem parlementer.",
     "r": "UUD NRI Tahun 1945, Pasal 7C"
   },
   {
     "t": "UUD 1945",
     "d": "sulit",
-    "q": "Menurut Pasal 18 ayat (4) UUD NRI Tahun 1945, gubernur, bupati, dan wali kota sebagai kepala pemerintah daerah dipilih secara ….",
-    "o": ["langsung oleh rakyat", "demokratis", "langsung, umum, bebas, dan rahasia", "oleh DPRD masing-masing daerah", "oleh Presiden atas usul DPRD"],
+    "q": "Dalam diskusi tentang pemilihan bupati, Rani menyatakan UUD NRI Tahun 1945 mengharuskan bupati dipilih langsung oleh rakyat. Bimo menyatakan bunyi pasalnya tidak menyebut cara langsung. Ditinjau dari bunyi Pasal 18 ayat (4), penilaian yang paling tepat adalah ….",
+    "o": [
+      "Rani benar, karena pasal itu menyebut bupati dipilih langsung oleh rakyat",
+      "Bimo benar, karena pasal itu menyebut bupati dipilih secara demokratis",
+      "Bimo benar, karena pasal itu menyerahkan pemilihan bupati kepada DPRD",
+      "Rani benar, karena pasal itu menyebut asas langsung, umum, bebas, dan rahasia",
+      "keduanya keliru, karena pasal itu menyebut bupati diangkat oleh gubernur"
+    ],
     "a": "B",
-    "e": "Pasal 18 ayat (4) hanya menyebut \"dipilih secara demokratis\". Pemilihan langsung oleh rakyat diatur dalam undang-undang, bukan dalam rumusan pasal itu.",
-    "r": "UUD NRI Tahun 1945, Pasal 18 ayat (4)"
+    "e": "Pasal 18 ayat (4) menyatakan gubernur, bupati, dan wali kota masing-masing sebagai kepala pemerintah daerah dipilih secara demokratis. Kata langsung tidak ada di pasal itu; pemilihan langsung oleh rakyat diatur dalam undang-undang. Asas langsung, umum, bebas, rahasia, jujur, dan adil disebut di pasal tentang pemilihan umum.",
+    "r": "UUD NRI Tahun 1945, Pasal 18 ayat (4) dan Pasal 22E ayat (1)"
   },
   {
     "t": "NKRI",
     "d": "sulit",
-    "q": "Menurut UU No. 23 Tahun 2014, sebelum ditetapkan sebagai daerah otonom baru, sebuah daerah hasil pemekaran terlebih dahulu ….",
+    "q": "Sebuah calon kabupaten hasil pemekaran baru dua tahun berstatus daerah persiapan. Tokoh setempat menuntut agar daerah itu segera ditetapkan sebagai kabupaten penuh karena warganya mendukung. Penilaian yang paling tepat adalah ….",
     "o": [
-      "langsung dipimpin kepala daerah hasil pemilihan",
-      "menjadi daerah persiapan selama tiga tahun",
-      "dikelola oleh kementerian selama lima tahun",
-      "menjadi daerah administratif di bawah gubernur",
-      "diuji kelayakannya oleh Mahkamah Konstitusi"
+      "tepat, karena dukungan warga merupakan syarat utama pembentukan daerah",
+      "kurang tepat, karena masa persiapan dan evaluasinya belum selesai",
+      "tepat, karena daerah persiapan sudah memiliki otonomi seperti daerah lain",
+      "kurang tepat, karena masa persiapan berlangsung selama sepuluh tahun",
+      "kurang tepat, karena pemekaran daerah diputuskan Mahkamah Konstitusi"
     ],
     "a": "B",
-    "e": "Pembentukan daerah melalui tahapan daerah persiapan selama tiga tahun, lalu dievaluasi sebelum ditetapkan sebagai daerah otonom baru.",
-    "r": "UU No. 23 Tahun 2014 tentang Pemerintahan Daerah, Pasal 33 dan 41"
+    "e": "Sebelum menjadi daerah baru, daerah hasil pemekaran menjalani masa persiapan selama tiga tahun dan dievaluasi. Bila memenuhi syarat, daerah itu dibentuk dengan undang-undang; bila tidak, dikembalikan ke daerah induk. Dukungan warga penting, tetapi tidak menggantikan tahap itu.",
+    "r": "UU No. 23 Tahun 2014 tentang Pemerintahan Daerah, Pasal 33, 39, dan 43"
   },
   {
     "t": "NKRI",
