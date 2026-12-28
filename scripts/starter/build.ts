@@ -30,10 +30,11 @@ const DIR = 'scripts/starter';
  * The edition of each set (1 when absent). Raise a set's number whenever its questions change.
  * Accounts that already have the set get the new edition's questions in the same set, renamed
  * (src/auth/starter.ts), so the name shows which edition a learner has and which one past attempts
- * were taken on. Sets 3–6 were rewritten as harder sets in edition 2; in the latest editions of 2, 5,
- * 9, 13 and 14 the TKP options were rewritten to be about as long as each other.
+ * were taken on. Sets 3–6 were rewritten as harder sets in edition 2; in edition 8 of set 2, 4 of 5, 3
+ * of 9 and 2 of 13 and 14 the TKP options were rewritten to be about as long as each other. In the
+ * latest editions of every set but 10, 19 and 21 the recall questions on UUD 1945 and NKRI became cases.
  */
-const EDITION: Partial<Record<SetNo, number>> = { 1: 7, 2: 8, 3: 3, 4: 3, 5: 4, 6: 3, 7: 2, 8: 2, 9: 3, 10: 2, 13: 2, 14: 2 };
+const EDITION: Partial<Record<SetNo, number>> = { 1: 8, 2: 9, 3: 4, 4: 4, 5: 5, 6: 4, 7: 3, 8: 3, 9: 4, 10: 2, 11: 2, 12: 2, 13: 3, 14: 3, 15: 2, 16: 2, 17: 2, 18: 2, 20: 2 };
 const SETS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21] as const;
 const TRIAL = 2;
 type SetNo = (typeof SETS)[number];

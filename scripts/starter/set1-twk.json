@@ -233,62 +233,62 @@
   {
     "t": "UUD 1945",
     "d": "sulit",
-    "q": "Menurut UUD NRI Tahun 1945, bila DPR tidak menyetujui peraturan pemerintah pengganti undang-undang (perppu) dalam persidangan berikutnya, perppu itu ….",
+    "q": "Presiden menetapkan perppu untuk mengatasi krisis pangan. Dalam persidangan berikutnya DPR menolaknya. Seorang pejabat berpendapat perppu itu tetap harus dicabut walaupun undang-undang penggantinya belum ada. Penilaian yang paling tepat terhadap pendapat itu adalah ….",
     "o": [
-      "tetap berlaku sampai masa jabatan Presiden berakhir",
-      "harus dicabut",
-      "diajukan ke Mahkamah Konstitusi untuk diuji",
-      "berubah menjadi peraturan pemerintah biasa",
-      "berlaku sampai DPR membentuk undang-undang pengganti"
+      "keliru, karena perppu berlaku sampai ada undang-undang pengganti",
+      "benar, karena perppu yang tidak disetujui DPR harus dicabut",
+      "keliru, karena kekosongan hukum termasuk kegentingan yang memaksa",
+      "benar, karena perppu gugur sendiri setelah berlaku selama satu tahun",
+      "keliru, karena perppu itu harus diuji dahulu oleh Mahkamah Konstitusi"
     ],
     "a": "B",
-    "e": "Perppu harus mendapat persetujuan DPR dalam persidangan berikutnya. Jika tidak mendapat persetujuan, perppu itu harus dicabut.",
+    "e": "Perppu memerlukan persetujuan DPR dalam persidangan berikutnya, dan bila tidak disetujui harus dicabut. Kekhawatiran akan kekosongan hukum tidak memperpanjang masa berlakunya. Kegentingan yang memaksa adalah syarat untuk menetapkan perppu, bukan alasan untuk mempertahankan perppu yang sudah ditolak.",
     "r": "UUD NRI Tahun 1945, Pasal 22 ayat (2) dan (3)"
   },
   {
     "t": "UUD 1945",
     "d": "sulit",
-    "q": "Menurut UUD NRI Tahun 1945, jika Presiden dan Wakil Presiden mangkat secara bersamaan, pelaksana tugas kepresidenan adalah ….",
+    "q": "Dalam simulasi ketatanegaraan, Presiden dan Wakil Presiden mangkat bersamaan dalam satu kecelakaan. Seorang peserta mengusulkan agar Ketua MPR memimpin negara sampai pemilu berikutnya. Menurut UUD NRI Tahun 1945, koreksi yang paling tepat adalah ….",
     "o": [
-      "Ketua MPR bersama Ketua DPR",
-      "Menteri Luar Negeri, Menteri Dalam Negeri, dan Menteri Pertahanan bersama-sama",
-      "Menteri Koordinator Bidang Politik, Hukum, dan Keamanan bersama Menteri Sekretaris Negara",
-      "Ketua Mahkamah Konstitusi sampai dilantiknya presiden dan wakil presiden yang baru",
-      "Panglima TNI bersama Kepala Kepolisian Negara RI"
+      "tugas kepresidenan dijalankan Ketua DPR, lalu KPU menggelar pemilu dalam 60 hari",
+      "tugas kepresidenan dijalankan tiga menteri, lalu MPR memilih pengganti dalam 30 hari",
+      "tugas kepresidenan dijalankan tiga menteri sampai pemilu berikutnya, tanpa sidang MPR",
+      "tugas kepresidenan dijalankan Ketua MK, lalu DPR memilih pengganti dalam 30 hari",
+      "tugas kepresidenan dijalankan Panglima TNI, lalu MPR memilih pengganti dalam 60 hari"
     ],
     "a": "B",
-    "e": "Pelaksana tugas kepresidenan adalah Menteri Luar Negeri, Menteri Dalam Negeri, dan Menteri Pertahanan secara bersama-sama. Paling lambat 30 hari kemudian, MPR memilih presiden dan wakil presiden.",
-    "r": "UUD NRI Tahun 1945, Pasal 8 ayat (3)"
+    "e": "Pelaksana tugas kepresidenan adalah Menteri Luar Negeri, Menteri Dalam Negeri, dan Menteri Pertahanan secara bersama-sama. Paling lambat 30 hari setelah itu, MPR bersidang untuk memilih Presiden dan Wakil Presiden dari dua pasangan calon yang diusulkan partai politik. Tenggat 60 hari berlaku untuk keadaan lain, yaitu bila hanya jabatan Wakil Presiden yang kosong.",
+    "r": "UUD NRI Tahun 1945, Pasal 8 ayat (2) dan (3)"
   },
   {
     "t": "NKRI",
     "d": "sulit",
-    "q": "Kekhususan Aceh yang diatur dalam UU No. 11 Tahun 2006 tentang Pemerintahan Aceh adalah ….",
+    "q": "Sekelompok warga di sebuah provinsi di Jawa ingin mendirikan partai politik lokal untuk ikut pemilihan anggota DPRD, dengan alasan Aceh boleh memilikinya. Penilaian yang paling tepat terhadap alasan itu adalah ….",
     "o": [
-      "gubernurnya ditetapkan dari keturunan kesultanan, bukan dipilih",
-      "partai politik lokal dapat menjadi peserta pemilu anggota DPRA dan DPRK",
-      "memiliki Majelis Rakyat sebagai representasi kultural masyarakat adat setempat",
-      "bupati dan wali kotanya ditunjuk langsung oleh gubernur Aceh tanpa pemilihan",
-      "pemerintahannya dipimpin langsung oleh pemerintah pusat"
+      "tepat, karena setiap daerah menjalankan otonomi seluas-luasnya",
+      "kurang tepat, karena partai lokal Aceh adalah kekhususan daerah itu",
+      "tepat, karena UUD 1945 menjamin kebebasan berserikat bagi semua warga",
+      "kurang tepat, karena partai lokal Aceh hanya ikut pemilihan anggota DPR",
+      "kurang tepat, karena partai lokal Aceh dibentuk oleh pemerintah pusat"
     ],
     "a": "B",
-    "e": "Di Aceh, partai politik lokal dapat ikut pemilu DPRA dan DPRK. Gubernur yang ditetapkan adalah kekhususan DIY, sedangkan Majelis Rakyat Papua adalah kekhususan Papua.",
-    "r": "UU No. 11 Tahun 2006 tentang Pemerintahan Aceh"
+    "e": "Negara mengakui satuan pemerintahan daerah yang bersifat khusus atau istimewa yang diatur dengan undang-undang. Partai politik lokal di Aceh lahir dari undang-undang khusus tentang Pemerintahan Aceh dan ikut memilih anggota DPRA dan DPRK, sehingga tidak otomatis berlaku di provinsi lain. Otonomi luas tidak berarti setiap daerah memiliki kekhususan yang sama.",
+    "r": "UUD NRI Tahun 1945, Pasal 18B ayat (1); UU No. 11 Tahun 2006 tentang Pemerintahan Aceh"
   },
   {
     "t": "NKRI",
     "d": "sulit",
-    "q": "Di perairan kepulauan, yaitu perairan di sisi dalam garis pangkal kepulauan, kedudukan Indonesia adalah ….",
+    "q": "Kapal dagang asing melintasi Laut Jawa secara terus-menerus dan cepat menuju negara lain, tanpa mengganggu keamanan. Seorang petugas patroli membiarkannya lewat. Penilaian yang paling tepat terhadap keputusan petugas itu adalah ….",
     "o": [
-      "berdaulat penuh, dengan tetap menghormati hak lintas damai kapal asing",
-      "berdaulat hanya atas kekayaan alam di dasar lautnya",
-      "memiliki hak berdaulat untuk eksplorasi kekayaan alam, tetapi bukan kedaulatan penuh",
-      "berdaulat penuh dan dapat menutupnya bagi semua kapal asing",
-      "berbagi kedaulatan dengan negara tetangga yang berbatasan"
+      "kurang tepat, karena perairan kepulauan tertutup bagi kapal asing",
+      "tepat, karena kapal asing memiliki hak lintas damai di perairan itu",
+      "tepat, karena Laut Jawa termasuk laut bebas bagi semua negara",
+      "kurang tepat, karena kapal asing hanya boleh berlayar di laut bebas",
+      "tepat, karena Indonesia hanya berhak atas kekayaan alam di laut itu"
     ],
-    "a": "A",
-    "e": "Indonesia berdaulat penuh atas perairan kepulauan beserta udara di atasnya, tetapi kapal asing tetap memiliki hak lintas damai. Hak berdaulat untuk eksplorasi kekayaan alam adalah ciri ZEE.",
-    "r": "UU No. 6 Tahun 1996 tentang Perairan Indonesia; UNCLOS 1982"
+    "a": "B",
+    "e": "Laut Jawa termasuk perairan kepulauan, dan Indonesia berdaulat penuh di sana. Kedaulatan itu dijalankan dengan menghormati hak lintas damai: melintas terus-menerus, cepat, dan tidak mengganggu keamanan. Hak yang terbatas pada kekayaan alam berlaku di zona ekonomi eksklusif.",
+    "r": "UU No. 6 Tahun 1996 tentang Perairan Indonesia, Pasal 3, 4, dan 11"
   },
   {
     "t": "Bhinneka Tunggal Ika",

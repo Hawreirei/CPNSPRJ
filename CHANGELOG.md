@@ -2,6 +2,11 @@
 
 Perubahan yang terasa bagi pengguna, per versi. Berkas ini dibuat dari `src/data/changelog.ts` dengan `npm run changelog`; jangan diedit langsung.
 
+## 1.40.0 (2026-12-28)
+
+- Tujuan setiap materi di halaman Kisi-kisi SKD diperbarui mengikuti kisi-kisi SKD CPNS terbaru. TWK kini menekankan memahami dan menerapkan, bukan sekadar menghafal, dan soal baru buatan AI ikut memakai tujuan ini.
+- Tryout Perdana 1 dan 2 serta 16 Tryout Premium diperbarui: 47 soal hafalan tentang UUD 1945 dan NKRI diganti soal kasus. Pengetahuan yang diuji sama, tetapi kini Anda menerapkannya pada sebuah kejadian. Akun yang sudah punya set itu mendapat soal edisi baru di set yang sama, dan riwayat ujiannya tetap ada.
+
 ## 1.39.1 (2026-12-25)
 
 - Kabar pembaruan di Beranda kini berupa tombol kecil "Apa yang baru" dengan tanda merah, tidak lagi kartu besar. Klik untuk membaca perubahannya; setelah ditutup, tombolnya hilang sampai ada versi baru.

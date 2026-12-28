@@ -25,6 +25,15 @@ describe('Kisi-kisi SKD data (the newest grid)', () => {
     expect(materiOf('TWK', 'Bahasa Indonesia')?.id).toBe('twk-bahasa');
   });
 
+  it('quotes the abilities the decree names for each TWK sub-material', () => {
+    const aim = (id: string) => MATERI_SKD.find((m) => m.id === id)!.aim;
+    expect(aim('twk-nasionalisme')).toContain('memahami, menghayati, dan mengaktualisasikan nilai-nilai nasionalisme');
+    expect(aim('twk-integritas')).toContain('memahami dan menerapkan nilai-nilai integritas');
+    expect(aim('twk-bela-negara')).toContain('memahami dan mengaktualisasikan nilai-nilai dasar bela negara');
+    expect(aim('twk-konsensus')).toContain('memahami, menganalisis, dan menerapkan nilai-nilai yang terkandung dalam empat konsensus kebangsaan');
+    expect(aim('twk-bahasa')).toContain('memahami, menggunakan, mengevaluasi, dan merefleksi informasi');
+  });
+
   it('places every built-in topic under exactly one sub-material, apart from the figural extras', () => {
     for (const s of SUBTESTS) {
       for (const t of TOPICS[s]) {
