@@ -17,6 +17,14 @@ export interface Release {
 
 export const CHANGELOG: Release[] = [
   {
+    version: '1.40.1',
+    date: '2026-12-28',
+    items: [
+      'Pembahasan soal gambar matriks tidak lagi menyebut "arah panah" pada soal yang gambarnya bukan panah. Kunci jawabannya sejak awal sudah benar.',
+      'Tryout Premium 3, 6, 9, 14, 15, 17, dan 19 diperbarui karena masing-masing memuat satu soal seperti itu. Akun yang sudah punya set itu mendapat soal edisi baru di set yang sama, dan riwayat ujiannya tetap ada.',
+    ],
+  },
+  {
     version: '1.40.0',
     date: '2026-12-28',
     items: [

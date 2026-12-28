@@ -148,6 +148,21 @@ describe('figural topics', () => {
 });
 
 describe('matrix 2×2 and 2×3', () => {
+  it('only turns the arrow, so no explanation speaks of a direction the pictures do not show', () => {
+    let turned = 0;
+    for (const arch of ARCHETYPES.filter((x) => x.id.startsWith('glyph-matrix')))
+      for (const d of LEVELS)
+        for (let seed = 0; seed < 200; seed++) {
+          const q = makeWith(arch, d, seeded(seed));
+          const cells = q.figure!.cells.filter(Boolean) as FigureCell[];
+          const arrows = cells.every((c) => c.shape === 'arrow');
+          const ctx = `${arch.id} ${d} seed ${seed}`;
+          expect(q.explanation.includes('arah panah'), ctx).toBe(arrows);
+          if (arrows) turned++;
+          else expect(cells.every((c) => c.rotation === 0), ctx).toBe(true);
+        }
+    expect(turned).toBeGreaterThan(0);
+  });
   const by = (id: string) => ARCHETYPES.find((a) => a.id === id)!;
 
   it('draws 4 or 6 boxes in their own rows and columns, and says so to a screen reader', () => {

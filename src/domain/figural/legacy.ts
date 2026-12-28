@@ -574,8 +574,9 @@ const MATRIX_STEMS = (g: Grid) => [
 
 function makeMatrix(diff: Difficulty, r: Rand, g: Grid = G3): Draft | null {
   const { rows, cols } = g;
-  const attrs = (['shape', 'fill', 'count'] as Attr[]).sort(() => r() - 0.5);
-  if (chance(0.3, r)) attrs[0] = 'rot';
+  const order = (['shape', 'fill', 'count'] as Attr[]).sort(() => r() - 0.5);
+  // A turn takes the place of the shape: only the arrow shows which way it points.
+  const attrs: Attr[] = chance(0.3, r) ? ['rot', ...order.filter((a) => a !== 'shape')] : order;
   const plan = pick(MATRIX_PLANS[`${rows}x${cols}`][diff], r);
   const dims: Dim[] = plan.map((place, k) => {
     const attr = place === 'step' ? 'count' : attrs[k] === 'count' && plan.includes('step') ? 'fill' : attrs[k];
