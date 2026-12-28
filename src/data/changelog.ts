@@ -17,6 +17,13 @@ export interface Release {
 
 export const CHANGELOG: Release[] = [
   {
+    version: '1.39.2',
+    date: '2026-12-28',
+    items: [
+      'Tujuan setiap materi di halaman Kisi-kisi SKD diperbarui mengikuti kisi-kisi SKD CPNS terbaru. TWK kini menekankan memahami dan menerapkan, bukan sekadar menghafal, dan soal baru buatan AI ikut memakai tujuan ini.',
+    ],
+  },
+  {
     version: '1.39.1',
     date: '2026-12-25',
     items: [

@@ -2,6 +2,10 @@
 
 Perubahan yang terasa bagi pengguna, per versi. Berkas ini dibuat dari `src/data/changelog.ts` dengan `npm run changelog`; jangan diedit langsung.
 
+## 1.39.2 (2026-12-28)
+
+- Tujuan setiap materi di halaman Kisi-kisi SKD diperbarui mengikuti kisi-kisi SKD CPNS terbaru. TWK kini menekankan memahami dan menerapkan, bukan sekadar menghafal, dan soal baru buatan AI ikut memakai tujuan ini.
+
 ## 1.39.1 (2026-12-25)
 
 - Kabar pembaruan di Beranda kini berupa tombol kecil "Apa yang baru" dengan tanda merah, tidak lagi kartu besar. Klik untuk membaca perubahannya; setelah ditutup, tombolnya hilang sampai ada versi baru.

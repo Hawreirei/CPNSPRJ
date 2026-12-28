@@ -7,7 +7,7 @@ test('Kisi-kisi SKD: each sub-material with its aim, count, form, practice and s
   // CPNS numbers from Settings, not the decree's.
   await expect(page.getByRole('row', { name: /TKP.*45.*225.*166/ })).toBeVisible();
   // No decree number or year on screen (product owner's decision).
-  await expect(page.getByRole('main').getByText(/Nomor 406|MenPAN|2026/)).toHaveCount(0);
+  await expect(page.getByRole('main').getByText(/Nomor (406|674)|MenPAN|2026/)).toHaveCount(0);
 
   await expect(page.getByRole('heading', { name: 'Bahasa Indonesia', level: 3 })).toBeVisible();
   const nasionalisme = page.getByRole('article').filter({ has: page.getByRole('heading', { name: 'Nasionalisme', level: 3 }) });
@@ -21,7 +21,7 @@ test('Kisi-kisi SKD: each sub-material with its aim, count, form, practice and s
 
   await page.getByRole('tab', { name: /TKP/ }).click();
   await expect(page.getByRole('heading', { name: 'Anti radikalisme', level: 3 })).toBeVisible();
-  await expect(page.getByText(/pengetahuan terhadap anti radikalisme/)).toBeVisible();
+  await expect(page.getByText(/menolak segala bentuk perilaku kekerasan/)).toBeVisible();
 
   await page.getByRole('tab', { name: /TIU/ }).click();
   await expect(page.getByRole('heading', { name: 'Kemampuan numerik' })).toBeVisible();

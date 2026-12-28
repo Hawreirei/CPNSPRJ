@@ -40,7 +40,7 @@ describe('built-in SKD topics follow the newest grid', () => {
 describe('prompts carry the aims', () => {
   it('asks for anti-radicalism situations without naming a real group', () => {
     const p = buildPrompt({ subtest: 'TKP', items: [{ topic: 'Anti Radikalisme', difficulty: 'sedang' }] });
-    expect(p).toContain('anti radikalisme, kecenderungan bersikap, dan bertindak');
+    expect(p).toContain('menolak segala bentuk perilaku kekerasan dan/atau pemaksaan kehendak');
     expect(p).toContain('JANGAN mengaitkan radikalisme dengan agama');
     // Only the topics asked for.
     expect(p).not.toContain('Pelayanan Publik:');
@@ -49,7 +49,7 @@ describe('prompts carry the aims', () => {
   it('asks TWK for applying values, not only recalling them', () => {
     const p = buildPrompt({ subtest: 'TWK', items: [{ topic: 'Bahasa Indonesia', difficulty: 'sedang' }] });
     expect(p).toContain('SETIAP soal berbentuk studi kasus atau stimulus');
-    expect(p).toContain('bahasa persatuan');
+    expect(p).toContain('bahasa nasional dan bahasa negara');
   });
 
   it('asks for P and Q in quantitative comparison, with P - Q as the expression', () => {

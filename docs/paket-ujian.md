@@ -116,7 +116,14 @@ Nama aplikasi menjadi **CASN Set Builder** dengan dua seleksi, CPNS dan PPPK. Id
 
 ## Kisi-kisi SKD terbaru dengan jumlah soal (sejak 1.22.0)
 
-Pemilik produk mengirim kisi-kisi SKD terbaru pada 8 Desember 2026 (tangkapan layar tabel kisi-kisi dari modul pihak ketiga). Nomor dan tahun keputusan yang disebut di sana belum bisa diverifikasi dan tidak ditampilkan di aplikasi. Kisi-kisi ini menggantikan susunan sub-materi di bawah (bagian Diktum KEDUA), dengan jumlah soal per sub-materi.
+Pemilik produk mengirim kisi-kisi SKD terbaru pada 8 Desember 2026 (tangkapan layar tabel kisi-kisi dari modul pihak ketiga). Kisi-kisi ini menggantikan susunan sub-materi di bawah (bagian Diktum KEDUA), dengan jumlah soal per sub-materi.
+
+Keputusan yang mendasarinya sudah diverifikasi pada 28 Desember 2026 (sejak 1.39.2): **Keputusan Menteri PANRB Nomor 674 Tahun 2026**, ditetapkan 20 November 2026, Lampiran I huruf F angka 1. Nomor dan tahunnya tetap tidak ditampilkan di aplikasi.
+
+- **Dari keputusan**: 21 sub-materi dan tujuannya. `aim` di `src/data/materiSkd.ts` dikutip dari sana (halaman 15–18). Jumlah soal hanya ditetapkan per sub-tes (30, 35, 45).
+- **Dari kisi-kisi pihak ketiga, bukan keputusan**: jumlah soal per sub-materi (`count`) dan bentuk soal (`form`), termasuk sembilan nilai antikorupsi dan tantangan era digital.
+- **Hafalan dan pasal**: tujuan TWK meminta peserta memahami dan menerapkan. Keputusan tidak menyebut daftar pasal, tanggal, atau angka yang wajib dihafal.
+- **Naskah yang dibaca**: salinan PDF 24 halaman berkaki "jdih.menpan.go.id" yang ditautkan ainamulyana.com, karena situs JDIH KemenPANRB tidak bisa dibuka dari lingkungan pengembangan. Cocokkan dengan naskah di JDIH bila sudah bisa dibuka.
 
 | Sub-tes | Sub-materi (jumlah soal) | Topik aplikasi |
 | --- | --- | --- |
@@ -142,7 +149,7 @@ Profil Sekolah Kedinasan tetap di luar aplikasi, tetapi **materi** SKD-nya kini 
   - Kemampuan verbal TIU menurut huruf b angka 1 adalah analogi, silogisme, dan analitis, jadi Sinonim dan Antonim dikeluarkan.
   - Topik TIU buatan aplikasi tetap ada: gambar, Tabel Angka, Analisis Data, dan Pemahaman Bacaan. Masing-masing menguji salah satu kemampuan verbal, numerik, atau figural.
   - Soal lama dengan topik yang dikeluarkan tetap sah di Bank Soal.
-- **Tujuan per topik** (`src/domain/materi.ts`): tujuan setiap sub-materi dikutip dari Diktum KEDUA dan dikirim ke AI bersama permintaan soal, disertai bentuk soal yang biasa dipakai. Bentuk soal itu rumusan aplikasi sendiri, bukan isi keputusan. Topik "Bahasa Indonesia" memakai tujuan "bahasa negara". Pancasila, UUD 1945, NKRI, dan Bhinneka Tunggal Ika memakai tujuan "pilar negara".
+- **Tujuan per topik** (`src/domain/materi.ts`) (sejak 1.39.2 dikutip dari Keputusan 674/2026, lihat bagian di atas): tujuan setiap sub-materi dikutip dari Diktum KEDUA dan dikirim ke AI bersama permintaan soal, disertai bentuk soal yang biasa dipakai. Bentuk soal itu rumusan aplikasi sendiri, bukan isi keputusan. Topik "Bahasa Indonesia" memakai tujuan "bahasa negara". Pancasila, UUD 1945, NKRI, dan Bhinneka Tunggal Ika memakai tujuan "pilar negara".
 - **Perbandingan Kuantitatif** ("menarik kesimpulan berdasarkan dua data kuantitatif") diminta dalam format P dan Q. Opsinya "P > Q", "P < Q", "P = Q", dan "tidak dapat ditentukan", ditambah satu hubungan yang salah. `mathExpression` berisi P − Q, dan validator memilih opsi menurut tanda hasilnya (`relationOf` di `src/domain/validators.ts`).
 - **Model soal TIU terbaru (sejak 1.17.0)**: lima topik numerik baru supaya model soal TIU yang sering muncul akhir-akhir ini ada di setiap set lengkap: Pasangan Bernilai Sama, Nilai Paling Mendekati, Selisih Kuadrat & Aljabar (sub-materi berhitung), serta Pekerjaan & Kran dan Jarak, Waktu, Kecepatan (sub-materi soal cerita). Dalam satu topik, setiap soal mendapat **model** berikutnya secara bergiliran dari titik awal acak (`src/domain/questionModels.ts`), dan uraian modelnya ikut dikirim ke AI. Contohnya kran dengan saluran buang, kereta melewati terowongan, atau silogisme "Budi bukan guru". Model ini rumusan aplikasi sendiri dari soal-soal TIU terbaru, bukan isi keputusan.
   - Validator: opsi berbentuk persamaan ("26 × 36 = 24 × 39") diperiksa satu per satu dan hanya satu yang boleh benar. Soal "nilai paling mendekati" memakai hasil persis dari `mathExpression` dan memilih opsi terdekat. `parseNumeric` membaca ":" (dengan spasi) sebagai bagi, serta tanda "−", "²", dan "³".
