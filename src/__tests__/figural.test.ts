@@ -159,7 +159,11 @@ describe('matrix 2×2 and 2×3', () => {
           const ctx = `${arch.id} ${d} seed ${seed}`;
           expect(q.explanation.includes('arah panah'), ctx).toBe(arrows);
           if (arrows) turned++;
-          else expect(cells.every((c) => c.rotation === 0), ctx).toBe(true);
+          else
+            expect(
+              cells.every((c) => c.rotation === 0),
+              ctx,
+            ).toBe(true);
         }
     expect(turned).toBeGreaterThan(0);
   });
