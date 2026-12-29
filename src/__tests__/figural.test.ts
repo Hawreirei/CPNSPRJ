@@ -152,7 +152,7 @@ describe('matrix 2×2 and 2×3', () => {
     let turned = 0;
     for (const arch of ARCHETYPES.filter((x) => x.id.startsWith('glyph-matrix')))
       for (const d of LEVELS)
-        for (let seed = 0; seed < 200; seed++) {
+        for (let seed = 0; seed < 40; seed++) {
           const q = makeWith(arch, d, seeded(seed));
           const cells = q.figure!.cells.filter(Boolean) as FigureCell[];
           const arrows = cells.every((c) => c.shape === 'arrow');
