@@ -32,16 +32,16 @@
   {
     "t": "Nasionalisme",
     "d": "sulit",
-    "q": "Bunyi butir ketiga Sumpah Pemuda yang tepat adalah ….",
+    "q": "Kampus diundang mengirim satu penampilan ke festival mahasiswa nasional. Tiga paguyuban mahasiswa daerah masing-masing menuntut tampil sendiri atas nama kampus. Penyelesaian yang paling mencerminkan semangat Sumpah Pemuda adalah ….",
     "o": [
-      "Kami putra dan putri Indonesia mengaku berbahasa satu, bahasa Indonesia.",
-      "Kami putra dan putri Indonesia menjunjung bahasa persatuan, bahasa Indonesia.",
-      "Kami putra dan putri Indonesia berbahasa yang satu, bahasa Indonesia.",
-      "Kami putra dan putri Indonesia mengaku menjunjung bahasa satu, bahasa Indonesia.",
-      "Kami putra dan putri Indonesia mengakui bahasa persatuan, bahasa Indonesia."
+      "memilih paguyuban dengan anggota terbanyak agar tidak menimbulkan perdebatan",
+      "membatalkan keikutsertaan supaya tidak ada paguyuban yang merasa dikalahkan",
+      "membentuk satu tim kampus yang memadukan kesenian dari ketiga daerah itu",
+      "mengirim ketiganya secara terpisah walaupun panitia hanya menerima satu penampilan",
+      "mengganti kesenian daerah dengan tarian asing yang tidak mewakili suku mana pun"
     ],
-    "a": "B",
-    "e": "Butir ketiga berbunyi \"menjunjung bahasa persatuan\", bukan \"mengaku berbahasa satu\". Para pemuda tidak meniadakan bahasa daerah, tetapi menjunjung bahasa Indonesia sebagai bahasa persatuan.",
+    "a": "C",
+    "e": "Pada 1928 para pemuda dari organisasi kedaerahan menempatkan tujuan bersama di atas kepentingan daerahnya tanpa menghapus asal-usul mereka. Satu tim yang memadukan ketiga kesenian melanjutkan semangat itu. Memilih yang terbanyak mengorbankan kelompok kecil, sedangkan membuang kesenian daerah berarti menghapus keberagaman.",
     "r": "Sumpah Pemuda, 28 Oktober 1928"
   },
   {
@@ -116,25 +116,31 @@
   {
     "t": "Bela Negara",
     "d": "sulit",
-    "q": "Menurut UU No. 3 Tahun 2002 tentang Pertahanan Negara, pertahanan negara disusun dengan memperhatikan kondisi geografis Indonesia sebagai ….",
-    "o": ["negara maritim", "negara kepulauan", "negara agraris", "poros maritim dunia", "negara kontinental"],
-    "a": "B",
-    "e": "Pertahanan negara disusun dengan memperhatikan kondisi geografis Indonesia sebagai negara kepulauan.",
-    "r": "UU No. 3 Tahun 2002 tentang Pertahanan Negara, Pasal 3 ayat (2)"
+    "q": "Untuk menghemat anggaran, peserta simulasi mengusulkan seluruh pasukan dan alat pertahanan dipusatkan di satu pulau besar, lalu dikirim bila ada gangguan di tempat lain. Kelemahan utama usul itu bagi Indonesia adalah ….",
+    "o": [
+      "wilayahnya tersebar di banyak pulau dan laut yang semuanya harus dijaga",
+      "pertahanan negara harus dibagi rata menurut jumlah penduduk setiap provinsi",
+      "setiap pemerintah daerah wajib memiliki pasukan dan alat pertahanannya sendiri",
+      "pertahanan Indonesia hanya ditujukan pada pulau-pulau yang dihuni penduduk",
+      "penghematan anggaran pertahanan dilarang dalam keadaan damai maupun perang"
+    ],
+    "a": "A",
+    "e": "Pertahanan negara disusun dengan memperhatikan kondisi geografis Indonesia sebagai negara kepulauan. Kekuatan yang menumpuk di satu pulau akan lambat menjangkau laut dan pulau terluar. Pertahanan tetap urusan pemerintah pusat, jadi daerah tidak membentuk pasukan sendiri.",
+    "r": "UU No. 3 Tahun 2002 tentang Pertahanan Negara, Pasal 3"
   },
   {
     "t": "Bela Negara",
     "d": "sulit",
-    "q": "Menurut Pasal 30 ayat (4) UUD NRI Tahun 1945, Kepolisian Negara Republik Indonesia sebagai alat negara yang menjaga keamanan dan ketertiban masyarakat bertugas ….",
+    "q": "Unjuk rasa di depan kantor bupati berlangsung tertib. Menjelang sore, beberapa orang mulai melempari gedung dan merusak kendaraan. Tindakan polisi yang paling sesuai dengan tugasnya menurut UUD NRI Tahun 1945 adalah ….",
     "o": [
-      "mempertahankan, melindungi, dan memelihara keutuhan serta kedaulatan negara",
-      "melindungi, mengayomi, melayani masyarakat, serta menegakkan hukum",
-      "menjaga pertahanan negara dari ancaman militer dan nonmiliter",
-      "membina kesadaran bela negara bagi setiap warga negara",
-      "mengamankan wilayah perbatasan dan pulau-pulau terluar"
+      "membubarkan semua peserta karena unjuk rasa itu sudah berubah menjadi perlawanan",
+      "menunggu perintah bupati sebelum menindak orang yang melakukan perusakan",
+      "menyerahkan penanganan seluruh unjuk rasa itu kepada satuan tempur TNI",
+      "melindungi peserta yang tertib dan menindak perusak sesuai dengan hukum",
+      "membiarkan perusakan berlanjut agar kebebasan berpendapat tidak terganggu"
     ],
-    "a": "B",
-    "e": "Polri bertugas melindungi, mengayomi, melayani masyarakat, serta menegakkan hukum. Mempertahankan keutuhan dan kedaulatan negara adalah tugas TNI menurut Pasal 30 ayat (3).",
+    "a": "D",
+    "e": "Polri bertugas melindungi, mengayomi, dan melayani masyarakat serta menegakkan hukum. Peserta yang tertib tetap dilindungi, sedangkan pelaku perusakan ditindak menurut hukum. Membubarkan semua orang mengabaikan perlindungan, dan membiarkan perusakan mengabaikan penegakan hukum.",
     "r": "UUD NRI Tahun 1945, Pasal 30 ayat (4)"
   },
   {
@@ -183,7 +189,7 @@
     ],
     "a": "B",
     "e": "Hadiah undian yang berlaku umum bagi semua nasabah tidak terkait jabatan, sehingga tidak wajib dilaporkan. Pemberian lain diberikan karena jabatan atau hubungan kerja penerimanya.",
-    "r": "Peraturan KPK No. 2 Tahun 2019 tentang Pelaporan Gratifikasi"
+    "r": "Peraturan KPK No. 2 Tahun 2019 jo. No. 1 Tahun 2026 tentang Pelaporan Gratifikasi"
   },
   {
     "t": "Integritas",
@@ -203,11 +209,17 @@
   {
     "t": "Integritas",
     "d": "sulit",
-    "q": "Permohonan izin seorang warga ditunda berbulan-bulan tanpa alasan yang jelas. Lembaga negara yang berwenang menerima laporan maladministrasi pelayanan publik itu adalah ….",
-    "o": ["Komisi Pemberantasan Korupsi", "Ombudsman Republik Indonesia", "Badan Pemeriksa Keuangan", "Komisi Aparatur Sipil Negara", "Lembaga Perlindungan Saksi dan Korban"],
-    "a": "B",
-    "e": "Ombudsman berwenang mengawasi penyelenggaraan pelayanan publik, termasuk menerima laporan maladministrasi seperti penundaan berlarut.",
-    "r": "UU No. 37 Tahun 2008 tentang Ombudsman Republik Indonesia"
+    "q": "Sari langsung melapor ke Ombudsman pada hari permohonannya terlambat, tanpa menghubungi dinas. Budi melapor setelah dua kali mengadu ke dinas dan tidak ditanggapi berbulan-bulan. Laporan yang lebih siap diperiksa Ombudsman adalah ….",
+    "o": [
+      "laporan Sari, karena keterlambatannya baru terjadi dan buktinya masih lengkap",
+      "laporan Sari, karena keluhan layanan tidak boleh disampaikan ke dinas terkait",
+      "laporan Budi, karena keluhannya sudah diabaikan oleh dinas yang dilaporkan",
+      "laporan Budi, karena Ombudsman hanya menangani keluhan yang terjadi berulang",
+      "keduanya ditolak, karena keterlambatan layanan menjadi urusan pengadilan"
+    ],
+    "a": "C",
+    "e": "Laporan kepada Ombudsman mensyaratkan keluhan sudah disampaikan lebih dahulu kepada pihak yang dilaporkan atau atasannya, tetapi tidak mendapat penyelesaian yang semestinya. Budi memenuhi syarat itu. Penundaan berlarut termasuk maladministrasi, sehingga tidak harus dibawa ke pengadilan.",
+    "r": "UU No. 37 Tahun 2008 tentang Ombudsman Republik Indonesia, Pasal 24 dan 36"
   },
   {
     "t": "Integritas",
@@ -227,26 +239,32 @@
   {
     "t": "Pancasila",
     "d": "sulit",
-    "q": "Ketentuan bahwa Pancasila merupakan sumber segala sumber hukum negara ditegaskan dalam ….",
+    "q": "Tim penyusun peraturan daerah tentang pasar rakyat ingin menunjukkan bahwa Pancasila adalah sumber segala sumber hukum negara. Cara yang paling tepat adalah ….",
     "o": [
-      "Pasal 1 ayat (3) UUD NRI Tahun 1945",
-      "UU No. 12 Tahun 2011 tentang Pembentukan Peraturan Perundang-undangan",
-      "Dekrit Presiden 5 Juli 1959",
-      "alinea ketiga Pembukaan UUD NRI Tahun 1945",
-      "Ketetapan MPR tentang Pedoman Penghayatan dan Pengamalan Pancasila (Eka Prasetya Pancakarsa)"
+      "mencantumkan bunyi kelima sila pada halaman pertama dan setiap lampirannya",
+      "mengganti rujukan pada undang-undang dengan rujukan langsung kepada Pancasila",
+      "meminta persetujuan setiap warga sebelum peraturan itu diundangkan",
+      "menyalin peraturan daerah lain yang sudah menyebut kata Pancasila",
+      "memeriksa setiap pasalnya agar sejalan dengan nilai-nilai Pancasila"
     ],
-    "a": "B",
-    "e": "Pasal 2 UU No. 12 Tahun 2011 menyatakan Pancasila merupakan sumber segala sumber hukum negara. Pasal 1 ayat (3) UUD menyatakan Indonesia negara hukum.",
-    "r": "UU No. 12 Tahun 2011, Pasal 2"
+    "a": "E",
+    "e": "Sebagai sumber segala sumber hukum negara, Pancasila menjadi ukuran isi peraturan, bukan sekadar kutipan di dalamnya. Karena itu, yang diperiksa adalah muatan setiap pasal. Rujukan pada undang-undang tetap diperlukan karena peraturan daerah berada di bawahnya.",
+    "r": "UU No. 12 Tahun 2011, Pasal 2 dan 7"
   },
   {
     "t": "Pancasila",
     "d": "sulit",
-    "q": "Mengakui persamaan derajat, hak, dan kewajiban asasi setiap manusia tanpa membedakan suku, keturunan, agama, dan kedudukan sosial merupakan pengamalan sila ….",
-    "o": ["pertama", "kedua", "ketiga", "keempat", "kelima"],
+    "q": "Seorang korban kecelakaan dibawa ke instalasi gawat darurat dalam keadaan tidak sadar, tanpa kartu identitas dan tanpa keluarga. Sikap petugas yang paling mencerminkan sila kedua adalah ….",
+    "o": [
+      "menunggu polisi memastikan identitas korban sebelum memulai tindakan medis",
+      "menolongnya lebih dahulu, lalu mengurus identitas dan biaya setelah keadaannya stabil",
+      "memindahkannya ke rumah sakit lain yang biasa menangani pasien tidak mampu",
+      "menanyakan asal daerah dan agamanya agar dirawat oleh petugas yang seasal",
+      "mengumpulkan sumbangan pengunjung terlebih dahulu sampai biaya perawatannya cukup"
+    ],
     "a": "B",
-    "e": "Butir itu termasuk pengamalan sila kedua, Kemanusiaan yang adil dan beradab.",
-    "r": "Ketetapan MPR No. I/MPR/2003, butir pengamalan sila kedua"
+    "e": "Sila kedua menempatkan martabat dan keselamatan manusia di atas identitas atau kemampuan membayar. Dalam keadaan gawat, menunda pertolongan demi kepastian identitas atau biaya dapat merenggut nyawa. Urusan administrasi dapat diselesaikan setelah keadaan korban stabil.",
+    "r": "Pancasila, sila kedua: kemanusiaan yang adil dan beradab"
   },
   {
     "t": "UUD 1945",
@@ -320,11 +338,17 @@
   {
     "t": "Bhinneka Tunggal Ika",
     "d": "sulit",
-    "q": "Perbedaan suku bangsa, agama, dan ras dalam masyarakat Indonesia yang tidak menunjukkan tingkatan tinggi-rendah disebut ….",
-    "o": ["stratifikasi sosial", "diferensiasi sosial", "mobilitas sosial", "segregasi sosial", "polarisasi sosial"],
-    "a": "B",
-    "e": "Diferensiasi sosial adalah pembedaan masyarakat secara horizontal, tanpa tingkatan. Stratifikasi sosial membedakan masyarakat secara vertikal, misalnya menurut kekayaan atau jabatan.",
-    "r": "Konsep keberagaman masyarakat Indonesia"
+    "q": "Di sebuah desa transmigrasi, seorang tokoh meminta warga pendatang tidak dipilih menjadi pengurus desa karena sukunya dianggap lebih rendah daripada suku penduduk awal. Bantahan yang paling tepat adalah ….",
+    "o": [
+      "warga pendatang boleh menjadi pengurus setelah mengikuti adat penduduk awal",
+      "jabatan pengurus sebaiknya dibagi menurut jumlah warga dari setiap suku",
+      "suku yang lebih dahulu menetap memang berhak menentukan syarat kepengurusan",
+      "suku adalah perbedaan yang sejajar, bukan penentu tinggi rendahnya warga",
+      "perbedaan suku sebaiknya tidak dibicarakan agar tidak menimbulkan perselisihan"
+    ],
+    "a": "D",
+    "e": "Perbedaan suku, agama, dan ras bersifat mendatar: berbeda jenis, bukan berbeda tingkat. Karena itu, suku tidak dapat dijadikan alasan menempatkan sebagian warga lebih rendah atau menutup haknya. Pengurus dipilih berdasarkan kemampuan dan kepercayaan warga.",
+    "r": "Bhinneka Tunggal Ika; UUD NRI Tahun 1945, Pasal 27 ayat (1) dan Pasal 28I ayat (2)"
   },
   {
     "t": "Bahasa Indonesia",

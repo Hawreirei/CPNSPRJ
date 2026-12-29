@@ -104,16 +104,16 @@
   {
     "t": "Bela Negara",
     "d": "sulit",
-    "q": "Menurut Pasal 27 ayat (3) UUD NRI Tahun 1945, keikutsertaan warga negara dalam upaya pembelaan negara merupakan ….",
+    "q": "Karang taruna sebuah desa mengadakan pelatihan tanggap bencana sebagai bagian dari upaya bela negara. Panitia menolak seorang pemuda pengguna kursi roda, tetapi seorang anggota meminta ia diterima dengan peran yang disesuaikan. Penilaian yang paling tepat terhadap permintaan anggota itu adalah ….",
     "o": [
-      "hak setiap warga negara yang boleh dilaksanakan secara sukarela",
-      "kewajiban warga negara yang dilaksanakan melalui wajib militer",
-      "hak dan kewajiban setiap warga negara",
-      "kewajiban bagi warga negara yang telah berusia 18 tahun",
-      "hak bagi warga negara yang memenuhi syarat menjadi prajurit"
+      "tidak tepat, karena bela negara menuntut kemampuan fisik yang sama bagi semua",
+      "tidak tepat, karena panitia bebas memilih peserta yang paling menguntungkan desa",
+      "tepat, karena ikut membela negara juga hak setiap warga, bukan hanya kewajiban",
+      "tepat, karena warga yang tidak ikut pelatihan wajib membayar uang pengganti",
+      "tidak tepat, karena penyandang disabilitas dibebaskan dari urusan bela negara"
     ],
     "a": "C",
-    "e": "Pasal 27 ayat (3) menyatakan setiap warga negara berhak dan wajib ikut serta dalam upaya pembelaan negara, tanpa batasan usia atau bentuk tertentu seperti wajib militer.",
+    "e": "Ikut serta dalam upaya pembelaan negara adalah kewajiban sekaligus hak setiap warga negara, sehingga panitia tidak boleh menutupnya bagi penyandang disabilitas. Perannya dapat disesuaikan, misalnya mengelola komunikasi darurat atau data pengungsi. Membayar pengganti keikutsertaan tidak dikenal dalam ketentuan itu.",
     "r": "UUD NRI Tahun 1945, Pasal 27 ayat (3)"
   },
   {
@@ -185,17 +185,17 @@
   {
     "t": "Integritas",
     "d": "sulit",
-    "q": "Menurut UU Tipikor, penerima gratifikasi bebas dari ancaman pidana suap bila ia melaporkan gratifikasi itu kepada KPK paling lambat ….",
+    "q": "Saat cuti dua minggu, Anda menemukan kiriman jam tangan mahal di rumah dari pemohon izin yang berkasnya Anda tangani. Kiriman itu tidak dapat ditolak karena kurirnya sudah pergi. Tindakan yang paling tepat adalah ….",
     "o": [
-      "7 hari kerja sejak gratifikasi diterima",
-      "14 hari kerja sejak gratifikasi diterima",
-      "30 hari kerja sejak gratifikasi diterima",
-      "30 hari kalender sejak gratifikasi diterima",
-      "60 hari kerja sejak gratifikasi diterima"
+      "menyimpan jam itu sampai izin terbit, lalu mengembalikannya diam-diam kepada pemohon",
+      "menunggu masa cuti selesai agar pelaporannya dilakukan pada jam kerja resmi",
+      "menyerahkan jam itu kepada rekan sekantor yang tidak menangani berkas pemohon",
+      "segera melapor ke unit pengendalian gratifikasi atau KPK dan menjaga barangnya",
+      "memakai jam itu sekali saja, lalu mencatatnya sebagai hadiah pribadi dari kenalan"
     ],
-    "a": "C",
-    "e": "Laporan disampaikan paling lambat 30 hari kerja sejak tanggal gratifikasi diterima.",
-    "r": "UU No. 31 Tahun 1999 jo. UU No. 20 Tahun 2001 tentang Pemberantasan Tindak Pidana Korupsi, Pasal 12C ayat (2)"
+    "a": "D",
+    "e": "Kiriman dari pemohon izin berhubungan dengan jabatan, sehingga termasuk gratifikasi yang wajib dilaporkan. Batas waktu lapor berjalan sejak pemberian diterima, jadi cuti bukan alasan untuk menunda. Mengembalikan diam-diam atau mengalihkan barang membuat pemberian itu tidak tercatat.",
+    "r": "UU No. 31 Tahun 1999 jo. UU No. 20 Tahun 2001, Pasal 12B dan 12C; Peraturan KPK No. 2 Tahun 2019 jo. No. 1 Tahun 2026 tentang Pelaporan Gratifikasi"
   },
   {
     "t": "Integritas",
@@ -215,20 +215,32 @@
   {
     "t": "Pancasila",
     "d": "sulit",
-    "q": "Undang-undang dan kebijakan pemerintah yang menjabarkan nilai-nilai Pancasila agar dapat dilaksanakan termasuk nilai ….",
-    "o": ["dasar", "instrumental", "praksis", "ideal", "fundamental"],
+    "q": "Undang-undang sudah mewajibkan layanan publik mudah diakses penyandang disabilitas. Namun, gedung layanan sebuah kota tetap tidak memiliki jalur landai, dan petugasnya membiarkan pengguna kursi roda menunggu di luar. Ditinjau dari tingkatan nilai Pancasila, letak masalahnya adalah ….",
+    "o": [
+      "pada nilai dasar, karena sila-sila Pancasila belum menyinggung penyandang disabilitas",
+      "pada nilai praksis, karena aturan yang sudah ada belum diwujudkan dalam pelayanan",
+      "pada nilai instrumental, karena belum ada peraturan yang menjabarkan nilai keadilan",
+      "pada nilai dasar, karena rumusan Pancasila perlu disesuaikan dengan kebutuhan warga",
+      "pada nilai instrumental, karena undang-undang itu harus dicabut lebih dahulu"
+    ],
     "a": "B",
-    "e": "Nilai dasar adalah nilai Pancasila itu sendiri. Nilai instrumental menjabarkannya dalam peraturan dan kebijakan, sedangkan nilai praksis adalah pelaksanaannya dalam kehidupan sehari-hari.",
-    "r": "Nilai dasar, instrumental, dan praksis Pancasila"
+    "e": "Nilai dasar adalah sila-sila Pancasila, nilai instrumental adalah penjabarannya dalam peraturan, dan nilai praksis adalah perwujudannya sehari-hari. Nilai dasar dan undang-undangnya sudah tersedia, tetapi pelayanannya belum berubah. Karena itu, yang perlu dibenahi adalah pelaksanaannya, bukan rumusan sila atau peraturannya.",
+    "r": "Pancasila sebagai ideologi: nilai dasar, instrumental, dan praksis"
   },
   {
     "t": "Pancasila",
     "d": "sulit",
-    "q": "Sikap menghargai hasil karya orang lain yang bermanfaat bagi kemajuan dan kesejahteraan bersama merupakan pengamalan sila ….",
-    "o": ["pertama", "kedua", "ketiga", "keempat", "kelima"],
+    "q": "Pada puncak kemarau, sumur yang masih berair di sebuah dusun hanya ada di pekarangan Pak Jaya. Warga lain mulai kesulitan air minum. Tindakan Pak Jaya yang paling mencerminkan sila kelima adalah ….",
+    "o": [
+      "mempersilakan warga berdoa bersama di dekat sumurnya agar hujan segera turun",
+      "mengadakan pemungutan suara tentang keluarga mana yang boleh mengambil air",
+      "membuka sumurnya hanya bagi keluarga yang pernah membantunya bekerja di sawah",
+      "menjual airnya kepada penawar tertinggi supaya hasilnya cukup untuk merawat sumur",
+      "membuka sumurnya bergiliran dengan jatah yang disesuaikan dengan kebutuhan tiap rumah"
+    ],
     "a": "E",
-    "e": "Butir itu termasuk pengamalan sila kelima, Keadilan sosial bagi seluruh rakyat Indonesia, bersama sikap suka bekerja keras dan tidak bergaya hidup mewah.",
-    "r": "Ketetapan MPR No. I/MPR/2003, butir pengamalan sila kelima"
+    "e": "Sila kelima menghendaki hak milik dipakai tanpa mengabaikan kepentingan bersama dan pembagian yang adil menurut kebutuhan. Doa bersama lebih dekat dengan sila pertama dan pemungutan suara dengan sila keempat, sedangkan pembagian berdasarkan balas budi atau daya beli justru tidak adil.",
+    "r": "Pancasila, sila kelima: keadilan sosial bagi seluruh rakyat Indonesia"
   },
   {
     "t": "UUD 1945",

@@ -122,7 +122,7 @@ Keputusan yang mendasarinya sudah diverifikasi pada 28 Desember 2026 (sejak 1.40
 
 - **Dari keputusan**: 21 sub-materi dan tujuannya. `aim` di `src/data/materiSkd.ts` dikutip dari sana (halaman 15–18). Jumlah soal hanya ditetapkan per sub-tes (30, 35, 45).
 - **Dari kisi-kisi pihak ketiga, bukan keputusan**: jumlah soal per sub-materi (`count`) dan bentuk soal (`form`), termasuk sembilan nilai antikorupsi dan tantangan era digital.
-- **Hafalan dan pasal**: tujuan TWK meminta peserta memahami dan menerapkan. Keputusan tidak menyebut daftar pasal, tanggal, atau angka yang wajib dihafal. Karena itu 47 soal hafalan UUD 1945 dan NKRI di Tryout Perdana dan Premium diganti soal kasus (semua set kecuali 10, 19, dan 21).
+- **Hafalan dan pasal**: tujuan TWK meminta peserta memahami dan menerapkan. Keputusan tidak menyebut daftar pasal, tanggal, atau angka yang wajib dihafal. Karena itu 47 soal hafalan UUD 1945 dan NKRI di Tryout Perdana dan Premium diganti soal kasus pada 1.40.0 (semua set kecuali 10, 19, dan 21), dan 113 soal hafalan TWK lainnya di semua set pada 1.41.0.
 - **Naskah yang dibaca**: salinan PDF 24 halaman berkaki "jdih.menpan.go.id" yang ditautkan ainamulyana.com, karena situs JDIH KemenPANRB tidak bisa dibuka dari lingkungan pengembangan. Cocokkan dengan naskah di JDIH bila sudah bisa dibuka.
 
 | Sub-tes | Sub-materi (jumlah soal) | Topik aplikasi |
