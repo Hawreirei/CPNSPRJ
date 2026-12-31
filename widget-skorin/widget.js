@@ -1,7 +1,8 @@
 // Statistik SKORIN: akun baru, pengguna aktif dan omzet, dibaca dari Supabase saat tombol Muat diketuk.
 // execute_sql dapat mengubah data, jadi ia hanya dipanggil dari tombol, tidak di load().
 const M = Modifier, { Normal, SemiBold, Bold } = FontWeight, middle = Alignment.CenterVertically;
-const K = { ground: ColorProvider("#EEEFEA", "#252722"), ink: ColorProvider("#171815", "#F3F4F0"), soft: ColorProvider("#585955", "#BBBCB8"), muted: ColorProvider("#6B6C68", "#A3A4A0"), box: ColorProvider("#FFFFFF", "#393A36"), line: ColorProvider("#9C9D99", "#737570"), accent: ColorProvider("#0B6B4B", "#8FE0BC"), onAccent: ColorProvider("#EEEFEA", "#252722"), track: ColorProvider("#C9CAC6", "#484A45"), band: ColorProvider("#FFFFFF", "#33362F"), onBand: ColorProvider("#171815", "#F3F4F0"), softOnBand: ColorProvider("#5D5D5B", "#B9BBB6"), markOnBand: ColorProvider("#0B6B4B", "#8FE0BC") };
+// The SKORIN palette (src/index.css): canvas ground, navy ink, light blue band, SKORIN blue accent, yellow button. Dark: charcoal.
+const K = { ground: ColorProvider("#F6F7FA", "#1A1A19"), ink: ColorProvider("#0B1B45", "#EEEDE9"), soft: ColorProvider("#46506B", "#CFCDC6"), muted: ColorProvider("#59627A", "#ABA9A2"), box: ColorProvider("#FFFFFF", "#2F2F2C"), line: ColorProvider("#AAB3C5", "#5F5D58"), accent: ColorProvider("#2259BD", "#8DB4F7"), onAccent: ColorProvider("#FFFFFF", "#0B1B45"), track: ColorProvider("#DCE6FA", "#42413D"), band: ColorProvider("#DCE6FA", "#2F2F2C"), onBand: ColorProvider("#0B1B45", "#EEEDE9"), softOnBand: ColorProvider("#3A4566", "#CFCDC6"), markOnBand: ColorProvider("#2259BD", "#8DB4F7"), kuning: ColorProvider("#FFC93C", "#FFC93C"), onKuning: ColorProvider("#0B1B45", "#0B1B45") };
 const edge = ctx => (ctx.width < 150 || ctx.height < 130 ? 16 : 20);
 const say = (text, size, weight, color, m = M, more) => Text(String(text), m, { fontSize: size, fontWeight: weight, color, letterSpacing: 0, maxLines: 1, overflow: TextOverflow.Ellipsis, ...(more?.maxLines > 1 && size < 20 ? { lineHeight: size * 1.3 } : {}), ...more });
 const well = (K, m, ...kids) => Column(m.background(K.box, RoundedCornerShape(16)).padding({ horizontal: 14, vertical: 12 }), ...kids);
@@ -59,7 +60,8 @@ const rowsOf = r => {
 };
 
 const TONES = [{ bg: K.ground, ink: K.ink, soft: K.soft }, { bg: K.band, ink: K.onBand, soft: K.softOnBand }, { bg: K.accent, ink: K.onAccent, soft: K.onAccent }];
-const press = (text, says, onClick, m, size, pad = 12) => Button(m.height(36), { onClick, shape: CircleShape, colors: ButtonDefaults.buttonColors({ containerColor: K.ink, contentColor: K.ground }), contentPadding: PaddingValues({ horizontal: pad }) }, say(text, size, SemiBold, K.ground, M.semantics({ contentDescription: says })));
+// The SKORIN button: yellow with navy words, in light and dark.
+const press = (text, says, onClick, m, size, pad = 12) => Button(m.height(36), { onClick, shape: CircleShape, colors: ButtonDefaults.buttonColors({ containerColor: K.kuning, contentColor: K.onKuning }), contentPadding: PaddingValues({ horizontal: pad }) }, say(text, size, SemiBold, K.onKuning, M.semantics({ contentDescription: says })));
 
 widget = {
   initialState: { days: [], total: null, aktif7: null, at: 0, armed: null }, refreshMinutes: 720,
