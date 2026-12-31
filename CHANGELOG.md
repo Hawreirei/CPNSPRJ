@@ -2,6 +2,10 @@
 
 Perubahan yang terasa bagi pengguna, per versi. Berkas ini dibuat dari `src/data/changelog.ts` dengan `npm run changelog`; jangan diedit langsung.
 
+## 1.41.1 (2027-01-01)
+
+- Halaman Syarat dan Ketentuan, Kebijakan Privasi, serta Paket dan Harga selalu menampilkan isi terbaru. Sebelumnya, perangkat yang lama tidak membuka SKORIN bisa menampilkan versi lama lebih dulu.
+
 ## 1.41.0 (2026-12-30)
 
 - Semua Tryout Perdana dan Premium diperbarui: 113 soal hafalan TWK yang tersisa diganti soal kasus. Temanya sama, tetapi kini Anda menerapkannya pada sebuah kejadian. Akun yang sudah punya set itu mendapat soal edisi baru di set yang sama, dan riwayat ujiannya tetap ada.

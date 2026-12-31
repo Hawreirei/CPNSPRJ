@@ -17,6 +17,13 @@ export interface Release {
 
 export const CHANGELOG: Release[] = [
   {
+    version: '1.41.1',
+    date: '2027-01-01',
+    items: [
+      'Halaman Syarat dan Ketentuan, Kebijakan Privasi, serta Paket dan Harga selalu menampilkan isi terbaru. Sebelumnya, perangkat yang lama tidak membuka SKORIN bisa menampilkan versi lama lebih dulu.',
+    ],
+  },
+  {
     version: '1.41.0',
     date: '2026-12-30',
     items: [

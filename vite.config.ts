@@ -93,12 +93,15 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
-        // The link-preview picture is for other sites, and fonts/ for the privacy and terms pages: not for the app offline.
-        globIgnores: ['og-image.png', 'fonts/**'],
+        // The link-preview picture is for other sites, and fonts/ for the public pages: not for the app offline.
+        // The public pages themselves always come from the network: a cached copy showed terms and prices
+        // from the learner's last visit, weeks old, to whoever opened them from an email.
+        globIgnores: ['og-image.png', 'fonts/**', '{privasi,syarat,harga}.html'],
         maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
         navigateFallback: 'index.html',
         // Public pages the sign-in screens link to (Google's and ours); open them as they are, never as the app.
-        navigateFallbackDenylist: [/\/(privasi|syarat|harga)\.html$/],
+        // With or without .html (Cloudflare Pages drops it) and with any query a mail or chat app adds.
+        navigateFallbackDenylist: [/\/(privasi|syarat|harga)(\.html)?(\?|$)/],
         // Click handling for study reminders (src/lib/reminder.ts); generateSW keeps its precache.
         importScripts: ['sw-notify.js'],
       },
