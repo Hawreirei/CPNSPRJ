@@ -1,10 +1,11 @@
 import type { ReactNode } from 'react';
 import { Icon, type IconName } from '../components/icons';
+import { PROMO, promoActive } from '../domain/promo';
 
 /*
  * The front page for visitors without a session (accounts mode): what SKORIN is, what it looks like,
  * what it costs, with the sign-in card in the first screen. Prices mirror the `plans` table and
- * public/harga.html; change them together. Screenshots in public/landing/ are labelled as examples.
+ * public/harga.html (the sale: src/domain/promo.ts); change them together. Screenshots in public/landing/ are labelled as examples.
  */
 
 const base = import.meta.env.BASE_URL;
@@ -117,12 +118,14 @@ const plans = [
   {
     name: 'Langganan 1 bulan',
     price: 'Rp60.000',
+    promo: PROMO.monthly,
     per: 'per 30 hari',
     items: ['Semua fitur', '21 set Tryout SKD, termasuk 19 Tryout Premium', 'Buat soal dengan AI tanpa API key', 'Tidak diperpanjang otomatis'],
   },
   {
     name: 'Akses selamanya',
     price: 'Rp99.000',
+    promo: PROMO.lifetime,
     per: 'sekali bayar',
     items: ['Semua fitur tanpa batas waktu', '21 set Tryout SKD, termasuk 19 Tryout Premium', 'Buat soal dengan AI tanpa API key', 'Paling hemat'],
     best: true,
@@ -149,6 +152,7 @@ function Shot({ src, alt, w, h, eager = false }: { src: string; alt: string; w: 
 const wrap = 'mx-auto w-full max-w-6xl px-4 sm:px-6';
 
 export default function Landing({ loginCard }: { loginCard: ReactNode }) {
+  const onSale = promoActive();
   return (
     <div className="min-h-screen bg-white text-navy dark:bg-slate-950 dark:text-slate-100">
       <header className="relative overflow-hidden bg-brand-600 text-white">
@@ -306,6 +310,7 @@ export default function Landing({ loginCard }: { loginCard: ReactNode }) {
             Mulai gratis, lanjut sesuai kebutuhan.
           </h2>
           <p className="mt-3 text-slate-600 dark:text-slate-300">Bayar lewat Lynk.id dengan QRIS, e-wallet, atau transfer bank. Paket aktif otomatis setelah pembayaran masuk.</p>
+          {onSale && <p className="mt-4 inline-block rounded-2xl bg-kuning px-4 py-2 text-sm font-bold text-navy">{PROMO.label}</p>}
           <ul className="mt-8 grid gap-4 md:grid-cols-3">
             {plans.map((p) => (
               <li
@@ -317,7 +322,15 @@ export default function Landing({ loginCard }: { loginCard: ReactNode }) {
                 >
                   {p.name}
                 </span>
-                <p className="mt-4 text-4xl font-extrabold tracking-tight whitespace-nowrap">{p.price}</p>
+                <p className="mt-4 text-4xl font-extrabold tracking-tight whitespace-nowrap">
+                  {onSale && p.promo ? (
+                    <>
+                      {p.promo} <s className="text-lg font-semibold tracking-normal text-slate-500 dark:text-slate-400">{p.price}</s>
+                    </>
+                  ) : (
+                    p.price
+                  )}
+                </p>
                 <p className="text-sm text-slate-500 dark:text-slate-400">{p.per}</p>
                 <ul className="mt-4 space-y-1.5 text-sm text-slate-600 dark:text-slate-300">
                   {p.items.map((i) => (

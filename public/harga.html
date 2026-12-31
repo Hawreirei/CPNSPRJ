@@ -99,6 +99,23 @@
         margin: 0.4rem 0 0;
         white-space: nowrap;
       }
+      .price s {
+        color: #475569;
+        font-size: 1.1rem;
+        font-weight: 600;
+        letter-spacing: 0;
+      }
+      .promo {
+        display: inline-block;
+        background: #ffc93c;
+        color: #0b1b45;
+        border-radius: 1rem;
+        font-weight: 700;
+        padding: 0.4rem 0.9rem;
+      }
+      .promo[hidden] {
+        display: none;
+      }
       .per {
         color: #475569;
         font-size: 0.9rem;
@@ -210,6 +227,7 @@
     </p>
 
     <h2 id="paket">Paket dan harga</h2>
+    <p class="promo" id="promo" hidden>Promo akhir tahun sampai 3 Januari 2027 pukul 23.59 WIB</p>
     <div class="plans">
       <div class="card">
         <span class="pill">Trial</span>
@@ -223,7 +241,7 @@
       </div>
       <div class="card hl">
         <span class="pill">Langganan 1 bulan</span>
-        <p class="price">Rp60.000</p>
+        <p class="price" data-promo="Rp30.000">Rp60.000</p>
         <p class="per">per 30 hari, tidak diperpanjang otomatis</p>
         <ul>
           <li>Semua fitur</li>
@@ -235,7 +253,7 @@
       </div>
       <div class="card">
         <span class="pill">Akses selamanya</span>
-        <p class="price">Rp99.000</p>
+        <p class="price" data-promo="Rp49.500">Rp99.000</p>
         <p class="per">sekali bayar</p>
         <ul>
           <li>Semua fitur tanpa batas waktu</li>
@@ -334,5 +352,16 @@
     </ul>
 
     <p class="muted">Lihat juga <a href="syarat.html">Syarat dan Ketentuan</a> dan <a href="privasi.html">Kebijakan Privasi</a>.</p>
+    <script>
+      // Year-end sale: same deadline and prices as src/domain/promo.ts. Afterwards the normal prices show again.
+      if (Date.now() < Date.parse('2027-01-04T00:00:00+07:00')) {
+        document.getElementById('promo').hidden = false;
+        document.querySelectorAll('[data-promo]').forEach(function (el) {
+          var normal = document.createElement('s');
+          normal.textContent = el.textContent;
+          el.replaceChildren(el.dataset.promo + ' ', normal);
+        });
+      }
+    </script>
   </body>
 </html>
