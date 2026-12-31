@@ -2,6 +2,11 @@
 
 Perubahan yang terasa bagi pengguna, per versi. Berkas ini dibuat dari `src/data/changelog.ts` dengan `npm run changelog`; jangan diedit langsung.
 
+## 1.41.0 (2026-12-30)
+
+- Semua Tryout Perdana dan Premium diperbarui: 113 soal hafalan TWK yang tersisa diganti soal kasus. Temanya sama, tetapi kini Anda menerapkannya pada sebuah kejadian. Akun yang sudah punya set itu mendapat soal edisi baru di set yang sama, dan riwayat ujiannya tetap ada.
+- Soal yang memakai aturan lama ikut diperbaiki. Di Tryout Premium 20, soal lama menyebut laporan harta kekayaan (LHKPN) disampaikan paling lambat tiga bulan; aturan yang berlaku adalah dua bulan. Di Tryout Premium 17, pembahasan batas hadiah pernikahan kini Rp1.500.000.
+
 ## 1.40.1 (2026-12-28)
 
 - Pembahasan soal gambar matriks tidak lagi menyebut "arah panah" pada soal yang gambarnya bukan panah. Kunci jawabannya sejak awal sudah benar.
